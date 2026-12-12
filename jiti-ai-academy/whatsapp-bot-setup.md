@@ -18,24 +18,43 @@ Button and menu names below may be worded slightly differently on screen. If som
 
 ## Phase 1: WhatsApp number on Pabbly Chatflow (about 30–45 min)
 
-Keep ready: your Facebook login, the phone with the number, a debit or credit card, and the website academy.becarrot.com.
+Follows Pabbly's guide "Method 2: WhatsApp Connect (Connect Existing WhatsApp Business Number)" at https://docs.pabbly.com/pabbly/pabbly-chatflow. With this method the number keeps working in the WhatsApp Business app, and messages show in both the app and Chatflow.
 
-1. **Decide the number.**
-   - To keep using 9818338793 in the normal app *and* for the bot ("coexistence"), the number must be on the **WhatsApp Business** app, not personal WhatsApp. If it's on personal WhatsApp, back up your chats, install WhatsApp Business, and move the number to it first.
-   - If coexistence isn't offered for your number, use a new SIM that isn't on WhatsApp.
-2. **Sign up** at https://www.pabbly.com/chatflow/ → "Sign up free". The free plan is fine for testing.
-3. **Connect WhatsApp.** In Chatflow, choose "Connect WhatsApp Number" (or WhatsApp Connect). A Meta window opens:
-   - Log in with Facebook.
-   - Create or choose the business portfolio: **Be Carrot**, website academy.becarrot.com.
-   - Create the WhatsApp Business Account.
-   - Display name: **Jiti's AI Academy**. Category: Education.
-   - Choose your number. For 9818338793, pick the option to connect an existing WhatsApp Business app number (coexistence) if it's shown. Confirm with the OTP or the QR code in the Business app.
-4. **Add a payment method in Meta:** https://business.facebook.com → WhatsApp Manager → Payment settings → add your card. Replies to students who message you first are free for the first 1,000 a month. Your own outgoing templates are charged.
-5. **Turn off Chatflow's own auto-replies.** Make sure no welcome message, chatbot or keyword reply is switched on in Chatflow. Otherwise students get two replies, one from Chatflow and one from Claude.
-6. **Test:** from a different phone, send "hi" to the number. It should appear in Chatflow's inbox.
+Keep ready: a laptop with Chrome, the phone with 9818338793, your Facebook login, and a card.
 
-✅ Done when: the message from step 6 shows in Chatflow's inbox.
-⏳ Meta reviews the display name in the background, usually within hours and at most 1–2 days. You can keep going.
+A. Number on the WhatsApp Business app
+1. Check the app icon on the phone. WhatsApp Business has a "B" in it.
+2. If the number is on regular WhatsApp: back up chats (Settings → Chats → Chat backup), install WhatsApp Business, open it, and accept the offer to move the number and its chats.
+3. Update WhatsApp Business to the latest version in the Play Store or App Store.
+4. Turn off the app's own Greeting message and Away message (Settings → Business tools), so students don't get two replies.
+
+B. Pabbly Chatflow account
+5. https://www.pabbly.com/chatflow/ → Sign up free → verify your email → you land on the dashboard.
+
+C. Connect the number
+6. Dashboard → **Add WhatsApp Number** (top right) → dropdown arrow → **WhatsApp Connect (Preferred)**.
+7. Step 1 of 2: choose **I want to use a number that is currently active on the WhatsApp Business app**, tick both boxes, and keep the default folder.
+8. Step 2 of 2: **Connect without a catalog** → allow pop-ups → **Continue with Facebook**.
+9. In the Facebook window: log in, then choose or create the business portfolio **Be Carrot** (website https://academy.becarrot.com, country India).
+10. Setup option: **Connect your existing WhatsApp Business App** → enter +91 98183 38793.
+11. On the phone, a message arrives in WhatsApp Business. Tap it → **Scan QR code** → scan the QR code on the laptop.
+12. Chat history: share it only if this number is used just for the academy. If it has personal chats, choose not to share.
+13. Check the details: display name **Jiti's AI Academy**, category **Education**.
+14. Permissions: leave all ticked → confirm → wait → **Finish**. The number now shows on the Chatflow dashboard.
+
+D. Message charges
+15. If Chatflow or Meta asks for a payment method or message credits, add your card. Replies to students who message first are free (up to 1,000 a month), so testing costs nothing.
+
+E. No extra auto-replies
+16. In Chatflow, make sure no chatbot, welcome message or keyword reply is switched on.
+
+F. Test
+17. From a different phone, send "hi" to 9818338793. It should appear in the Chatflow **Inbox** and in the WhatsApp Business app.
+
+✅ Done when: the "hi" shows in the Chatflow Inbox.
+⏳ Meta reviews the business in the background and may contact you within 24 hours if there's an issue. You can keep going.
+
+If Meta says the number isn't eligible to connect this way: use Pabbly's "Method 1" with a new SIM that isn't on WhatsApp, and tell me so we can point the website buttons to that number later.
 
 ---
 
