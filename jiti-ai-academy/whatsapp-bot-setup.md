@@ -16,45 +16,41 @@ Button and menu names below may be worded slightly differently on screen. If som
 
 ---
 
-## Phase 1: WhatsApp number on Pabbly Chatflow (about 30–45 min)
+## Phase 1: academy number on Pabbly Chatflow (about 20–30 min)
 
-Follows Pabbly's guide "Method 2: WhatsApp Connect (Connect Existing WhatsApp Business Number)" at https://docs.pabbly.com/pabbly/pabbly-chatflow. With this method the number keeps working in the WhatsApp Business app, and messages show in both the app and Chatflow.
+Decision: the bot uses a separate academy number (not 9818338793, which has other projects' chats). WhatsApp is NOT installed on it. You reply to students yourself from the Chatflow Inbox in a browser.
 
-Keep ready: a laptop with Chrome, the phone with 9818338793, your Facebook login, and a card.
+Follows Pabbly's guide "Method 1: WhatsApp Connect (Add New Whatsapp Business Number)" at https://docs.pabbly.com/pabbly/pabbly-chatflow.
 
-A. Number on the WhatsApp Business app
-1. Check the app icon on the phone. WhatsApp Business has a "B" in it.
-2. If the number is on regular WhatsApp: back up chats (Settings → Chats → Chat backup), install WhatsApp Business, open it, and accept the offer to move the number and its chats.
-3. Update WhatsApp Business to the latest version in the Play Store or App Store.
-4. Turn off the app's own Greeting message and Away message (Settings → Business tools), so students don't get two replies.
+Keep ready: a laptop with Chrome, the phone with the new SIM (for the OTP), your Facebook login, and your Pabbly login (the same one as Pabbly Connect).
 
-B. Pabbly Chatflow account
-5. https://www.pabbly.com/chatflow/ → Sign up free → verify your email → you land on the dashboard.
+A. Open Chatflow
+1. https://www.pabbly.com/chatflow/ → Sign in with your Pabbly Connect login (or Sign up free with the same email).
+2. If asked to pick a plan, choose **Free**. You land on the Chatflow dashboard.
 
-C. Connect the number
-6. Dashboard → **Add WhatsApp Number** (top right) → dropdown arrow → **WhatsApp Connect (Preferred)**.
-7. Step 1 of 2: choose **I want to use a number that is currently active on the WhatsApp Business app**, tick both boxes, and keep the default folder.
-8. Step 2 of 2: **Connect without a catalog** → allow pop-ups → **Continue with Facebook**.
-9. In the Facebook window: log in, then choose or create the business portfolio **Be Carrot** (website https://academy.becarrot.com, country India).
-10. Setup option: **Connect your existing WhatsApp Business App** → enter +91 98183 38793.
-11. On the phone, a message arrives in WhatsApp Business. Tap it → **Scan QR code** → scan the QR code on the laptop.
-12. Chat history: share it only if this number is used just for the academy. If it has personal chats, choose not to share.
-13. Check the details: display name **Jiti's AI Academy**, category **Education**.
-14. Permissions: leave all ticked → confirm → wait → **Finish**. The number now shows on the Chatflow dashboard.
+B. Connect the number
+3. Dashboard → **Add WhatsApp Number** (top right) → dropdown arrow → **WhatsApp Connect (Preferred)**.
+4. First window: pick the new-number option, NOT "I want to use a number that is currently active on the WhatsApp Business app". Choose **Connect without a catalog**, allow pop-ups, then **Continue with Facebook**.
+5. Facebook window: log in → **Get started** → business portfolio: choose or create **Be Carrot** (website https://academy.becarrot.com, country India).
+6. Setup option: **Start with a new WhatsApp phone number**.
+7. WhatsApp Business account: **Create a new WhatsApp Business account**.
+8. Profile: account name **Be Carrot Academy**, display name **Jiti's AI Academy**, category **Education**.
+9. Phone number: enter the new number → code by **Text message** or **Phone call** → enter the 6-digit code.
+   Do NOT pick "Get a free WhatsApp number" (a US +1 555 number that can only send).
+10. Permissions: leave all ticked → confirm → wait → **Finish**. The number appears on the Chatflow dashboard.
 
-D. Message charges
-15. If Chatflow or Meta asks for a payment method or message credits, add your card. Replies to students who message first are free (up to 1,000 a month), so testing costs nothing.
+C. Settings
+11. If Chatflow or Meta asks for a payment method or message credits, add your card. Replies to people who message first are free (up to 1,000 a month).
+12. Make sure no chatbot, welcome message or keyword reply is switched on in Chatflow.
 
-E. No extra auto-replies
-16. In Chatflow, make sure no chatbot, welcome message or keyword reply is switched on.
+D. Test
+13. From your own phone, send "hi" to the new number. It should appear in the Chatflow **Inbox**.
+14. Reply "hello" from the Inbox. It should arrive on your phone.
 
-F. Test
-17. From a different phone, send "hi" to 9818338793. It should appear in the Chatflow **Inbox** and in the WhatsApp Business app.
+✅ Done when: both 13 and 14 work.
+⏳ Meta reviews the display name and business in the background, usually within 24 hours. You can keep going.
 
-✅ Done when: the "hi" shows in the Chatflow Inbox.
-⏳ Meta reviews the business in the background and may contact you within 24 hours if there's an issue. You can keep going.
-
-If Meta says the number isn't eligible to connect this way: use Pabbly's "Method 1" with a new SIM that isn't on WhatsApp, and tell me so we can point the website buttons to that number later.
+Keep the SIM recharged, or the number can be switched off.
 
 ---
 
@@ -108,5 +104,5 @@ Known limit of this first version: it doesn't remember earlier messages, so each
 2. **Booking:** when Claude adds `#BOOK`, log the lead in the Sheet, and send a confirmation and reminder after the ₹299 payment.
 3. **Handover:** when Claude adds `#HUMAN`, alert you and pause the bot for that chat while you reply yourself.
 4. **Follow-ups:** Meta-approved templates, for example a reminder a day later to people who asked but didn't book.
-5. **Go live:** upgrade Chatflow and point the website's WhatsApp buttons at the bot number (only needed if it isn't 9818338793).
+5. **Go live:** upgrade Chatflow and point the website's WhatsApp buttons (the `WA` number in academy/index.html) at the new academy number.
 6. **Meta Business Verification** (Business Settings → Security Center), with GST, Udyam or another registration, to lift the daily limit on new chats.
