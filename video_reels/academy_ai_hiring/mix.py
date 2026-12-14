@@ -1,0 +1,28 @@
+# Soundtrack for the AI-hiring student ad: Mayank voice (8% faster) + the v2 music bed, ducked under the voice,
+# + sound effects timed to the words. Times are in seconds of voice_mayank_v3.mp3 (cues.md), divided by SP.
+import subprocess
+SP = 1.08
+A = "../academy_students/"
+SFX = [("pop",.7,.6),("whoosh",3.7,.8),("pop",4.4,.7),("stamp",6.36,1),
+ ("whoosh",7.5,.8),("pop",8.9,.6),
+ ("whoosh",10.14,.8),("ding",10.48,.5),("pop",10.6,.5),("pop",10.8,.5),("whoosh",12.3,.5),("whoosh",14.56,.7),
+ ("whoosh",15.72,.8),("pop",15.8,.6),("pop",16.7,.6),("ding",17.68,.5),
+ ("whoosh",18.94,.8),("pop",19.0,.6),("pop",20.61,.5),("pop",22.8,.5),("whoosh",23.9,.5),
+ ("pop",24.34,.55),("pop",24.64,.55),("pop",25.2,.55),("pop",25.88,.55),("pop",26.56,.55),("pop",27.52,.55),("pop",28.4,.55),
+ ("whoosh",29.4,.8),("pop",30.56,.6),("ding",32.16,.45),("pop",34.0,.6),
+ ("whoosh",35.5,.8),("stamp",37.08,.7),
+ ("whoosh",38.04,.8)] + [("pop",38.3+i*.15,.45) for i in range(6)] + [("pop",39.1,.5),("ding",41.08,.7),("confetti",41.1,.8),
+ ("whoosh",42.66,.8),("ding",43.96,.5),("tap",45.84,1)]
+D = 44.6
+cmd = ["ffmpeg","-y","-v","error","-i","voice_mayank_v3_fast.mp3","-i",A+"music_v2.mp3"]
+for n,_,_ in SFX: cmd += ["-i", f"{A}sfx/{n}.mp3"]
+f = []
+for i,(n,t,v) in enumerate(SFX):
+    ms = int(t/SP*1000)
+    f.append(f"[{i+2}]volume={v*0.55},adelay={ms}|{ms}[s{i}]")
+f.append(f"[1]volume=0.32,afade=t=out:st={D-1.2}:d=1.2[m0]")
+f.append(f"[0]apad=whole_dur={D},asplit=2[v0][vk]")
+f.append("[m0][vk]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=300[m1]")
+f.append("[v0][m1]" + "".join(f"[s{i}]" for i in range(len(SFX))) + f"amix=inputs={len(SFX)+2}:normalize=0,atrim=0:{D},loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.8dB,alimiter=limit=0.79:level=false[out]")
+cmd += ["-filter_complex", ";".join(f), "-map","[out]","-ar","48000","-c:a","aac","-b:a","192k","soundtrack.m4a"]
+subprocess.run(cmd, check=True)
