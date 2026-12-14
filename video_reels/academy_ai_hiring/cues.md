@@ -1,7 +1,8 @@
-# AI-hiring student ad: voiceover cues (voice_mayank_v2.mp3)
+# AI-hiring student ad: voiceover cues (voice_mayank_v3.mp3)
 
-Mayank (39m7C2CL9vJqXNRnEBUD), eleven_v4, 47.1 s; played 8% faster in the ad (voice_mayank_v2_fast.mp3, 43.7 s).
-Flow a51SEErqXipYcVkdqTDf, generation S4ud073P7x8XajnBSQZG. Times below are in the original take.
+Mayank (39m7C2CL9vJqXNRnEBUD), eleven_v4. v3 = v2 take up to 42.60 s + re-recorded CTA line (cta_299.mp3, "two ninety-nine rupees"), 47.6 s;
+played 8% faster in the ad (voice_mayank_v3_fast.mp3, 44.1 s).
+Flow a51SEErqXipYcVkdqTDf, generations S4ud073P7x8XajnBSQZG (main) and HKRhpFt3nJK0Qlovvj5E (CTA). Times below are in the original take.
 
 | Start s | Line |
 |---|---|
@@ -12,6 +13,6 @@ Flow a51SEErqXipYcVkdqTDf, generation S4ud073P7x8XajnBSQZG. Times below are in t
 | 18.96 | Jiti's AI Academy mein, 3 mahine mein, seekho AI ke saath digital marketing (22.80) — content 24.34, reels 24.64, PPT 25.20, Google Sheets 25.88, automation 26.56, ChatGPT 27.52, Claude 28.40 |
 | 29.41 | Sikhayengi Jiti — IIM alumna (30.56), jo aaj 7 brands (32.16) ki marketing aur AI automation sambhalti hain. |
 | 35.52 | Weekend live classes, sirf 10 seats (37.08), aur job assistance (38.08) — 160+ (39.12) students mein se 86% (41.08) placed. |
-| 42.77 | Peeche mat raho. ₹299 (43.79) ki demo class join karo (45.44), aur khud dekho. (ends 47.20) |
+| 42.68 | Peeche mat raho. Two ninety-nine rupees (43.96) ki demo class join karo (45.84), aur khud dekho. (ends 47.64) |
 
 Source on screen for 75% / 80%: Microsoft & LinkedIn Work Trend Index 2024, India (news.microsoft.com, 16 May 2024).
