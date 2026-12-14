@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#FFC527;--night:#0F0F0F}
+html,body{width:1080px;height:1920px;background:var(--night);overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#fff}
+#rays{position:absolute;left:50%;top:760px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,197,39,.16) 0deg 3deg,rgba(0,0,0,0) 3deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 45%)}
+#glow{position:absolute;left:50%;top:760px;width:1200px;height:1200px;margin:-600px 0 0 -600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,197,39,.22),rgba(255,197,39,0) 65%)}
+.dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFD45C}
+/* Reels safe zone: content between y=270 and y=1250, 65px from the sides */
+#bar{position:absolute;top:285px;left:65px;right:65px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:40px}
+#bar img{width:70px;height:70px}
+#bar .chip{margin-left:auto;font-size:26px;font-weight:700;color:var(--night);background:var(--gold);padding:10px 20px;border-radius:40px}
+.scene{position:absolute;top:400px;left:65px;width:950px;height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.big{font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-2px}
+.gold{color:var(--gold)}
+.lab{font-weight:800;font-size:34px;letter-spacing:5px;color:var(--gold)}
+.chip2{display:inline-flex;align-items:center;gap:18px;border:4px solid var(--gold);border-radius:60px;padding:16px 40px;font-weight:800;font-size:64px}
+.card{width:950px;background:#1d1d1d;border:2px solid #333;border-radius:30px;padding:26px 32px;display:flex;align-items:center;gap:26px;text-align:left}
+.card .ic{display:flex;gap:12px}
+.card .ic img,.ic2{width:84px;height:84px;background:#fff;border-radius:20px;padding:12px}
+.card .t{font-weight:800;font-size:46px;line-height:1.15;flex:1}
+.card .s{font-size:30px;font-weight:600;color:#bbb;margin-top:6px}
+.pill{font-size:28px;font-weight:800;padding:8px 18px;border-radius:30px;background:#333;color:#aaa;white-space:nowrap}
+.arrow{font-size:46px;color:#555;font-weight:800}
+.days{display:flex;gap:14px}
+.day{width:112px;height:130px;border-radius:22px;background:#1d1d1d;border:2px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:#777}
+.day b{font-size:44px;height:50px}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.seat{width:110px;height:110px;border-radius:50%;border:5px solid #444;display:flex;align-items:center;justify-content:center}
+.seat svg{width:62px;height:62px}
+.row{width:900px;display:flex;align-items:center;gap:28px;background:#1d1d1d;border:2px solid #333;border-radius:28px;padding:22px 30px;font-weight:800;font-size:54px}
+.row .tick{margin-left:auto;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--night);display:flex;align-items:center;justify-content:center;font-size:40px}
+#pct{font-weight:800;font-size:240px;line-height:.9;letter-spacing:-10px;color:var(--gold);font-variant-numeric:tabular-nums}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:950px}
+.logos div{background:#fff;border-radius:20px;height:92px;display:flex;align-items:center;justify-content:center;padding:18px 26px}
+.logos img{max-width:100%;max-height:58px}
+.logos span{color:#222;font-weight:800;font-size:27px;margin-left:8px}
+#photo{width:300px;height:300px;border-radius:50%;object-fit:cover;border:8px solid var(--gold)}
+.path{display:flex;align-items:center;gap:26px}
+.path .from{font-weight:800;font-size:52px;background:#1d1d1d;border:2px solid #444;border-radius:24px;padding:20px 32px}
+.path .to{background:#fff;border-radius:24px;padding:24px 34px;box-shadow:0 0 50px rgba(255,197,39,.6)}
+.path .to img{height:64px;display:block}
+#btn{background:var(--gold);color:var(--night);font-weight:800;font-size:66px;border-radius:80px;padding:30px 70px;box-shadow:0 0 70px rgba(255,197,39,.55)}
+#cap{position:absolute;top:1115px;left:40px;right:40px;text-align:center;font-weight:800;font-size:60px;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 7px;padding:2px 14px;border-radius:12px}
+#cap span.on{background:var(--gold);color:var(--night)}
+</style></head><body>
+<div id="glow"></div><div id="rays"></div><div id="dots"></div>
+<div id="bar"><img src="assets/favicon.svg"><span>Jiti's AI Academy</span><span class="chip">Live · Online</span></div>
+
+<div class="scene" id="s1">
+  <div class="big" id="h1">College mein jo<br>nahi sikhaya,</div>
+  <div class="big" id="h2">wo yahan seekho</div>
+  <div class="big gold" id="h3" style="font-size:104px">AI + Digital<br>Marketing</div>
+</div>
+
+<div class="scene" id="s2">
+  <div class="chip2" id="c1"><span style="width:30px;height:30px;border-radius:50%;background:#ff3b30;display:inline-block"></span>LIVE</div>
+  <div class="chip2" id="c2">HANDS-ON</div>
+  <div class="chip2" id="c3"><svg width="70" height="56" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="#FFC527"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="#FFC527"/></svg>IIM ALUMNA SE</div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="lab" id="l3">TUM SEEKHOGE</div>
+  <div class="card" id="k1"><div class="ic"><img src="assets/tools/meta.svg"><img src="assets/tools/google-ads.svg"></div>
+    <div class="t">Meta &amp; Google ads chalana</div><div class="pill" id="live">● Ad live</div></div>
+  <div class="card" id="k2"><div class="ic"><img src="assets/tools/chatgpt.svg"></div>
+    <div class="t">Ads &amp; content, ChatGPT se<div class="s" id="typed"></div></div></div>
+  <div class="card" id="k3"><div class="ic" style="align-items:center"><img src="assets/tools/sheets.svg" id="a1"><span class="arrow" id="r1">→</span><img src="assets/tools/zapier.svg" id="a2"><span class="arrow" id="r2">→</span><img src="assets/tools/gmail.svg" id="a3"></div>
+    <div class="t" style="font-size:42px">AI se kaam automate</div></div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="lab" id="l4">LIVE CLASSES · HAR WEEKEND</div>
+  <div class="days" id="days"></div>
+  <div class="seats" id="seats" style="margin-top:26px"></div>
+  <div class="big" id="ten">Sirf <span class="gold">10 students</span> / batch</div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="big gold" id="h5">Placement<br>assistance</div>
+  <div class="row" id="p1"><svg width="60" height="70" viewBox="0 0 60 70"><rect x="4" y="2" width="52" height="66" rx="8" fill="#fff"/><rect x="14" y="16" width="32" height="6" rx="3" fill="#999"/><rect x="14" y="30" width="32" height="5" rx="2" fill="#ccc"/><rect x="14" y="42" width="24" height="5" rx="2" fill="#ccc"/></svg>CV<span class="tick">✓</span></div>
+  <div class="row" id="p2"><span style="width:62px;height:62px;border-radius:12px;background:#0A66C2;color:#fff;font-size:40px;display:flex;align-items:center;justify-content:center">in</span>LinkedIn<span class="tick">✓</span></div>
+  <div class="row" id="p3"><svg width="62" height="62" viewBox="0 0 62 62"><path d="M6 8h50a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H24L10 56V44H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff"/></svg>Mock interviews<span class="tick">✓</span></div>
+</div>
+
+<div class="scene" id="s6" style="gap:12px;top:430px;height:640px">
+  <div class="lab" id="l6" style="font-size:40px">160+ STUDENTS MEIN SE</div>
+  <div id="pct">0%</div>
+  <div class="big" id="placed" style="font-size:64px">placed</div>
+  <div class="lab" id="hp" style="margin-top:6px;color:#ccc">HIRING PARTNERS</div>
+  <div class="logos" id="logos"></div>
+</div>
+
+<div class="scene" id="s7">
+  <img id="photo" src="assets/anusha.webp">
+  <div class="big" id="an">Anusha</div>
+  <div class="path"><div class="from" id="bp">B.Pharm</div><span class="arrow gold" id="ar" style="font-size:70px">→</span><div class="to" id="cz"><img src="assets/partners/cognizant.svg"></div></div>
+</div>
+
+<div class="scene" id="s8">
+  <svg id="trophy" width="300" height="300" viewBox="0 0 100 100"><path d="M28 12h44v20a22 22 0 0 1-44 0z" fill="#FFC527"/><path d="M28 18H14v6a14 14 0 0 0 16 14M72 18h14v6a14 14 0 0 1-16 14" fill="none" stroke="#FFC527" stroke-width="5"/><rect x="45" y="54" width="10" height="16" fill="#E8A400"/><rect x="32" y="70" width="36" height="12" rx="3" fill="#FFC527"/><path d="M50 22l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3-5.9 3 1.1-6.4-4.7-4.6 6.5-1z" fill="#0F0F0F"/></svg>
+  <div class="big" id="t1">Har mahine ka<br>batch topper</div>
+  <div class="big gold" id="t2">= us mahine ki<br>fees wapas</div>
+</div>
+
+<div class="scene" id="s9">
+  <div class="big gold" id="rs" style="font-size:190px;letter-spacing:-6px">₹299</div>
+  <div class="big" id="dm" style="font-size:90px">DEMO CLASS</div>
+  <div id="btn">Join karo →</div>
+  <div class="big" id="kd" style="font-size:58px;color:#ddd">aur khud dekho</div>
+  <div class="lab" id="url" style="color:#fff;letter-spacing:2px">academy.becarrot.com</div>
+</div>
+
+<div id="cap"></div>
+<script>
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const dots=$('dots'),dl=[];
+for(let i=0;i<40;i++){const e=document.createElement('div');e.className='dot';dots.appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:10+rnd()*30,p:rnd()*6});}
+'MTWTFSS'.split('').forEach((d,i)=>$('days').insertAdjacentHTML('beforeend',`<div class="day"><b>${i>4?'✓':''}</b>${d}</div>`));
+const person='<svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8" fill="currentColor"/><path d="M5 38c0-9 7-14 15-14s15 5 15 14z" fill="currentColor"/></svg>';
+for(let i=0;i<10;i++)$('seats').insertAdjacentHTML('beforeend',`<div class="seat" style="color:#444">${person}</div>`);
+['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'].forEach(f=>$('logos').insertAdjacentHTML('beforeend',`<div><img src="assets/partners/${f}">${f.startsWith('tele')?'<span>Teleperformance</span>':''}</div>`));
+const days=[...$('days').children],seats=[...$('seats').children],logos=[...$('logos').children];
+const TYPE='"3 reel ideas for a café launch"';
+// scene windows from the voiceover word timings (see cues.md)
+const SC=[['s1',0,5.62],['s2',5.62,8.9],['s3',8.9,18.64],['s4',18.64,22.92],['s5',22.92,27.72],['s6',27.72,33.08],['s7',33.08,36.8],['s8',36.8,40.9],['s9',40.9,99]];
+function scene(id,a,b,t){const e=$(id),o=cl((t-a)/.2)*(1-cl((t-b+.18)/.18));e.style.opacity=o;e.style.display=o>0?'flex':'none';
+  e.style.transform=`translateY(${(1-eo((t-a)/.3))*40}px) scale(${1-cl((t-b+.18)/.18)*.06})`;}
+function pop(id,t0,t){const e=typeof id=='string'?$(id):id;e.style.opacity=cl((t-t0)/.15);e.style.transform=`scale(${.6+.4*back((t-t0)/.35)})`;}
+// captions in Roman script: [word, start second]
+const W=[["College",.34],["mein",.44],["jo",.6],["nahi",.8],["sikhaya,",1.12],["wo",1.8],["yahan",2.08],["seekho —",2.4],["AI",3.25],["ke",3.56],["saath",3.76],["digital",4.24],["marketing.",4.64],
+["Live,",5.72],["hands-on,",6.32],["ek",6.92],["IIM",7.28],["alumna",7.76],["se.",8.16],
+["Jiti's",8.92],["AI",9.44],["Academy",9.76],["mein",10.24],["tum",10.44],["seekhoge",10.68],["Meta",11.36],["aur",11.8],["Google",12],["ads",12.32],["chalana,",12.56],
+["ChatGPT",13.36],["se",14.08],["ads",14.48],["aur",14.72],["content",14.96],["banana,",15.44],["aur",16.16],["AI",16.4],["se",16.72],["kaam",17.04],["automate",17.52],["karna.",17.88],
+["Har",18.68],["weekend",18.88],["live",19.44],["classes,",19.68],["aur",20.36],["har",20.6],["batch",20.8],["mein",21.12],["sirf",21.4],["das",21.76],["students.",22],
+["Saath",22.96],["mein",23.28],["placement",23.72],["assistance",24],["bhi —",24.48],["CV,",25.15],["LinkedIn",25.76],["aur",26.32],["mock",26.56],["interviews.",26.8],
+["Hamare",27.76],["160",28.24],["se",29.04],["zyada",29.22],["students",29.6],["mein",30.04],["se",30.24],["86%",30.56],["ki",31.4],["placement",31.52],["ho",32.08],["chuki",32.24],["hai.",32.56],
+["Anusha",33.12],["ne",33.52],["B.Pharm",33.76],["kiya",34.2],["tha —",34.48],["aaj",35.12],["wo",35.36],["Cognizant",35.6],["mein",36.16],["hai.",36.32],
+["Aur",36.84],["har",37.08],["mahine",37.28],["ka",37.64],["batch",37.92],["topper",38.2],["us",38.6],["mahine",38.8],["ki",39.16],["fees",39.36],["wapas",39.73],["paata",40.11],["hai.",40.4],
+["Toh",40.93],["pehle",41.08],["₹299",41.48],["ki",42.69],["demo",42.88],["class",43.12],["join",43.44],["karo,",43.72],["aur",44.2],["khud",44.4],["dekho.",44.64]];
+// groups: up to 3 words, break after punctuation
+const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.—]$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+window.render=function(t){
+  $('rays').style.transform=`rotate(${t*5}deg)`;$('glow').style.opacity=.75+.25*Math.sin(t*2.5);
+  dl.forEach(d=>{d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*t*6)%1920+1920)%1920+'px';d.e.style.opacity=.2+.3*Math.abs(Math.sin(t*2+d.p))});
+  $('bar').style.opacity=eo(t/.4);
+  SC.forEach(([id,a,b])=>scene(id,a,b,t));
+  // 1 hook
+  pop('h1',.34,t);pop('h2',1.8,t);pop('h3',3.25,t);$('h1').style.opacity*=t>3.25?.45:1;$('h2').style.opacity*=t>3.25?.45:1;
+  // 2 chips
+  pop('c1',5.72,t);pop('c2',6.32,t);pop('c3',7.28,t);
+  // 3 what you learn
+  pop('l3',8.92,t);$('l3').style.fontSize=(34+50*(1-eo((t-11.0)/.35)))+'px';$('l3').style.transform+=` translateY(${240*(1-eo((t-11.0)/.35))}px)`;pop('k1',11.36,t);pop('k2',13.36,t);pop('k3',16.4,t);
+  const on=t>12.6;$('live').style.background=on?'#25A244':'#333';$('live').style.color=on?'#fff':'#aaa';
+  $('typed').textContent=TYPE.slice(0,Math.floor(TYPE.length*cl((t-13.9)/1.6)));
+  ['a1','r1','a2','r2','a3'].forEach((id,i)=>{const lit=t>16.9+i*.3;$(id).style.opacity=lit?1:.35;if(id[0]=='r')$(id).style.color=lit?'#FFC527':'#555';});
+  // 4 weekend + 10 seats
+  pop('l4',18.68,t);days.forEach((d,i)=>{pop(d,18.75+i*.06,t);if(i>4){const k=t>19.3+(i-5)*.3;d.style.background=k?'#FFC527':'#1d1d1d';d.style.color=k?'#0F0F0F':'#777';}});
+  seats.forEach((e,i)=>{pop(e,20.4,t);const k=t>20.8+i*.096;e.style.borderColor=k?'#FFC527':'#444';e.style.color=k?'#FFC527':'#444';});
+  pop('ten',21.76,t);
+  // 5 placement assistance
+  pop('h5',23.72,t);pop('p1',25.15,t);pop('p2',25.76,t);pop('p3',26.56,t);
+  // 6 86% + partners
+  pop('l6',28.24,t);$('l6').style.fontSize=(40+50*(1-eo((t-29.3)/.35)))+'px';$('l6').style.transform+=` translateY(${200*(1-eo((t-29.3)/.35))}px)`;pop('pct',29.6,t);$('pct').textContent=Math.round(86*(1-Math.pow(1-cl((t-29.7)/1.0),2.2)))+'%';
+  const bump=t>30.7?1+.07*Math.sin(cl((t-30.7)/.3)*Math.PI):1;$('pct').style.transform+=` scale(${bump})`;
+  pop('placed',31.52,t);pop('hp',32.0,t);logos.forEach((e,i)=>pop(e,32.05+i*.08,t));
+  // 7 Anusha
+  pop('photo',33.12,t);pop('an',33.2,t);pop('bp',33.76,t);pop('ar',35.2,t);pop('cz',35.6,t);
+  // 8 fee back
+  pop('trophy',36.84,t);pop('t1',37.92,t);pop('t2',39.36,t);
+  // 9 CTA
+  pop('rs',41.48,t);pop('dm',42.88,t);pop('btn',43.44,t);$('btn').style.transform+=` scale(${t>43.8?1+.05*Math.sin((t-43.8)*7):1})`;pop('kd',44.4,t);pop('url',43.0,t);
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(t>=w[1])wi=i});
+  const grp=G.find(x=>x.includes(wi))||[];
+  $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.35}">${W[i][0]}</span>`).join('');
+  const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`scale(${.92+.08*eo((t-ws)/.12)})`;
+};
+render(0);
+</script></body></html>
