@@ -20,7 +20,7 @@ f = []
 for i,(n,t,v) in enumerate(SFX):
     ms = int(t/SP*1000)
     f.append(f"[{i+2}]volume={v*0.55},adelay={ms}|{ms}[s{i}]")
-f.append(f"[1]volume=0.32,afade=t=out:st={D-1.2}:d=1.2[m0]")
+f.append(f"[1]volume=0.2,afade=t=out:st={D-1.2}:d=1.2[m0]")
 f.append(f"[0]apad=whole_dur={D},asplit=2[v0][vk]")
 f.append("[m0][vk]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=300[m1]")
 f.append("[v0][m1]" + "".join(f"[s{i}]" for i in range(len(SFX))) + f"amix=inputs={len(SFX)+2}:normalize=0,atrim=0:{D},loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.8dB,alimiter=limit=0.79:level=false[out]")
