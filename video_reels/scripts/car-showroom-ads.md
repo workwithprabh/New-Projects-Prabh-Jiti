@@ -1,61 +1,72 @@
-# Be Carrot: car showroom ads reel (script locked 14 Dec 2026)
+# Be Carrot: car showroom ads reel
 
 Ad for Be Carrot's new service: Facebook + Google ads for car showrooms. Two videos, same animation:
-**Hindi (Hinglish)** for North India, **English** for South India. About 48 s each (word-count estimate; the real length
+**Hindi (Hinglish)** for North India, **English** for South India. About 35 s each (about 100 words; the real length
 comes from the voiceover). 9:16 for Reels.
+
+Script locked 14 Dec 2026; revised 15 Dec 2026 (user): hook opens on the pain, "+65% test drives" flashes in the first
+3 s, "car showrooms ke liye" (Be Carrot also has non-auto clients), the landing-page line is replaced by the result
+(serious buyers' calls go to the sales team), and the "phone pe gaadi dhoondhta hai" line is cut.
 
 ## Hindi (Hinglish) script
 
 Mayank voice (`39m7C2CL9vJqXNRnEBUD`, `eleven_v4`, `[excited]`). Write Hindi words in Devanagari for the voice;
-captions stay in Roman script.
+captions stay in Roman script. Say the price as "aath hazaar rupaye".
 
-Kya aapka car showroom hai? Aur aapka competitor aapse zyada gaadiyan bech raha hai? Same brand, same price, same
-offers… phir bhi kyun? Kyunki aaj customer pehle phone pe gaadi dhoondhta hai. Agar aapka showroom Facebook aur Google
-pe nahi dikhta, toh woh customer seedha competitor ke paas jaata hai. Be Carrot 4 saal se sirf car showrooms ke liye ads
-chala raha hai, Gurgaon aur Delhi mein. Hamare ek client ke showroom ke test drives 65% aur bookings 15% se badhe. Ab yahi
-system aapke showroom ke liye. Kaise? Hum aapke showroom ke liye alag landing page banate hain. Customer wahan gaadi, area
-aur kab lena hai bharta hai, aur aapki team ke saath call schedule hota hai. Hamara focus sirf leads nahi, bookings hai.
-Sirf ₹8,000 mahina. Ad budget aapke apne account se. Aapke area mein pehle kaun shuru karega: aap, ya aapka competitor?
-Neeche link pe click karo.
+Same brand. Same price. Same offers. Phir bhi aapka competitor zyada gaadiyan kyun bech raha hai? Kyunki customer
+Facebook aur Google pe usse dekhta hai, aapko nahi. Be Carrot 4 saal se car showrooms ke liye ads chala raha hai,
+Gurgaon aur Delhi mein. Ek client showroom mein test drives 65% aur bookings 15% badhe. Ab yahi system aapke showroom ke
+liye: serious buyers ki calls, seedha aapki sales team ko. Sirf leads nahi, bookings. Sirf ₹8,000 mahina, ad budget
+aapke apne account se. Aapke area mein pehle kaun shuru karega: aap, ya aapka competitor? Neeche link pe click karo.
 
 ## English script
 
 Indian English voice, to be picked in ElevenLabs (send the user 1 sample first).
 
-Do you own a car showroom? Is your competitor selling more cars than you? Same brand, same price, same offers… so why?
-Because today buyers search for their car on the phone first. If your showroom isn't on Facebook and Google, that buyer
-goes straight to your competitor. For 4 years, Be Carrot has run ads only for car showrooms, in Gurgaon and Delhi. One of
-our clients' showrooms grew test drives by 65% and bookings by 15%. Now the same system can work for your showroom.
-Here's how. We build a landing page for your showroom. Buyers fill in the car, their area and when they'll buy, and a
-call is scheduled with your team. Our focus is bookings, not just leads. Just ₹8,000 a month. The ad budget stays in your
-own account. Who will start first in your area: you, or your competitor? Click the link below.
+Same brand. Same price. Same offers. So why is your competitor selling more cars? Because buyers see them on Facebook
+and Google, not you. For 4 years, Be Carrot has run ads for car showrooms in Gurgaon and Delhi. One client showroom
+grew test drives by 65% and bookings by 15%. Now the same system for your showroom: calls from serious buyers, straight
+to your sales team. Bookings, not just leads. Just ₹8,000 a month, and the ad budget stays in your own account. Who
+will start first in your area: you, or your competitor? Click the link below.
 
-## On screen (same in both)
+## Look
 
-| Voice line | Visual |
-|---|---|
-| Car showroom? | Showroom scene, caption "Car showroom owners 👇" |
-| Competitor / phone search | Buyer on phone, rival showroom lit up, yours greyed out |
-| 4 years, Gurgaon and Delhi | "4+ years", "📍 Gurgaon · Delhi", then "Working with dealers of" + logos one by one: Tata, Mahindra, Hyundai, Kia, Maruti, Citroën, Mercedes |
-| Results | Counters to **+65% test drives** and **+15% bookings**; footnote "*Results of one client showroom. Results may vary." |
-| Ab yahi system / Here's how | Counters fade, "Aapke showroom ke liye 👇" |
-| Landing page | Phone: form fills (car, area, when buying) → "Call scheduled ✅" |
-| From ~10 s to the end | Small "₹8,000/month" badge (for viewers who drop off early) |
-| ₹8,000 / own account | Big "₹8,000/month" + "Ad budget: your own account" |
-| Close | "Aap ya aapka competitor?" + CTA to the link |
+Different from the earlier reels (black, green rays, orange word boxes, cartoon faces): a **showroom at night**. Deep
+navy-to-indigo background, white spotlight cones from the ceiling, a glossy floor with reflections, **electric yellow**
+for highlights and the caption word box, **red** for the competitor, Be Carrot orange only on its logo. Cars are flat
+side-view silhouettes (no real models). Captions are big, white, 2–3 words at a time.
+
+## Scenes (same in both videos; times are estimates until the voice is made)
+
+Engagement score: does it hook a showroom owner, and does it move them towards contacting Be Carrot (out of 10).
+
+| # | Time | Voice | Visual | Score |
+|---|---|---|---|---|
+| 1 | 0–4 s | Same brand. Same price. Same offers. | Two identical showroom fronts, "AAP" and "COMPETITOR". "SAME BRAND", "SAME PRICE", "SAME OFFERS" stamp down on both. A yellow sticker "+65% test drives*" flashes in at the top. | 9: every owner knows this feeling; the number makes them stay |
+| 2 | 4–7 s | Phir bhi competitor zyada gaadiyan kyun bech raha hai? | Competitor's side lights up: cars drive out, "SOLD" tags stack up. Your side dims. | 9: the pain, shown |
+| 3 | 7–10 s | Customer Facebook aur Google pe usse dekhta hai, aapko nahi. | A big phone: a feed ad and a search result, both the competitor's. Your slot is an empty dashed box "Aapka showroom?" | 8: gives the reason; a bit busy |
+| 4 | 10–14 s | Be Carrot 4 saal… Gurgaon aur Delhi | "4+ YEARS", map pins on Gurgaon and Delhi, then "Working with dealers of" and the 7 brand logos one by one. | 7: builds trust, less emotional |
+| 5 | 14–18 s | Test drives 65%, bookings 15% | Two counters roll up to **+65%** and **+15%**; footnote "*Results of one client showroom. Results may vary." | 9: the proof |
+| 6 | 18–24 s | Ab yahi system… calls seedha sales team ko. Sirf leads nahi, bookings. | Phone rings on the sales desk; call cards ("Serious buyer · SUV · this month") slide in; the last one gets a green "BOOKED" stamp. | 8: shows the outcome they pay for |
+| 7 | 24–29 s | ₹8,000 mahina, ad budget aapke account se | A showroom price tag swings in: "₹8,000/month". A second tag with a lock: "Ad budget: your own account". | 8: low risk, trust |
+| 8 | 29–35 s | Pehle kaun shuru karega? Link pe click karo. | Race start lights over both showrooms (red, red, green). "Aap ya competitor?" Then a yellow button "Link pe click karo 👇" and the Be Carrot logo. | 8: FOMO into the click |
+
+A small "₹8,000/month" badge stays in a corner from scene 4 onwards, for viewers who drop off early.
 
 ## Facts (confirmed by the user, 14 Dec 2026)
 
 - Fee ₹8,000/month; the client pays the ad budget from their own account. No guarantee of a lead or booking number.
-- 4 years running ads for car showrooms; showrooms in Gurgaon and Delhi.
+- 4 years running ads for car showrooms; showrooms in Gurgaon and Delhi. Be Carrot also has non-auto clients, so never
+  say "only car showrooms".
 - +65% test drives, +15% bookings: real results of one client showroom. Do not name the showroom or the months. Keep
   that showroom's records on file as proof.
-- Dealers of all 7 brands above have been clients. Say "dealers of", never that the brands/OEMs hired us.
+- Dealers of all 7 brands (Tata, Mahindra, Hyundai, Kia, Maruti, Citroën, Mercedes) have been clients. Say "dealers
+  of", never that the brands/OEMs hired us.
 
 ## Still to do
 
-- Pick the Indian English voice, send 1 sample, then make both voiceovers (1 take each).
-- Animate, render, contact-sheet check, show the user both videos before they go anywhere.
-- Landing page for showroom owners (the user will build it later); the video's link goes there.
+- ElevenLabs: Hindi voiceover (Mayank, 1 take); pick an Indian English voice and send the user 1 sample first.
+- Animate to the voice's word timings, render, contact-sheet check, show the user both videos before they go anywhere.
+- Landing page for showroom owners (not built yet); the video's link goes there.
 - Brand logos on screen: the user chose logos. They are trademarks; showing them in our own ad can read as an
   endorsement, so plain names are the safer fallback if Meta rejects the ad or a brand objects.
