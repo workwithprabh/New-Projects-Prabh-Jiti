@@ -63,10 +63,21 @@ A small "₹8,000/month" badge stays in a corner from scene 4 onwards, for viewe
 - Dealers of all 7 brands (Tata, Mahindra, Hyundai, Kia, Maruti, Citroën, Mercedes) have been clients. Say "dealers
   of", never that the brands/OEMs hired us.
 
+## Draft 1 (15 Dec 2026)
+
+- Animation: `video_reels/car-showroom.html` (`?lang=hi` or `?lang=en`); all timings are in `CFG`, taken from the
+  ElevenLabs word timings. Render: `node video_reels/render.js "video_reels/car-showroom.html?lang=hi" silent.mp4 38.6 30`
+  (English: 36.2 s), then add the voice with the ffmpeg command in the README.
+- Voices (ElevenLabs flow "Be Carrot – car showroom ads reel", 1 take each, about 595 credits in all): Hindi by Mayank
+  (37.4 s); English by **Kaanha – Confident Commercial Voiceover** (`JVUp3XI1ljmgeKm5iUyL`, 35.0 s), the sample for the
+  user to approve.
+- Brand names show as white name badges: Wikimedia was rate-limiting this container, so the logo files couldn't be
+  fetched. Swap in logos once fetched or sent by the user.
+
 ## Still to do
 
-- ElevenLabs: Hindi voiceover (Mayank, 1 take); pick an Indian English voice and send the user 1 sample first.
-- Animate to the voice's word timings, render, contact-sheet check, show the user both videos before they go anywhere.
+- User approval of both videos and of the English voice.
+- Logos in place of the name badges (if still wanted).
 - Landing page for showroom owners (not built yet); the video's link goes there.
-- Brand logos on screen: the user chose logos. They are trademarks; showing them in our own ad can read as an
-  endorsement, so plain names are the safer fallback if Meta rejects the ad or a brand objects.
+- Brand logos are trademarks; showing them in our own ad can read as an endorsement, so the plain names are the safer
+  fallback if Meta rejects the ad or a brand objects.

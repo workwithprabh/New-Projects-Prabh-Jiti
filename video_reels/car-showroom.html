@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Car showroom ads reel. Open as car-showroom.html?lang=hi or ?lang=en; every timing is in CFG (from ElevenLabs word timings). -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;color:#fff;
+  background:linear-gradient(180deg,#05081a 0%,#10164a 48%,#0a0e2c 70%,#03040e 100%)}
+.abs{position:absolute}
+.beam{position:absolute;top:-80px;width:520px;height:1500px;margin-left:-260px;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+#floor{position:absolute;left:0;top:1180px;width:1080px;height:740px;
+  background:linear-gradient(180deg,rgba(120,140,255,.10),rgba(0,0,0,0) 60%);border-top:2px solid rgba(160,175,255,.18)}
+.scene{position:absolute;inset:0;opacity:0}
+/* showrooms */
+.store{position:absolute;top:560px;width:440px;height:560px}
+.store .sign{height:92px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:46px;letter-spacing:3px;color:#0a0e2c;background:#e9ecff}
+.store.comp .sign{background:#ff3b3b;color:#fff}
+.store .glass{height:468px;border:5px solid rgba(220,228,255,.55);border-top:none;border-radius:0 0 14px 14px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(130,150,255,.22),rgba(40,50,120,.35))}
+.store .glass:before{content:'';position:absolute;left:-40%;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg)}
+.store .car{position:absolute;left:20px;bottom:40px;width:400px}
+.stamp{position:absolute;left:0;width:1080px;text-align:center}
+.stamp span{display:inline-block;background:#ffd21f;color:#0a0e2c;font-weight:900;font-size:78px;letter-spacing:-1px;padding:6px 34px;border-radius:14px;box-shadow:0 10px 40px rgba(255,210,31,.35)}
+#eq{position:absolute;left:510px;top:790px;width:60px;text-align:center;font-weight:900;font-size:90px;color:#ffd21f}
+#sticker{position:absolute;left:390px;top:1140px;width:300px;height:300px;border-radius:50%;background:#ffd21f;color:#0a0e2c;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,210,31,.25),0 0 80px rgba(255,210,31,.6)}
+#sticker b{font-size:110px;font-weight:900;letter-spacing:-4px;line-height:1}
+#sticker i{font-style:normal;font-size:36px;font-weight:800}
+#sticker small{font-size:20px;font-weight:600;margin-top:4px}
+.sold{position:absolute;left:820px;width:170px;padding:8px 0;text-align:center;background:#ff3b3b;color:#fff;font-weight:900;font-size:40px;border-radius:10px;
+  box-shadow:0 6px 20px rgba(255,59,59,.5)}
+/* phone */
+#phone{position:absolute;left:220px;top:230px;width:640px;height:1200px;border-radius:70px;background:#0b0b10;border:10px solid #2a2f55;overflow:hidden;
+  box-shadow:0 30px 120px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08)}
+#phone .notch{position:absolute;left:220px;top:18px;width:180px;height:38px;border-radius:20px;background:#000}
+#feed{position:absolute;left:0;top:90px;width:100%;padding:0 34px}
+.lab{font-size:28px;font-weight:800;color:#9aa3d6;letter-spacing:2px;margin:18px 0 12px}
+.adcard{background:#fff;border-radius:26px;color:#111;overflow:hidden}
+.adcard .h{padding:18px 22px;font-size:28px;font-weight:800;display:flex;justify-content:space-between}
+.adcard .h small{font-size:22px;color:#888;font-weight:600}
+.adcard .img{height:220px;background:linear-gradient(180deg,#ffe9e9,#ffc9c9);position:relative}
+.adcard .btn{margin:16px 22px 22px;padding:16px;border-radius:14px;background:#ff3b3b;color:#fff;font-weight:900;font-size:30px;text-align:center}
+.search{background:#fff;border-radius:40px;color:#333;font-size:30px;padding:18px 28px;font-weight:600}
+.result{background:#1b1f3a;border-radius:20px;padding:20px 24px;margin-top:14px;font-size:30px;font-weight:800}
+.result small{display:block;font-size:22px;color:#ff8b8b;font-weight:700;margin-top:4px}
+#empty{margin-top:14px;border:5px dashed #ff3b3b;border-radius:20px;padding:22px 24px;font-size:36px;font-weight:900;color:#ffb3b3;display:flex;justify-content:space-between;align-items:center}
+/* s4 */
+#yrs{position:absolute;top:220px;width:1080px;text-align:center}
+#yrs b{font-size:300px;font-weight:900;color:#ffd21f;letter-spacing:-12px;line-height:1}
+#yrs span{display:block;font-size:54px;font-weight:900;letter-spacing:6px;margin-top:-6px}
+#yrs i{display:block;font-style:normal;font-size:40px;font-weight:600;color:#c9cff5;margin-top:10px}
+#map{position:absolute;left:110px;top:700px;width:860px;height:290px;border-radius:30px;background:#141a44;border:3px solid rgba(160,175,255,.25);overflow:hidden;
+  background-image:radial-gradient(rgba(160,175,255,.25) 2px,transparent 2px);background-size:34px 34px}
+.pin{position:absolute;display:flex;align-items:center;gap:14px;font-size:46px;font-weight:900}
+.pin em{font-style:normal;width:60px;height:60px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ffd21f;display:inline-block;box-shadow:0 0 30px rgba(255,210,31,.7)}
+#dealers{position:absolute;top:1040px;width:1080px;text-align:center;font-size:36px;font-weight:700;color:#c9cff5;letter-spacing:1px}
+#chips{position:absolute;left:70px;top:1110px;width:940px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.chip{background:#fff;color:#0a0e2c;border-radius:18px;padding:18px 30px;font-size:40px;font-weight:900;letter-spacing:1px}
+#badge{position:absolute;right:50px;top:130px;background:#ffd21f;color:#0a0e2c;font-weight:900;font-size:40px;padding:12px 26px;border-radius:40px;opacity:0;
+  box-shadow:0 6px 30px rgba(255,210,31,.45)}
+/* s5 */
+.cnt{position:absolute;left:0;width:1080px;text-align:center}
+.cnt b{display:block;font-size:270px;font-weight:900;letter-spacing:-10px;line-height:1;color:#ffd21f;font-variant-numeric:tabular-nums}
+.cnt span{display:block;font-size:60px;font-weight:900;letter-spacing:6px}
+#c15 b{color:#4ef08a}
+#foot{position:absolute;top:1400px;width:1080px;text-align:center;font-size:30px;color:#aeb5e0;font-weight:600}
+#chart{position:absolute;left:60px;top:300px;width:960px;height:1050px;opacity:.35}
+/* s6 */
+#team{position:absolute;top:230px;width:1080px;text-align:center}
+#team .ring{font-size:150px;display:inline-block}
+#team span{display:block;font-size:50px;font-weight:900;margin-top:6px}
+.call{position:absolute;left:110px;width:860px;height:170px;border-radius:28px;background:#fff;color:#0a0e2c;display:flex;align-items:center;gap:26px;padding:0 30px;
+  box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.call .ic{width:100px;height:100px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:52px;flex:none}
+.call b{display:block;font-size:42px;font-weight:900}
+.call i{display:block;font-style:normal;font-size:32px;font-weight:600;color:#555;margin-top:4px}
+#booked{position:absolute;left:640px;top:470px;padding:8px 22px;border:8px solid #16a34a;color:#16a34a;background:rgba(255,255,255,.95);
+  font-size:60px;font-weight:900;border-radius:16px;letter-spacing:2px}
+#lnb{position:absolute;top:1170px;width:1080px;text-align:center;font-size:70px;font-weight:900;letter-spacing:-1px}
+#lnb em{font-style:normal;color:#0a0e2c;background:#4ef08a;padding:0 18px;border-radius:12px}
+/* s7 */
+#string{position:absolute;left:538px;top:120px;width:4px;height:150px;background:#c9cff5}
+#tag{position:absolute;left:190px;top:260px;width:700px;height:470px;transform-origin:50% -120px;border-radius:40px;background:#ffd21f;color:#0a0e2c;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 90px rgba(255,210,31,.35)}
+#tag:before{content:'';position:absolute;top:30px;left:325px;width:50px;height:50px;border-radius:50%;background:#10164a}
+#tag b{font-size:200px;font-weight:900;letter-spacing:-8px;line-height:1;margin-top:40px}
+#tag span{font-size:60px;font-weight:800}
+#lock{position:absolute;left:110px;top:880px;width:860px;padding:34px 40px;border-radius:30px;background:#fff;color:#0a0e2c;display:flex;align-items:center;gap:30px}
+#lock .ic{font-size:110px}
+#lock b{display:block;font-size:46px;font-weight:900;line-height:1.2}
+/* s8 */
+#gantry{position:absolute;left:300px;top:330px;width:480px;height:170px;border-radius:30px;background:#111530;border:4px solid #2a2f55;display:flex;align-items:center;justify-content:space-around}
+.lt{width:120px;height:120px;border-radius:50%;background:#2a2f55}
+#q{position:absolute;top:1190px;width:1080px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-2px}
+#cta{position:absolute;left:120px;top:1180px;width:840px;padding:36px 0;text-align:center;border-radius:60px;background:#ffd21f;color:#0a0e2c;font-size:58px;font-weight:900;
+  box-shadow:0 0 0 12px rgba(255,210,31,.22),0 20px 60px rgba(255,210,31,.4)}
+#logo{position:absolute;top:1350px;width:1080px;text-align:center;font-size:64px;font-weight:900;color:#f15a24;letter-spacing:-1px}
+#logo small{display:block;font-size:30px;color:#c9cff5;font-weight:600;letter-spacing:1px}
+/* captions */
+#cap{position:absolute;top:1500px;left:40px;width:1000px;text-align:center;font-weight:900;font-size:68px;letter-spacing:-1px;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+#cap span{display:inline-block;margin:0 8px;padding:2px 14px;border-radius:12px}
+#cap span.on{background:#ffd21f;color:#0a0e2c;text-shadow:none}
+</style></head><body>
+<div class="beam" style="left:180px"></div><div class="beam" style="left:540px"></div><div class="beam" style="left:900px"></div>
+<div id="floor"></div>
+
+<!-- showrooms: scenes 1, 2, 8 -->
+<div class="scene" id="stores">
+  <div class="store you" id="you" style="left:70px"><div class="sign" id="youLab"></div><div class="glass"><svg class="car" viewBox="0 0 400 160"></svg></div></div>
+  <div class="store comp" id="comp" style="left:570px"><div class="sign">COMPETITOR</div><div class="glass"><svg class="car" viewBox="0 0 400 160"></svg></div></div>
+</div>
+<div class="scene" id="s1">
+  <div class="stamp" id="st0" style="top:180px"><span>SAME BRAND</span></div>
+  <div class="stamp" id="st1" style="top:300px"><span>SAME PRICE</span></div>
+  <div class="stamp" id="st2" style="top:420px"><span>SAME OFFERS</span></div>
+  <div id="eq">=</div>
+</div>
+<div id="sticker" style="opacity:0"><b>+65%</b><i>TEST DRIVES*</i><small>*one client showroom</small></div>
+<div class="scene" id="s2"></div>
+
+<div class="scene" id="s3"><div id="phone"><div class="notch"></div><div id="feed">
+  <div class="lab">FACEBOOK</div>
+  <div class="adcard"><div class="h">Competitor Motors<small>Sponsored</small></div><div class="img"><svg class="car" viewBox="0 0 400 160" style="position:absolute;left:100px;top:30px;width:400px"></svg></div>
+    <div class="btn" id="adBtn"></div></div>
+  <div class="lab">GOOGLE</div>
+  <div class="search">🔍 car showroom near me</div>
+  <div class="result">Competitor Motors<small>Sponsored · Open now</small></div>
+  <div id="empty"><span id="emptyTxt"></span><span id="x">❌</span></div>
+</div></div></div>
+
+<div class="scene" id="s4">
+  <div id="yrs"><b>4+</b><span id="yrsLab"></span><i id="yrsSub"></i></div>
+  <div id="map"><div class="pin" id="pinG" style="left:120px;top:150px"><em></em>Gurgaon</div><div class="pin" id="pinD" style="left:500px;top:60px"><em></em>Delhi</div></div>
+  <div id="dealers">Working with dealers of</div>
+  <div id="chips"></div>
+</div>
+<div id="badge"></div>
+
+<div class="scene" id="s5">
+  <svg id="chart" viewBox="0 0 960 1050"><polyline id="line" fill="none" stroke="#ffd21f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+    points="0,1000 160,930 300,950 440,760 580,690 720,420 860,300 960,120"/></svg>
+  <div class="cnt" id="c65" style="top:300px"><b id="n65">+0%</b><span>TEST DRIVES</span></div>
+  <div class="cnt" id="c15" style="top:820px"><b id="n15">+0%</b><span>BOOKINGS</span></div>
+  <div id="foot">*Results of one client showroom. Results may vary.</div>
+</div>
+
+<div class="scene" id="s6">
+  <div id="team"><div class="ring" id="ring">📞</div><span id="teamLab"></span></div>
+  <div class="call" id="k0" style="top:560px"><div class="ic">📞</div><div><b>Serious buyer</b><i></i></div></div>
+  <div class="call" id="k1" style="top:760px"><div class="ic">📞</div><div><b>Serious buyer</b><i></i></div></div>
+  <div class="call" id="k2" style="top:960px"><div class="ic">📞</div><div><b>Serious buyer</b><i></i></div></div>
+  <div id="booked">BOOKED ✓</div>
+  <div id="lnb"></div>
+</div>
+
+<div class="scene" id="s7">
+  <div id="string"></div>
+  <div id="tag"><b>₹8,000</b><span id="per"></span></div>
+  <div id="lock"><div class="ic">🔒</div><div><b id="lockTxt"></b></div></div>
+</div>
+
+<div class="scene" id="s8">
+  <div id="gantry"><div class="lt"></div><div class="lt"></div><div class="lt"></div></div>
+  <div id="q"></div>
+  <div id="cta"></div>
+  <div id="logo">Be Carrot 🥕<small>Facebook + Google ads for car showrooms</small></div>
+</div>
+
+<div id="cap"></div>
+<script>
+const LANG=new URLSearchParams(location.search).get('lang')||'hi';
+// Times (s) come from the ElevenLabs word timings of each voiceover (15 Dec 2026).
+const CFG={
+ hi:{T:{st:[0.16,1.12,2.16],s2:3.36,s3:6.43,nah:9.6,s4:10.8,yrs:11.44,logos:12.3,gur:14.36,del:15.12,s5:15.92,c65:17.6,c15:19.2,s6:20.48,calls:23.8,booked:27.32,s7:28.12,lock:29.88,s8:32.08,l1:33.16,l2:34.32,l3:35.36,cta:36.16,end:38.6},
+  S:{you:'AAP',btn:'Book test drive',empty:'Aapka showroom?',yrs:'SAAL SE',yrsSub:'car showrooms ke liye ads',team:'Aapki sales team',
+     calls:['SUV · Is mahine lena hai','Sedan · Test drive Saturday','Hatchback · Exchange + loan'],lnb:'Sirf leads nahi, <em>BOOKINGS</em>',
+     per:'/ mahina',lock:'Ad budget aapke<br>apne account se',q:'Pehle kaun?',cta:'Neeche link pe click karo ↓',badge:'₹8,000/mahina'},
+  W:[["Same",.16],["brand.",.48],["Same",1.12],["price.",1.36],["Same",2.16],["offers.",2.68],["Phir",3.36],["bhi",3.52],["aapka",3.72],["competitor",4],["zyada",4.64],["gaadiyan",4.92],["kyun",5.3],["bech",5.48],["raha",5.68],["hai?",5.92],
+     ["Kyunki",6.43],["customer",6.8],["Facebook",7.44],["aur",7.96],["Google",8.16],["pe",8.48],["usse",8.6],["dekhta",8.8],["hai,",9.12],["aapko",9.6],["nahi.",10],
+     ["Be",10.8],["Carrot",10.96],["4",11.44],["saal",11.76],["se",12],["car",12.32],["showrooms",12.48],["ke liye",12.88],["ads",13.28],["chala",13.48],["raha",13.68],["hai,",13.92],["Gurgaon",14.36],["aur",14.92],["Delhi",15.12],["mein.",15.4],
+     ["Ek",15.92],["client",16.24],["showroom",16.48],["mein",16.76],["test",16.96],["drives",17.2],["65%",17.6],["aur",18.48],["bookings",18.72],["15%",19.2],["badhe.",19.88],
+     ["Ab",20.48],["yahi",20.68],["system",20.88],["aapke",21.36],["showroom",21.76],["ke liye:",22.04],["serious",22.88],["buyers",23.12],["ki",23.48],["calls,",23.8],["seedha",24.28],["aapki",24.76],["sales",25.24],["team",25.44],["ko.",25.68],
+     ["Sirf",26.12],["leads",26.4],["nahi,",26.68],["bookings!",27.32],["Sirf",28.12],["₹8,000",28.48],["mahina,",29.12],["ad",29.88],["budget",30.2],["aapke",30.48],["apne",30.93],["account",31.39],["se.",31.56],
+     ["Aapke",32.08],["area",32.52],["mein",32.67],["pehle",32.84],["kaun",33.16],["shuru",33.36],["karega:",33.6],["aap,",34.32],["ya",34.84],["aapka",34.96],["competitor?",35.36],["Neeche",36.16],["link",36.48],["pe",36.64],["click",36.8],["karo!",36.96]]},
+ en:{T:{st:[0.16,1.12,2.16],s2:3.44,s3:6.08,nah:8.32,s4:9.4,yrs:9.64,logos:10.9,gur:12.6,del:13.36,s5:14.0,c65:16.04,c15:18.12,s6:19.36,calls:21.56,booked:24.56,s7:26.6,lock:28.48,s8:30.6,l1:30.88,l2:32.4,l3:33.2,cta:34.0,end:36.2},
+  S:{you:'YOU',btn:'Book test drive',empty:'Your showroom?',yrs:'YEARS',yrsSub:'of ads for car showrooms',team:'Your sales team',
+     calls:['SUV · Buying this month','Sedan · Test drive Saturday','Hatchback · Exchange + loan'],lnb:'<em>BOOKINGS</em>, not just leads',
+     per:'/ month',lock:'Ad budget stays in<br>your own account',q:'Who starts first?',cta:'Click the link below ↓',badge:'₹8,000/month'},
+  W:[["Same",.16],["brand.",.48],["Same",1.12],["price.",1.44],["Same",2.16],["offers.",2.56],["So",3.44],["why",3.68],["is",3.84],["your",4],["competitor",4.24],["selling",4.64],["more",5.04],["cars?",5.2],
+     ["Because",6.08],["buyers",6.36],["see",6.72],["them",6.88],["on",7.04],["Facebook",7.2],["and",7.6],["Google,",7.84],["not",8.32],["you.",8.68],
+     ["For",9.4],["4",9.64],["years,",9.84],["Be",10.4],["Carrot",10.56],["has",10.96],["run",11.12],["ads",11.36],["for",11.6],["car",11.84],["showrooms",12],["in",12.48],["Gurgaon",12.6],["and",13.16],["Delhi.",13.36],
+     ["One",14],["client",14.28],["showroom",14.48],["grew",14.88],["test",15.16],["drives",15.36],["by",15.8],["65%,",16.04],["and",17.28],["bookings",17.44],["by",17.96],["15%.",18.12],
+     ["Now",19.36],["the",19.52],["same",19.68],["system",19.92],["for",20.32],["your",20.56],["showroom:",20.8],["calls",21.56],["from",21.76],["serious",22.2],["buyers,",22.48],["straight",23.04],["to",23.4],["your",23.52],["sales",23.68],["team.",24.04],
+     ["Bookings,",24.56],["not",25.28],["just",25.52],["leads!",25.76],["Just",26.6],["₹8,000",26.8],["a",27.6],["month,",27.76],["and",28.2],["the",28.32],["ad",28.48],["budget",28.72],["stays",29.04],["in",29.32],["your",29.44],["own",29.68],["account.",29.96],
+     ["Who",30.6],["will",30.72],["start",30.88],["first",31.2],["in",31.48],["your",31.6],["area:",31.84],["you,",32.4],["or",32.84],["your",32.96],["competitor?",33.2],["Click",34],["the",34.2],["link",34.32],["below!",34.64]]}
+};
+const {T,S,W}=CFG[LANG];
+const BRANDS=['Tata','Mahindra','Hyundai','Kia','Maruti Suzuki','Citroën','Mercedes-Benz'];
+const CAR=c=>`<defs><linearGradient id="g${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
+ <ellipse cx="200" cy="150" rx="190" ry="10" fill="rgba(0,0,0,.45)"/>
+ <path d="M18 122 L18 96 Q20 80 44 76 L108 70 L150 38 Q160 30 180 30 L284 30 Q300 30 312 40 L346 70 L370 76 Q386 80 386 96 L386 122 Z" fill="url(#g${c.slice(1)})"/>
+ <path d="M160 44 L182 40 L234 40 L234 68 L130 68 Z M246 40 L288 40 Q297 40 304 48 L324 68 L246 68 Z" fill="#cfe1ff" opacity=".85"/>
+ <circle cx="95" cy="124" r="28" fill="#111"/><circle cx="95" cy="124" r="12" fill="#9aa3c6"/><circle cx="310" cy="124" r="28" fill="#111"/><circle cx="310" cy="124" r="12" fill="#9aa3c6"/>
+ <rect x="366" y="86" width="18" height="10" rx="3" fill="#fff6c2"/>`;
+document.querySelectorAll('#you .car').forEach(e=>e.innerHTML=CAR('#8fa2ff'));
+document.querySelectorAll('#comp .car').forEach(e=>e.innerHTML=CAR('#ff5a5a'));
+document.querySelector('.adcard .car').innerHTML=CAR('#e23b3b');
+const $=id=>document.getElementById(id);
+$('youLab').textContent=S.you;$('adBtn').textContent=S.btn;$('emptyTxt').textContent=S.empty;$('yrsLab').textContent=S.yrs;$('yrsSub').textContent=S.yrsSub;
+$('teamLab').textContent=S.team;$('lnb').innerHTML=S.lnb;$('per').textContent=S.per;$('lockTxt').innerHTML=S.lock;$('q').textContent=S.q;$('cta').textContent=S.cta;$('badge').textContent=S.badge;
+['k0','k1','k2'].forEach((k,i)=>$(k).querySelector('i').textContent=S.calls[i]);
+$('chips').innerHTML=BRANDS.map(b=>`<div class="chip">${b}</div>`).join('');
+const chips=[...document.querySelectorAll('.chip')];
+const sold=[];for(let i=0;i<4;i++){const d=document.createElement('div');d.className='sold';d.textContent='SOLD';d.style.top=(470-i*80)+'px';$('s2').appendChild(d);sold.push(d)}
+// captions: a new group after punctuation or 3 words
+const G=[];let cur=[];W.forEach((w,i)=>{cur.push(i);if(/[.,?!:]$/.test(w[0])||cur.length===3){G.push(cur);cur=[]}});if(cur.length)G.push(cur);
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const win=(t,a,b,f=.25)=>Math.min(cl((t-a)/f),cl((b-t)/f)); // 0..1 inside [a,b] with fades
+const pop=(el,t,t0,d=.35)=>{const k=back((t-t0)/d);el.style.opacity=cl((t-t0)/.12);el.style.transform=`scale(${.4+.6*k})`;};
+const show=(el,v,dy=60)=>{el.style.opacity=v;el.style.transform=`translateY(${(1-eo(v))*dy}px)`};
+window.render=function(t){
+  document.querySelectorAll('.beam').forEach((b,i)=>b.style.transform=`rotate(${Math.sin(t*.6+i*2)*9}deg)`);
+  // showrooms (1, 2, 8)
+  const sv=Math.max(win(t,-1,T.s3),win(t,T.s8,99));show($('stores'),sv,0);
+  const dark=cl((t-T.s2)/.4)*(t<T.s3?1:0), comp8=t>T.s8?cl((t-T.l3)/.2):0;
+  $('you').style.filter=`grayscale(${dark}) brightness(${1-.55*dark})`;
+  $('comp').style.boxShadow=`0 0 ${120*Math.max(dark,comp8*.6)}px rgba(255,210,31,${.7*Math.max(dark,comp8*.6)})`;
+  $('comp').style.transform=`scale(${1+.04*dark})`;
+  // scene 1: stamps slam, sticker flashes
+  show($('s1'),win(t,-1,T.s2),0);
+  T.st.forEach((s,i)=>{const e=$('st'+i),k=back((t-s)/.3);e.style.opacity=cl((t-s)/.08);e.style.transform=`scale(${1.8-.8*k}) rotate(${(1-k)*(i%2?4:-4)}deg)`});
+  $('eq').style.opacity=cl((t-T.st[0])/.2);
+  const sk=$('sticker'),sa=cl((t-.55)/.15)*cl((T.s2-t)/.25);sk.style.opacity=sa;
+  sk.style.transform=`rotate(-10deg) scale(${(.3+.7*back((t-.55)/.35))*(1+.06*Math.sin(t*14))})`;
+  // scene 2: competitor sells
+  show($('s2'),win(t,T.s2,T.s3),0);
+  sold.forEach((d,i)=>{const s=T.s2+.4+i*.55,k=back((t-s)/.3);d.style.opacity=cl((t-s)/.1);d.style.transform=`translateY(${(1-k)*-80}px) rotate(${i%2?6:-6}deg)`});
+  const carOut=eo((t-T.s2-.5)/.8)-eo((t-T.s2-1.6)/.6);document.querySelector('#comp .car').style.transform=`translateX(${carOut*460}px)`;
+  // scene 3: phone
+  const p3=win(t,T.s3,T.s4);show($('s3'),p3,120);
+  $('feed').style.transform=`translateY(${-eo((t-T.s3-1.2)/1.2)*60}px)`;
+  const ex=$('empty');ex.style.opacity=cl((t-T.nah+.5)/.25);ex.style.transform=`translateX(${t>T.nah&&t<T.nah+.5?Math.sin(t*70)*12:0}px)`;
+  $('x').style.transform=`scale(${back((t-T.nah)/.3)})`;
+  // scene 4: experience
+  show($('s4'),win(t,T.s4,T.s5),80);
+  pop($('yrs'),t,T.yrs-.1,.45);
+  show($('map'),cl((t-T.gur+.4)/.3),40);
+  [['pinG',T.gur],['pinD',T.del]].forEach(([id,s])=>{const k=back((t-s)/.3);$(id).style.opacity=cl((t-s)/.1);$(id).style.transform=`translateY(${(1-k)*-60}px)`});
+  $('dealers').style.opacity=cl((t-T.logos+.2)/.2);
+  chips.forEach((c,i)=>pop(c,t,T.logos+i*.22,.3));
+  const bd=$('badge'),bv=Math.max(win(t,T.s4,T.s7),win(t,T.s8,99));bd.style.opacity=bv;bd.style.transform=`scale(${.7+.3*back((t-T.s4)/.4)})`;
+  // scene 5: results
+  show($('s5'),win(t,T.s5,T.s6),80);
+  const v65=Math.round(65*eo((t-T.s5-.2)/(T.c65+.4-T.s5-.2))),v15=Math.round(15*eo((t-T.c15+.3)/.8));
+  $('n65').textContent='+'+v65+'%';$('n15').textContent='+'+v15+'%';
+  pop($('c65'),t,T.s5+.15,.4);pop($('c15'),t,T.c15-.4,.4);
+  const ln=$('line'),L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L*(1-eo((t-T.s5)/(T.s6-T.s5-.6)));
+  $('foot').style.opacity=cl((t-T.s5-.3)/.3);
+  // scene 6: calls to the sales team
+  show($('s6'),win(t,T.s6,T.s7),80);
+  $('ring').style.transform=`rotate(${t>T.calls-1.2&&t<T.booked?Math.sin(t*40)*12:0}deg)`;
+  ['k0','k1','k2'].forEach((k,i)=>{const s=T.calls+i*.45,x=1-eo((t-s)/.35);$(k).style.opacity=cl((t-s)/.15);$(k).style.transform=`translateX(${x*700}px)`});
+  const bk=$('booked'),kb=back((t-T.booked)/.3);bk.style.opacity=cl((t-T.booked)/.08);bk.style.transform=`rotate(-12deg) scale(${2.2-1.2*kb})`;
+  show($('lnb'),cl((t-T.booked+.7)/.3),40);
+  // scene 7: price tag
+  show($('s7'),win(t,T.s7,T.s8),0);
+  const ts=t-T.s7;$('tag').style.transform=`rotate(${Math.sin(ts*5)*22*Math.exp(-ts*1.4)}deg) translateY(${(1-eo(ts/.4))*-500}px)`;
+  pop($('lock'),t,T.lock,.4);
+  // scene 8: race lights + CTA
+  show($('s8'),win(t,T.s8,99),0);
+  const lts=document.querySelectorAll('.lt');
+  [T.l1,T.l2,T.l3].forEach((s,i)=>{const on=t>=s,g=t>=T.l3;lts[i].style.background=on?(g?'#22e06b':'#ff3b3b'):'#2a2f55';lts[i].style.boxShadow=on?`0 0 50px ${g?'#22e06b':'#ff3b3b'}`:'none'});
+  const qv=cl((t-T.l1+.3)/.25)*cl((T.cta-t)/.2);$('q').style.opacity=qv;
+  const c=$('cta');c.style.opacity=cl((t-T.cta)/.15);c.style.transform=`scale(${(.5+.5*back((t-T.cta)/.4))*(1+.04*Math.sin(t*8))})`;
+  show($('logo'),cl((t-T.cta-.3)/.3),30);
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(t>=w[1])wi=i});
+  const g=G.find(g=>g.includes(wi))||[];
+  $('cap').innerHTML=g.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.35}">${W[i][0]}</span>`).join('');
+  const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`scale(${.92+.08*eo((t-ws)/.12)})`;
+};
+render(0);
+</script></body></html>
