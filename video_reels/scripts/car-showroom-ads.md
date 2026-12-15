@@ -8,16 +8,27 @@ Script locked 14 Dec 2026; revised 15 Dec 2026 (user): hook opens on the pain, "
 3 s, "car showrooms ke liye" (Be Carrot also has non-auto clients), the landing-page line is replaced by the result
 (serious buyers' calls go to the sales team), and the "phone pe gaadi dhoondhta hai" line is cut.
 
-## Hindi (Hinglish) script
+## Hindi (Hinglish) script (v2, locked 15 Dec 2026)
+
+User feedback on v1: no connecting words, so it sounded like a list. v2 adds bridges ("Yahin pe hum aate hain",
+"Aur result?", "Woh bhi", "Toh"), brings back a short "online dhoondhta hai", fixes the verbless "Ab yahi system…" line,
+keeps "leads nahi, bookings", and says "click kariye" (respectful). Rated 8.5/10. About 43 s. English is on hold.
 
 Mayank voice (`39m7C2CL9vJqXNRnEBUD`, `eleven_v4`, `[excited]`). Write Hindi words in Devanagari for the voice;
 captions stay in Roman script. Say the price as "aath hazaar rupaye".
 
-Same brand. Same price. Same offers. Phir bhi aapka competitor zyada gaadiyan kyun bech raha hai? Kyunki customer
-Facebook aur Google pe usse dekhta hai, aapko nahi. Be Carrot 4 saal se car showrooms ke liye ads chala raha hai,
-Gurgaon aur Delhi mein. Ek client showroom mein test drives 65% aur bookings 15% badhe. Ab yahi system aapke showroom ke
-liye: serious buyers ki calls, seedha aapki sales team ko. Sirf leads nahi, bookings. Sirf ₹8,000 mahina, ad budget
-aapke apne account se. Aapke area mein pehle kaun shuru karega: aap, ya aapka competitor? Neeche link pe click karo.
+Same brand, same price, same offers… phir bhi aapka competitor zyada gaadiyan kyun bech raha hai? Kyunki customer pehle
+online dhoondhta hai, aur wahan use competitor dikhta hai, aap nahi. Yahin pe hum aate hain. Be Carrot 4 saal se Gurgaon
+aur Delhi ke car showrooms ke liye Facebook aur Google ads chala raha hai. Aur result? Ek client showroom ke test drives
+65% aur bookings 15% badh gaye. Ab yahi system hum aapke showroom ke liye lagayenge, taaki serious buyers ki calls seedha
+aapki sales team tak pahunchein, aur leads nahi, bookings badhein. Woh bhi sirf ₹8,000 mahine mein, ad budget aapke apne
+account se. Toh aapke area mein pehle kaun shuru karega: aap, ya aapka competitor? Neeche link pe click kariye.
+
+v1 (draft 1 video): Same brand. Same price. Same offers. Phir bhi aapka competitor zyada gaadiyan kyun bech raha hai?
+Kyunki customer Facebook aur Google pe usse dekhta hai, aapko nahi. Be Carrot 4 saal se car showrooms ke liye ads chala
+raha hai, Gurgaon aur Delhi mein. Ek client showroom mein test drives 65% aur bookings 15% badhe. Ab yahi system aapke
+showroom ke liye: serious buyers ki calls, seedha aapki sales team ko. Sirf leads nahi, bookings. Sirf ₹8,000 mahina, ad
+budget aapke apne account se. Aapke area mein pehle kaun shuru karega: aap, ya aapka competitor? Neeche link pe click karo.
 
 ## English script
 
@@ -73,6 +84,15 @@ A small "₹8,000/month" badge stays in a corner from scene 4 onwards, for viewe
   user to approve.
 - Brand names show as white name badges: Wikimedia was rate-limiting this container, so the logo files couldn't be
   fetched. Swap in logos once fetched or sent by the user.
+
+## Draft 2, Hindi only (15 Dec 2026)
+
+- v2 script, Mayank read (43.9 s; video 45 s). Credits today: draft 1 voices 595, an unused read of the pre-fix v2 326,
+  draft 2 voice 347.
+- Visual fixes from the draft 1 review: bigger phone text; the experience scene now builds in steps (Be Carrot logo on
+  "Yahin pe hum aate hain", then 4+, then the pins, then the brand badges); call cards arrive as soon as the scene opens;
+  the start lights go red on "pehle kaun" and turn green on "aap" while your showroom glows green.
+- The English video still uses the v1 script and timings; it is on hold.
 
 ## Still to do
 
