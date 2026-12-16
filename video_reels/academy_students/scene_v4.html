@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#141414;
+  background:#EFE8DC radial-gradient(ellipse at 50% 45%,#F7F2EA 0,#EFE8DC 55%,#E2D8C8 100%)}
+#grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(10px)}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%}
+.sc{position:absolute;inset:0;display:none}
+/* title block (GitHub-reel style): italic kicker + red banner */
+#kick{position:absolute;top:190px;width:100%;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:62px;color:#3d342c}
+#banW{position:absolute;top:270px;width:100%;text-align:center}
+#ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
+  padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
+/* middle stage: 470..1330 */
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
+.phone{width:600px;height:880px;background:#0d0d12;border-radius:70px;padding:16px;box-shadow:0 40px 90px rgba(20,20,40,.45),inset 0 0 0 3px #2a2a33}
+.scr{width:100%;height:100%;border-radius:56px;overflow:hidden;position:relative;background:#fff}
+.notch{position:absolute;top:14px;left:50%;width:140px;height:36px;margin-left:-70px;background:#0d0d12;border-radius:20px;z-index:5}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
+.chip img{width:58px;height:58px}
+.gold{color:#FFC527}
+/* captions */
+#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+  font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#cap span{padding:0 10px;border-radius:10px}
+#cap span.on{background:#FFC527;color:#14151f}
+/* bottom marquee */
+#mq{position:absolute;top:1590px;left:0;height:140px;display:flex;gap:22px;white-space:nowrap}
+#mq div{height:140px;min-width:300px;background:#fff;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 30px;box-shadow:0 10px 24px rgba(0,0,0,.12);font-weight:800;font-size:38px;color:#333}
+#mq img{max-height:84px;max-width:260px}
+#mqLab{position:absolute;top:1530px;width:100%;text-align:center;font-weight:800;letter-spacing:6px;font-size:30px;color:#7a6f64}
+/* misc */
+.bk{position:absolute;width:520px;height:640px;border-radius:18px 34px 34px 18px;background:linear-gradient(135deg,#2c3e70,#1b2650);box-shadow:-14px 0 0 #e8e0cf,-24px 0 0 #b9ad96,0 40px 80px rgba(0,0,0,.35);color:#fff;padding:70px 56px}
+.stamp{position:absolute;border:10px solid #D7261E;color:#D7261E;font-family:'Anton',sans-serif;font-size:84px;line-height:1;padding:18px 30px;border-radius:18px;transform:rotate(-14deg);background:rgba(255,255,255,.08);text-align:center}
+.tile{border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;color:#fff;position:relative;overflow:hidden}
+.ring{transform:rotate(-90deg)}
+.li{width:860px;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(20,20,40,.3)}
+.btn{background:#FFC527;color:#14151f;font-weight:800;border-radius:80px;text-align:center}
+.conf{position:absolute;width:18px;height:28px;border-radius:4px}
+</style></head><body>
+<div id="bl1" class="blob"></div><div id="bl2" class="blob"></div><div id="dots"></div><div id="grain"></div>
+<div id="kick"></div><div id="banW"><span id="ban"></span></div>
+
+<!-- S1 hook: book + stamp, then phone with a live campaign -->
+<div class="sc" id="s1"><div class="mid">
+  <div class="bk" id="book"><div style="font-size:30px;letter-spacing:6px;opacity:.7;font-weight:700">SEMESTER 6</div>
+    <div style="font-family:Anton,sans-serif;font-size:96px;line-height:1.05;margin-top:30px">MARKETING<br>THEORY</div>
+    <div style="margin-top:40px;font-size:34px;opacity:.75;line-height:1.5">4 Ps · SWOT · Case studies<br>Chapter 1 – 24</div>
+    <div style="position:absolute;bottom:56px;left:56px;right:56px;height:10px;background:rgba(255,255,255,.25);border-radius:5px"></div></div>
+  <div class="stamp" id="stamp" style="top:520px;background:rgba(255,255,255,.92)">NOT TAUGHT<br>IN COLLEGE</div>
+  <div class="phone" id="ph1" style="position:absolute"><div class="scr" style="background:#f4f6fb"><div class="notch"></div>
+    <div style="padding:80px 34px 0"><div style="font-weight:800;font-size:42px;color:#1c2b4a">Ads Manager</div>
+      <div style="margin-top:26px;background:#fff;border-radius:26px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.06)">
+        <div style="display:flex;align-items:center;gap:14px"><img src="assets/tools/meta.svg" style="width:52px"><div style="font-weight:800;font-size:40px">Demo campaign</div></div>
+        <div style="margin-top:18px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:36px;color:#25A244"><span style="width:22px;height:22px;border-radius:50%;background:#25A244"></span>Active</div>
+        <svg viewBox="0 0 400 160" style="width:100%;margin-top:18px"><polyline id="ln1" points="0,150 60,130 120,135 180,95 240,100 300,55 360,40 400,15" fill="none" stroke="#4F6BED" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700"/></svg></div>
+      <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div style="background:#fff;border-radius:22px;padding:20px;font-weight:700;font-size:32px;color:#555">Reach<div style="height:12px;background:#4F6BED;border-radius:6px;margin-top:14px" id="b1"></div></div>
+        <div style="background:#fff;border-radius:22px;padding:20px;font-weight:700;font-size:32px;color:#555">Leads<div style="height:12px;background:#25A244;border-radius:6px;margin-top:14px" id="b2"></div></div></div>
+      <div style="margin-top:18px;font-size:26px;color:#999;text-align:center">Illustration</div></div></div></div>
+  
+  <div class="chip" id="f1" style="left:40px;top:140px"><img src="assets/tools/chatgpt.svg">ChatGPT</div>
+  <div class="chip" id="f2" style="right:40px;top:400px"><img src="assets/tools/meta.svg">Meta Ads</div>
+  <div class="chip" id="f3" style="left:50px;top:660px"><img src="assets/tools/google-ads.svg">Google Ads</div>
+</div></div>
+
+<!-- S2 Jiti -->
+<div class="sc" id="s2"><div class="mid">
+  <div id="jcard" style="position:relative;width:560px;height:700px;border-radius:44px;overflow:visible">
+    <div id="jring" style="position:absolute;inset:-14px;border-radius:56px;background:conic-gradient(#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)"></div>
+    <img src="assets/jiti.webp" style="position:absolute;inset:0;width:560px;height:700px;object-fit:cover;border-radius:44px">
+    <div style="position:absolute;left:24px;right:24px;bottom:24px;background:rgba(20,21,31,.88);border-radius:28px;padding:22px 28px;color:#fff">
+      <div style="font-weight:800;font-size:44px">Jiti <span class="gold">· Founder</span></div>
+      <div style="font-weight:600;font-size:34px;color:#ddd;margin-top:6px;white-space:nowrap">IIM Visakhapatnam · 7+ yrs</div></div></div>
+  <div class="chip" id="g1" style="left:40px;top:90px"><span style="width:26px;height:26px;border-radius:50%;background:#E53935"></span>LIVE</div>
+  <div class="chip" id="g2" style="left:20px;top:470px"><span style="width:26px;height:26px;border-radius:7px;background:#4F6BED"></span>HANDS-ON</div>
+  <div class="chip" id="g3" style="right:24px;top:210px;background:#14151f;color:#FFC527"><svg width="44" height="36" viewBox="0 0 70 56" style="vertical-align:-6px"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg> IIM ALUMNA</div>
+</div></div>
+
+<!-- S3 what you learn: phone switching screens -->
+<div class="sc" id="s3"><div class="mid">
+  <div class="phone" id="ph3" style="position:relative"><div class="scr" id="scr3"><div class="notch"></div>
+    <div id="v0" style="position:absolute;inset:0;padding:84px 30px 0;background:#14151f;color:#fff">
+      <div style="font-weight:800;font-size:34px">Course · 3 months</div>
+      <div class="m" style="margin-top:24px;background:#7A5AF8;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 1<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">AI tools · website · reels</div></div>
+      <div class="m" style="margin-top:18px;background:#4F6BED;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 2<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">Meta + Google ads · leads</div></div>
+      <div class="m" style="margin-top:18px;background:#25A244;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 3<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">Automation · job prep</div></div></div>
+    <div id="v1" style="position:absolute;inset:0;padding:84px 30px 0;background:#f4f6fb">
+      <div style="display:flex;gap:14px;align-items:center"><img src="assets/tools/meta.svg" style="width:56px"><img src="assets/tools/google-ads.svg" style="width:56px"><div style="font-weight:800;font-size:40px;color:#1c2b4a">New campaign</div></div>
+      <div style="margin-top:24px;background:#fff;border-radius:24px;padding:28px;font-size:38px;font-weight:700;color:#444;line-height:1.7">Goal: <b>Leads</b><br>Budget: <b>₹500/day</b></div>
+      <div style="margin-top:22px;background:#fff;border-radius:24px;padding:24px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:42px">Publish
+        <div id="tg" style="width:110px;height:60px;border-radius:30px;background:#ccc;position:relative"><div id="tk" style="position:absolute;top:6px;left:6px;width:48px;height:48px;border-radius:50%;background:#fff"></div></div></div>
+      <div id="liveP" style="margin-top:22px;background:#25A244;color:#fff;border-radius:24px;padding:22px;text-align:center;font-weight:800;font-size:46px">● Ad is live</div>
+      <div style="margin-top:16px;font-size:26px;color:#999;text-align:center">Illustration</div></div>
+    <div id="v2" style="position:absolute;inset:0;padding:84px 26px 0;background:#fff">
+      <div style="display:flex;gap:14px;align-items:center;font-weight:800;font-size:42px"><img src="assets/tools/chatgpt.svg" style="width:60px">ChatGPT</div>
+      <div style="margin:26px 0 0 60px;background:#eef0f4;border-radius:26px 26px 6px 26px;padding:24px 28px;font-size:38px;font-weight:600;line-height:1.3" id="ask"></div>
+      <div id="ans" style="margin-top:28px;font-size:38px;font-weight:700;line-height:1.35;color:#222"></div></div>
+    <div id="v3" style="position:absolute;inset:0;padding:84px 30px 0;background:#14151f;color:#fff;text-align:center">
+      <div style="font-weight:800;font-size:42px">Daily report<br><span class="gold">on autopilot</span></div>
+      <div id="fl" style="margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:20px"></div>
+      <div id="toast" style="margin-top:34px;background:#25A244;border-radius:22px;padding:22px;font-weight:800;font-size:38px">✓ Report sent</div></div>
+  </div></div>
+  <div id="orbit" style="position:absolute;inset:0"></div>
+</div></div>
+
+<!-- S4 Google Meet with 10 students -->
+<div class="sc" id="s4"><div class="mid">
+  <div class="panel" id="meet" style="width:960px;height:860px;background:#202124;padding:28px;position:relative">
+    <div style="display:flex;align-items:center;gap:16px;font-weight:700;font-size:30px;color:#e8eaed"><img src="assets/tools/google-meet.svg" style="width:52px">Live class · Sat & Sun
+      <span id="rec" style="margin-left:auto;background:#E53935;color:#fff;border-radius:20px;padding:6px 18px;font-size:24px">● REC</span></div>
+    <div id="grid4" style="margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:16px;height:700px"></div>
+    <div id="ten" style="position:absolute;right:-30px;top:-50px;width:250px;height:250px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:110px;line-height:.9;box-shadow:0 20px 40px rgba(0,0,0,.3)">10<span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:30px">SEATS ONLY</span></div>
+  </div></div></div>
+
+<!-- S5 placement assistance -->
+<div class="sc" id="s5"><div class="mid" style="flex-direction:column;gap:30px">
+  <div class="panel" id="q1" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+    <div style="width:150px;height:190px;background:#fff;border-radius:16px;padding:20px" id="cvdoc"></div>
+    <div><div style="font-weight:800;font-size:50px">CV</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Marketing-ready resume</div></div><div style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+  <div class="panel" id="q2" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+    <div style="width:150px;height:150px;border-radius:24px;background:#0A66C2;color:#fff;font-weight:800;font-size:90px;display:flex;align-items:center;justify-content:center">in</div>
+    <div><div style="font-weight:800;font-size:50px">LinkedIn</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Profile that gets noticed</div></div><div style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+  <div class="panel" id="q3" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+    <div style="width:150px;display:flex;flex-direction:column;gap:10px"><div style="background:#4F6BED;border-radius:18px 18px 18px 4px;height:44px;width:130px"></div><div style="background:#FFC527;border-radius:18px 18px 4px 18px;height:44px;width:110px;margin-left:40px"></div><div style="background:#4F6BED;border-radius:18px 18px 18px 4px;height:44px;width:90px"></div></div>
+    <div><div style="font-weight:800;font-size:50px">Mock interviews</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Practice before the real one</div></div><div style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+</div></div>
+
+<!-- S6 86% -->
+<div class="sc" id="s6"><div class="mid">
+  <div style="position:relative;width:720px;height:720px">
+    <svg width="720" height="720" viewBox="0 0 720 720" class="ring"><circle cx="360" cy="360" r="300" fill="none" stroke="#e2d8c8" stroke-width="64"/>
+      <circle id="arc" cx="360" cy="360" r="300" fill="none" stroke="url(#gg)" stroke-width="64" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885"/>
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC527"/><stop offset="1" stop-color="#E8478B"/></linearGradient></defs></svg>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div id="pct" style="font-family:Anton,sans-serif;font-size:230px;line-height:1;color:#14151f">0%</div>
+      <div id="plc" style="font-weight:800;font-size:54px;color:#B8322A">PLACED</div>
+      <div style="font-weight:700;font-size:44px;color:#5b5048;margin-top:8px">of 160+ students</div></div></div>
+  <div id="conf" style="position:absolute;inset:0;overflow:hidden"></div>
+</div></div>
+
+<!-- S7 Anusha LinkedIn card -->
+<div class="sc" id="s7"><div class="mid">
+  <div class="li" id="lic"><div style="height:220px;background:linear-gradient(120deg,#0A66C2,#7A5AF8)"></div>
+    <div style="padding:0 50px 50px;position:relative">
+      <img src="assets/anusha.webp" style="width:250px;height:250px;border-radius:50%;border:10px solid #fff;margin-top:-130px;object-fit:cover">
+      <div style="font-weight:800;font-size:60px;margin-top:10px">Anusha Jha</div>
+      <div style="font-weight:700;font-size:46px;color:#333;margin-top:8px">Senior Process Executive</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-top:22px"><div id="czl" style="background:#f3f2ef;border-radius:18px;padding:14px 22px"><img src="assets/partners/cognizant.svg" style="height:50px;display:block"></div></div>
+      <div style="font-weight:700;font-size:38px;color:#555;margin-top:22px"><svg width="48" height="36" viewBox="0 0 70 56" style="vertical-align:-6px"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg> B.Pharm · Noida International University</div>
+      <div class="stamp" id="hired" style="right:30px;top:-6px;font-size:84px;border-color:#25A244;color:#25A244">HIRED</div></div></div>
+</div></div>
+
+<!-- S8 fee back -->
+<div class="sc" id="s8"><div class="mid" style="flex-direction:column;gap:34px">
+  <svg id="tro" width="400" height="400" viewBox="0 0 100 100"><path d="M28 12h44v20a22 22 0 0 1-44 0z" fill="#FFC527"/><path d="M28 18H14v6a14 14 0 0 0 16 14M72 18h14v6a14 14 0 0 1-16 14" fill="none" stroke="#E8A400" stroke-width="5"/><rect x="45" y="54" width="10" height="16" fill="#E8A400"/><rect x="30" y="70" width="40" height="13" rx="3" fill="#14151f"/><path d="M50 20l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3-5.9 3 1.1-6.4-4.7-4.6 6.5-1z" fill="#fff"/></svg>
+  <div style="display:flex;gap:24px" id="months"></div>
+  <div class="panel" id="wal" style="padding:34px 56px;font-weight:800;font-size:58px;display:flex;align-items:center;gap:24px"><span style="width:84px;height:84px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;align-items:center;justify-content:center;font-size:52px">₹</span><span>Topper = <span class="gold">fees wapas</span></span></div>
+  <div id="coins" style="position:absolute;inset:0"></div>
+</div></div>
+
+<!-- S9 CTA -->
+<div class="sc" id="s9"><div class="mid" style="flex-direction:column;gap:26px">
+  <div id="c299" style="font-family:Anton,sans-serif;font-size:300px;line-height:.95;color:#14151f">₹299</div>
+  <div id="cdm" style="font-family:Anton,sans-serif;font-size:110px;line-height:1;color:#B8322A">DEMO CLASS</div>
+  <div id="cseat" style="background:#14151f;color:#FFC527;border-radius:40px;padding:14px 34px;font-weight:800;font-size:40px">Sirf 10 seats / batch</div>
+  <div class="btn" id="cbtn" style="font-size:66px;padding:30px 80px;box-shadow:0 18px 40px rgba(232,164,0,.45)">Book demo →</div>
+  <div id="ctap" style="font-weight:800;font-size:46px;color:#14151f">Neeche tap karo ↓</div>
+  <div id="hand" style="position:absolute;left:820px;top:690px;width:140px;height:140px"><div id="rip" style="position:absolute;left:-34px;top:-34px;width:100px;height:100px;border-radius:50%;border:7px solid #14151f"></div><svg width="96" height="118" viewBox="0 0 24 30" style="position:relative"><path d="M5 2 L5 24 L10 19 L13 27 L16.5 25.5 L13.5 17.5 L20 17.5 Z" fill="#fff" stroke="#14151f" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<div id="foot" style="position:absolute;top:1555px;width:100%;display:flex;justify-content:center;align-items:center;gap:22px"></div><div id="mqLab"></div><div id="mq"></div>
+<div id="cap"></div>
+<script>
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(e,t0,u)=>{e=typeof e=='string'?$(e):e;e.style.opacity=cl((u-t0)/.15);e.style.transform=`scale(${.5+.5*back((u-t0)/.4)})`;};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// All timings below are in voiceover seconds of the original take; the audio is played 8% faster, so u = t * 1.08.
+const SP=1.08;
+const SC=[['s1',-1,5.62,'#7A5AF8','#E8478B'],['s2',5.62,8.9,'#FFC527','#E8478B'],['s3',8.9,18.64,'#4F6BED','#7A5AF8'],['s4',18.64,22.92,'#25A244','#4F6BED'],
+ ['s5',22.92,27.72,'#E8478B','#FFC527'],['s6',27.72,33.08,'#FFC527','#E8478B'],['s7',33.08,36.8,'#0A66C2','#7A5AF8'],['s8',36.8,40.9,'#FFC527','#25A244'],['s9',40.9,99,'#E8478B','#FFC527']];
+// title block changes: [start, kicker, banner]
+const TT=[[-1,'college mein jo nahi sikhaya','NOT TAUGHT IN COLLEGE'],[3.25,'wo yahan seekho','AI + DIGITAL MARKETING'],[5.72,'live · hands-on','IIM ALUMNA SE SEEKHO'],
+ [8.92,"Jiti's AI Academy mein",'TUM SEEKHOGE'],[11.36,'tum seekhoge','META + GOOGLE ADS'],[13.36,'tum seekhoge','CHATGPT SE CONTENT'],[16.4,'tum seekhoge','AI AUTOMATION'],
+ [18.68,'har weekend','LIVE CLASSES'],[21.4,'har batch mein','SIRF 10 STUDENTS'],[22.96,'saath mein','PLACEMENT ASSISTANCE'],[27.76,'160+ students mein se','86% PLACED'],
+ [33.12,'B.Pharm se','COGNIZANT TAK'],[36.84,'har mahine ka topper','FEES WAPAS'],[40.93,'pehle khud dekho','₹299 DEMO CLASS']];
+const W=[["College",.34],["mein",.44],["jo",.6],["nahi",.8],["sikhaya,",1.12],["wo",1.8],["yahan",2.08],["seekho —",2.4],["AI",3.25],["ke",3.56],["saath",3.76],["digital",4.24],["marketing.",4.64],
+["Live,",5.72],["hands-on,",6.32],["ek",6.92],["IIM",7.28],["alumna",7.76],["se.",8.16],["Jiti's",8.92],["AI",9.44],["Academy",9.76],["mein",10.24],["tum",10.44],["seekhoge",10.68],
+["Meta",11.36],["aur",11.8],["Google",12],["ads",12.32],["chalana,",12.56],["ChatGPT",13.36],["se",14.08],["ads",14.48],["aur",14.72],["content",14.96],["banana,",15.44],
+["aur",16.16],["AI",16.4],["se",16.72],["kaam",17.04],["automate",17.52],["karna.",17.88],["Har",18.68],["weekend",18.88],["live",19.44],["classes,",19.68],["aur",20.36],["har",20.6],
+["batch",20.8],["mein",21.12],["sirf",21.4],["das",21.76],["students.",22],["Saath",22.96],["mein",23.28],["placement",23.72],["assistance",24],["bhi —",24.48],["CV,",25.15],
+["LinkedIn",25.76],["aur",26.32],["mock",26.56],["interviews.",26.8],["Hamare",27.76],["160",28.24],["se",29.04],["zyada",29.22],["students",29.6],["mein",30.04],["se",30.24],
+["86%",30.56],["ki",31.4],["placement",31.52],["ho",32.08],["chuki",32.24],["hai.",32.56],["Anusha",33.12],["ne",33.52],["B.Pharm",33.76],["kiya",34.2],["tha —",34.48],["aaj",35.12],
+["wo",35.36],["Cognizant",35.6],["mein",36.16],["hai.",36.32],["Aur",36.84],["har",37.08],["mahine",37.28],["ka",37.64],["batch",37.92],["topper",38.2],["us",38.6],["mahine",38.8],
+["ki",39.16],["fees",39.36],["wapas",39.73],["paata",40.11],["hai.",40.4],["Toh",40.93],["pehle",41.08],["₹299",41.48],["ki",42.69],["demo",42.88],["class",43.12],["join",43.44],
+["karo,",43.72],["aur",44.2],["khud",44.4],["dekho.",44.64]];
+const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.—]$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+// build repeated elements
+const dl=[];for(let i=0;i<34;i++){const e=document.createElement('div');e.className='dot';$('dots').appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:8+rnd()*22,p:rnd()*6,c:['#FFC527','#E8478B','#7A5AF8','#4F6BED'][i%4]});}
+const tools=['chatgpt','claude','gemini','meta','google-ads','google-analytics','canva','sheets','slides','gmail','zapier','pabbly','whatsapp','google-meet','google-cloud'];
+const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'];
+const orb=[];tools.slice(0,8).forEach((f,i)=>{const e=document.createElement('div');e.className='chip';e.style.padding='16px';e.innerHTML=`<img src="assets/tools/${f}.svg" style="width:70px;height:70px">`;$('orbit').appendChild(e);orb.push(e);});
+const flow=['sheets','zapier','gmail'];flow.forEach((f,i)=>{$('fl').insertAdjacentHTML('beforeend',`<div class="fn" style="width:150px;height:150px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="assets/tools/${f}.svg" style="width:96px"></div>`+(i<2?`<div class="fa" style="font-size:50px;font-weight:800">↓</div>`:''));});
+const fn=[...document.querySelectorAll('.fn')],fa=[...document.querySelectorAll('.fa')];
+const cols=['#7A5AF8','#4F6BED','#25A244','#E8478B','#E8A400','#0A66C2','#B8322A','#00897B','#8E24AA','#F4511E'];
+const names=['AK','RS','PM','NJ','SV','TK','AG','MB','DR','YS'];
+$('grid4').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043;grid-column:span 3"><img src="assets/jiti-face.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover"><span style="position:absolute;left:18px;bottom:12px;font-size:26px;font-weight:700">Jiti · Teaching</span></div>`);
+names.forEach((n,i)=>$('grid4').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043"><div style="width:96px;height:96px;border-radius:50%;background:${cols[i]};display:flex;align-items:center;justify-content:center;font-size:38px">${n}</div></div>`));
+const tiles=[...$('grid4').children];
+// the grid holds 1 wide Jiti tile + 9 tiles visible in 3 rows; make it 4 rows of 3 after Jiti: shrink to fit 10
+$('grid4').style.gridTemplateRows='1.2fr 1fr 1fr 1fr 1fr';$('grid4').style.gridTemplateColumns='repeat(5,1fr)';tiles[0].style.gridColumn='span 5';$('grid4').style.gridTemplateRows='1.6fr 1fr 1fr';
+$('cvdoc').innerHTML=[70,100,90,100,60,100,80].map((w,i)=>`<div class="cvl" style="height:${i?12:20}px;width:${w}%;background:${i?'#ddd':'#14151f'};border-radius:6px;margin-bottom:12px"></div>`).join('');
+const cvl=[...document.querySelectorAll('.cvl')];
+['Month 1','Month 2','Month 3'].forEach(m=>$('months').insertAdjacentHTML('beforeend',`<div class="mo" style="width:300px;height:190px;border-radius:30px;background:#16182A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:48px">${m}<span style="font-size:38px;margin-top:8px;color:#FFC527">Top karo</span></div>`));
+const mos=[...document.querySelectorAll('.mo')];
+const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
+const cn=[];for(let i=0;i<9;i++){const e=document.createElement('div');e.style.cssText='position:absolute;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE38A,#E8A400);border:5px solid #C98A00;color:#7a5200;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center';e.textContent='₹';$('coins').appendChild(e);cn.push({e,x:120+rnd()*840,d:i*.12});}
+const ASK='Ad ke liye 2 headlines likho';
+const ANS=['1. Weekend mein seekho AI marketing','2. 10 seats. Live. Hands-on.'];
+let mqMode='';
+function setMq(mode){if(mode===mqMode)return;mqMode=mode;
+  if(mode==='tools'){$('mqLab').textContent='TOOLS YOU WILL USE';$('mq').innerHTML=[...tools,...tools].map(f=>`<div><img src="assets/tools/${f}.svg"></div>`).join('');}
+  else if(mode==='partners'){$('mqLab').textContent='HIRING PARTNERS';$('mq').innerHTML=[...partners,...partners,...partners].map(f=>`<div><img src="assets/partners/${f}">${f.startsWith('tele')?'Teleperformance':''}</div>`).join('');}
+  else{$('mqLab').textContent='';$('mq').innerHTML='';}}
+window.render=function(t){
+  const u=t*SP;
+  // background: two drifting glows tinted by the current scene
+  const sc=SC.find(x=>u>=x[1]&&u<x[2])||SC[SC.length-1];
+  const blob=(id,c,x,y)=>{const [r,g2,b]=hex(c);$(id).style.background=`radial-gradient(circle,rgba(${r},${g2},${b},.30),rgba(${r},${g2},${b},0) 62%)`;$(id).style.left=x+'px';$(id).style.top=y+'px';};
+  blob('bl1',sc[3],-380+120*Math.sin(u*.5),200+80*Math.cos(u*.4));blob('bl2',sc[4],380+100*Math.cos(u*.45),1050+90*Math.sin(u*.35));
+  dl.forEach(d=>{d.e.style.background=d.c;d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*u*5)%1920+1920)%1920+'px';d.e.style.opacity=.25+.35*Math.abs(Math.sin(u*2+d.p))});
+  // scenes: slide in from the right, out to the left, with 0.25 s overlap so the frame is never empty
+  SC.forEach(([id,a,b])=>{const e=$(id),i=eo((u-a+.12)/.32),o=eo((u-b+.12)/.3),vis=u>=a-.12&&u<b+.2;e.style.display=vis?'block':'none';
+    if(vis){e.style.opacity=Math.min(i,1-o);e.style.transform=`translateX(${(1-i)*260-o*260}px)`;}});
+  // title block
+  let tt=null;TT.forEach(x=>{if(u>=x[0])tt=x});
+  if(tt){$('kick').textContent=tt[1];$('ban').textContent=tt[2];const k=(u-tt[0]);
+    $('banW').style.transform=`scale(${.6+.4*back(k/.35)}) rotate(${-1.5+1.5*(1-eo(k/.35))}deg)`;$('banW').style.opacity=cl(k/.12);$('kick').style.opacity=cl(k/.2);
+    const bw=$('ban').offsetWidth;if(bw>1000)$('ban').style.fontSize=(96*1000/bw)+'px';else if(bw<900)$('ban').style.fontSize='96px';}
+  else{$('banW').style.opacity=0;$('kick').style.opacity=0;}
+  // S1 hook
+  $('book').style.transform=`scale(${(u>3.1?1-eo((u-3.1)/.3):1)*(1+.06*Math.max(0,1-Math.abs(u-.27)/.15))})`;$('book').style.opacity=u>3.1?1-eo((u-3.1)/.3):1;
+  $('stamp').style.opacity=u>1.12&&u<3.15?1:0;$('stamp').style.transform=`rotate(-14deg) scale(${2.2-1.2*eo((u-1.12)/.18)})`;
+  const ph=eo((u-3.2)/.45);$('ph1').style.opacity=ph;$('ph1').style.transform=`perspective(1400px) rotateY(${(1-ph)*70}deg) scale(${.8+.2*ph})`;
+  $('ln1').style.strokeDashoffset=700*(1-eo((u-3.6)/1.6));$('b1').style.width=(100*eo((u-3.9)/1.2))+'%';$('b2').style.width=(70*eo((u-4.2)/1.2))+'%';
+  ['f1','f2','f3'].forEach((id,i)=>{pop(id,3.5+i*.25,u);$(id).style.transform+=` translateY(${Math.sin(u*2+i)*10}px)`;});
+  // S2 Jiti
+  const jc=back((u-5.6)/.5);$('jcard').style.transform=`scale(${.7+.3*jc}) rotate(${(1-eo((u-5.6)/.5))*-6}deg)`;$('jring').style.transform=`rotate(${u*40}deg)`;$('jring').style.filter='blur(2px)';
+  pop('g1',5.72,u);pop('g2',6.32,u);pop('g3',7.28,u);['g1','g2','g3'].forEach((id,i)=>$(id).style.transform+=` translateY(${Math.sin(u*2.2+i*2)*10}px)`);
+  // S3 phone screens
+  const scr=[[ 'v0',8.9],['v1',11.36],['v2',13.36],['v3',16.4]];
+  scr.forEach(([id,a],i)=>{const b=scr[i+1]?scr[i+1][1]:99;const k=eo((u-a)/.3),o=eo((u-b)/.3);$(id).style.transform=`translateY(${(1-k)*100-o*0}%)`;$(id).style.zIndex=i+1;$(id).style.opacity=u>=a-.01?1:0;});
+  [...document.querySelectorAll('#v0 .m')].forEach((e,i)=>pop(e,9.3+i*.45,u));
+  const on=u>12.6;$('tg').style.background=on?'#25A244':'#ccc';$('tk').style.left=(6+50*eo((u-12.6)/.2))+'px';pop('liveP',12.75,u);
+  $('ask').textContent=ASK.slice(0,Math.floor(ASK.length*cl((u-13.5)/1.1)));$('ask').style.opacity=u>13.45?1:0;
+  $('ans').innerHTML=ANS.map((a,i)=>`<div style="opacity:${cl((u-14.9-i*.5)/.25)};margin-bottom:12px">${a}</div>`).join('');
+  fn.forEach((e,i)=>pop(e,16.5+i*.35,u));fa.forEach((e,i)=>{e.style.color=u>16.85+i*.35?'#FFC527':'#555'});pop('toast',17.7,u);
+  $('ph3').style.transform=`perspective(1400px) rotateY(${Math.sin(u*.8)*6}deg) rotateX(${Math.cos(u*.7)*3}deg)`;
+  orb.forEach((e,i)=>{const a=i/orb.length*Math.PI*2+u*.35,rx=470,ry=420;e.style.left=(540+rx*Math.cos(a)-51)+'px';e.style.top=(440+ry*Math.sin(a)-51)+'px';e.style.opacity=cl((u-9.2-i*.08)/.2)*(Math.sin(a)>-.15||Math.abs(Math.cos(a))>.55?1:.0);e.style.transform=`scale(${.85+.15*Math.sin(a)})`;e.style.zIndex=Math.sin(a)>0?3:0;});
+  // S4 meet
+  pop('meet',18.6,u);tiles.forEach((e,i)=>{if(i===0){pop(e,18.9,u);return;}const k=u>20.75+(i-1)*.1;pop(e,19.3+i*.04,u);e.style.outline=k?'5px solid #FFC527':'none';e.style.background=k?'#4a4d52':'#3c4043';});
+  pop('ten',21.76,u);$('ten').style.transform+=` rotate(${-8+Math.sin(u*3)*4}deg)`;$('rec').style.opacity=Math.floor(u*2)%2?1:.4;
+  // S5
+  [['q1',25.15],['q2',25.76],['q3',26.56]].forEach(([id,w],i)=>{pop(id,23.2+i*.18,u);pop($(id).lastElementChild,w,u);$(id).style.transform+=` scale(${u>=w?1+.04*Math.sin(cl((u-w)/.3)*Math.PI):1})`;});cvl.forEach((e,i)=>e.style.transform=`scaleX(${eo((u-25.3-i*.08)/.25)})`);cvl.forEach(e=>e.style.transformOrigin='left');
+  // S6 ring
+  const p=86*(1-Math.pow(1-cl((u-28.3)/2.26),2.2));$('arc').style.strokeDashoffset=1885*(1-p/100);$('pct').textContent=Math.round(p)+'%';
+  $('pct').style.transform=`scale(${u>30.56?1+.08*Math.sin(cl((u-30.56)/.3)*Math.PI):1})`;pop('plc',31.52,u);
+  cf.forEach(c=>{const k=u-30.6;if(k<0||k>2.2){c.e.style.opacity=0;return;}c.e.style.opacity=1-cl((k-1.6)/.6);c.e.style.left=(540+Math.cos(c.a)*c.v*k)+'px';c.e.style.top=(900+Math.sin(c.a)*c.v*k+700*k*k)+'px';c.e.style.transform=`rotate(${c.r*k}deg)`;});
+  // S7
+  const lk=back((u-33.1)/.5);$('lic').style.transform=`perspective(1400px) rotateX(${(1-eo((u-33.1)/.5))*25}deg) scale(${.75+.25*lk})`;
+  pop('czl',35.6,u);$('hired').style.opacity=u>35.62?1:0;$('hired').style.transform=`rotate(-14deg) scale(${2.2-1.2*eo((u-35.62)/.18)})`;
+  // S8
+  pop('tro',36.9,u);$('tro').style.transform+=` rotate(${Math.sin(u*3)*5}deg)`;mos.forEach((e,i)=>pop(e,37.9+i*.3,u));pop('wal',39.36,u);
+  cn.forEach(c=>{const k=u-39.36-c.d;c.e.style.opacity=k>0&&k<1?1:0;c.e.style.left=c.x+'px';c.e.style.top=(470+1000*k*k)+'px';});
+  // S9 CTA
+  pop('c299',40.98,u);pop('cdm',41.15,u);pop('cseat',41.3,u);pop('cbtn',41.45,u);pop('ctap',41.7,u);
+  $('cbtn').style.transform+=` scale(${u>41.8?1+.06*Math.sin((u-41.8)*8):1})`;
+  const hk=u-43.3;$('hand').style.opacity=cl(hk/.12);$('hand').style.transform=`translate(${-40*Math.sin(cl(hk/.14)*Math.PI/2)}px,${hk>0.14?12*Math.abs(Math.sin((hk-.14)*7)):0}px)`;
+  // bottom strip: tools during S3, partners from placement to Anusha
+  setMq(u>=9.2&&u<18.64?'tools':u>=23.5&&u<36.8?'partners':'');
+  const ms=mqMode==='tools'?9.2:23.5;$('mq').style.transform=`translateX(${-((u-ms)*140)%(($('mq').scrollWidth+22)/(mqMode==='tools'?2:3))}px)`;
+  const mo=mqMode?Math.min(cl((u-ms)/.3),1-cl((u-(mqMode==='tools'?18.4:36.6))/.25)):0;$('mq').style.opacity=mo;$('mqLab').style.opacity=mo;
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(u>=w[1])wi=i});
+  const grp=G.find(x=>x.includes(wi))||[];
+  $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.4}">${W[i][0]}</span>`).join('');
+  $('cap').style.opacity=grp.length?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((u-ws)/.12)})`;
+  const FT=[[0,5.62,['Any stream welcome','Laptop + internet bas']],[5.62,8.9,['Hinglish + English slides','Har class recorded']],[18.64,22.92,['Sat + Sun · Live','Google Meet pe']],[36.8,40.9,['Monthly test','Final project']],[40.9,99,'JITI']];
+  const fw=FT.find(f=>u>=f[0]&&u<f[1]);const key=fw?fw[0]:-1;
+  if($('foot').dataset.k!=key){$('foot').dataset.k=key;const dc=['#7A5AF8','#E8478B','#25A244','#4F6BED'];
+    $('foot').innerHTML=!fw?'':fw[2]==='JITI'?`<div class="fc" style="display:flex;align-items:center;gap:22px;background:#14151f;color:#fff;border-radius:90px;padding:14px 40px 14px 14px;font-weight:800;font-size:44px"><img src="assets/jiti.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:5px solid #FFC527">Jiti se seekho · <span class="gold">Live</span></div>`
+      :fw[2].map((x,i)=>`<div class="fc" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:60px;padding:20px 32px;font-weight:800;font-size:36px;box-shadow:0 10px 24px rgba(0,0,0,.12)"><span style="width:20px;height:20px;border-radius:50%;background:${dc[i]}"></span>${x}</div>`).join('');}
+  if(fw)[...document.querySelectorAll('#foot .fc')].forEach((e,i)=>pop(e,fw[0]+(fw[2]==='JITI'?.6:.35+i*.2),u));
+  const rk=((u-43.44)%0.7+0.7)%0.7;$('rip').style.opacity=u>43.44?1-rk/.7:0;$('rip').style.transform=`scale(${.4+rk*2})`;
+};
+render(0);
+</script></body></html>

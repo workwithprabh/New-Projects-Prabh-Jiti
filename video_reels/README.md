@@ -146,7 +146,21 @@ true
 `api.us.elevenlabs.io`, `elevenlabs.io`, `elevenlabsusercontent.com` and `storage.googleapis.com` (voice samples).
 GitHub is needed for the plugin install. Playwright and ffmpeg are already in every cloud container.
 
-## 7. Next steps
+## 7. Finished ads (Jiti's AI Academy, Dec 2026)
+
+| Ad | Final file | Notes |
+|---|---|---|
+| Student ad ("Jiti's AI Academy mein tum seekhoge…", Anika voice, 42.2 s) | `academy_students/student_ad_v5.mp4` | v4 approved 14 Dec; v5 (15 Dec) is the same video with the music about 4 dB lower. v4 is on Drive, folder "Jiti's AI Academy - Student Ad" (https://drive.google.com/drive/folders/1JTYdhycuYGrf4Gq4VmENZqYiGpnL0i08); upload v5 there. Scene `scene_v4.html`, sound `mix_v5.py`. |
+| AI-hiring ad ("India ke 75% business leaders ka seedha rule…", Mayank voice, 44.6 s) | `academy_ai_hiring/ai_hiring_ad_v3.mp4` | v2 approved 14 Dec; v3 (15 Dec) is the same video with the music about 4 dB lower. Scene `scene.html`, sound `mix.py`, cues `cues.md`. |
+
+- **Music level:** use the music bed at volume **0.2** in the mix (0.32 was too loud, user feedback 15 Dec).
+- **Before the AI-hiring ad runs:** Jiti to confirm the "Source: Microsoft & LinkedIn, 2024" line, the "Trains teams
+  at IRCTC · HCLTech" tag and "Month 3: Job ready ✓". The audio has been measured, not listened to by Claude: check the
+  voice join at about 39.5 s and "two ninety-nine rupees" by ear.
+- **Still to make:** 1:1 versions of both ads (Meta needs 9:16 and 1:1). Parent and working-professional ads later.
+- The same method, with these lessons, is in `workwithprabh/jppworld`, `_build/video_reels/README.md`.
+
+## 8. Next steps
 
 1. Choose the voice (Mayank / Ankit / Raunak).
 2. First real client reel (15–20 s), e.g. "What a Creta really costs you per day", with figures the client confirms.
