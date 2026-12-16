@@ -13,6 +13,8 @@ Installed at user level by the environment's setup script (not committed here):
   (Vincentwei1021/video-shotcraft: product promos built with Remotion).
 - FFmpeg (#5 in the reel) is just the `ffmpeg` binary, already installed.
 - Remotion needs a paid company license once a company has more than 3 people (`remotion-license` skill).
+- First reel made with them: `video_reels/academy_students_v6/` (HyperFrames rebuild of the student ad; its README lists
+  what changed and the commands).
 - If they are missing in a session, run the setup script lines from the "New Projects Prabh & Jiti" environment, then
   `/reload-plugins`.
 

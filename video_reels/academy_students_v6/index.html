@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<!-- Student ad v6: same script, voice, music and facts as v5; rebuilt in HyperFrames with the Reels safe area
+     (all copy between y 269-1248, x 65-1015), caused transitions, varied title entrances and a smaller, caused sound bed. -->
+<style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193,U+2212}
+@font-face{font-family:'Anton';src:url('assets/fonts/anton-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+20A0-20C0}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url('assets/fonts/iserif-italic.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500 800;src:url('assets/fonts/pjs.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2193,U+2212}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500 800;src:url('assets/fonts/pjs-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+20A0-20C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EFE8DC}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#141414}
+#ground{position:absolute;inset:0;background:#EFE8DC}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 55%,rgba(60,40,20,.10) 100%)}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%}
+#grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* title block: italic kicker + red banner, inside the top of the safe area */
+.tt{position:absolute;left:0;top:276px;width:1080px;text-align:center;visibility:hidden}
+.kick{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:54px;line-height:1.1;color:#3d342c}
+.banW{margin-top:8px}
+.ban{display:inline-block;font-family:'Anton',sans-serif;font-size:88px;line-height:1.1;letter-spacing:1px;color:#fff;background:#B8322A;
+  padding:6px 34px 2px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
+.ban .w{display:inline-block}
+/* scenes: each lays out on a 1080x880 board, scaled to fit the stage (y 486-1100) */
+.sc{position:absolute;inset:0;visibility:hidden}
+.fit{position:absolute;left:0;width:1080px;height:880px;transform-origin:50% 50%}
+.mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
+.phone{width:600px;height:880px;background:#0d0d12;border-radius:70px;padding:16px;box-shadow:0 40px 90px rgba(20,20,40,.45),inset 0 0 0 3px #2a2a33}
+.scr{width:100%;height:100%;border-radius:56px;overflow:hidden;position:relative;background:#fff}
+.notch{position:absolute;top:14px;left:50%;width:140px;height:36px;margin-left:-70px;background:#0d0d12;border-radius:20px;z-index:5}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
+.chip img{width:58px;height:58px}
+.gold{color:#FFC527}
+.illus{font-size:40px;font-weight:700;color:#8a8a8a;text-align:center}
+.bk{position:absolute;width:520px;height:640px;border-radius:18px 34px 34px 18px;background:linear-gradient(135deg,#2c3e70,#1b2650);box-shadow:-14px 0 0 #e8e0cf,-24px 0 0 #b9ad96,0 40px 80px rgba(0,0,0,.35);color:#fff;padding:70px 56px}
+.stamp{position:absolute;border:10px solid #D7261E;color:#D7261E;font-family:'Anton',sans-serif;font-size:84px;line-height:1;padding:18px 30px;border-radius:18px;background:rgba(255,255,255,.92);text-align:center}
+.tile{border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;color:#fff;position:relative;overflow:hidden;background:#3c4043}
+.li{width:860px;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(20,20,40,.3)}
+.conf{position:absolute;width:18px;height:28px;border-radius:4px;left:540px;top:300px}
+.coin{position:absolute;top:150px;opacity:0;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE38A,#E8A400);border:5px solid #C98A00;color:#7a5200;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center}
+/* fact chips under the stage */
+.fr{position:absolute;left:0;top:1036px;width:1080px;display:flex;justify-content:center;gap:20px;visibility:hidden}
+.fc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:14px 26px;font-weight:800;font-size:32px;box-shadow:0 10px 24px rgba(0,0,0,.12);white-space:nowrap}
+.fc i{width:18px;height:18px;border-radius:50%}
+/* captions: bottom edge above y 1248, the lowest line Reels leaves clear */
+.cg{position:absolute;left:0;top:1132px;width:1080px;text-align:center;visibility:hidden}
+.cp{display:inline-flex;gap:8px;background:#14151f;border-radius:20px;padding:12px 22px;font-weight:800;font-size:52px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.cp span{padding:0 10px;border-radius:10px;opacity:.4}
+/* decoration under the Reels UI (y > 1248): logos only, nothing that must be read */
+#mq{position:absolute;left:0;top:1330px;height:120px;display:flex;gap:22px;opacity:.85}
+#mq div{height:120px;min-width:200px;background:#fff;border-radius:26px;display:flex;align-items:center;justify-content:center;padding:0 28px;box-shadow:0 10px 24px rgba(0,0,0,.10)}
+#mq img{max-height:66px;max-width:200px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43.2" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="ground"></div>
+  <div id="bl1" class="blob" style="left:-420px;top:180px;background:radial-gradient(circle,rgba(122,90,248,.30),rgba(122,90,248,0) 62%)"></div>
+  <div id="bl2" class="blob" style="left:400px;top:1000px;background:radial-gradient(circle,rgba(232,71,139,.30),rgba(232,71,139,0) 62%)"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="mq" data-layout-ignore></div>
+  <div id="titles"></div>
+
+  <!-- S1 hook: the college book gets stamped, then flips into a live ad campaign -->
+  <div class="sc" id="s1"><div class="fit" data-k=".6" data-y="750"><div class="mid" id="s1m">
+    <div class="bk" id="book"><div style="font-size:30px;letter-spacing:6px;opacity:.7;font-weight:700">SEMESTER 6</div>
+      <div style="font-family:Anton,sans-serif;font-size:96px;line-height:1.05;margin-top:30px">MARKETING<br>THEORY</div>
+      <div style="margin-top:40px;font-size:34px;opacity:.75;line-height:1.5">4 Ps · SWOT · Case studies<br>Chapter 1 – 24</div>
+      <div style="position:absolute;bottom:56px;left:56px;right:56px;height:10px;background:rgba(255,255,255,.25);border-radius:5px"></div></div>
+    <div class="stamp" id="stamp" style="top:520px" data-layout-allow-occlusion>NOT TAUGHT<br>IN COLLEGE</div>
+    <div class="phone" id="ph1" style="position:absolute"><div class="scr" style="background:#f4f6fb"><div class="notch"></div>
+      <div style="padding:80px 34px 0"><div style="font-weight:800;font-size:42px;color:#1c2b4a">Ads Manager</div>
+        <div style="margin-top:26px;background:#fff;border-radius:26px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.06)">
+          <div style="display:flex;align-items:center;gap:14px"><img src="assets/tools/meta.svg" style="width:52px"><div style="font-weight:800;font-size:40px">Demo campaign</div></div>
+          <div style="margin-top:18px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:36px;color:#25A244"><span style="width:22px;height:22px;border-radius:50%;background:#25A244"></span>Active</div>
+          <svg viewBox="0 0 400 160" style="width:100%;margin-top:18px"><polyline id="ln1" points="0,150 60,130 120,135 180,95 240,100 300,55 360,40 400,15" fill="none" stroke="#4F6BED" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/></svg></div>
+        <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div style="background:#fff;border-radius:22px;padding:20px;font-weight:700;font-size:32px;color:#555">Reach<div style="height:12px;background:#4F6BED;border-radius:6px;margin-top:14px;width:0" id="b1"></div></div>
+          <div style="background:#fff;border-radius:22px;padding:20px;font-weight:700;font-size:32px;color:#555">Leads<div style="height:12px;background:#25A244;border-radius:6px;margin-top:14px;width:0" id="b2"></div></div></div>
+        <div class="illus" style="margin-top:18px">Illustration</div></div></div></div>
+    <div class="chip" id="f1" style="left:40px;top:140px"><img src="assets/tools/chatgpt.svg">ChatGPT</div>
+    <div class="chip" id="f2" style="right:40px;top:400px"><img src="assets/tools/meta.svg">Meta Ads</div>
+    <div class="chip" id="f3" style="left:50px;top:660px"><img src="assets/tools/google-ads.svg">Google Ads</div>
+  </div></div></div>
+
+  <!-- S2 Jiti -->
+  <div class="sc" id="s2"><div class="fit" data-k=".6" data-y="750"><div class="mid">
+    <div id="jcard" style="position:relative;width:560px;height:700px;border-radius:44px">
+      <div id="jring" style="position:absolute;inset:-14px;border-radius:56px;background:conic-gradient(#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)"></div>
+      <img src="assets/jiti.webp" style="position:absolute;inset:0;width:560px;height:700px;object-fit:cover;border-radius:44px">
+      <div style="position:absolute;left:24px;right:24px;bottom:24px;background:rgba(20,21,31,.88);border-radius:28px;padding:22px 28px;color:#fff">
+        <div style="font-weight:800;font-size:44px">Jiti <span class="gold">· Founder</span></div>
+        <div style="font-weight:600;font-size:34px;color:#ddd;margin-top:6px;white-space:nowrap">IIM Visakhapatnam · 7+ yrs</div></div></div>
+    <div class="chip" id="g1" style="left:40px;top:90px"><span style="width:26px;height:26px;border-radius:50%;background:#E53935"></span>LIVE</div>
+    <div class="chip" id="g2" style="left:20px;top:470px"><span style="width:26px;height:26px;border-radius:7px;background:#4F6BED"></span>HANDS-ON</div>
+    <div class="chip" id="g3" style="right:24px;top:210px;background:#14151f;color:#FFC527"><svg width="44" height="36" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg> IIM ALUMNA</div>
+  </div></div></div>
+
+  <!-- S3 what you learn: the phone switches screens while the tools orbit -->
+  <div class="sc" id="s3"><div class="fit" data-k=".7" data-y="790"><div class="mid">
+    <div id="orbitBack" style="position:absolute;inset:0"></div>
+    <div class="phone" id="ph3" style="position:relative;z-index:2"><div class="scr"><div class="notch"></div>
+      <div id="v0" style="position:absolute;inset:0;padding:84px 30px 0;background:#14151f;color:#fff">
+        <div style="font-weight:800;font-size:34px">Course · 3 months</div>
+        <div class="m" style="margin-top:24px;background:#7A5AF8;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 1<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">AI tools · website · reels</div></div>
+        <div class="m" style="margin-top:18px;background:#4F6BED;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 2<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">Meta + Google ads · leads</div></div>
+        <div class="m" style="margin-top:18px;background:#25A244;border-radius:26px;padding:24px;font-weight:800;font-size:30px">Module 3<div style="font-weight:600;font-size:24px;opacity:.85;margin-top:6px">Automation · job prep</div></div></div>
+      <div id="v1" style="position:absolute;inset:0;padding:84px 30px 0;background:#f4f6fb">
+        <div style="display:flex;gap:14px;align-items:center"><img src="assets/tools/meta.svg" style="width:56px"><img src="assets/tools/google-ads.svg" style="width:56px"><div style="font-weight:800;font-size:40px;color:#1c2b4a">New campaign</div></div>
+        <div style="margin-top:24px;background:#fff;border-radius:24px;padding:28px;font-size:38px;font-weight:700;color:#444;line-height:1.7">Goal: <b>Leads</b><br>Budget: <b>₹500/day</b></div>
+        <div style="margin-top:22px;background:#fff;border-radius:24px;padding:24px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:42px">Publish
+          <div id="tg" style="width:110px;height:60px;border-radius:30px;background:#cccccc;position:relative"><div id="tk" style="position:absolute;top:6px;left:6px;width:48px;height:48px;border-radius:50%;background:#fff"></div></div></div>
+        <div id="liveP" style="margin-top:22px;background:#25A244;color:#fff;border-radius:24px;padding:22px;text-align:center;font-weight:800;font-size:46px">● Ad is live</div>
+        <div class="illus" style="margin-top:16px">Illustration</div></div>
+      <div id="v2" style="position:absolute;inset:0;padding:84px 26px 0;background:#fff">
+        <div style="display:flex;gap:14px;align-items:center;font-weight:800;font-size:42px"><img src="assets/tools/chatgpt.svg" style="width:60px">ChatGPT</div>
+        <div style="margin:26px 0 0 60px;background:#eef0f4;border-radius:26px 26px 6px 26px;padding:24px 28px;font-size:38px;font-weight:600;line-height:1.3" id="ask"></div>
+        <div id="ans" style="margin-top:28px;font-size:38px;font-weight:700;line-height:1.35;color:#222"><div class="an" style="margin-bottom:12px">1. Weekend mein seekho AI marketing</div><div class="an">2. 10 seats. Live. Hands-on.</div></div></div>
+      <div id="v3" style="position:absolute;inset:0;padding:84px 30px 0;background:#14151f;color:#fff;text-align:center">
+        <div style="font-weight:800;font-size:42px">Daily report<br><span class="gold">on autopilot</span></div>
+        <div id="fl" style="margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:20px"></div>
+        <div id="toast" style="margin-top:34px;background:#25A244;border-radius:22px;padding:22px;font-weight:800;font-size:38px">✓ Report sent</div></div>
+    </div></div>
+    <div id="orbitFront" style="position:absolute;inset:0;z-index:3"></div>
+  </div></div></div>
+
+  <!-- S4 Google Meet with 10 students -->
+  <div class="sc" id="s4"><div class="fit" data-k=".62" data-y="750"><div class="mid">
+    <div class="panel" id="meet" style="width:960px;height:860px;background:#202124;padding:28px;position:relative">
+      <div style="display:flex;align-items:center;gap:16px;font-weight:700;font-size:30px;color:#e8eaed"><img src="assets/tools/google-meet.svg" style="width:52px">Live class · Sat &amp; Sun
+        <span id="rec" style="margin-left:auto;background:#E53935;color:#fff;border-radius:20px;padding:6px 18px;font-size:24px">● REC</span></div>
+      <div id="grid4" style="margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1.6fr 1fr 1fr;gap:16px;height:700px"></div>
+      <div id="ten" style="position:absolute;right:-40px;top:110px;width:250px;height:250px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:110px;line-height:.9;box-shadow:0 20px 40px rgba(0,0,0,.3)">10<span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:30px">SEATS</span></div>
+    </div></div></div></div>
+
+  <!-- S5 placement assistance -->
+  <div class="sc" id="s5"><div class="fit" data-k=".7" data-y="790"><div class="mid" style="flex-direction:column;gap:30px">
+    <div class="panel q" id="q1" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+      <div style="width:150px;height:190px;background:#fff;border-radius:16px;padding:20px;flex:none" id="cvdoc"></div>
+      <div><div style="font-weight:800;font-size:50px">CV</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Marketing-ready resume</div></div><div class="ok" style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+    <div class="panel q" id="q2" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+      <div style="width:150px;height:150px;border-radius:24px;background:#0A66C2;color:#fff;font-weight:800;font-size:90px;display:flex;align-items:center;justify-content:center;flex:none">in</div>
+      <div><div style="font-weight:800;font-size:50px">LinkedIn</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Profile that gets noticed</div></div><div class="ok" style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+    <div class="panel q" id="q3" style="width:900px;padding:30px 36px;display:flex;gap:30px;align-items:center">
+      <div style="width:150px;display:flex;flex-direction:column;gap:10px;flex:none"><div style="background:#4F6BED;border-radius:18px 18px 18px 4px;height:44px;width:130px"></div><div style="background:#FFC527;border-radius:18px 18px 4px 18px;height:44px;width:110px;margin-left:40px"></div><div style="background:#4F6BED;border-radius:18px 18px 18px 4px;height:44px;width:90px"></div></div>
+      <div><div style="font-weight:800;font-size:50px">Mock interviews</div><div style="font-size:38px;color:#cfcfcf;font-weight:600">Practice before the real one</div></div><div class="ok" style="margin-left:auto;width:72px;height:72px;border-radius:50%;background:#25A244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;flex:none">✓</div></div>
+  </div></div></div>
+
+  <!-- S6 86% placed, with the hiring partners on the same board -->
+  <div class="sc" id="s6"><div class="fit" data-k=".7" data-y="790"><div class="mid" style="flex-direction:column;gap:26px">
+    <div id="ringW" style="position:relative;width:560px;height:560px">
+      <svg width="560" height="560" viewBox="0 0 720 720" style="transform:rotate(-90deg)"><circle cx="360" cy="360" r="300" fill="none" stroke="#e2d8c8" stroke-width="64"/>
+        <circle id="arc" cx="360" cy="360" r="300" fill="none" stroke="url(#gg)" stroke-width="64" stroke-linecap="round" stroke-dasharray="1885" stroke-dashoffset="1885"/>
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC527"/><stop offset="1" stop-color="#E8478B"/></linearGradient></defs></svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div id="pct" style="font-family:Anton,sans-serif;font-size:140px;line-height:1;color:#14151f">0%</div>
+        <div id="plc" style="font-weight:800;font-size:46px;color:#B8322A">PLACED</div>
+        <div style="font-weight:700;font-size:36px;color:#5b5048;margin-top:6px">of 160+ students</div></div></div>
+    <div id="hp" style="text-align:center"><div style="font-weight:800;letter-spacing:6px;font-size:28px;color:#7a6f64">HIRING PARTNERS</div>
+      <div id="plogos" style="margin-top:16px;display:grid;grid-template-columns:repeat(3,300px);gap:16px"></div></div>
+    <div id="conf" style="position:absolute;inset:0"></div>
+  </div></div></div>
+
+  <!-- S7 Anusha -->
+  <div class="sc" id="s7"><div class="fit" data-k=".7" data-y="790"><div class="mid">
+    <div class="li" id="lic"><div style="height:220px;background:linear-gradient(120deg,#0A66C2,#7A5AF8)"></div>
+      <div style="padding:0 50px 50px;position:relative">
+        <img src="assets/anusha.webp" style="width:250px;height:250px;border-radius:50%;border:10px solid #fff;margin-top:-130px;object-fit:cover">
+        <div style="font-weight:800;font-size:60px;margin-top:10px">Anusha Jha</div>
+        <div style="font-weight:700;font-size:46px;color:#333;margin-top:8px">Senior Process Executive</div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:22px"><div id="czl" style="background:#f3f2ef;border-radius:18px;padding:14px 22px"><img src="assets/partners/cognizant.svg" style="height:50px;display:block"></div></div>
+        <div style="font-weight:700;font-size:38px;color:#555;margin-top:22px"><svg width="48" height="36" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg> B.Pharm · Noida International University</div>
+        <div class="stamp" id="hired" style="right:30px;top:-6px;border-color:#25A244;color:#25A244">HIRED</div></div></div>
+  </div></div></div>
+
+  <!-- S8 fee back -->
+  <div class="sc" id="s8"><div class="fit" data-k=".7" data-y="790"><div class="mid" style="flex-direction:column;gap:34px">
+    <svg id="tro" width="320" height="320" viewBox="0 0 100 100"><path d="M28 12h44v20a22 22 0 0 1-44 0z" fill="#FFC527"/><path d="M28 18H14v6a14 14 0 0 0 16 14M72 18h14v6a14 14 0 0 1-16 14" fill="none" stroke="#E8A400" stroke-width="5"/><rect x="45" y="54" width="10" height="16" fill="#E8A400"/><rect x="30" y="70" width="40" height="13" rx="3" fill="#14151f"/><path d="M50 20l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3-5.9 3 1.1-6.4-4.7-4.6 6.5-1z" fill="#fff"/></svg>
+    <div style="display:flex;gap:24px" id="months"></div>
+    <div class="panel" id="wal" style="padding:34px 56px;font-weight:800;font-size:58px;display:flex;align-items:center;gap:24px"><span style="width:84px;height:84px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;align-items:center;justify-content:center;font-size:52px">₹</span><span>Topper = <span class="gold">fees wapas</span></span></div>
+    <div id="coins" style="position:absolute;inset:0"></div>
+  </div></div></div>
+
+  <!-- S9 CTA -->
+  <div class="sc" id="s9"><div class="fit" data-k=".7" data-y="790"><div class="mid" style="flex-direction:column;gap:22px">
+    <div id="c299" style="font-family:Anton,sans-serif;font-size:270px;line-height:1;color:#14151f;display:flex;overflow:hidden;height:270px"><span>₹</span></div>
+    <div id="cdm" style="font-family:Anton,sans-serif;font-size:104px;line-height:1;color:#B8322A">DEMO CLASS</div>
+    <div id="cseat" style="background:#14151f;color:#FFC527;border-radius:40px;padding:12px 32px;font-weight:800;font-size:38px">Sirf 10 seats / batch</div>
+    <div id="cbtn" style="background:#FFC527;color:#14151f;font-weight:800;border-radius:80px;font-size:64px;padding:28px 80px;box-shadow:0 18px 40px rgba(232,164,0,.45)">Book demo →</div>
+    <div id="ctap" style="font-weight:800;font-size:44px;color:#14151f">Neeche tap karo ↓</div>
+    <div id="cjiti" style="display:flex;align-items:center;gap:20px;background:#14151f;color:#fff;border-radius:90px;padding:10px 36px 10px 10px;font-weight:800;font-size:40px"><img src="assets/jiti.webp" style="width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:5px solid #FFC527">Jiti se seekho · <span class="gold">Live</span></div>
+    <div id="hand" style="position:absolute;left:820px;top:520px;width:140px;height:140px"><div id="rip" style="position:absolute;left:-34px;top:-34px;width:100px;height:100px;border-radius:50%;border:7px solid #14151f;opacity:0"></div><svg width="96" height="118" viewBox="0 0 24 30" style="position:relative"><path d="M5 2 L5 24 L10 19 L13 27 L16.5 25.5 L13.5 17.5 L20 17.5 Z" fill="#fff" stroke="#14151f" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+  </div></div></div>
+
+  <div id="facts"></div>
+  <div id="caps"></div>
+
+  <!-- Sound. Voice and music as in v5; effects only where something on screen causes them.
+       Each effect starts so its first strong hit lands one frame after its picture (onsets from `hyperframes audio`). -->
+  <audio id="voice" class="clip" src="assets/audio/voice_anika_v2_fast.mp3" data-start="0" data-duration="41.82" data-track-index="20" data-volume="1"></audio>
+  <audio id="music" class="clip" src="assets/audio/music_v2.mp3" data-start="0" data-duration="43.2" data-track-index="21" data-volume="1" data-fade-out="1.6"
+    data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.3},{&quot;t&quot;:0.3,&quot;v&quot;:0.16},{&quot;t&quot;:26.1,&quot;v&quot;:0.16},{&quot;t&quot;:28.3,&quot;v&quot;:0.24},{&quot;t&quot;:29.3,&quot;v&quot;:0.16},{&quot;t&quot;:41.3,&quot;v&quot;:0.16},{&quot;t&quot;:41.6,&quot;v&quot;:0.3}]}]}"></audio>
+  <audio id="sx-stamp1" class="clip" src="assets/sfx/stamp.mp3" data-start="0.83" data-media-start="0.2" data-duration="0.8" data-track-index="22" data-volume="0.9"></audio>
+  <audio id="sx-flip" class="clip" src="assets/sfx/whoosh-hi.mp3" data-start="2.78" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="sx-w1" class="clip" src="assets/sfx/whoosh.mp3" data-start="5.04" data-duration="0.57" data-track-index="22" data-volume="0.45"></audio>
+  <audio id="sx-w2" class="clip" src="assets/sfx/whoosh-lo.mp3" data-start="8.06" data-duration="0.6" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="sx-tog" class="clip" src="assets/sfx/click-soft.mp3" data-start="11.68" data-duration="0.36" data-track-index="22" data-volume="0.6"></audio>
+  <audio id="sx-type" class="clip" src="assets/sfx/typing.mp3" data-start="12.5" data-media-start="0.4" data-duration="1.05" data-track-index="22" data-volume="0.7" data-fade-out="0.15"></audio>
+  <audio id="sx-w3" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="16.93" data-media-start="1.9" data-duration="1.1" data-track-index="22" data-volume="0.35" data-fade-out="0.3"></audio>
+  <audio id="sx-ten" class="clip" src="assets/sfx/pop.mp3" data-start="20.07" data-duration="0.7" data-track-index="22" data-volume="0.6"></audio>
+  <audio id="sx-w4" class="clip" src="assets/sfx/whoosh-hi.mp3" data-start="21.08" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="sx-ok1" class="clip" src="assets/sfx/pop.mp3" data-start="23.21" data-duration="0.5" data-track-index="22" data-volume="0.4"></audio>
+  <audio id="sx-ok2" class="clip" src="assets/sfx/pop.mp3" data-start="23.77" data-duration="0.5" data-track-index="22" data-volume="0.4"></audio>
+  <audio id="sx-ok3" class="clip" src="assets/sfx/pop.mp3" data-start="24.51" data-duration="0.5" data-track-index="22" data-volume="0.4"></audio>
+  <audio id="sx-w5" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.51" data-duration="0.57" data-track-index="23" data-volume="0.4"></audio>
+  <audio id="sx-rise" class="clip" src="assets/sfx/riser.mp3" data-start="26.3" data-media-start="1.47" data-duration="2.0" data-track-index="22" data-volume="0.12" data-fade-in="0.8"></audio>
+  <audio id="sx-hit" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="28.29" data-duration="1.6" data-track-index="23" data-volume="0.22" data-fade-out="0.5"></audio>
+  <audio id="sx-w6" class="clip" src="assets/sfx/whoosh-lo.mp3" data-start="30.45" data-duration="0.6" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="sx-stamp2" class="clip" src="assets/sfx/stamp.mp3" data-start="32.81" data-media-start="0.2" data-duration="0.8" data-track-index="22" data-volume="0.75"></audio>
+  <audio id="sx-w7" class="clip" src="assets/sfx/whoosh-hi.mp3" data-start="33.93" data-duration="0.5" data-track-index="22" data-volume="0.35"></audio>
+  <audio id="sx-coins" class="clip" src="assets/sfx/coins.mp3" data-start="36.48" data-media-start="0.9" data-duration="1.5" data-track-index="22" data-volume="0.45" data-fade-out="0.4"></audio>
+  <audio id="sx-w8" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="37.4" data-media-start="1.9" data-duration="1.0" data-track-index="22" data-volume="0.3" data-fade-out="0.3"></audio>
+  <audio id="sx-click" class="clip" src="assets/sfx/click.mp3" data-start="40.21" data-duration="0.36" data-track-index="22" data-volume="0.7"></audio>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const SP = 1.08, T = x => +(x / SP).toFixed(3); // voice timings below are in seconds of the original take; the voice plays 8% faster
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const D = 43.2; // 1 s past the voice so the closing line and CTA hold 2 s
+const tl = gsap.timeline({ paused: true });
+
+// ---------- boards: scale each scene's 1080x880 board into the stage ----------
+document.querySelectorAll('.fit').forEach(f => { const k = +f.dataset.k, y = +f.dataset.y; f.style.top = (y - 440) + 'px'; f.style.transform = `scale(${k})`; });
+
+// ---------- repeated elements ----------
+const tools = ['chatgpt','claude','gemini','meta','google-ads','canva','sheets','zapier'];
+const orb = tools.map(f => { const e = document.createElement('div'); e.className = 'chip'; e.style.padding = '16px'; e.style.left = '0px'; e.style.top = '0px';
+  e.innerHTML = `<img src="assets/tools/${f}.svg" style="width:70px;height:70px">`; $('orbitFront').appendChild(e); return e; });
+['sheets','zapier','gmail'].forEach((f, i) => $('fl').insertAdjacentHTML('beforeend',
+  `<div class="fn" style="width:150px;height:150px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="assets/tools/${f}.svg" style="width:96px"></div>` + (i < 2 ? `<div class="fa" style="font-size:50px;font-weight:800;color:#555">↓</div>` : '')));
+const cols = ['#7A5AF8','#4F6BED','#25A244','#E8478B','#E8A400','#0A66C2','#B8322A','#00897B','#8E24AA','#F4511E'];
+$('grid4').insertAdjacentHTML('beforeend', `<div class="tile" style="grid-column:span 5"><img src="assets/jiti-face.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover"><span style="position:absolute;left:18px;bottom:12px;font-size:26px;font-weight:700">Jiti · Teaching</span></div>`);
+['AK','RS','PM','NJ','SV','TK','AG','MB','DR','YS'].forEach((n, i) => $('grid4').insertAdjacentHTML('beforeend',
+  `<div class="tile st" style="outline:5px solid rgba(255,197,39,0)"><div style="width:96px;height:96px;border-radius:50%;background:${cols[i]};display:flex;align-items:center;justify-content:center;font-size:38px">${n}</div></div>`));
+$('cvdoc').innerHTML = [70,100,90,100,60,100,80].map((w, i) => `<div class="cvl" style="height:${i ? 12 : 20}px;width:${w}%;background:${i ? '#ddd' : '#14151f'};border-radius:6px;margin-bottom:12px;transform-origin:left"></div>`).join('');
+['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'].forEach(f => $('plogos').insertAdjacentHTML('beforeend',
+  `<div class="pl" style="height:96px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.10);font-weight:800;font-size:28px;color:#333"><img src="assets/partners/${f}" style="max-height:56px;max-width:${f.startsWith('tele') ? 60 : 230}px">${f.startsWith('tele') ? 'Teleperformance' : ''}</div>`));
+['Month 1','Month 2','Month 3'].forEach(m => $('months').insertAdjacentHTML('beforeend',
+  `<div class="mo" style="width:280px;height:180px;border-radius:30px;background:#16182A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:46px">${m}<span style="font-size:36px;margin-top:8px;color:#FFC527">Top karo</span></div>`));
+const confC = ['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'];
+for (let i = 0; i < 60; i++) { const e = document.createElement('div'); e.className = 'conf'; e.style.background = confC[i % 5]; e.style.opacity = 0; $('conf').appendChild(e); }
+for (let i = 0; i < 9; i++) { const e = document.createElement('div'); e.className = 'coin'; e.textContent = '₹'; e.style.left = (120 + rnd() * 840) + 'px'; $('coins').appendChild(e); }
+$('ask').innerHTML = [...'Ad ke liye 2 headlines likho'].map(c => `<span class="ch" style="opacity:0">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+// ₹299 as three slot-machine reels
+['2','9','9'].forEach((d, i) => { const reel = document.createElement('span'); reel.style.cssText = 'display:inline-block;height:270px;overflow:hidden';
+  const strip = document.createElement('span'); strip.className = 'strip'; strip.style.cssText = 'display:flex;flex-direction:column';
+  const seq = []; for (let k = 0; k < 6 + i * 3; k++) seq.push(Math.floor(rnd() * 10)); seq.push(d);
+  strip.innerHTML = seq.map(x => `<span style="height:270px;line-height:270px">${x}</span>`).join(''); strip.dataset.n = seq.length - 1;
+  reel.appendChild(strip); $('c299').appendChild(reel); });
+
+// bottom logo strip: one slow, constant drift for the whole film
+const mqItems = ['chatgpt','claude','gemini','meta','google-ads','google-analytics','canva','sheets','zapier','whatsapp'].map(f => `assets/tools/${f}.svg`)
+  .concat(['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'].map(f => `assets/partners/${f}`));
+$('mq').innerHTML = mqItems.concat(mqItems).map(src => `<div><img src="${src}"></div>`).join('');
+tl.fromTo('#mq', { x: 0 }, { x: -($('mq').scrollWidth + 22) / 2, duration: D * 1.6, ease: 'none' }, 0);
+
+// ---------- title block: one kicker + banner per line, each with its own entrance ----------
+const TT = [[-1,'college mein jo nahi sikhaya','NOT TAUGHT IN COLLEGE','held'],[3.25,'wo yahan seekho','AI + DIGITAL MARKETING','words'],[5.72,'live · hands-on','IIM ALUMNA SE SEEKHO','morph'],
+ [8.92,"Jiti's AI Academy mein",'TUM SEEKHOGE','line'],[11.36,'tum seekhoge','META + GOOGLE ADS','words'],[13.36,'tum seekhoge','CHATGPT SE CONTENT','grey'],[16.4,'tum seekhoge','AI AUTOMATION','words'],
+ [18.68,'har weekend','LIVE CLASSES','morph'],[21.4,'har batch mein','SIRF 10 STUDENTS','line'],[22.96,'saath mein','PLACEMENT ASSISTANCE','words'],[27.76,'160+ students mein se','86% PLACED','morph'],
+ [33.12,'B.Pharm se','COGNIZANT TAK','grey'],[36.84,'har mahine ka topper','FEES WAPAS','line'],[40.93,'pehle khud dekho','₹299 DEMO CLASS','morph']];
+const ttEl = TT.map(([, k, b], i) => { const e = document.createElement('div'); e.className = 'tt'; e.id = 'tt' + i;
+  e.innerHTML = `<div class="kick">${k}</div><div class="banW"><span class="ban">${b.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')}</span></div>`;
+  $('titles').appendChild(e); return e; });
+ttEl.forEach(e => { e.style.visibility = 'visible'; const b = e.querySelector('.ban'); if (b.offsetWidth > 940) b.style.fontSize = (88 * 940 / b.offsetWidth) + 'px'; e.style.visibility = ''; });
+TT.forEach(([t0, , , kind], i) => {
+  const e = ttEl[i], s = Math.max(0, T(t0)), end = i + 1 < TT.length ? T(TT[i + 1][0]) : D;
+  const kick = e.querySelector('.kick'), ban = e.querySelector('.ban'), words = e.querySelectorAll('.ban .w');
+  tl.set(e, { visibility: 'visible' }, s);
+  if (kind !== 'held') tl.fromTo(kick, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .18, ease: 'power2.out' }, s);
+  if (kind === 'words') tl.fromTo(words, { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: .13, stagger: .067, ease: 'power2.out' }, s + .04);
+  if (kind === 'line') tl.fromTo(ban, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .18, ease: 'power2.out' }, s + .04);
+  if (kind === 'grey') tl.fromTo(words, { color: '#e9b3ad' }, { color: '#ffffff', duration: .1, stagger: .08, ease: 'none' }, s + .04)
+                         .fromTo(ban, { opacity: 0 }, { opacity: 1, duration: .1 }, s);
+  if (kind === 'morph') tl.fromTo(ban, { scaleX: .12, opacity: 0, filter: 'blur(12px)' }, { scaleX: 1, opacity: 1, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, s)
+                          .fromTo(words, { opacity: 0 }, { opacity: 1, duration: .12, stagger: .04 }, s + .12);
+  if (i + 1 < TT.length) { tl.to(e, { opacity: 0, filter: 'blur(8px)', duration: .14, ease: 'power2.in' }, end - .14); tl.set(e, { visibility: 'hidden' }, end); }
+});
+
+// ---------- scenes and the transitions between them ----------
+const B = [0, T(5.62), T(8.9), T(18.64), T(22.92), T(27.72), T(33.08), T(36.8), T(40.9), D]; // scene starts, film seconds
+const SC = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+SC.forEach((id, i) => { tl.set('#' + id, { visibility: 'visible' }, Math.max(0, B[i] - .3)); if (i < 8) tl.set('#' + id, { visibility: 'hidden' }, B[i + 1] + .3); });
+gsap.set(SC.map(s => '#' + s), { transformOrigin: '540px 790px' });
+const whip = (a, b, t, dir = 'x') => { // a smear of 0.25 s: out accelerates, in lands blurred and sharpens
+  tl.to('#' + a, { [dir]: dir === 'x' ? -760 : -900, filter: dir === 'x' ? 'blur(18px)' : 'blur(16px)', opacity: 0, duration: .24, ease: 'power3.in' }, t - .22);
+  tl.fromTo('#' + b, { [dir]: dir === 'x' ? 760 : 900, filter: 'blur(18px)', opacity: 0 }, { [dir]: 0, filter: 'blur(0px)', opacity: 1, duration: .42, ease: 'expo.out' }, t - .02); };
+const blurSwap = (a, b, t) => {
+  tl.to('#' + a, { opacity: 0, filter: 'blur(8px)', duration: .18, ease: 'power2.in' }, t - .18);
+  tl.fromTo('#' + b, { opacity: 0, filter: 'blur(8px)', scale: 1.04 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .3, ease: 'power3.out' }, t - .02); };
+const zoomThrough = (a, hero, b, t) => { // the hero grows past the frame and becomes the next scene
+  tl.to(hero, { scale: 3.4, duration: .5, ease: 'power3.in' }, t - .45);
+  tl.to('#' + a, { opacity: 0, filter: 'blur(14px)', duration: .22, ease: 'power2.in' }, t - .17);
+  tl.fromTo('#' + b, { opacity: 0, scale: 1.18, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .55, ease: 'expo.out' }, t - .12); };
+const flood = (c1, c2, c3, t) => { // the ground changes colour under the cut
+  tl.to('#ground', { backgroundColor: c1, duration: .4, ease: 'power2.inOut' }, t - .2);
+  tl.to('#bl1', { background: `radial-gradient(circle,${c2}55,${c2}00 62%)`, duration: .4, ease: 'power2.inOut' }, t - .2);
+  tl.to('#bl2', { background: `radial-gradient(circle,${c3}55,${c3}00 62%)`, duration: .4, ease: 'power2.inOut' }, t - .2); };
+whip('s1', 's2', B[1]);
+blurSwap('s2', 's3', B[2]);
+zoomThrough('s3', '#ph3', 's4', B[3]);
+blurSwap('s4', 's5', B[4]);
+whip('s5', 's6', B[5], 'y');
+tl.to('#s6', { opacity: 0, filter: 'blur(8px)', duration: .2, ease: 'power2.in' }, B[6] - .2);
+flood('#DCE6F6', '#0A66C2', '#7A5AF8', B[6]);
+whip('s7', 's8', B[7]);
+flood('#F3E6C6', '#FFC527', '#25A244', B[7]);
+tl.to('#s8', { opacity: 0, duration: .15 }, B[8] - .05);
+tl.fromTo('#s9', { clipPath: 'circle(0px at 540px 790px)' }, { clipPath: 'circle(1300px at 540px 790px)', duration: .32, ease: 'power3.in' }, B[8] - .12);
+flood('#EFE8DC', '#E8478B', '#FFC527', B[8]);
+// the background glows drift across the whole film at one slow, constant pace
+tl.fromTo('#bl1', { x: 0, y: 0 }, { x: 160, y: 120, duration: D, ease: 'none' }, 0);
+tl.fromTo('#bl2', { x: 0, y: 0 }, { x: -140, y: -160, duration: D, ease: 'none' }, 0);
+
+// arrive: a short blur-in from slightly below; pop: a springy landing for badges and stamps only
+const arrive = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: 26, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'expo.out', ...o }, t);
+const pop = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.7)', ...o }, t);
+const slam = (sel, t, rot) => tl.fromTo(sel, { opacity: 0, scale: 2.3, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: .16, ease: 'power4.in' }, t);
+
+// S1: frame 0 is the hook (book + banner already on screen); stamp, punch-in, then the book flips into a live campaign
+gsap.set('#ph1', { opacity: 0 });
+slam('#stamp', T(1.12) - .16, -14);
+tl.fromTo('#s1m', { scale: 1 }, { scale: 1.05, duration: .12, ease: 'power2.out' }, T(1.12)).to('#s1m', { scale: 1, duration: .5, ease: 'power3.out' }, T(1.12) + .12);
+tl.to(['#book', '#stamp'], { rotationY: -90, opacity: 0, duration: .2, ease: 'power3.in', transformPerspective: 1400 }, T(3.1) - .2);
+tl.fromTo('#ph1', { rotationY: 90, opacity: 0, transformPerspective: 1400 }, { rotationY: 0, opacity: 1, duration: .55, ease: 'expo.out' }, T(3.1));
+tl.to('#ln1', { strokeDashoffset: 0, duration: 1.5, ease: 'power2.out' }, T(3.6));
+tl.to('#b1', { width: '100%', duration: 1.1, ease: 'power2.out' }, T(3.9)).to('#b2', { width: '70%', duration: 1.1, ease: 'power2.out' }, T(4.2));
+arrive('#f1', T(3.5)); arrive('#f2', T(3.75)); arrive('#f3', T(4.0));
+// S2: Jiti's card arrives on the whip; the ring sweeps once; facts land on their words
+tl.fromTo('#jring', { rotation: -120 }, { rotation: 0, duration: 1.2, ease: 'power3.out' }, B[1]);
+pop('#g1', T(5.72)); pop('#g2', T(6.32)); pop('#g3', T(7.28));
+// S3: the course screen, then each skill slides over the last as it is said
+[['#v1', 11.36], ['#v2', 13.36], ['#v3', 16.4]].forEach(([s, w]) => tl.fromTo(s, { yPercent: 100 }, { yPercent: 0, duration: .4, ease: 'expo.out' }, T(w) - .05));
+arrive('#v0 .m', T(9.3), { stagger: .4 });
+tl.to('#tk', { x: 50, duration: .2, ease: 'power3.out' }, T(12.6)).to('#tg', { backgroundColor: '#25A244', duration: .15 }, T(12.6));
+pop('#liveP', T(12.75), { ease: 'expo.out', duration: .4 });
+tl.to('#ask .ch', { opacity: 1, duration: .01, stagger: 1.0 / 28 }, T(13.5));
+arrive('#ans .an', T(14.9), { stagger: .45 });
+arrive('#fl .fn', T(16.5), { stagger: .35 }); tl.to('#fl .fa', { color: '#FFC527', duration: .15, stagger: .35 }, T(16.85));
+pop('#toast', T(17.7), { ease: 'expo.out', duration: .4 });
+tl.fromTo('#ph3', { rotationY: -7, transformPerspective: 1400 }, { rotationY: 7, duration: B[3] - B[2], ease: 'none' }, B[2]); // a slow turn, about 1.5 degrees a second
+const orbit = { a: 0 };
+tl.fromTo(orbit, { a: 0 }, { a: 1, duration: B[3] - B[2] + .5, ease: 'none', onUpdate: () => orb.forEach((e, i) => {
+  const a = i / orb.length * Math.PI * 2 + orbit.a * 3.2, s = Math.sin(a);
+  e.style.left = (540 + 470 * Math.cos(a) - 51) + 'px'; e.style.top = (440 + 400 * s - 51) + 'px';
+  e.parentNode !== (s > 0 ? $('orbitFront') : $('orbitBack')) && (s > 0 ? $('orbitFront') : $('orbitBack')).appendChild(e);
+}) }, B[2]);
+arrive(orb, T(9.2), { stagger: .08 });
+// S4: the class fills up; the ten seats light up on "sirf das"
+arrive('#grid4 .tile', T(19.3), { stagger: .04, duration: .4 });
+tl.to('#grid4 .st', { outlineColor: 'rgba(255,197,39,1)', backgroundColor: '#4a4d52', duration: .12, stagger: .1 }, T(20.75));
+tl.fromTo('#rec', { opacity: 1 }, { opacity: .35, duration: .5, repeat: 7, yoyo: true, ease: 'none' }, B[3]);
+pop('#ten', T(21.76), { rotation: -8 });
+// S5: three cards, each ticked as it is said
+arrive('#s5 .q', T(23.2), { stagger: .12 });
+tl.fromTo('#cvdoc .cvl', { scaleX: 0 }, { scaleX: 1, duration: .25, stagger: .08, ease: 'power2.out' }, T(23.4));
+[25.15, 25.76, 26.56].forEach((w, i) => pop(`#q${i + 1} .ok`, T(w)));
+// S6: the ring fills to 86% on the word, held still before it; confetti and partners follow
+const pc = { v: 0 };
+tl.fromTo(pc, { v: 0 }, { v: 86, duration: T(30.56) - T(28.3), ease: 'power2.out', onUpdate: () => {
+  $('pct').textContent = Math.round(pc.v) + '%'; $('arc').setAttribute('stroke-dashoffset', 1885 * (1 - pc.v / 100)); } }, T(28.3));
+tl.fromTo('#pct', { scale: 1 }, { scale: 1.08, duration: .12, ease: 'power2.out' }, T(30.56)).to('#pct', { scale: 1, duration: .4, ease: 'power3.out' }, T(30.56) + .12);
+pop('#plc', T(31.52), { ease: 'expo.out', duration: .4 });
+document.querySelectorAll('#conf .conf').forEach(c => { const a = rnd() * Math.PI * 2, v = 380 + rnd() * 520;
+  tl.fromTo(c, { x: 0, y: 0, rotation: 0, opacity: 1 }, { x: Math.cos(a) * v, y: Math.sin(a) * v * .8 + 420, rotation: rnd() * 720, duration: 1.6, ease: 'power2.out' }, T(30.6))
+    .to(c, { opacity: 0, duration: .4 }, T(30.6) + 1.2); });
+arrive('#hp', T(28.6)); arrive('#plogos .pl', T(28.8), { stagger: .06 });
+// S7: the profile card rises on the colour flood; HIRED stamps on "Cognizant"
+tl.fromTo('#lic', { y: 260, rotationX: 22, scale: .9, opacity: 0, transformPerspective: 1400 }, { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: .65, ease: 'expo.out' }, B[6] - .05);
+pop('#czl', T(35.6), { ease: 'expo.out', duration: .35 });
+slam('#hired', T(35.62) - .16, -14);
+// S8: trophy, three months, the fee comes back as falling coins
+pop('#tro', T(36.9)); arrive('#months .mo', T(37.9), { stagger: .3 }); pop('#wal', T(39.36), { ease: 'expo.out', duration: .45 });
+document.querySelectorAll('#coins .coin').forEach((c, i) => tl.fromTo(c, { y: 0, opacity: 0 }, { y: 900, opacity: 1, duration: 0.9, ease: 'power2.in' }, T(39.36) + i * .11).set(c, { opacity: 0 }, T(39.36) + i * .11 + 1));
+// S9: ₹299 rolls into place on the word, then the offer stacks; the cursor taps the button and it gives
+document.querySelectorAll('#c299 .strip').forEach((s, i) => tl.fromTo(s, { y: 0 }, { y: -270 * +s.dataset.n, duration: .45 + i * .18, ease: 'power3.out' }, T(41.48) - .5));
+arrive('#cdm', T(41.48) + .2); arrive('#cseat', T(41.48) + .45); arrive('#cbtn', T(41.48) + .7); arrive('#ctap', T(41.48) + 1.0); arrive('#cjiti', T(41.48) + 1.25);
+tl.fromTo('#hand', { opacity: 0, x: 120, y: 80 }, { opacity: 1, x: 0, y: 0, duration: .5, ease: 'expo.out' }, T(43.44) - .5);
+tl.to('#cbtn', { scale: .94, duration: .08, ease: 'power2.in' }, T(43.44)).to('#cbtn', { scale: 1, duration: .35, ease: 'back.out(2)' }, T(43.44) + .08);
+tl.fromTo('#rip', { opacity: 1, scale: .4 }, { opacity: 0, scale: 1.8, duration: .5, ease: 'power2.out' }, T(43.44));
+
+// ---------- fact chips under the stage ----------
+const FT = [[-1, 5.62, ['Any stream welcome', 'Laptop + internet bas']], [5.62, 8.9, ['Hinglish + English slides', 'Har class recorded']], [18.64, 22.92, ['Sat + Sun · Live', 'Google Meet pe']]];
+const dc = ['#7A5AF8', '#E8478B'];
+FT.forEach(([a, b, xs], i) => { const e = document.createElement('div'); e.className = 'fr'; e.innerHTML = xs.map((x, j) => `<div class="fc"><i style="background:${dc[j]}"></i>${x}</div>`).join(''); $('facts').appendChild(e);
+  const s = Math.max(0, T(a)), end = T(b); tl.set(e, { visibility: 'visible' }, s); arrive(e.children, s + .35, { stagger: .2 });
+  tl.to(e, { opacity: 0, filter: 'blur(8px)', duration: .15, ease: 'power2.in' }, end - .15).set(e, { visibility: 'hidden' }, end); });
+
+// ---------- captions: 3 words or a clause, the spoken word lit ----------
+const W = [["College",.34],["mein",.44],["jo",.6],["nahi",.8],["sikhaya,",1.12],["wo",1.8],["yahan",2.08],["seekho —",2.4],["AI",3.25],["ke",3.56],["saath",3.76],["digital",4.24],["marketing.",4.64],
+["Live,",5.72],["hands-on,",6.32],["ek",6.92],["IIM",7.28],["alumna",7.76],["se.",8.16],["Jiti's",8.92],["AI",9.44],["Academy",9.76],["mein",10.24],["tum",10.44],["seekhoge",10.68],
+["Meta",11.36],["aur",11.8],["Google",12],["ads",12.32],["chalana,",12.56],["ChatGPT",13.36],["se",14.08],["ads",14.48],["aur",14.72],["content",14.96],["banana,",15.44],
+["aur",16.16],["AI",16.4],["se",16.72],["kaam",17.04],["automate",17.52],["karna.",17.88],["Har",18.68],["weekend",18.88],["live",19.44],["classes,",19.68],["aur",20.36],["har",20.6],
+["batch",20.8],["mein",21.12],["sirf",21.4],["das",21.76],["students.",22],["Saath",22.96],["mein",23.28],["placement",23.72],["assistance",24],["bhi —",24.48],["CV,",25.15],
+["LinkedIn",25.76],["aur",26.32],["mock",26.56],["interviews.",26.8],["Hamare",27.76],["160",28.24],["se",29.04],["zyada",29.22],["students",29.6],["mein",30.04],["se",30.24],
+["86%",30.56],["ki",31.4],["placement",31.52],["ho",32.08],["chuki",32.24],["hai.",32.56],["Anusha",33.12],["ne",33.52],["B.Pharm",33.76],["kiya",34.2],["tha —",34.48],["aaj",35.12],
+["wo",35.36],["Cognizant",35.6],["mein",36.16],["hai.",36.32],["Aur",36.84],["har",37.08],["mahine",37.28],["ka",37.64],["batch",37.92],["topper",38.2],["us",38.6],["mahine",38.8],
+["ki",39.16],["fees",39.36],["wapas",39.73],["paata",40.11],["hai.",40.4],["Toh",40.93],["pehle",41.08],["₹299",41.48],["ki",42.69],["demo",42.88],["class",43.12],["join",43.44],
+["karo,",43.72],["aur",44.2],["khud",44.4],["dekho.",44.64]];
+const G = []; let g = []; W.forEach((w, i) => { g.push(i); if (g.length === 3 || /[,.—]$/.test(w[0])) { G.push(g); g = []; } }); if (g.length) G.push(g);
+G.forEach((grp, gi) => {
+  const e = document.createElement('div'); e.className = 'cg'; e.innerHTML = `<div class="cp">${grp.map(i => `<span>${W[i][0]}</span>`).join('')}</div>`; $('caps').appendChild(e);
+  const s = T(W[grp[0]][1]) - .03, last = W[grp[grp.length - 1]], next = G[gi + 1] ? T(W[G[gi + 1][0]][1]) - .03 : D;
+  const end = Math.min(next, T(last[1]) + .9 + .2);
+  tl.set(e, { visibility: 'visible', opacity: 1 }, s);
+  tl.fromTo(e.firstChild, { scale: .94 }, { scale: 1, duration: .14, ease: 'power3.out' }, s);
+  [...e.firstChild.children].forEach((sp, j) => { const ws = T(W[grp[j]][1]);
+    tl.to(sp, { opacity: 1, backgroundColor: '#FFC527', color: '#14151f', duration: .06 }, ws);
+    if (j < grp.length - 1) tl.to(sp, { backgroundColor: 'rgba(255,197,39,0)', color: '#ffffff', duration: .06 }, T(W[grp[j + 1]][1])); });
+  tl.to(e, { opacity: 0, duration: .1, ease: 'power2.in' }, end - .1).set(e, { visibility: 'hidden' }, end);
+});
+
+window.__timelines["main"] = tl;
+tl.seek(0);
+})();
+</script>
+</body>
+</html>
