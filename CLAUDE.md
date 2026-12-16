@@ -2,6 +2,19 @@
 
 - `jiti-ai-academy/`: course plan for Jiti's AI & digital marketing academy.
 - `video_reels/`: animated explainer reels (code animation + ElevenLabs voiceover). Read `video_reels/README.md` first.
+- `business-ideas/`: ideas from reels/articles, each with what was checked and what is still open.
+
+## Video skills (added 16 Dec 2026, from the "5 FREE GitHub skills" reel)
+
+Installed at user level by the environment's setup script (not committed here):
+- Plugins: `hyperframes@hyperframes` (heygen-com/hyperframes: HTML to video), `autoclip@autoclip` (zhouxiaoka/autoclip:
+  long video to shorts; its MCP server runs `uvx autoclip-mcp` and talks to a running AutoClip app).
+- Skills in `~/.claude/skills`: the `remotion-*` skills (remotion-dev/skills) and `video-shotcraft`
+  (Vincentwei1021/video-shotcraft: product promos built with Remotion).
+- FFmpeg (#5 in the reel) is just the `ffmpeg` binary, already installed.
+- Remotion needs a paid company license once a company has more than 3 people (`remotion-license` skill).
+- If they are missing in a session, run the setup script lines from the "New Projects Prabh & Jiti" environment, then
+  `/reload-plugins`.
 
 ## Video reels
 
