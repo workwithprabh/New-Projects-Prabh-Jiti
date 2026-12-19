@@ -112,7 +112,8 @@ These are needed because partners only get free messages within 24 hours of last
 
 ## Open questions
 - JPP World's services: rooftop room construction, interior design and custom furniture. Leads land in the **JPP World Leads** sheet (Meta form tab and Website tab).
-- Which areas the team serves (the list in Question 0 of QUALIFY.md), and whether "Civil work & repairs" leads count as interior or rooftop.
+- Service area: Ghaziabad and Noida (confirmed). Messages are in Hinglish (confirmed).
+- Whether "Civil work & repairs" leads count as interior or rooftop.
 - A Drive folder of past work for custom furniture.
 - Where leads come from today, and how many arrive a day.
 - Working hours for calls and visits.

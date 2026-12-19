@@ -34,39 +34,43 @@ Of the ~80 website leads, about half are still marked **New**, and roughly 1 in 
 | Custom furniture | Custom furniture | _no folder yet_ |
 | Civil work & repairs | _to confirm_ | _to confirm_ |
 
-## Question 0: all services
-**"Property kis area mein hai?"** (Where is the property?) The answer is a list of the areas the team serves, plus **Other city**.
-- If the answer is **Other city**, the bot sends a polite note that the team doesn't work there yet, and the lead is marked **Irrelevant**. Jiti isn't pinged.
+## Message format
+Questions are in **Hinglish (Roman script)**. With 3 options or fewer they are reply buttons, each label up to 20 characters. With more options they are a list, each row up to 24 characters. These are WhatsApp's limits.
+
+## Question 0: all services (area check)
+**"Aapki property kis area mein hai? 📍"** Buttons: `Ghaziabad` · `Noida` · `Koi aur area`
+- **Ghaziabad or Noida:** the bot moves on to the service questions.
+- **Koi aur area** (another area): the bot asks "Area ka naam likh dijiye" (please type the area name), then replies "Abhi hum Ghaziabad aur Noida mein kaam karte hain. Hum check karke aapko batayenge 🙏" (we work in Ghaziabad and Noida for now; we'll check and let you know). The lead is marked **Check area**, and Jiti decides. It isn't auto-rejected, because places like Greater Noida, East Delhi or Kaushambi may still be reachable.
 
 ## Rooftop room construction
-1. **Property type:** Independent house / kothi · Builder floor (top floor) · Flat (top floor)
-2. **Is the roof yours to build on?** Yes, it's mine · Shared with other floors · Not sure
-3. **Number of floors in the building now:** Ground + 1 · Ground + 2 · Ground + 3 or more
-4. **What do you want to build?** 1 room · Room + washroom · Room + washroom + kitchen · More than this · Shed or other
-5. **Roof area (approximate):** Under 500 sq ft · 500–1000 · 1000–1500 · Over 1500 · Don't know
-6. **Optional:** "Send 2–3 photos of the roof, it helps us estimate faster."
+1. **"Property kis type ki hai?"** (what type of property) List: `Independent house/kothi` · `Builder floor (top)` · `Flat (top floor)` · `Other`
+2. **"Kya chhat (roof) par banane ka haq aapka hai?"** (do you have the right to build on the roof) Buttons: `Haan, meri hai` (yes, it's mine) · `Shared hai` (it's shared) · `Pata nahi` (not sure)
+3. **"Building mein abhi kitne floor hain?"** (how many floors now) Buttons: `Ground + 1` · `Ground + 2` · `Ground + 3 ya zyada` (3 or more)
+4. **"Chhat par kya banwana hai?"** (what to build on the roof) List: `Sirf 1 room` (just 1 room) · `Room + washroom` · `Room+washroom+kitchen` · `Isse zyada` (more than this) · `Shed / kuch aur` (shed or something else)
+5. **"Chhat ka area lagbhag kitna hai?"** (roughly how big is the roof) List: `500 sq ft se kam` (under 500) · `500–1000 sq ft` · `1000–1500 sq ft` · `1500 sq ft se zyada` (over 1500) · `Pata nahi` (not sure)
+6. **Optional:** "Chhat ki 2–3 photos bhej dijiye, estimate jaldi ban jayega 📸" (send 2–3 roof photos, the estimate will be quicker). Button: `Baad mein bhejunga` (I'll send later)
 
 ## Interior design
-1. **Property type:** Flat · Builder floor · Independent house · Office / shop
-2. **Size:** 1 BHK · 2 BHK · 3 BHK · 4 BHK+ · Office
-3. **What do you need done?** Full home · Kitchen · Bathroom · Bedroom · Living room · Flooring / tiles. This is a list, followed by "Anything else?" with **No, that's it** or one more pick.
-4. **Property status:** New, not moved in yet · Living in it · Old, needs renovation
-5. **Design:** I know what I want · I have reference pictures · Need your team's help
-6. **Optional:** photos of the space or reference pictures
+1. **"Property kis type ki hai?"** List: `Flat` · `Builder floor` · `Independent house` · `Office / shop`
+2. **"Property ka size?"** List: `1 BHK` · `2 BHK` · `3 BHK` · `4 BHK ya zyada` (4 or more) · `Office / shop`
+3. **"Kya kaam karwana hai?"** (what work do you need) List: `Poora ghar` (whole home) · `Kitchen` · `Bathroom` · `Bedroom` · `Living room` · `Flooring / tiles`. Then **"Kuch aur bhi?"** (anything else) with buttons `Bas itna hi` (that's all) or `Haan, aur bhi` (yes, more), which shows the list again.
+4. **"Property abhi kis condition mein hai?"** (what state is the property in) Buttons: `Nayi, shift nahi hue` (new, not moved in) · `Abhi reh rahe hain` (living in it) · `Purani, renovate` (old, needs renovation)
+5. **"Design ka idea hai?"** (do you have a design idea) Buttons: `Pata hai kya chahiye` (I know what I want) · `Reference pics hain` (I have reference pictures) · `Team se help chahiye` (need the team's help)
+6. **Optional:** "Jagah ki ya reference ki photos bhej dijiye 📸" (send photos of the space or references). Button: `Baad mein bhejunga`
 
 ## Custom furniture
-1. **What do you need?** Modular kitchen · Wardrobe · TV unit · Bed · Study / office table · Other
-2. **How much?** 1 piece · 2–3 pieces · A full room · The full home
-3. **Measurements:** I have them · Need someone to measure
-4. **Finish:** Laminate · Acrylic / high gloss · Veneer / wood · Not sure
-5. **Design:** I have a reference picture · Need suggestions
-6. **Optional:** a photo of the space or a reference picture
+1. **"Kya banwana hai?"** (what do you want made) List: `Modular kitchen` · `Wardrobe` · `TV unit` · `Bed` · `Study / office table` · `Kuch aur` (something else)
+2. **"Kitna kaam hai?"** (how much work) List: `1 piece` · `2–3 pieces` · `Ek poora room` (one full room) · `Poora ghar` (whole home)
+3. **"Measurement hai aapke paas?"** (do you have measurements) Buttons: `Haan, hai` (yes) · `Naap lene aao` (come and measure)
+4. **"Finish kaisi chahiye?"** (which finish) List: `Laminate` · `Acrylic / high gloss` · `Veneer / wood` · `Pata nahi` (not sure)
+5. **"Design ka idea hai?"** Buttons: `Reference pic hai` (I have a reference picture) · `Suggestion chahiye` (need suggestions)
+6. **Optional:** "Jagah ki ya design ki photo bhej dijiye 📸" (send a photo of the space or the design). Button: `Baad mein bhejunga`
 
 ## Setting Priority automatically
-- **Hot:** in the service area, and starting immediately or within a month, and wants a visit or an estimate. For rooftop, the roof must also be theirs.
+- **Hot:** in Ghaziabad or Noida, and starting immediately or within a month, and wants a visit or an estimate. For rooftop, the roof must also be theirs.
 - **Cold:** "just exploring", or starting in more than 3 months, or the roof is shared or they're not sure.
 - **Warm:** everything else.
-- **Irrelevant:** outside the service area.
+- **Check area:** chose "Koi aur area". Jiti decides whether the team can take it, and marks the lead Irrelevant if not.
 
 Jiti calls **Hot** leads first. Cold leads go straight to the follow-up schedule, with a call within 2 days.
 
