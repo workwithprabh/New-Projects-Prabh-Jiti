@@ -40,7 +40,7 @@ Questions are in **Hinglish (Roman script)**. With 3 options or fewer they are r
 ## Question 0: all services (area check)
 **"Aapki property kis area mein hai? 📍"** Buttons: `Ghaziabad` · `Noida` · `Koi aur area`
 - **Ghaziabad or Noida:** the bot moves on to the service questions.
-- **Koi aur area** (another area): the bot asks "Area ka naam likh dijiye" (please type the area name), then replies "Abhi hum Ghaziabad aur Noida mein kaam karte hain. Hum check karke aapko batayenge 🙏" (we work in Ghaziabad and Noida for now; we'll check and let you know). The lead is marked **Check area**, and Jiti decides. It isn't auto-rejected, because places like Greater Noida, East Delhi or Kaushambi may still be reachable.
+- **Koi aur area** (another area): the bot asks "Area ka naam likh dijiye" (please type the area name), then replies "Abhi hum Ghaziabad aur Noida mein kaam karte hain. Hum check karke aapko batayenge 🙏" (we work in Ghaziabad and Noida for now; we'll check and let you know). The lead is marked **Check area**, and Jiti decides. It isn't auto-rejected, because places like Greater Noida or East Delhi may still be reachable.
 
 ## Rooftop room construction
 1. **"Property kis type ki hai?"** (what type of property) List: `Independent house/kothi` · `Builder floor (top)` · `Flat (top floor)` · `Other`
@@ -48,7 +48,7 @@ Questions are in **Hinglish (Roman script)**. With 3 options or fewer they are r
 3. **"Building mein abhi kitne floor hain?"** (how many floors now) Buttons: `Ground + 1` · `Ground + 2` · `Ground + 3 ya zyada` (3 or more)
 4. **"Chhat par kya banwana hai?"** (what to build on the roof) List: `Sirf 1 room` (just 1 room) · `Room + washroom` · `Room+washroom+kitchen` · `Isse zyada` (more than this) · `Shed / kuch aur` (shed or something else)
 5. **"Chhat ka area lagbhag kitna hai?"** (roughly how big is the roof) List: `500 sq ft se kam` (under 500) · `500–1000 sq ft` · `1000–1500 sq ft` · `1500 sq ft se zyada` (over 1500) · `Pata nahi` (not sure)
-6. **Optional:** "Chhat ki 2–3 photos bhej dijiye, estimate jaldi ban jayega 📸" (send 2–3 roof photos, the estimate will be quicker). Button: `Baad mein bhejunga` (I'll send later)
+6. **Optional:** "Chhat ki 2–3 photos bhej dijiye, estimate jaldi ban jayega 📸" (send 2–3 roof photos, the estimate will be quicker). Button: `Baad mein` (later)
 
 ## Interior design
 1. **"Property kis type ki hai?"** List: `Flat` · `Builder floor` · `Independent house` · `Office / shop`
@@ -56,7 +56,7 @@ Questions are in **Hinglish (Roman script)**. With 3 options or fewer they are r
 3. **"Kya kaam karwana hai?"** (what work do you need) List: `Poora ghar` (whole home) · `Kitchen` · `Bathroom` · `Bedroom` · `Living room` · `Flooring / tiles`. Then **"Kuch aur bhi?"** (anything else) with buttons `Bas itna hi` (that's all) or `Haan, aur bhi` (yes, more), which shows the list again.
 4. **"Property abhi kis condition mein hai?"** (what state is the property in) Buttons: `Nayi, shift nahi hue` (new, not moved in) · `Abhi reh rahe hain` (living in it) · `Purani, renovate` (old, needs renovation)
 5. **"Design ka idea hai?"** (do you have a design idea) Buttons: `Pata hai kya chahiye` (I know what I want) · `Reference pics hain` (I have reference pictures) · `Team se help chahiye` (need the team's help)
-6. **Optional:** "Jagah ki ya reference ki photos bhej dijiye 📸" (send photos of the space or references). Button: `Baad mein bhejunga`
+6. **Optional:** "Jagah ki ya reference ki photos bhej dijiye 📸" (send photos of the space or references). Button: `Baad mein`
 
 ## Custom furniture
 1. **"Kya banwana hai?"** (what do you want made) List: `Modular kitchen` · `Wardrobe` · `TV unit` · `Bed` · `Study / office table` · `Kuch aur` (something else)
@@ -64,7 +64,7 @@ Questions are in **Hinglish (Roman script)**. With 3 options or fewer they are r
 3. **"Measurement hai aapke paas?"** (do you have measurements) Buttons: `Haan, hai` (yes) · `Naap lene aao` (come and measure)
 4. **"Finish kaisi chahiye?"** (which finish) List: `Laminate` · `Acrylic / high gloss` · `Veneer / wood` · `Pata nahi` (not sure)
 5. **"Design ka idea hai?"** Buttons: `Reference pic hai` (I have a reference picture) · `Suggestion chahiye` (need suggestions)
-6. **Optional:** "Jagah ki ya design ki photo bhej dijiye 📸" (send a photo of the space or the design). Button: `Baad mein bhejunga`
+6. **Optional:** "Jagah ki ya design ki photo bhej dijiye 📸" (send a photo of the space or the design). Button: `Baad mein`
 
 ## Setting Priority automatically
 - **Hot:** in Ghaziabad or Noida, and starting immediately or within a month, and wants a visit or an estimate. For rooftop, the roof must also be theirs.
