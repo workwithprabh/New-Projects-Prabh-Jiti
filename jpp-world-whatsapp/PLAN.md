@@ -46,6 +46,7 @@ flowchart TD
 - Stage: **New**.
 
 ### Step 2: First contact (automatic, within 1 minute)
+- **Customised by service:** the lead's **Service** column (Rooftop, Interior design, Custom furniture) in the JPP World Leads sheet decides the Drive link and which questions are asked. The customer answers 5 quick tap-button questions about the property and the work before Jiti calls. Details are in [QUALIFY.md](QUALIFY.md).
 - **To the customer** (approved template): "Hi {name}, thanks for contacting JPP World. I'm Jiti, I'll call you shortly. Meanwhile, here is our work: {Drive link}". Buttons: **Get a quote** · **Book a site visit** · **Call me later**.
 - **To Jiti:** "New lead: {name}, {source}, wants {need}. Call now". Buttons for the call outcome: **Wants quote** · **Wants visit** · **No answer** · **Call later** · **Not interested**.
 - **Outside working hours,** the customer gets "We'll call you at {opening time}" and Jiti's ping waits until then.
@@ -110,7 +111,9 @@ These are needed because partners only get free messages within 24 hours of last
 4. **Week 4, reporting:** the weekly report from the Sheet, and a look at where leads drop off.
 
 ## Open questions
-- What JPP World sells. This decides the FAQ, the Drive links, the follow-up content and the visit details.
+- JPP World's services: rooftop room construction, interior design and custom furniture. Leads land in the **JPP World Leads** sheet (Meta form tab and Website tab).
+- Which areas the team serves (the list in Question 0 of QUALIFY.md), and whether "Civil work & repairs" leads count as interior or rooftop.
+- A Drive folder of past work for custom furniture.
 - Where leads come from today, and how many arrive a day.
 - Working hours for calls and visits.
 - Whether the WhatsApp API is already set up on Pabbly Chatflow.
