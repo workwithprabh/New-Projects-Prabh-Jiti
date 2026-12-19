@@ -111,13 +111,12 @@ These are needed because partners only get free messages within 24 hours of last
 4. **Week 4, reporting:** the weekly report from the Sheet, and a look at where leads drop off.
 
 ## Open questions
-- JPP World's services: rooftop room construction, interior design and custom furniture. Leads land in the **JPP World Leads** sheet (Meta form tab and Website tab).
+- JPP World's services: bathroom, kitchen, interior design, custom furniture, waterproofing, rooftop, flooring. Leads land in the **JPP World Leads** sheet (Meta form tab and Website tab).
 - Service area: Ghaziabad and Noida (confirmed). Messages are in Hinglish (confirmed).
-- Whether "Civil work & repairs" leads count as interior or rooftop.
 - A Drive folder of past work for custom furniture.
 - Where leads come from today, and how many arrive a day.
 - Working hours for calls and visits.
-- Whether the WhatsApp API is already set up on Pabbly Chatflow.
+- Done 19 Dec 2026: 82879 18081 moved to the WhatsApp Business app and connected to Pabbly Chatflow (coexistence). Payment method added. Messaging limit 250 customers a day.
 - Who gets leads that are neither a quote, a visit nor a call (the fallback).
 - Whether a site visit always comes before a quote, or Pawan can sometimes quote straight away.
 
