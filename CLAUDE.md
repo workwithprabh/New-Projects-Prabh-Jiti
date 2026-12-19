@@ -1,6 +1,7 @@
 # New Projects (Prabh & Jiti): working notes
 
 - `jiti-ai-academy/`: course plan for Jiti's AI & digital marketing academy.
+- `jpp-world-whatsapp/`: WhatsApp bot plan for JPP World (lead follow-ups, routing to partners). Start with `PLAN.md`.
 - `video_reels/`: animated explainer reels (code animation + ElevenLabs voiceover). Read `video_reels/README.md` first.
 
 ## Video reels
