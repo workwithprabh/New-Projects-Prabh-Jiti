@@ -105,7 +105,7 @@ Welcome + Drive link · missed call · visit confirmation · visit reminder · q
 These are needed because partners only get free messages within 24 hours of last messaging the bot. Outside that window, the partner alerts go out as cheap utility templates.
 
 ## Build order (each phase works on its own)
-1. **Week 1, the core:** the Sheet, the Chatflow number, capturing leads, the welcome message with the Drive link, the alert to Jiti, and Jiti's outcome buttons. This alone fixes speed.
+1. **Week 1, the core:** (step-by-step setup in [SETUP.md](SETUP.md)) the Sheet, the Chatflow number, capturing leads, the welcome message with the Drive link, the alert to Jiti, and Jiti's outcome buttons. This alone fixes speed.
 2. **Week 2, routing:** pings to Pawan and Alam, slot booking, reminders, and the quote follow-up schedule.
 3. **Week 3, Claude:** FAQ answers and working out what each reply is about. Before this goes live, test it on 20 or so real past questions.
 4. **Week 4, reporting:** the weekly report from the Sheet, and a look at where leads drop off.
