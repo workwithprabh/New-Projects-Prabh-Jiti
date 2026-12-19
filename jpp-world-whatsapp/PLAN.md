@@ -120,3 +120,8 @@ These are needed because partners only get free messages within 24 hours of last
 - Whether the WhatsApp API is already set up on Pabbly Chatflow.
 - Who gets leads that are neither a quote, a visit nor a call (the fallback).
 - Whether a site visit always comes before a quote, or Pawan can sometimes quote straight away.
+
+## Price answers
+- The bot's prices and policy answers come only from the **JPP World Rate Card** Google Sheet (in the JPP World Drive folder). It has a Rate card tab (price from and price up to, per item) and a Policies tab.
+- Bani is filling it in (shared on 19 Dec 2026). Until it's filled, every price question goes to Pawan.
+- Fittings the customer chooses (WC, basin, taps, shower, accessories, appliances) are never priced by the bot.
