@@ -1,0 +1,68 @@
+---
+name: academy-stories
+description: How to find, write, frame and judge story reels for Jiti's AI Academy. Load before writing, rewriting or reviewing any academy script or reel, together with storytelling-hooks for hook patterns.
+---
+
+# Academy stories
+
+First read `jiti-ai-academy/instagram/PLAN.md` (facts and rules). For hook patterns see `storytelling-hooks`, but skip its "stop scrolling" and
+"nobody talks about" lines.
+
+## What the user likes and rejects
+
+- **Rejected, 23 Dec 2026, "very bad scripts"** (Angootha, Excel expert, CV ki kami): short skits that were ads with one joke. Nobody was in trouble, nothing got
+  worse, and the end was easy to guess. Claude had rated them 7.5 to 8.5, so **our own rating proves nothing**.
+- **Asked for, same day:** interesting stories that hook, human psychology, good framing. Long reels are fine.
+- **Approved before, for another brand:** a calm narrator telling one person's trouble step by step, one repeated excuse, one absurd line, then the lesson.
+
+Add every new verdict here in the user's own words. It beats everything below.
+
+## Why people stay, and why they send
+
+| What works | Use | Evidence |
+|---|---|---|
+| **Suspense narrows attention** | The viewer knows a danger the character does not | Lab studies: people missed more side signals when suspense was high (Bezdek and Gerrig, 2015 and 2017) |
+| **An open question** | Two facts that cannot both be true, by second 5 | Information-gap idea (Loewenstein, 1994). An idea, not a promise about reels |
+| **Strong feelings get shared; plain sadness does not** | Never end sad. Turn it into a laugh, awe or relief | New York Times articles and experiments (Berger and Milkman, 2012) |
+| **A secret shame said aloud** | "Ghar pe jhooth bola hai", loan, no reply to 100 applications | Our judgement |
+| **Seeing it again differently** | A twist that changes the meaning of earlier scenes, so people replay | Our judgement |
+
+None of this was tested on our page. Results in PLAN.md beat this table. Studies of short videos are mixed on whether story form alone holds people.
+
+## The shape (60 to 120 seconds)
+
+1. **0 to 3 s, the clash.** An ordinary fact, then the fact that breaks it. No name card, no greeting, no moral.
+2. **By 15 s, the want and the lie.** What the person wants, and what they hide. The viewer now knows more than the family does.
+3. **Tighten three times.** Each scene makes the secret harder to keep. Each ends on a small unanswered thing.
+4. **The worst moment, about 60%.** The one person who must not know, or the one place they must not be. Then silence, 1 to 1.5 s.
+5. **The turn.** It must explain an earlier scene. If the first half still means the same, it is not a turn.
+6. **Relief**, small and a little funny.
+7. **Course link, one or two lines**, growing out of the story's own problem.
+8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the course link starts, so people stay.
+
+## Framing
+
+- Tell it in the narrator's voice, past tense, short sentences. Characters get few lines, only ones people will repeat.
+- **One object carries the story** (tiffin, name badge, cup). It is in the first frame and in the last.
+- First frame: the odd thing, large, readable with the sound off.
+- Show the hidden thing before anyone speaks of it. Never explain a joke or a feeling the picture has just shown.
+- Close on hands and objects when someone lies; wide when they are alone; same angle for the repeated scene, so the change is seen.
+- Few places. Each place gets one clear look and colour. No jumps back in time.
+- Cut the music at the turn. Bring one ordinary sound back first.
+
+## Before showing a script, write these down
+
+1. What does the viewer know that someone does not?
+2. What gets worse, three times?
+3. Which earlier scene means something new after the turn?
+4. Which object comes back?
+5. Who will send it, to whom, and what will they write with it?
+6. Could a bank or a phone company post this with two words changed? Then the course link is weak.
+
+Any blank answer: not ready. Read each line alone, aloud: would someone at home say it?
+
+## Honesty
+
+- The story is made up: never call it a real student. The character does not "get a job because of the course".
+- No scams, deaths, suicide or shaming jobless people. Parents are frightened, not villains.
+- Facts about jobs, loans or law are checked before the script is shown.

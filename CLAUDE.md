@@ -2,6 +2,7 @@
 
 - `jiti-ai-academy/`: course plan for Jiti's AI & digital marketing academy.
 - `jiti-ai-academy/instagram/PLAN.md`: Instagram plan, rules, topics and results for the academy. Read it before any academy reel.
+- Academy scripts: load the `academy-stories` skill first (what the user likes and rejects, how a story is built); `storytelling-hooks` has hook patterns.
 - `video_reels/`: animated explainer reels (code animation + ElevenLabs voiceover). Read `video_reels/README.md` first.
 
 ## Video reels
