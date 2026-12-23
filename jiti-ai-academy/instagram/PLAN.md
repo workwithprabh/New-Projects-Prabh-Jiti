@@ -5,8 +5,8 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts are in review: `scripts/round-1.md`. Still waiting for the
-Instagram handle, posting access, ElevenLabs access and the next batch date.
+**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. Three longer stories are in
+review: `scripts/round-2-stories.md`. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
 
 ## Facts
 
@@ -36,7 +36,8 @@ reel brought the booking.
 - Nothing invented is called real: no made-up reviews, results or student stories.
 - A student appears only with their yes. Client ads and dashboards only with that client's yes; hide names, spend and leads.
 - Script yes before spending credits. **Nothing is posted until Jiti says yes to the final video.** No ad spend without a yes.
-- Start with 4 reels a week, 25 to 35 seconds. One reel, one idea, one next step.
+- Start with 4 reels a week. Stories can be long, 60 to 120 seconds (user, 23 Dec). One reel, one idea, one next step.
+- Load the `academy-stories` skill before writing. Add every script verdict there.
 - Post only with the academy's own access, never JPP World's or another client's.
 - Comments and DMs: scheduled check, 9 am to 10 pm. Never promise a job or salary. Refunds, complaints and partnerships go to Jiti.
 
