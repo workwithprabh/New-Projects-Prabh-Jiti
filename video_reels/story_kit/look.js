@@ -4,7 +4,8 @@ await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load(
 export const V = (...a) => new THREE.Vector3(...a), P2 = Math.PI / 2, wave = Math.sin;
 export const R = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); }; // same "random" on every render
 export const mix = (a, b, k) => a + (b - a) * k, mix3 = (a, b, k) => a.map((x, i) => mix(x, b[i], k));
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1080 / 1920, .05, 60), $ = id => document.getElementById(id);
+export const cam = new THREE.PerspectiveCamera(45, 1080 / 1920, .05, 60);
+const scene = new THREE.Scene(), $ = id => document.getElementById(id);
 const hemi = new THREE.HemisphereLight('#fff6e4', '#8d86a8', 2), sun = new THREE.DirectionalLight('#fff', 1.5); scene.add(cam, hemi, sun);
 export const set = () => { const g = new THREE.Group(); scene.add(g); return g; };
 export const group = p => { const g = new THREE.Group(); p.add(g); return g; };
@@ -42,8 +43,8 @@ export const put = (parent, o) => {
 /* ---------- colour: saturation, contrast, brightness, then light: sun colour, sun, sky ---------- */
 export const DAY = [1.05, 1.04, 1, '#fff0d6', 2, 1.75], DULL = [.78, 1.05, .97, '#fff0d6', 1.9, 1.7], HOME = [1, 1.04, 1.02, '#ffd9a6', 1.6, 1.7], NIGHT = [.88, 1.06, .96, '#ffc078', 1.6, 1.1], RAIN = [.76, 1.06, .97, '#cfe0ff', 1.2, 1.45], OFFICE = [.72, 1.04, 1.04, '#e8f0ff', 1.5, 1.7], MORNING = [1.12, 1.03, 1.03, '#ffe2ae', 2.2, 1.7];
 
-// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]   subs: [from, to, html]   card: [from, to]
-export function film({ shots, subs, rooms, end, card }) {
+// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]   card: [from, to]
+export function film({ shots, subs, rooms, end, card = [0, 0], lens = .16 }) {
   const st = stage($('c'), 1080, 1920), tint = new THREE.Color();
   st.renderer.shadowMap.enabled = true; st.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   sun.castShadow = true; sun.position.set(2.6, 4.4, 4.2); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = .02; Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 14 });
@@ -51,9 +52,9 @@ export function film({ shots, subs, rooms, end, card }) {
   window.render = t => {
     const i = Math.max(0, shots.findLastIndex(s => t >= s[0])), [from, room, act, a, z = a, g0, g1 = g0] = shots[i], to = shots[i + 1]?.[0] ?? end, k = clamp((t - from) / (to - from));
     rooms.forEach(r => r.visible = r === room); act(t, k);
-    const c = mix3(a, z, ease(k)), h = .006; cam.position.set(c[0] + h * wave(t * 1.9), c[1] + h * wave(t * 2.7 + 1), c[2]); cam.lookAt(c[3], c[4], c[5]); cam.fov = c[6]; cam.updateProjectionMatrix();
+    const c = a.call ? a(t) : mix3(a, z, ease(k)), h = .006; cam.position.set(c[0] + h * wave(t * 1.9), c[1] + h * wave(t * 2.7 + 1), c[2]); cam.lookAt(c[3], c[4], c[5]); cam.fov = c[6]; cam.updateProjectionMatrix();
     const w = ramp(k, .3, .75), g = n => mix(g0[n], g1[n], w); sun.color.set(g0[3]).lerp(tint.set(g1[3]), w); sun.intensity = g(4); hemi.intensity = g(5);
-    st.uniforms.vig.value = .42; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
+    st.uniforms.vig.value = .42; st.uniforms.lens.value = lens; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
     st.draw(scene, cam);
     $('sub').innerHTML = subs.find(s => t >= s[0] && t < s[1])?.[2] || '';
     const on = t >= card[0] && t < card[1], q = ramp(t, card[0], card[0] + .3); $('card').style.display = on ? 'block' : 'none'; $('card').style.opacity = q; $('card').style.transform = `translateY(${40 * (1 - q)}px)`;

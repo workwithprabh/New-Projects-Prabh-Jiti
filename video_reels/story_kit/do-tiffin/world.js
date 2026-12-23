@@ -6,8 +6,8 @@ const font = (n, w = 800) => `${w} ${n}px Jakarta`;
 
 /* ---------- people ---------- */
 export const rohan = g => { const p = put(g, { skin: '#c98e62', top: '#8fb8e8', legs: '#3b4256', hair: '#1d1a1c', shoe: '#5d4634' }); collar(p, '#a9caf0'); for (const [x, y, z, r] of [[-.08, .235, .02, .066], [.01, .262, .03, .074], [.1, .232, .01, .06]]) ball(p.head, r, '#1d1a1c', [x, y, z], { id: .66 }); return p; }; // a tuft, so he is not wearing a cap
-export const papa = g => { // white ironed shirt, pen in the pocket, grey at the sides, moustache
-  const p = put(g, { skin: '#bd8556', top: '#f1efe8', legs: '#6a5a48', hair: '#56535a', moustache: true, glasses: true, shoe: '#4a382c' }); collar(p, '#ffffff');
+export const papa = (g, o) => { // white ironed shirt, pen in the pocket, grey at the sides, moustache
+  const p = put(g, { skin: '#bd8556', top: '#f1efe8', legs: '#6a5a48', hair: '#56535a', moustache: true, glasses: true, shoe: '#4a382c', ...o }); collar(p, '#ffffff');
   box(p.g, [.1, .1, .012], '#dcd9cf', [.09, 1.12, .172], { rot: [-.12, .2, 0] }); limb(p.g, [.1, 1.12, .19], [.1, 1.2, .18], .009, '#2a4fb0'); return p;
 };
 export const mummy = g => { // teal suit, maroon dupatta, bun, bindi

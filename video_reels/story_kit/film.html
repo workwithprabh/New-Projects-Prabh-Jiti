@@ -12,5 +12,5 @@
 <div id="card"><p>Digital marketing + AI<br>Zero se. Live.</p><h1>Jiti's AI Academy</h1><h2>₹299 demo class</h2><h3>Saturday, 12 noon, Google Meet</h3></div>
 <div id="sub"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
-<!-- film.html?do-tiffin plays do-tiffin/film.js -->
-<script type="module">import(`./${location.search.slice(1).split('&')[0]}/film.js`)</script>
+<!-- film.html?do-tiffin plays do-tiffin/film.js, film.html?do-tiffin/pov plays do-tiffin/pov.js -->
+<script type="module">const q = location.search.slice(1).split("&")[0]; import(`./${q.includes("/") ? q : q + "/film"}.js`)</script>

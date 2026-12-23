@@ -75,6 +75,7 @@ No written brand vision was found, so this comes from the live academy pages. A 
 - **Learn by doing:** the answer is work they can show, not a certificate.
 - **Honest:** no job shown as the result of the course; it can stop at a good interview.
 - **For our people:** freshers, people stuck in non-digital jobs, parents. Never look down on them.
+- **Pictures are drawn in code only** (user, 23 Dec): no ElevenLabs image or video models. The user's reference is a cartoon seen through the hero's eyes: hands in the frame, big round eyes, black outlines, one unbroken shot, messages on a phone, a choice at the end. The side-on toy look was turned down.
 - **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object and the demo card.
 
 **Lesson:** "Do Tiffin" v2 was a good story with no AI, and the boy never got near an interview.
