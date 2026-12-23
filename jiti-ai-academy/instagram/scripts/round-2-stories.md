@@ -3,29 +3,31 @@
 **Status: waiting for the user's review. No voice or pictures until one gets a yes.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
-## 1. Do Tiffin (students, parents) · Ghar wale
+## 1. Do Tiffin, v2 (students, parents) · Ghar wale
 
-| # | Narrator | Picture |
-|---|---|---|
-| 1 | Rohan roz subah nau baje office jaata tha. Press ki hui shirt, haath mein tiffin. Bas ek problem thi. Uska koi office hi nahi tha. | First frame: a boy in office clothes, tiffin on his lap, alone on a park bench among pigeons |
-| 2 | Teen mahine pehle usne ghar pe jhooth bol diya tha. "Papa, job lag gayi." Kyunki Papa roz raat ko ek hi sawaal poochhte the. "Kahin se call aaya?" | Dinner table. Papa's face half in the dark, asking |
-| 3 | Toh ab roz, subah nau se shaam chhe, Rohan isi bench pe baithta tha. | Same angle: morning, noon, evening |
-| 4 | Ek din Mummy ne uske joote dekhe. "Tere office mein itni mitti kahan se aati hai?" Rohan chup. | Close: muddy shoes. At the edge, Papa quietly slides his own feet under the chair. Nobody mentions it |
-| 5 | Phir pehli taareekh aayi. Rohan ne dost se das hazaar udhaar liye, aur Mummy ke haath mein rakh diye. "Meri salary." Mummy ro padi. Rohan ko laga, khushi ke aansu hain. | Close on hands: notes, then a tear on the notes |
-| 6 | Agle din zor ki baarish hui. Bench bheeg gayi. Rohan bhaagkar park ke doosre kone mein gaya, shed ke neeche. Wahan koi pehle se baitha tha. Press ki hui shirt. Haath mein waisa hi tiffin. | From behind: a man on a bench. Music stops; only rain |
-| 7 | *(1.5 s of silence)* Papa. | He turns |
-| 8 | Papa ki naukri paanch mahine pehle ja chuki thi. Isliye woh roz poochhte the. "Kahin se call aaya?" | The dinner shot again, same angle. Now the light is on Papa's face: he is scared, not angry |
-| 9 | Dono mein se koi kuch nahi bola. Papa ne tiffin khola. Rohan ne bhi khola. Dono mein bhindi thi. | Two open tiffins side by side. They laugh |
-| 10 | Papa bole, "Pachees saal logon ka hisaab sambhala hai maine. Kaam aata hai. Bas kaam dene wala nahi milta." | Rain, two people under one shed |
-| 11 | Us din Rohan ne ek cheez seekhni shuru ki. Customer dhoondhna. Usne Papa ke kaam ka Google pe page banaya. Aas-paas ki dukaanon ke liye ek chhota sa ad chalaya. | The same bench, now with a laptop on it |
-| 12 | Kuch din baad Papa ka phone baja. Papa phone uthate hi khade ho gaye. "Ji sir. Bilkul sir." | He stands up straight, like in his old office |
-| 13 | Jise kaam aata hai, usko kaam dilana. Isi ko digital marketing kehte hain. Seekhna hai? Jiti's AI Academy. Demo class, two ninety-nine rupees. | ₹299 demo card, small, over the bench. The story has not ended yet |
-| 14 | Aaj bhi dono subah nau baje nikalte hain. Par ab Mummy do tiffin nahi deti. Ek bada tiffin deti hai. Do chammach ke saath. | Mummy's hands packing one tiffin, two spoons |
-| 15 | *(1 s)* Unhe pehle din se sab pata tha. | Flash: her tear on the notes. End card |
+v2 (23 Dec): rebuilt on the four steps in `academy-stories`. New: a deadline (the rent), a wrong guess before Papa, and a new question after him.
 
-- **Viewer knows:** Rohan has no job; he thinks the family does not know. **Gets worse:** shoes, salary, rain. **New meaning after the turn:** Papa's question and
-  the hidden feet; at the end, Mummy's tears. **Object:** the tiffin. **Who sends it:** one sibling to another, "Mummy ko sab pata hota hai".
-- **Weak:** hiding a lost job has been used in films; our own parts are the tiffin, Papa's question and Mummy. Needs a park, a home and rain, so the most picture work.
+| # | Step | Narrator | Picture |
+|---|---|---|---|
+| 1 | Stakes: who | Rohan roz subah nau baje office jaata tha. Bas ek problem thi. Uska koi office hi nahi tha. | First frame: a boy in office clothes, tiffin on his lap, alone on a park bench among pigeons |
+| 2 | Stakes: the lie | Teen mahine pehle usne Papa se jhooth bola tha. "Job lag gayi." Tab se roz, press ki hui shirt, Mummy ka tiffin, aur park ki yeh bench. | Same angle: morning, noon, evening |
+| 3 | Stakes: risk and clock. **Question 1: where will he get the money?** | Phir ek raat Papa bole, "Pehli taareekh ko ghar ka kiraya tu de dega na?" Das din baaki the. Aur Rohan ki jeb mein sirf chaalees rupaye. | Dinner table. Papa does not look at him while asking. Then forty rupees in a palm |
+| 4 | Tighter | Agli subah Mummy ne uske joote dekhe. "Tere office mein itni mitti kahan se aati hai?" Rohan chup. | Close: muddy shoes. At the edge, Papa quietly slides his own feet under the chair. Nobody mentions it |
+| 5 | Answer 1, then **Question 2: what about next month?** | Pehli taareekh aayi. Rohan ne dost se udhaar liya, aur paise Mummy ke haath mein rakh diye. "Meri salary." Mummy ro padi. Rohan ko laga, khushi ke aansu hain. Ek mahina bach gaya. Par agla? | Close on hands: notes, then a tear on the notes |
+| 6 | Head fake: we expect a stranger | Agle din zor ki baarish hui. Rohan bhaagkar park ke doosre kone mein gaya, shed ke neeche. Wahan koi pehle se baitha tha. Press ki hui shirt. Haath mein tiffin. Rohan ko laga, koi uske jaisa hi hoga. | From behind: a man on a bench. Music stops; only rain |
+| 7 | The turn | *(1.5 s of silence)* Papa. | He turns |
+| 8 | Earlier scene changes | Papa ki naukri paanch mahine pehle ja chuki thi. Isliye kiraya Rohan se maanga tha. | The dinner shot again. Now we see why he looked away |
+| 9 | Relief | Dono chup. Papa ne tiffin khola. Rohan ne bhi khola. Dono mein bhindi thi. | Two open tiffins side by side. They laugh |
+| 10 | Re-hook. **Question 3** | Ab sawaal ek hi tha. Mummy ko kaun batayega? | Both stop laughing |
+| 11 | Trying | Papa ko pachees saal ka hisaab-kitaab aata tha. Bas customer nahi the. Toh Rohan ne customer dhoondhna seekha. Google pe Papa ka page. Aas-paas ki dukaanon ke liye ek chhota sa ad. Pehla hafta, koi call nahi. Doosra hafta, koi call nahi. | The same bench, now with a laptop. A silent phone between them |
+| 12 | Answer, half | Phir ek subah, usi bench pe, Papa ka phone baja. | Papa stands up straight, like in his old office |
+| 13 | Course, while Question 3 is still open | Jise kaam aata hai, usko customer dilana. Isi ko digital marketing kehte hain. Jiti's AI Academy mein seekho. Demo class, two ninety-nine rupees. | ₹299 demo card, small, over the bench |
+| 14 | Answer 3, second head fake | Us shaam dono ne himmat ki. "Humein kuch batana hai." Mummy ne kuch nahi kaha. Bas agle din ka tiffin saamne rakh diya. Do nahi, ek. Bada wala. Do chammach ke saath. | Mummy's hands, one big tiffin, two spoons |
+| 15 | Everything changes again | *(1 s)* Unhe pehle din se sab pata tha. | Flash: her tear on the notes. Last picture: the bench at nine, two people. It matches the first frame, so the reel loops |
+
+- **New meaning after the turn:** the rent, Papa looking away, his hidden feet; at the end, Mummy's tears. **Object:** the tiffin. **Who sends it:** one
+  sibling to another, "Mummy ko sab pata hota hai".
+- **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home and rain, so the most picture work.
 
 ## 2. Recorded Call (working people, BPO) · weekend classes
 
