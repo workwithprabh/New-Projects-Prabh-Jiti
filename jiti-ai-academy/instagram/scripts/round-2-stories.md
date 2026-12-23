@@ -1,6 +1,6 @@
 # Round 2: stories (23 Dec 2026)
 
-**Status: waiting for the user's review. No voice or pictures until one gets a yes.** Round 1 (three short skits) was rejected: "very bad scripts".
+**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), one take recorded; waiting for a yes on the voice before pictures. Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
 ## 1. Do Tiffin, v3 (students, parents) · Ghar wale
@@ -30,6 +30,8 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 - **New meaning after the turn:** the rent, Papa looking away, his hidden feet; at the end, Mummy's tears. **Object:** the tiffin. **Who sends it:** one
   sibling to another, "Mummy ko sab pata hota hai".
 - **Look:** the academy page's own colours: black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, font Plus Jakarta Sans. Gold is only for the tiffin and the demo card.
+- **Voice:** `../audio/do-tiffin-voice.mp3` is the take (ElevenLabs "Viraj - Rich, Confident and Expressive", `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`, 898 credits).
+  `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
 ## 2. Recorded Call (working people, BPO) · weekend classes

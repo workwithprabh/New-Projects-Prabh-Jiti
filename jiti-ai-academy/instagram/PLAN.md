@@ -5,8 +5,8 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. Three longer stories are in
-review: `scripts/round-2-stories.md`. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
+**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. "Do Tiffin"
+(`scripts/round-2-stories.md`) has an approved script and one voice take in `audio/`, waiting for a yes on the voice. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
 
 ## Facts
 
