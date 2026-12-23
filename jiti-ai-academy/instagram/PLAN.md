@@ -5,7 +5,8 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (23 Dec 2026):** topics proposed, not approved. Waiting for the Instagram handle, posting access and the next batch date.
+**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts are in review: `scripts/round-1.md`. Still waiting for the
+Instagram handle, posting access, ElevenLabs access and the next batch date.
 
 ## Facts
 
@@ -50,36 +51,38 @@ Job assistance, no false promises
 👇 ₹299 demo, Saturday 12 baje
 ```
 
-## Buckets (proposed)
+## The five shows (locked, 23 Dec 2026)
 
-| Bucket | In 10 reels | Made with |
+Same format every time, so people recognise it. No script without a show.
+
+| Show | What happens every time | In 10 reels | Needs |
+|---|---|---|---|
+| Interview Room | Same room, same strict interviewer, new candidate, one task; stuck, then the right way | 3 | Claude makes it; Jiti checks the answer is right |
+| 90 Din | One or two real students from the first class to month 3, good weeks and bad | 2 | Written consent, 15 s of phone video a week, filming in class |
+| Jiti, sach bolo | One real doubt, one honest answer, 30 s | 2 | Jiti's answer and one clip to camera |
+| AI vs Main | One job-related task, by hand and with AI, timer on screen | 2 | A real screen recording, by anyone on the team |
+| Ghar wale | The same animated family: Mummy, Papa, a job-hunting son or daughter | 1 | Claude makes it |
+
+- Working people: 2 of 10 (one in Interview Room, one in Sach bolo).
+- If no student agrees to 90 Din, its two reels go to Interview Room and Sach bolo. The agreement must come before 2 January.
+- 90 Din shows the truth, even if a student struggles. Never promise how it ends. No other student's face or name without their yes.
+- AI vs Main: real times and real answers only. Never mock the jobless person. Every story must reach the course.
+- Week: Monday Interview Room, Wednesday AI vs Main, Thursday Sach bolo or 90 Din (ask for Saturday's demo), Sunday Ghar wale or Interview Room.
+
+## Topics for later
+
+| Show | Topic | First line |
 |---|---|---|
-| 1. Job kab lagegi? | 3 | Animation |
-| 2. AI se 30 second mein | 3 | Jiti's screen and voice |
-| 3. Pehle aur ab | 1 | Real student |
-| 4. Jiti ke saath (start with the academy's own ads) | 2 | Jiti on camera |
-| 5. Ghar wale | 1 | Animation |
-
-## Topics (proposed; ratings are opinions)
-
-| # | Bucket | Topic | First line | Rating |
-|---|---|---|---|---|
-| 1 | 5 | Mummy thinks he wastes time on his phone; then the family shop's phone rings with a customer from his ad | "Din bhar phone. Job phone mein milegi?" | 8.5 |
-| 2 | 1 | CV says "Excel expert"; the interviewer opens a sheet | "CV mein likha hai Excel expert. Yeh sheet karke dikhao." | 8.5 |
-| 3 | 2 | Practise tonight with an AI interviewer | "Kal interview hai? Aaj raat AI se practice kar lo." | 8.5 |
-| 4 | 2 | Fix one weak CV line on screen | "CV se 'hardworking' hata do. Abhi." | 8 |
-| 5 | 1 | BPO worker opens the appraisal letter | "Badhai ho! Salary badh gayi. Aath sau rupaye." | 8 |
-| 6 | 4 | An ad Jiti really switched off, and why (only if true) | "Sabse sundar ad maine band kar diya." | 8 |
-| 7 | 4 | Start a small academy ad live (needs a yes to spend) | "Sau rupaye ka ad. Chalo, abhi chalate hain." | 7.5 |
-| 8 | 3 | A placed student, before and now (needs their yes) | To write with the student | 8 on camera, 6 without |
-| 9 | 1 | The fresher job that wants experience | "Fresher chahiye. Do saal experience ke saath." | 7 |
-| 10 | 2 | Follow up 200 leads from a Sheet | "200 logon ko ek-ek karke message karoge?" | 7 |
-
-Make first: 1, 3, 2. Together they test shares, saves and comedy.
+| Interview Room | The fresher job that wants experience | "Fresher chahiye. Do saal experience ke saath." |
+| Interview Room | A BPO worker opens the appraisal letter (working people) | "Badhai ho! Salary badh gayi. Aath sau rupaye." |
+| AI vs Main | Practise tonight with an AI interviewer | "Kal interview hai? Aaj raat AI se practice kar lo." |
+| Sach bolo | The other 14% (needs Jiti's true answer) | "86% placed. Toh baaki 14% ka kya hua?" |
+| Sach bolo | Switching without quitting (working people) | "Naukri chhode bina switch ho sakta hai?" |
+| Sach bolo | An ad Jiti really switched off (only if true) | "Sabse sundar ad maine band kar diya." |
 
 ## Results
 
 Fill in after 24 and 72 hours. Compare after 10 reels.
 
-| Posted | Reel | Bucket | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
+| Posted | Reel | Show | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
 |---|---|---|---|---|---|---|---|---|---|
