@@ -146,7 +146,15 @@ true
 `api.us.elevenlabs.io`, `elevenlabs.io`, `elevenlabsusercontent.com` and `storage.googleapis.com` (voice samples).
 GitHub is needed for the plugin install. Playwright and ffmpeg are already in every cloud container.
 
-## 7. Next steps
+## 7. Story films (`story_kit/`)
+
+3D cartoon people for the academy's story reels. `kit.js` draws, `look.js` holds people, light and the edit, and each
+film has its own folder (`do-tiffin/`: `world.js` places and props, `film.js` shots and subtitles, `lips.js` mouth movement).
+
+- First time: `cd video_reels/story_kit && npm ci`
+- Stills: `node render.js 'film.html?do-tiffin' <out folder> --at 1 20 60.6` (seconds). Check these before a full render.
+
+## 8. Next steps
 
 1. Choose the voice (Mayank / Ankit / Raunak).
 2. First real client reel (15–20 s), e.g. "What a Creta really costs you per day", with figures the client confirms.

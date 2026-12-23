@@ -43,7 +43,7 @@ Seen frame by frame and through its captions, without sound; view count unknown.
 How that reel holds people itself: it names a later step early ("step 3 really hooks them"), says "remember that card, it comes back" and brings it back,
 and its last frame matches its first. Use the idea, not its look. In our stories never say "wait for the end"; let an unanswered question do it.
 
-**Lesson for us:** "Do Tiffin" v1 had no deadline, and after Papa was revealed nobody was waiting for anything.
+**Lesson for us:** "Do Tiffin" v1 had no deadline, and after Papa was revealed nobody was waiting for anything. v3 (deadline, four steps, AI and real work in the story) got "lets go", and its voice was approved.
 
 ## The shape (60 to 120 seconds)
 
