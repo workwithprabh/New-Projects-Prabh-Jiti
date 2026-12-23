@@ -1,6 +1,7 @@
 # New Projects (Prabh & Jiti): working notes
 
 - `jiti-ai-academy/`: course plan for Jiti's AI & digital marketing academy.
+- `jiti-ai-academy/instagram/PLAN.md`: Instagram plan, rules, topics and results for the academy. Read it before any academy reel.
 - `video_reels/`: animated explainer reels (code animation + ElevenLabs voiceover). Read `video_reels/README.md` first.
 
 ## Video reels
