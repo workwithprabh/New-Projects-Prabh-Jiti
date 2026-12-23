@@ -153,8 +153,11 @@ film has its own folder (`do-tiffin/`: `world.js` places and props, `film.js` sh
 
 - First time: `cd video_reels/story_kit && npm ci`
 - Stills: `node render.js 'film.html?do-tiffin' <out folder> --at 1 20 60.6` (seconds). Check these before a full render.
-- **Through his eyes** (`do-tiffin/pov.js`): the hero is only his two hands, fixed to the camera; one unbroken shot; big round eyes
-  (`eyes: 1.28`), curved lens (`lens: .42`). Test: `node render.js 'film.html?do-tiffin/pov' out.mp4 14.1 30 3`
+- **Through his eyes** (the academy's look since 23 Dec): the hero is only his two hands. In `film.js`, `eyes([...])` is where he
+  looks over time, `hands({ l, r })`, `tif()`, `cell()` and `work()` are what he holds. Outside shots only at the start and the end.
+- Full render (keep it in the background): `node render.js 'film.html?do-tiffin' silent.mp4 131.6 30 4`
+- Sound: `python3 do-tiffin/sound.py <voice.mp3> mix.wav` (effects and soft notes made in code, nothing to license), then
+  `ffmpeg -i silent.mp4 -i mix.wav -c:v libx264 -crf 20 -c:a aac -b:a 160k -movflags +faststart out.mp4`
 - **Paper-cut** (`paper.html`, `paper/`, `do-tiffin-paper/shed.js`): cut paper lit from behind. Several times slower to render.
   The paper engine is from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT), a library of 99 film styles made in code.
 

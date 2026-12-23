@@ -1,6 +1,6 @@
 # Round 2: stories (23 Dec 2026)
 
-**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; two moving tests are in `../looks/`, waiting for a choice. Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
+**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); the full film waits for a yes. Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
 ## 1. Do Tiffin, v3 (students, parents) · Ghar wale
@@ -29,6 +29,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 
 - **New meaning after the turn:** the rent, Papa looking away, his hidden feet; at the end, Mummy's tears. **Object:** the tiffin. **Who sends it:** one
   sibling to another, "Mummy ko sab pata hota hai".
+- **Pictures now:** we see Rohan from outside only in the first and the last picture; the camera goes into his eyes at "Bas ek problem thi" and comes out at the end. New on screen, not in the voice: a chat with a friend ("Kiraya bharna hai. Udhaar dega?" / "Bhej diya." / "Office kaisa hai?") and Papa's account book.
 - **Look:** the academy page's own colours: black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, font Plus Jakarta Sans. Gold is only for the tiffin and the demo card.
 - **Voice:** `../audio/do-tiffin-voice.mp3` is the take (ElevenLabs "Viraj - Rich, Confident and Expressive", `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`, 898 credits).
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.

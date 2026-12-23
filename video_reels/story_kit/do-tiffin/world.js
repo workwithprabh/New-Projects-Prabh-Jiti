@@ -1,19 +1,19 @@
 // People and places of "Do Tiffin". Gold is kept for the tiffin and the demo card.
-import { THREE, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
+import { THREE, HAIR, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { V, P2, R, set, group, quad, put } from '../look.js';
 export const GOLD = '#ffc527';
 const font = (n, w = 800) => `${w} ${n}px Jakarta`;
 
 /* ---------- people ---------- */
-export const rohan = g => { const p = put(g, { skin: '#c98e62', top: '#8fb8e8', legs: '#3b4256', hair: '#1d1a1c', shoe: '#5d4634' }); collar(p, '#a9caf0'); for (const [x, y, z, r] of [[-.08, .235, .02, .066], [.01, .262, .03, .074], [.1, .232, .01, .06]]) ball(p.head, r, '#1d1a1c', [x, y, z], { id: .66 }); return p; }; // a tuft, so he is not wearing a cap
+export const rohan = g => { const p = put(g, { skin: '#c98e62', top: '#8fb8e8', legs: '#3b4256', hair: '#1d1a1c', shoe: '#5d4634' }); collar(p, '#a9caf0'); for (const [x, y, z, r] of [[-.1, .24, .03, .072], [.01, .275, .04, .08], [.11, .235, .02, .068], [-.05, .3, -.07, .08], [.08, .3, -.08, .08]]) ball(p.head, r, '#1d1a1c', [x, y, z], { id: HAIR }); return p; }; // curls
 export const papa = (g, o) => { // white ironed shirt, pen in the pocket, grey at the sides, moustache
-  const p = put(g, { skin: '#bd8556', top: '#f1efe8', legs: '#6a5a48', hair: '#56535a', moustache: true, glasses: true, shoe: '#4a382c', ...o }); collar(p, '#ffffff');
+  const p = put(g, { skin: '#bd8556', top: '#f1efe8', legs: '#6a5a48', hair: '#67646b', moustache: true, glasses: true, shoe: '#4a382c', ...o }); collar(p, '#ffffff'); for (const [x, y, z, q] of [[-.09, .27, 0, .095], [.05, .29, .0, .1], [.12, .25, -.03, .08], [-.02, .3, -.13, .11]]) ball(p.head, q, '#67646b', [x, y, z], { id: HAIR }); for (const s of [-1, 1]) ball(p.head, .05, '#98959b', [s * .152, .05, .012], { scale: [.6, 1.3, .8], id: HAIR });
   box(p.g, [.1, .1, .012], '#dcd9cf', [.09, 1.12, .172], { rot: [-.12, .2, 0] }); limb(p.g, [.1, 1.12, .19], [.1, 1.2, .18], .009, '#2a4fb0'); return p;
 };
 export const mummy = g => { // teal suit, maroon dupatta, bun, bindi
   const p = put(g, { skin: '#d0996e', top: '#2f8a86', legs: '#e6ddc8', hair: '#2b2022' });
   add(p.g, new THREE.CylinderGeometry(.17, .29, .52, 24), '#2f8a86', [0, .72, 0], { scale: [1, 1, .85] }); limb(p.g, [-.18, 1.3, .1], [.2, .82, .19], .048, '#8e2f45'); limb(p.g, [-.18, 1.28, -.02], [-.16, .95, -.2], .042, '#8e2f45');
-  ball(p.head, .1, '#2b2022', [0, .02, -.21]); ball(p.head, .015, '#b3261e', [0, .115, .172], { noInk: true }); for (const s of [-1, 1]) ball(p.head, .017, '#cfd6df', [s * .185, -.07, .03]); return p;
+  ball(p.head, .1, '#2b2022', [0, .02, -.25]); ball(p.head, .015, '#b3261e', [0, .115, .172], { noInk: true }); for (const s of [-1, 1]) ball(p.head, .017, '#cfd6df', [s * .185, -.07, .03]); return p;
 };
 export const boss = (g, top, hair, o = {}) => { const p = put(g, { skin: '#d0a077', top, legs: '#2f333d', hair, ...o }); collar(p, '#ffffff'); limb(p.g, [0, 1.27, .17], [0, 1.02, .2], .022, o.tie || '#7c2f3b'); return p; };
 function collar(p, c) { for (const s of [-1, 1]) limb(p.g, [s * .02, 1.27, .165], [s * .085, 1.335, .105], .02, c); for (let i = 0; i < 3; i++) ball(p.g, .009, flat('#6b7280'), [0, 1.2 - i * .1, .176 + .004 * i], { noInk: true }); }
@@ -27,14 +27,20 @@ export const tiffin = (g, big = 1) => { // round tiers, clip and handle. t.lid(0
   t.lid = k => { top.position.set(-.26 * big * k, h * 3 + .018 * big - (h * 3) * k, .02 * k); food.visible = k > .02; }; t.lid(0); return t;
 };
 export const note = (p, n, w = .2) => { const m = box(p, [w, w * .46, .005], n === 500 ? '#b9bda9' : '#dbe3a0', [0, 0, 0]); quad(m, w, w * .46, paint(400, 184, c => { c.fillStyle = n === 500 ? '#a9ad97' : '#c9d482'; c.fillRect(14, 14, 372, 156); c.fillStyle = '#39402f'; c.font = font(104); c.textAlign = 'center'; c.fillText('₹' + n, 200, 130); }), [0, 0, .004]); return m; };
-export const phone = (p, tex) => { const m = box(p, [.16, .31, .018], '#16181f', [0, 0, 0]); if (tex) quad(m, .145, .29, tex, [0, 0, .011]); return m; };
+export const phone = (p, tex) => { const m = box(p, [.16, .31, .018], '#16181f', [0, 0, 0]); if (tex) quad(m, .145, .29, tex, [0, 0, .011]); box(m, [.055, .075, .008], '#343844', [.042, .105, -.012]); for (const y of [.085, .122]) ball(m, .012, '#0d0e12', [.042, y, -.016]); return m; };
 export const AD = paint(580, 1160, c => {
   c.fillStyle = '#fff'; c.fillRect(0, 0, 580, 1160); c.fillStyle = '#2f8a86'; c.fillRect(0, 0, 580, 470); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = font(74); c.fillText('Hisaab', 290, 150); c.fillText('ki tension?', 290, 240); c.font = font(46, 700); c.fillText('GST, salary, bills', 290, 350);
   c.fillStyle = '#141414'; c.font = font(68); c.fillText('25 saal ka', 290, 610); c.fillText('experience', 290, 690); c.fillStyle = '#2f8a86'; c.beginPath(); c.roundRect(80, 800, 420, 130, 40); c.fill(); c.fillStyle = '#fff'; c.font = font(56); c.fillText('Call karein', 290, 884); c.fillStyle = '#777'; c.font = font(36, 700); c.fillText('Aapke shehar mein', 290, 1030);
 });
 const RING = paint(580, 1160, c => { c.fillStyle = '#143b36'; c.fillRect(0, 0, 580, 1160); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = font(70); c.fillText('Naya', 290, 330); c.fillText('customer', 290, 420); c.font = font(44, 700); c.fillText('calling', 290, 510); c.fillStyle = '#2fae66'; c.beginPath(); c.arc(290, 880, 105, 0, 7); c.fill(); });
 const QUIET = paint(580, 1160, c => { c.fillStyle = '#1b2230'; c.fillRect(0, 0, 580, 1160); c.fillStyle = '#e8ecf5'; c.textAlign = 'center'; c.font = font(150); c.fillText('4:10', 290, 380); c.font = font(46, 700); c.fillText('No missed calls', 290, 500); });
-export const screens = { AD, RING, QUIET };
+const CHAT = n => paint(580, 1160, c => { // he borrows from a friend
+  c.fillStyle = '#efe7da'; c.fillRect(0, 0, 580, 1160); c.fillStyle = '#143b36'; c.fillRect(0, 0, 580, 130); c.fillStyle = '#fff'; c.font = font(52); c.fillText('Aman', 150, 84); c.fillStyle = '#c98e62'; c.beginPath(); c.arc(80, 66, 40, 0, 7); c.fill();
+  const say = (y, h, mine, lines) => { c.fillStyle = mine ? '#d5f3c4' : '#fff'; c.beginPath(); c.roundRect(mine ? 90 : 24, y, 466, h, 28); c.fill(); c.fillStyle = '#141414'; c.font = font(50); lines.forEach((l, i) => c.fillText(l, mine ? 122 : 56, y + 68 + i * 62)); };
+  say(165, 170, true, ['Kiraya bharna hai.', 'Udhaar dega?']); if (n > 0) say(360, 105, false, ['Bhej diya.']); if (n > 1) say(490, 105, false, ['Office kaisa hai?']);
+});
+export const screens = { AD, RING, QUIET, CHAT: [CHAT(0), CHAT(1), CHAT(2)] };
+export const ledger = g => { const m = box(g, [.44, .3, .02], '#a32a2a', [0, 0, 0]); quad(m, .42, .28, paint(840, 560, c => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 840, 560); c.strokeStyle = '#d8a9a0'; c.lineWidth = 5; for (const x of [250, 420, 670]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 560); c.stroke(); } c.fillStyle = '#2a4fb0'; c.font = font(40, 700); for (let i = 0; i < 7; i++) for (const x of [30, 450]) { c.fillRect(x, 58 + i * 72, 130 + 50 * R(i + x), 9); c.fillText(String(Math.round(120 + 8800 * R(i * 3 + x))), x + 232, 72 + i * 72); } }), [0, 0, .012]); return m; };
 const CLASS = paint(1000, 640, c => { // the live class: a teacher's board and ten students
   c.fillStyle = '#17191f'; c.fillRect(0, 0, 1000, 640); c.fillStyle = '#fff8e6'; c.fillRect(30, 30, 590, 580); c.fillStyle = '#141414'; c.font = font(66); c.fillText('Pehla ad', 80, 140); c.font = font(40, 700); ['1. Customer kaun?', '2. AI se draft', '3. Khud sahi karo', '4. Chalao, seekho'].forEach((s, i) => c.fillText(s, 80, 240 + i * 90));
   c.fillStyle = '#b3261e'; c.beginPath(); c.roundRect(470, 60, 120, 52, 14); c.fill(); c.fillStyle = '#fff'; c.font = font(32); c.fillText('LIVE', 491, 98);
@@ -52,12 +58,16 @@ export const pigeon = g => { const p = group(g); ball(p, .075, '#8c93a3', [0, .1
 /* ---------- places ---------- */
 export function bench(g, x = 0, z = 0, yaw = 0) { const b = group(g); b.position.set(x, 0, z); b.rotation.y = yaw; for (let i = 0; i < 3; i++) box(b, [1.75, .04, .12], '#9a6338', [0, .325, -.12 + i * .14]); for (let i = 0; i < 2; i++) box(b, [1.75, .11, .035], '#9a6338', [0, .56 + i * .17, -.27 - .02 * i]); for (const s of [-1, 1]) { box(b, [.05, .32, .42], '#3a4048', [s * .74, .16, 0]); limb(b, [s * .74, .3, -.22], [s * .74, .85, -.31], .022, '#3a4048'); } return b; }
 const tree = (g, x, z, h, c) => { cyl(g, .1, .15, h, '#7a5637', [x, h / 2, z]); for (const [a, b, d, r] of [[0, .3, 0, .75], [-.5, .05, .1, .55], [.5, .1, -.1, .58], [.1, .75, 0, .5]]) ball(g, r, c, [x + a, h + b, z + d], { id: .4 + (x * .07 + z * .03) % .1 }); };
-function outdoors(wet) {
-  const g = set(), sky = wet ? '#8e9cab' : '#bfe2ee', leaf = wet ? '#4c7358' : '#5fa45c';
-  for (const [z, r] of [[-7, 0], [7, Math.PI]]) add(g, new THREE.PlaneGeometry(24, 12), flat(sky), [0, 4, z], { rot: [0, r, 0], noInk: true });
-  box(g, [24, .1, 16], wet ? '#587a5b' : '#86bd6b', [0, -.05, 0]); box(g, [24, .012, 1.9], wet ? '#8b8275' : '#dcc09a', [0, .004, .55], { noInk: true });
-  for (let i = 0; i < 9; i++) { const h = 2.4 + 2.8 * R(i + 2), x = -6.5 + i * 1.65; box(g, [1.35, h, .3], wet ? ['#74808d', '#7f8a96'][i % 2] : ['#a9c4d2', '#b9cfd9', '#9dbccc'][i % 3], [x, h / 2, -6.4], { noInk: true }); for (let j = 0; j < Math.floor(h / .5) - 1; j++) for (let k = 0; k < 3; k++) box(g, [.2, .22, .02], flat(wet ? '#a5b0ba' : '#dcecf2'), [x - .4 + k * .4, .7 + j * .5, -6.24], { noInk: true }); } // offices, behind the boy who has none
+function skyline(p, wet, yaw, far) { // sky, offices, trees and bushes on one side. The offices are behind the boy who has none
+  const g = group(p), leaf = wet ? '#4c7358' : '#5fa45c'; g.rotation.y = yaw; g.position.set(-Math.sin(yaw) * far, 0, -Math.cos(yaw) * far);
+  add(g, new THREE.PlaneGeometry(30, 14), flat(wet ? '#8e9cab' : '#bfe2ee'), [0, 5, -7], { noInk: true });
+  for (let i = 0; i < 9; i++) { const h = 2.4 + 2.8 * R(i + 2 + far * 9), x = -6.5 + i * 1.65; box(g, [1.35, h, .3], wet ? ['#74808d', '#7f8a96'][i % 2] : ['#a9c4d2', '#b9cfd9', '#9dbccc'][i % 3], [x, h / 2, -6.4], { noInk: true }); for (let j = 0; j < Math.floor(h / .5) - 1; j++) for (let k = 0; k < 3; k++) box(g, [.2, .22, .02], flat(wet ? (R(i * 9 + j * 3 + k + far) > .84 ? '#ffe2a0' : '#a5b0ba') : '#dcecf2'), [x - .4 + k * .4, .7 + j * .5, -6.24], { noInk: true }); }
   tree(g, -2.6, -3.2, 1.7, leaf); tree(g, 2.5, -3.7, 2.1, wet ? '#456a52' : '#4f9554'); tree(g, .5, -5, 1.6, leaf); for (let i = 0; i < 9; i++) ball(g, .34 + .14 * R(i), wet ? '#476b50' : '#68ad5f', [-4.6 + i * 1.15, .12, -2.5 - .5 * R(i + 4)], { id: .33 });
+}
+function outdoors(wet) {
+  const g = set();
+  box(g, [24, .1, 24], wet ? '#587a5b' : '#86bd6b', [0, -.05, 0]); box(g, [24, .012, 1.9], wet ? '#8b8275' : '#dcc09a', [0, .004, .55], { noInk: true });
+  skyline(g, wet, 0, 0); skyline(g, wet, Math.PI, 1.3); skyline(g, wet, P2, 1.6); skyline(g, wet, -P2, 1.6);
   for (let i = 0; i < 26; i++) limb(g, [-3 + 6 * R(i), 0, -2 + 1.1 * R(i + 30)], [-3 + 6 * R(i) + .02, .09, -2 + 1.1 * R(i + 30)], .01, wet ? '#3f6649' : '#4f9554').userData.id = 0;
   return g;
 }
@@ -65,7 +75,7 @@ export const park = () => { const g = outdoors(false); bench(g); return g; };
 export function rain(g, n = 90, w = 5) { const m = flat('#e4f1fb', { transparent: true, opacity: .5 }), d = [...Array(n)].map(() => add(g, new THREE.BoxGeometry(.008, .32, .008), m, [0, 0, 0], { noInk: true })); return (t, clear = () => false) => d.forEach((q, i) => { const y = 4.2 - ((t * 6.5 + R(i) * 4.4) % 4.4); q.position.set((R(i + 50) - .5) * w, y, -2.4 + 4.6 * R(i + 90)); q.visible = !clear(q.position); }); }
 export const wetPark = () => { const g = outdoors(true); bench(g); for (const [x, z, r] of [[-.75, .7, .5], [.7, 1.1, .65], [1.6, .4, .4]]) quad(g, r * 2, r * 1.1, paint(300, 160, c => { c.fillStyle = 'rgba(190,212,228,.85)'; c.beginPath(); c.ellipse(150, 80, 146, 76, 0, 0, 7); c.fill(); }), [x, .02, z], { rot: [-P2, 0, 0] }); return g; };
 export function shed() { // a tin roof on four posts
-  const g = outdoors(true); bench(g); tree(g, -1.7, 4.6, 1.8, '#456a52'); tree(g, 1.5, 5.2, 2.2, '#4c7358'); for (let i = 0; i < 9; i++) ball(g, .42 + .16 * R(i), '#476b50', [-3.6 + i * .9, .14, 3.9 + .4 * R(i + 4)], { id: .34 }); // the far side, for the view from behind him
+  const g = outdoors(true); bench(g);
   box(g, [3.3, .02, 2.6], '#9b9388', [0, .01, 0]); for (const x of [-1.5, 1.5]) for (const z of [-1.1, 1.1]) limb(g, [x, 0, z], [x, 2.35, z], .045, '#54606b');
   const r = group(g); r.position.y = 2.42; r.rotation.x = .1; box(r, [3.6, .05, 3], '#8a5a4a', [0, 0, 0]); for (let i = 0; i < 13; i++) box(r, [.06, .05, 3], '#774b3d', [-1.68 + i * .28, -.03, 0]); return g;
 }

@@ -11,13 +11,14 @@ steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = tru
 export const toon = (color, o = {}) => new THREE.MeshToonMaterial({ color, gradientMap: steps, ...o });
 export const flat = (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...o });
 
-let nextId = 1;
+let nextId = 1; export const HAIR = .95;
 export function add(parent, geo, mat, pos = [0, 0, 0], o = {}) {
   const m = new THREE.Mesh(geo, typeof mat === 'object' ? mat : toon(mat));
   m.position.set(...pos);
   if (o.rot) m.rotation.set(...o.rot);
   if (o.scale) m.scale.set(...[].concat(o.scale, o.scale, o.scale).slice(0, 3));
-  m.userData.id = o.noInk ? 0 : o.id || (nextId++ * 0.137) % 0.9 + 0.1; // same id = no line between parts
+  m.userData.id = o.noInk ? 0 : o.id || (nextId++ * 0.137) % 0.8 + 0.1; // same id = no line between parts; HAIR = not even where they bend
+ 
   parent.add(m); return m;
 }
 export const box = (p, size, mat, pos, o) => add(p, new THREE.BoxGeometry(...size), mat, pos, o);
@@ -53,10 +54,10 @@ export function person(parent, { skin, top, legs, pos = [0, 0, 0], yaw = 0, hair
   ball(head, .18, S, [0, 0, 0], { scale: [.95, 1.12, .95] });
   for (const s of [-1, 1]) ball(head, .045, S, [s * .175, -.01, 0]);
   if (balding) for (const s of [-1, 1]) ball(head, .075, H, [s * .145, .03, -.06], { scale: [.7, 1.2, 1.3] });
-  else ball(head, .19, H, openFace ? [0, .1, -.06] : [0, .055, -.03]); // openFace: hair back, thick brows, so the face can act
-  const pupils = [], brows = [], ex = .068 * (.3 + .7 * eyes); // eyes: 1.4 = big round cartoon eyes
+  else ball(head, .19, H, openFace ? [0, .1, -.06] : [0, .055, -.03], { id: HAIR }); // openFace: hair back, thick brows, so the face can act
+  const pupils = [], brows = [], whites = [], ex = .068 * (.3 + .7 * eyes); // eyes: 1.4 = big round cartoon eyes
   for (const s of [-1, 1]) {
-    ball(head, .062 * eyes, W, [s * ex, .025, .135], { scale: [1, 1.1, .7] });
+    whites.push(ball(head, .062 * eyes, W, [s * ex, .025, .135], { scale: [1, 1.1, .7] }));
     pupils.push(ball(head, .022 * (.4 + .6 * eyes), K, [s * ex, .025, .182], { noInk: true, scale: [1, 1, .4] }));
     brows.push(box(head, openFace ? [.1, .032, .03] : [.085, .02, .02], H, [s * ex, .125, .16]));
     if (glasses) add(head, new THREE.TorusGeometry(.069 * eyes, .009 / eyes, 10, 32), K, [s * ex * 1.07, .025, .182]);
@@ -68,6 +69,7 @@ export function person(parent, { skin, top, legs, pos = [0, 0, 0], yaw = 0, hair
   return {
     g, head,
     look: (x, y) => pupils.forEach((p, i) => p.position.set((i ? 1 : -1) * ex + x * .026 * eyes, .025 + y * .03 * eyes, .138 + .0434 * eyes * Math.sqrt(Math.max(.2, 1 - (x * x + y * y) * .2)))),
+    shut: on => { for (const w of whites) { w.scale.y = on ? .06 : eyes > 1 ? 1 : 1.1; w.scale.x = on ? .8 : 1; } pupils.forEach(p => p.visible = !on); },
     talk: a => mouth.scale.set(1.1 - a * .25, .2 + a * .75, .5),
     brow: a => brows.forEach((b, i) => { b.position.y = .125 + (eyes - 1) * .09 + a * .025; b.rotation.z = (i ? -1 : 1) * a * .25; }),
   };
@@ -85,7 +87,7 @@ export function stage(canvas, W, H, ss = 1) {
     uniforms: { a: { value: col.texture }, b: { value: ids.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, lw: { value: 1.35 * ss }, vig: { value: .35 }, lens: { value: .16 }, dark: { value: 0 } },
     vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `varying vec2 u;uniform sampler2D a,b;uniform vec2 px;uniform float lw,vig,lens,dark;
-      float e(vec2 p,vec2 d){vec4 x=texture2D(b,p-d),y=texture2D(b,p+d);if(min(x.z,y.z)<.05)return 0.;
+      float e(vec2 p,vec2 d){vec4 x=texture2D(b,p-d),y=texture2D(b,p+d);if(min(x.z,y.z)<.05||min(x.z,y.z)>.93)return 0.;
         float far=1.-smoothstep(3.,9.,min(x.w,y.w))*.45;
         return max(step(.02,abs(x.z-y.z)),smoothstep(.35,.7,distance(x.xy,y.xy)))*far;}
       void main(){vec2 c=u-.5;c*=.9612/(1.+.5*lens)*(1.+lens*dot(c,c));vec2 p=c+.5;float k=0.;
