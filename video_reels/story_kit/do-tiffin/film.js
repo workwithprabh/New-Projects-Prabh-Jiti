@@ -74,7 +74,7 @@ function dinner(t) { // Papa asks for the rent and does not look up. After the t
   hm.pose({ at: [-.62, 0, -.5], yaw: .5, look: [.4, -.4], brow: .6, shut: wink(t, 2), head: [.08, .2, 0], l: [.12, 1.05, .28], r: [-.12, 1.05, .28] });
 }
 function pocket(t) { // ten days on the wall, forty rupees in the hand
-  homeCast(0, false); const up = on(t, 23.5, 24.2); bare({ l: [.13, mix(-.62, -.2, up), .02], r: [-.13, mix(-.62, -.2, up), .02], thumb: [.06, .05, .05] }); RS.forEach((n, i) => { n.visible = true; n.position.set(-.075 + i * .13, mix(-.55, -.09, up) + .02 * i, .02 + i * .012); n.rotation.set(-.15, 0, .16 - i * .3 + .02 * wave(t * 3)); });
+  homeCast(0, false); const up = on(t, 23.5, 24.2); bare({ l: [.13, mix(-.62, -.2, up), .02], r: [-.13, mix(-.62, -.2, up), .02], thumb: [.06, .05, .05] }); RS.forEach((n, i) => { n.visible = true; n.position.set(-.075 + i * .13, mix(-.95, -.09, up) + .02 * i, .02 + i * .012); n.rotation.set(-.15, 0, .16 - i * .3 + .02 * wave(t * 3)); });
 }
 function shoes(t) { // two pairs of muddy shoes. Only one pair is spoken about
   homeCast(0, false, hr, hp, hm, marks); mud.flat().forEach(q => q.visible = true); const ask = said(t, 28.5, 31), down = on(t, 26.3, 26.7) * (1 - on(t, 28.3, 28.6)), hide = on(t, 27.5, 28.2); bare({ l: [.24, -.5, 0], r: [-.24, -.5, 0] });
@@ -84,8 +84,8 @@ function shoes(t) { // two pairs of muddy shoes. Only one pair is spoken about
 }
 function loan(t) { homeCast(1, false); cell(t < v(34.5) ? 'chat0' : t < v(35.05) ? 'chat1' : 'chat2', { at: [0, -.02 - .5 * (1 - on(t, 33.5, 33.9)), 0] }); }
 function salary(t) {
-  const cryT = t - v(39.2), give = on(t, 35.9, 37.1), c = on(t, 39.1, 39.8), knows = on(t, 40.5, 40.9) * (1 - on(t, 41.4, 41.7)); homeCast(1, false, hm, ...(cryT > 1.4 ? [drop] : []));
-  hm.pose({ at: [0, 0, -.35], look: [0, mix(mix(-.7, .1, on(t, 37.7, 38)), -.8, c) + .9 * knows], brow: .4 + .6 * c, mood: c > .4 ? 'sad' : 'smile', shut: wink(t), head: [mix(.12, .2, c) - .2 * knows, 0, 0], r: mix3([-.2, .9, .3], [-.12, 1.07, .42], give), l: mix3([.2, .9, .3], [.12, 1.07, .42], give), cry: cryT > .4 ? cryT * .55 : 0 });
+  const cryT = t - v(39.2), give = on(t, 35.9, 37.1), c = on(t, 38.85, 39.2), knows = on(t, 40.5, 40.9) * (1 - on(t, 41.4, 41.7)); homeCast(1, false, hm, ...(cryT > 1.4 ? [drop] : []));
+  hm.pose({ at: [0, 0, -.35], look: [0, mix(mix(-.7, .1, on(t, 37.7, 38)), -.8, c) + .9 * knows], brow: .4 + .6 * c, mood: c > .4 ? 'sad' : 'smile', shut: wink(t), head: [mix(.12, .2, c) - .2 * knows, 0, 0], r: mix3([-.2, .9, .3], [-.12, 1.07, .42], give), l: mix3([.2, .9, .3], [.12, 1.07, .42], give), cry: cryT > .1 ? cryT * .55 : 0 });
   bare({ l: [mix(.09, .2, on(t, 37.2, 37.8)), mix(-.3, -.46, on(t, 37.2, 37.8)), -.12 * give], r: [mix(-.09, -.2, on(t, 37.2, 37.8)), mix(-.3, -.46, on(t, 37.2, 37.8)), -.12 * give], thumb: [.05, .05, .05] });
   const a = me.localToWorld(V(-.02, -.2, .02)).toArray(), b = hm.near(-.03, 1.13, .46), p = mix3(a, b, give); place(cash, p, [-.45, 0, 0]); drop.position.set(p[0] + .04, p[1] + .04, p[2] + .06);
 }
@@ -94,7 +94,7 @@ function truth(t) { // they are ready to confess. She already has the tiffin rea
   const serve = on(t, 117.4, 118.5), k = on(t, 122.6, 123.1); homeCast(1, true, hp, hm, H.table, ...(serve > .02 ? [ht] : []), ...(k > .02 ? spoons : [])); table(.3); ht.lid(0); bare({ l: [.2, -.44 - .2 * serve, 0], r: [-.2, -.44 - .2 * serve, 0] });
   hp.pose({ at: [-.62, 0, .38], yaw: 1.5, look: [mix(-.2, .5, on(t, 114, 114.4)), -.1], brow: 1, mood: 'sad', shut: wink(t, 1), head: [.05 + .16 * Math.max(0, wave((t - v(113.2)) * 5)) * (t > v(113.2) && t < v(114.4) ? 1 : 0), mix(-.55, .3, on(t, 114, 114.4)), 0], l: [.07, 1.0, .3], r: [-.07, 1.0, .3] });
   hm.pose({ at: [.08, 0, -.72], look: [0, mix(.1, -.8, serve)], brow: .35, mood: t > v(116) ? 'smile' : undefined, shut: wink(t), head: [.16 * serve, 0, 0], r: mix3([-.12, .95, .3], [mix(-.17, -.24, k), .88, .56], serve), l: mix3([.12, .95, .3], [mix(.17, .24, k), .88, .56], serve) });
-  place(ht, mix3([.08, .5, -.35], [.08, .648, -.1], serve), [0, .2, 0]); ht.visible = serve > .02; spoons.forEach((s, i) => { place(s, [.08 + (i ? .26 : -.26), mix(.95, .665, k), .02], [0, i ? -.2 : .2, 0]); s.scale.setScalar(1.5); s.visible = k > .02; });
+  place(ht, mix3([.08, .5, -.35], [.08, .648, -.1], serve), [0, .2, 0]); ht.visible = serve > .02; spoons.forEach((s, i) => { place(s, [.08 + (i ? .075 : -.075), mix(.95, .665, k), .16], [0, i ? -.12 : .12, 0]); s.scale.setScalar(1.3); s.visible = k > .02; });
 }
 const tear = () => salary(v(41.9)); // the same tear again
 
@@ -152,7 +152,7 @@ const SHOTS = [
   [v(88.12), P, call, eyes([[88.1, ...seat, -.2, 1.12, .15, 62], [90.3, ...seat, -.2, 1.08, .2, 58], [91.2, .74, 1.36, .5, -.2, 1.42, .2, 62], [91.7, .74, 1.36, .5, -.2, 1.45, .2, 62]]), 0, MORNING],
   [v(91.64), O, yes, eyes([[91.6, 0, 1.36, 1.1, 0, 1.12, -.5, 60], [94, 0, 1.36, 1.0, 0, 1.14, -.5, 56], [95.4, 0, 1.36, .85, 0, 1.2, -.5, 52], [96, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [97.6, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [100.2, 0, 1.36, .95, 0, 1.15, -.5, 57], [101.4, 0, 1.38, 1.1, 0, .98, -.4, 62], [102.6, 0, 1.38, 1.08, 0, .98, -.4, 61]]), 0, OFFICE, HOME],
   [v(102.6), P, study, eyes([[102.6, ...seat, .1, 1.24, 1.2, 66], [112, ...seat, .05, 1.24, 1.1, 64]]), 0, DAY],
-  [v(112.15), H, truth, eyes([[112.1, .22, 1.58, 1.35, -.45, 1.28, .35, 62], [113.9, .22, 1.58, 1.3, -.4, 1.3, .3, 60], [114.7, .15, 1.58, 1.2, 0, 1.22, -.7, 60], [117.4, .12, 1.58, 1.1, .06, 1.26, -.7, 54], [118.8, .1, 1.58, 1.0, .08, 1.14, -.4, 60], [120.2, .1, 1.56, .85, .08, .88, -.1, 54], [123.2, .1, 1.54, .72, .08, .84, -.08, 52]]), 0, NIGHT, HOME],
+  [v(112.15), H, truth, eyes([[112.1, .22, 1.58, 1.35, -.45, 1.28, .35, 62], [113.9, .22, 1.58, 1.3, -.4, 1.3, .3, 60], [114.7, .15, 1.58, 1.2, 0, 1.22, -.7, 60], [117.4, .12, 1.58, 1.1, .06, 1.26, -.7, 54], [118.8, .1, 1.58, 1.0, .08, 1.14, -.4, 60], [120.2, .1, 1.56, .85, .08, .88, -.1, 54], [122.4, .1, 1.55, .8, .08, .82, -.09, 54], [123.2, .1, 1.58, .82, .08, .72, -.04, 56]]), 0, NIGHT, HOME],
   [v(123.95) - .75, H, tear, eyes([[123.1, 0, 1.62, .66, 0, 1.42, -.2, 50], [125.4, 0, 1.62, .55, 0, 1.45, -.25, 46]]), 0, HOME],
   [v(125.45), P, last, c(0, 1.2, 2.25, 0, .95, 0, 46), c(0, 1.05, 3.0, 0, .66, 0, 45), MORNING],
 ];

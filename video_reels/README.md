@@ -155,7 +155,7 @@ film has its own folder (`do-tiffin/`: `world.js` places and props, `film.js` sh
 - Stills: `node render.js 'film.html?do-tiffin' <out folder> --at 1 20 60.6` (seconds). Check these before a full render.
 - **Through his eyes** (the academy's look since 23 Dec): the hero is only his two hands. In `film.js`, `eyes([...])` is where he
   looks over time, `hands({ l, r })`, `tif()`, `cell()` and `work()` are what he holds. Outside shots only at the start and the end.
-- Full render (keep it in the background): `node render.js 'film.html?do-tiffin' silent.mp4 131.6 30 4`
+- Full render (keep it in the background): `node render.js 'film.html?do-tiffin' silent.mp4 131.6 30 4`; redo only some seconds with a start time at the end: `node render.js 'film.html?do-tiffin' part.mp4 2.8 30 1 21.9`
 - Sound: `python3 do-tiffin/sound.py <voice.mp3> mix.wav` (effects and soft notes made in code, nothing to license), then
   `ffmpeg -i silent.mp4 -i mix.wav -c:v libx264 -crf 20 -c:a aac -b:a 160k -movflags +faststart out.mp4`
 - **Paper-cut** (`paper.html`, `paper/`, `do-tiffin-paper/shed.js`): cut paper lit from behind. Several times slower to render.

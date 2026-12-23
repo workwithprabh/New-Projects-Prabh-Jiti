@@ -1,4 +1,4 @@
-// node render.js <scene.html> <out.mp4> <seconds> [fps=30] [workers=4]   |   node render.js <scene.html> <dir> --at 0.5 3 7.2
+// node render.js <scene.html> <out.mp4> <seconds> [fps=30] [workers=4] [from=0]   |   node render.js <scene.html> <dir> --at 0.5 3 7.2
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), path = require('path'), fs = require('fs');
 const [,, html, out, ...rest] = process.argv;
 const open = async () => {
@@ -16,11 +16,11 @@ const shot = async (p, t, o) => { await p.evaluate(t => render(t), t); return p.
     for (const t of rest.slice(1)) await shot(p, +t, { path: `${out}/f_${t.padStart(5, '0')}.png` });
     return b.close();
   }
-  const fps = +(rest[1] || 30), n = Math.round(+rest[0] * fps), W = +(rest[2] || 4), parts = [];
+  const fps = +(rest[1] || 30), n = Math.round(+rest[0] * fps), W = +(rest[2] || 4), from = +(rest[3] || 0), parts = [];
   await Promise.all([...Array(W)].map(async (_, w) => {
     const [b, p] = await open(), f = `${out}.${w}.mp4`; parts[w] = f;
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', fps, '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-crf', '17', f], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let i = Math.round(n * w / W); i < Math.round(n * (w + 1) / W); i++) ff.stdin.write(await shot(p, i / fps, { type: 'jpeg', quality: 96 }));
+    for (let i = Math.round(n * w / W); i < Math.round(n * (w + 1) / W); i++) ff.stdin.write(await shot(p, from + i / fps, { type: 'jpeg', quality: 96 }));
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
   }));
   fs.writeFileSync(out + '.txt', parts.map(f => `file '${path.resolve(f)}'`).join('\n'));
