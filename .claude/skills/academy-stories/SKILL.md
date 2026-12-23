@@ -66,6 +66,19 @@ and its last frame matches its first. Use the idea, not its look. In our stories
 - Few places. Each place gets one clear look and colour. No jumps back in time.
 - Cut the music at the turn. Bring one ordinary sound back first.
 
+## Brand check (user, 23 Dec 2026: scripts must also fit the brand)
+
+No written brand vision was found, so this comes from the live academy pages. A script needs the first three and as many others as fit naturally:
+
+- **Job ready:** the hero's work problem (experience, CV, interview, salary) starts the story **and** gets an answer. A happy ending for someone else is not enough.
+- **AI does part of the work,** and the hero thinks, checks or corrects.
+- **Learn by doing:** the answer is work they can show, not a certificate.
+- **Honest:** no job shown as the result of the course; it can stop at a good interview.
+- **For our people:** freshers, people stuck in non-digital jobs, parents. Never look down on them.
+- **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object and the demo card.
+
+**Lesson:** "Do Tiffin" v2 was a good story with no AI, and the boy never got near an interview.
+
 ## Before showing a script, write these down
 
 0. The four steps: what is lost and by when, each question and where it is answered, the wrong guess. No gap longer than about 15 s without an open question.
