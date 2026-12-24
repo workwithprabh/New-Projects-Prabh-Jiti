@@ -1,4 +1,5 @@
 // The film look for narrated stories: one scene, people who can sit and hold things, shots, colour, soft shadows, subtitles.
+import { track, vnoise } from './paper/lib.js';
 import { THREE, HAIR, clamp, ease, ramp, toon, flat, add, box, ball, cyl, limb, paint, person, stage } from './kit.js';
 await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load('700 20px Jakarta')]); // signs are painted once, so the font must be there
 export const V = (...a) => new THREE.Vector3(...a), P2 = Math.PI / 2, wave = Math.sin;
@@ -41,6 +42,8 @@ export const put = (parent, o) => {
 };
 
 /* ---------- through his eyes: two arms fixed to the camera. Places are measured from a point in front of the eyes ---------- */
+// where the hero looks. keys: [time, from x,y,z, look x,y,z, lens]; at() turns key times into film time; the head is never quite still; walk(t) 0..1 adds steps
+export const gaze = (at, keys, walk = () => 0, pace = 5.6) => { const path = track(keys.map(([t, ...c]) => [at(t), c])); return t => { const c = path(t), w = walk(t), n = (a, f) => vnoise(t * f + a) - .5; c[0] += .012 * w * wave(t * pace); c[1] += .022 * w * Math.abs(wave(t * pace)) + .008 * n(3, 1.1); c[3] += .035 * n(9, .9); c[4] += .03 * n(20, .8) + .012 * w * wave(t * pace * 2); return c; }; };
 export const me = group(cam);
 export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands somewhere; things he holds are children of `me`
   const arms = [['l', 1], ['r', -1]].map(([k, s]) => { const id = { id: s > 0 ? .71 : .77 }; return [k, s, cyl(me, .056, .06, 1, sleeve, [0, 0, 0]), cyl(me, .06, .06, 1, cuff, [0, 0, 0]), ball(me, .053, skin, [0, 0, 0], id), cyl(me, .017, .017, 1, skin, [0, 0, 0], id), ball(me, .017, skin, [0, 0, 0], id)]; });

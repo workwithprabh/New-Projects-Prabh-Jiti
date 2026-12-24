@@ -3,8 +3,7 @@
 // the voice starts at .3 s and four silences were added (the audio file with pauses has the same ones).
 import LIPS from './lips.js';
 import { clamp, ramp, flat, box, ball, limb } from '../kit.js';
-import { track, vnoise } from '../paper/lib.js';
-import { film, cam, me, mine, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
+import { film, cam, me, mine, gaze, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
 import { rohan, papa, mummy, boss, tiffin, note, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv } from './world.js';
 const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 112 ? .4 : 0) + (x > 123.9 ? 1 : 0), END = 131.6;
 const lips = t => { const i = Math.max(0, (t - START) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
@@ -14,8 +13,7 @@ const place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(..
 const wink = (t, k = 0) => (t + k * 1.3) % 3.1 < .13, on = (t, a, b = a + .5) => ramp(t, v(a), v(b));
 
 /* ---------- his eyes and his hands ---------- */
-// keys: [time, from x,y,z, look x,y,z, lens]. The head is never quite still; walk(t) 0..1 adds steps
-const eyes = (keys, walk = () => 0, at = v, pace = 5.6) => { const path = track(keys.map(([t, ...c]) => [at(t), c])); return t => { const c = path(t), w = walk(t), n = (a, f) => vnoise(t * f + a) - .5; c[0] += .012 * w * wave(t * pace); c[1] += .022 * w * Math.abs(wave(t * pace)) + .008 * n(3, 1.1); c[3] += .035 * n(9, .9); c[4] += .03 * n(20, .8) + .012 * w * wave(t * pace * 2); return c; }; };
+const eyes = (keys, walk, at = v, pace) => gaze(at, keys, walk, pace);
 const hands = mine({ sleeve: '#8fb8e8', cuff: '#a9caf0', skin: '#c98e62' });
 const T = tiffin(me), LAP = laptop(me), PHONE = Object.fromEntries(Object.entries({ quiet: screens.QUIET, ad: screens.AD, chat0: screens.CHAT[0], chat1: screens.CHAT[1], chat2: screens.CHAT[2] }).map(([k, s]) => [k, phone(me, s)])), RS = [note(me, 20, .3), note(me, 20, .3)], CASH = group(me), props = [T, LAP, CASH, ...RS, ...Object.values(PHONE)];
 const fan = g => { for (let i = 0; i < 5; i++) { const n = note(g, 500, .24); n.position.set(.012 * i, .004 * i, .01 * i); n.rotation.z = -.32 + i * .16; } }; fan(CASH); T.scale.setScalar(.78);
