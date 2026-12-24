@@ -6,7 +6,7 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
 **Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. "Do Tiffin"
-(`scripts/round-2-stories.md`) has an approved script and an approved voice (`audio/do-tiffin-voice-with-pauses.mp3`). Pictures are made in `video_reels/story_kit/do-tiffin/`; the user asked for another style, **drawn only in code** (no ElevenLabs image or video models). Two 14-second tests are in `looks/`; the user chose **A, through his eyes** (23 Dec). The full film is made in that look and waits for the user's yes. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
+(`scripts/round-2-stories.md`) has an approved script and an approved voice (`audio/do-tiffin-voice-with-pauses.mp3`). Pictures are made in `video_reels/story_kit/do-tiffin/`; the user asked for another style, **drawn only in code** (no ElevenLabs image or video models). Two 14-second tests are in `looks/`; the user chose **A, through his eyes** (23 Dec). The full film was **approved 23 Dec**; film, cover, caption, pinned comment and DM reply are in `posts/do-tiffin/`. Not posted yet. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
 
 ## Facts
 

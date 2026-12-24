@@ -1,0 +1,41 @@
+# Do Tiffin: ready to post
+
+**Status:** film approved 23 Dec 2026 ("Approve the film"). Not posted: waiting for a yes on this text and cover, the academy's
+Instagram handle and its own posting access.
+
+- Film: `film.mp4` (lighter copy, 1080×1920, 2 min 12 s). Cover: `cover.jpg`.
+- DM keyword: **TIFFIN**
+- Reel name for tracking: `do-tiffin`
+
+## Caption
+
+Rohan roz subah nau baje office jaata tha. Bas office hi nahi tha.
+
+Aur us shed ke neeche jo baitha tha, uske paas bhi ek raaz tha.
+
+Yeh kahani banayi hui hai. Par "Experience?" wala sawaal har fresher ne suna hai.
+
+Jawab? Kaam karke dikhao.
+
+Digital marketing aur AI, zero se, live classes mein.
+₹299 demo class, har Saturday, 12 baje, Google Meet pe.
+
+Link chahiye? "TIFFIN" DM karo.
+
+Aur yeh batao: aapne ghar pe aisa kaunsa sach chhupaya hai?
+
+#DigitalMarketing #AIMarketing #Freshers #JobSearch #Hinglish
+
+## Pinned comment
+
+Naam mat batana, bas kahani: ghar pe sabse bada jhooth kaunsa bola tha? 👇
+
+It must not give away the ending: people read comments while the film plays.
+
+## DM reply to TIFFIN
+
+Hi! Yeh raha demo class ka link: https://academy.becarrot.com/?src=instagram&utm_content=do-tiffin
+Saturday, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
+
+If a parent asks: https://academy.becarrot.com/parents/?src=instagram&utm_content=do-tiffin
+If they already have a job: https://academy.becarrot.com/professionals/?src=instagram&utm_content=do-tiffin

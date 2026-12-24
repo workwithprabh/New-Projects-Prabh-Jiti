@@ -1,6 +1,6 @@
 # Round 2: stories (23 Dec 2026)
 
-**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); the full film waits for a yes. Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
+**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); full film approved 23 Dec, not posted yet (`../posts/do-tiffin/`). Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
 ## 1. Do Tiffin, v3 (students, parents) · Ghar wale
