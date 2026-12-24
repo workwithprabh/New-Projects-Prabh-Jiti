@@ -1,7 +1,6 @@
 # Do Tiffin: ready to post
 
-**Status:** film approved 23 Dec 2026 ("Approve the film"). Not posted: waiting for a yes on this text and cover, the academy's
-Instagram handle and its own posting access.
+**Status:** film approved 23 Dec 2026 ("Approve the film"). Not posted: the user will connect the page later (24 Dec), and still has to say yes to the caption and replies.
 
 - Film: `film.mp4` (lighter copy, 1080×1920, 2 min 12 s). Cover: `cover.jpg`.
 - DM keyword: **TIFFIN**

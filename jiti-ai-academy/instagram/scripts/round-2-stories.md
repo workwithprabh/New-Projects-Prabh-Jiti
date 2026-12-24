@@ -1,6 +1,6 @@
 # Round 2: stories (23 Dec 2026)
 
-**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); full film approved 23 Dec, not posted yet (`../posts/do-tiffin/`). Stories 2 and 3 are not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
+**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); full film approved 23 Dec, not posted yet (`../posts/do-tiffin/`). Story 2 is rewritten (v2, 24 Dec) and waits for a yes. Story 3 is not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
 ## 1. Do Tiffin, v3 (students, parents) · Ghar wale
@@ -35,28 +35,33 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
-## 2. Recorded Call (working people, BPO) · weekend classes
+## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
-| # | Narrator | Picture |
-|---|---|---|
-| 1 | Priya ka kaam tha, logon ko phone karke loan ke paise maangna. Ek shaam list mein agla naam aaya. Uske Papa ka. | First frame: her face lit by the screen, headset on, name badge "POOJA", hand frozen over the call button |
-| 2 | Papa ne ghar pe kabhi kisi loan ki baat nahi ki thi. Priya ne loan ki taareekh dekhi. Wahi mahina, jab uska college mein admission hua tha. | Close: the date. Her college photo stuck on the monitor |
-| 3 | Peeche se supervisor bola, "Kya hua, Pooja? Call lagao." Office mein uska naam Pooja tha. | Supervisor's shadow. On screen: "This call is being recorded" |
-| 4 | Phone utha. "Hello?" Priya ne wahi bola, jo roz bolti thi. "Sir, main Pooja bol rahi hoon. Aapki teen EMI baaki hain." | Only her lips and the red recording light |
-| 5 | Papa dheere se bole. "Beta, thoda time de dijiye. Aur ek baat... meri beti ko phone mat kijiyega. Usko lagta hai sab theek hai." | Papa at home in the kitchen, whispering |
-| 6 | Priya ki aankhein bhar aayi. Par supervisor sun raha tha. Usne agli line padhi. "Sir, aap kis taareekh tak payment karenge?" | The script on her screen goes blurred |
-| 7 | Papa ne taareekh bata di. Phir phone rakhne se pehle bole, "Beta, awaaz thaki hui lag rahi hai. Khana kha liya?" | Music stops |
-| 8 | *(1.5 s of silence)* Yeh sawaal Papa duniya mein sirf ek insaan se poochhte the. | Her hand stops on the mouse |
-| 9 | Supervisor ne taali bajayi. "Bahut badhiya call, Pooja!" | He leaves; she does not move |
-| 10 | Us raat dono ne saath khana khaya. Na Papa ne kuch kaha, na Priya ne. Bas Papa ne ek roti zyada rakh di. | Close: one more roti on her plate |
-| 11 | Priya naukri nahi chhod sakti thi. Ghar usi se chalta tha. Par us weekend, usne naya kaam seekhna shuru kiya. | The badge goes into a drawer; the laptop opens |
-| 12 | Naukri chhode bina kuch naya seekhna hai? Digital marketing aur AI, live, sirf weekend pe. Jiti's AI Academy. Demo class, two ninety-nine rupees. | ₹299 demo card |
-| 13 | Agli shaam Papa ka phone baja. "Papa, main Priya bol rahi hoon. Khana kha liya?" | Papa smiles. End card |
+**Waiting for the user's yes (24 Dec).** v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
 
-- **Viewer knows:** the caller is his daughter. **Gets worse:** the name, the supervisor, "meri beti ko phone mat kijiyega". **New meaning:** he knew her
-  voice. **Object:** the name badge. **Who sends it:** a daughter to her father, or to a colleague.
-- Checked: news reports say recovery calls are allowed from 8 am to 7 pm, so this is an evening call. One vendor says such calls must be recorded.
-- **Weak:** heavy until the last line. No jokes, so the voice must be restrained. Easiest to make: two rooms.
+| # | Step | Narrator | Picture (what Priya sees) |
+|---|---|---|---|
+| 1 | Stakes: who | Priya ka kaam tha, logon ko phone karke loan ke paise maangna. Office mein uska naam tha, Pooja. | From outside: her face lit by the screen, headset, badge "POOJA". The camera goes into her eyes |
+| 2 | Stakes: clock | Mahine ka aakhri din tha. Supervisor bola, "Ek payment aur. Warna kal se mat aana." Screen pe agla naam aaya. Uske Papa ka. | He leans in. The next card slides up: Papa's name and photo |
+| 3 | **Question A: what did Papa hide?** | Papa ne ghar pe kabhi kisi loan ki baat nahi ki thi. Priya ne taareekh dekhi. Wahi mahina, jab uska college mein admission hua tha. | The loan date. Beside it, her college photo stuck on the monitor |
+| 4 | Tighter | "Kya hua, Pooja? Call lagao." Call record ho rahi thi. "Hello?" "Sir, main Pooja bol rahi hoon. Aapki teen EMI baaki hain." | Red recording light. Her finger on the call button |
+| 5 | Tighter. We think he does not know her | Papa dheere se bole, "Beta, thoda time de dijiye. Aur meri beti ko phone mat kijiyega. Usko lagta hai sab theek hai." | She looks at her college photo |
+| 6 | Tighter | Supervisor sun raha tha. Priya ne agli line padhi. "Sir, kis taareekh tak?" Papa ne taareekh bata di. Phir bole, "Khana kha liya?" | The words on her screen go blurred |
+| 7 | The turn | *(1.5 s of silence)* Yeh sawaal Papa duniya mein sirf ek insaan se poochhte the. | The call timer keeps running. Her hand lets go of the mouse |
+| 8 | Relief, and the price of it | "Badhiya call, Pooja!" Naukri bach gayi. Us raat dono ne saath khana khaya. Kisi ne kuch nahi kaha. Bas Papa ne ek roti zyada rakh di. | Dinner. Papa's hand puts one more roti on her plate |
+| 9 | **Question B: how does she get out?** | Priya naukri chhod nahi sakti thi. Ghar usi se chalta tha. Toh weekend pe usne digital marketing seekhni shuru ki. | The badge goes into a drawer. The laptop opens: a live class |
+| 10 | Trying: AI and real work | Pehla kaam, gali ke dhabe ka ad. AI ne das line likhi. "Jaldi karo!" "Aakhri mauka!" Bilkul waise, jaise woh din bhar phone pe bolti thi. | Ten loud lines on the screen, then her call script beside them |
+| 11 | **Question C: which line?** | Priya ne sab kaat di. Aur ek line khud likhi. | She crosses out all ten and types. We see her fingers, not the words |
+| 12 | Course, while Question C is open | Naukri chhode bina naya kaam seekhna hai? Digital marketing aur AI, live, sirf weekend pe. Jiti's AI Academy. Demo class, two ninety-nine rupees. | ₹299 demo card |
+| 13 | Half an answer to B | Interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya boli, "Ek recorded call se." | The interviewer turns the phone around. We do not say if she got the job |
+| 14 | Answer C, last re-hook | Us raat ad Papa ke phone pe bhi pahuncha. "Khana kha liya?" Neeche pehla comment aaya. "Haan, Priya beta. Tumne?" | The ad fills the screen. The comment pops up from "Papa". Last picture: she takes off the headset; the badge now says PRIYA |
+
+- **Viewer knows:** the caller is his daughter. **Wrong guess:** that he does not. **New meaning after the turn:** "meri beti ko phone mat kijiyega" was
+  said to her. **Object:** the badge, POOJA to PRIYA. **Who sends it:** a daughter to her father.
+- **Comment question:** "Aapke ghar mein yeh sawaal kaun poochhta hai?"
+- About 250 words, so roughly 1 min 50 s with pauses.
+- Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. Not checked: whether a lender's caller may use another name at work.
+- **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
 ## 3. Untaalees Fail (students) · Interview Room
 
