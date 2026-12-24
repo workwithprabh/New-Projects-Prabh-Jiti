@@ -79,7 +79,7 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
-### Recorded Call, without the offer (proposed 24 Dec 2026, waiting for the user's yes; no voice made)
+### Recorded Call, without the offer (script approved 24 Dec 2026; voice made, waiting for a yes)
 
 Same rule as Do Tiffin: no demo class, price or offer card; the academy is part of the story, and job assistance too.
 **Idea:** the class asks for her name. Her fingers type POOJA by themselves; she deletes it and types PRIYA. The academy is the first place where she uses her own name again.
@@ -91,7 +91,8 @@ Same rule as Do Tiffin: no demo class, price or offer card; the academy is part 
 | 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. Then the real room, the same question, and she turns the phone around |
 | 14 | No change | | The badge turning to PRIYA at the end now has a first half |
 
-- All other lines keep the approved voice. Write "Jeeti's" in the voice prompt. Length about 2 min 5 s (now 1 min 56 s).
+- All other lines keep the approved voice. Write "Jeeti's" in the voice prompt. 
+- **Voice:** `../audio/recorded-call-voice-v2.mp3` (2:01), joined by `join-recorded-call.py` from the old take and `recorded-call-new-lines.mp3` (306 credits; word times in `recorded-call-new-words.json`). It is levelled to -16 LUFS, the old one was not: check the voice gain in the film's `sound.py`.
 - We still do not say if she got the job. Practice interviews are on the landing pages ("mock interviews").
 
 ## 3. Untaalees Fail, v3 (students) · Interview Room
