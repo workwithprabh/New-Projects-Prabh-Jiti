@@ -20,4 +20,4 @@ for e in EDL:
         n = 400; x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
     print('%7.2f  %s' % (at, e)); out.append(x); at += len(x) / R
 print('%7.2f  end' % at)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '192k', A + 'do-tiffin-voice-v2.mp3'], input=np.concatenate(out).tobytes(), check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', str(R), '-b:a', '192k', A + 'do-tiffin-voice-v2.mp3'], input=np.concatenate(out).tobytes(), check=True)

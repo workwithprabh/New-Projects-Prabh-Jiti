@@ -62,6 +62,9 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **Words on props** (a CV, a date) must not be under a hand or under the caption: check stills at the start, middle and end of the shot.
 - **A sheet laid on a desk** needs its lower edge kept above the desk on every frame.
 
+- **Changing a finished film:** record only the new lines, with one old sentence before and after so the tone matches; join at natural pauses; finish with the same `loudnorm` as the first voice, or mouths and loudness change. `jiti-ai-academy/instagram/audio/join-do-tiffin.py` is the example.
+- **Handwriting:** font Kalam (Google, free licence), blue ink on ruled paper. One mark (a turmeric thumb) on every page from the same hand lets the viewer make the link.
+- **Held paper going behind something in the room:** `hands({ near: .4 })` draws the same picture closer to the eyes.
 - **The academy's name in voice prompts:** write "Jeeti's AI Academy" (user, 24 Dec 2026: "jiti's is not sounding correctly"). On screen and in captions it stays "Jiti's".
 
 ## Honesty

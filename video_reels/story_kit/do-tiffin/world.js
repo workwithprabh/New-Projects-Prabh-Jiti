@@ -1,4 +1,4 @@
-// People and places of "Do Tiffin". Gold is kept for the tiffin and the demo card.
+// People and places of "Do Tiffin". Gold is kept for the tiffin.
 import { THREE, HAIR, clamp, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { V, P2, R, set, group, quad, put } from '../look.js';
 export const GOLD = '#ffc527';
@@ -24,9 +24,18 @@ export const tiffin = (g, big = 1) => { // round tiers, clip and handle. t.lid(0
   const top = group(t); cyl(top, r * 1.02, r * 1.05, .035 * big, GOLD, [0, 0, 0]); add(top, new THREE.TorusGeometry(.055 * big, .011 * big, 8, 24, Math.PI), '#8b6a16', [0, .015 * big, 0]);
   for (const s of [-1, 1]) box(t, [.014, h * 3.1, .035 * big], '#d99f12', [s * r * 1.06, h * 1.5, 0]);
   const food = group(t); cyl(food, r * .9, r * .9, .01, '#e9dcc0', [0, h * 3 + .012, 0]); for (let i = 0; i < 11; i++) limb(food, [r * .62 * Math.cos(i * 2.4) * R(i + 3) ** .5, h * 3 + .03, r * .62 * Math.sin(i * 2.4) * R(i + 3) ** .5], [r * .62 * Math.cos(i * 2.4) * R(i + 3) ** .5 + .025 * big, h * 3 + .038, r * .62 * Math.sin(i * 2.4) * R(i + 3) ** .5 + .02 * (i % 3 - 1)], .011 * big, i % 4 ? '#4f8f3c' : '#7a5a2c');
-  t.lid = k => { top.position.set(-.26 * big * k, h * 3 + .018 * big - (h * 3) * k, .02 * k); food.visible = k > .02; }; t.lid(0); return t;
+  t.lid = k => { top.position.set(-.26 * big * k, h * 3 + .018 * big - (h * 3) * k + .16 * big * Math.sin(Math.PI * k), .02 * k); food.visible = k > .02; }; t.lid(0); return t;
 };
 export const note = (p, n, w = .2) => { const m = box(p, [w, w * .46, .005], n === 500 ? '#b9bda9' : '#dbe3a0', [0, 0, 0]); quad(m, w, w * .46, paint(400, 184, c => { c.fillStyle = n === 500 ? '#a9ad97' : '#c9d482'; c.fillRect(14, 14, 372, 156); c.fillStyle = '#39402f'; c.font = font(104); c.textAlign = 'center'; c.fillText('₹' + n, 200, 130); }), [0, 0, .004]); return m; };
+const slip = (p, w, lines, seed) => { // a page torn from a kitchen notebook, in Mummy's handwriting, with her turmeric thumb on it
+  const m = box(p, [w, w * .62, .003], '#fffdf6', [0, 0, 0]); quad(m, w, w * .62, paint(800, 496, c => {
+    c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 800, 496); c.fillStyle = '#c4d5ea'; for (let y = 96; y < 480; y += 84) c.fillRect(0, y, 800, 4); c.fillStyle = '#e3a9a0'; c.fillRect(64, 0, 4, 496);
+    c.fillStyle = '#e2a21b'; for (let i = 0; i < 26; i++) { c.globalAlpha = .16 + .3 * R(i + seed); c.beginPath(); c.ellipse(712 + 62 * (R(i * 3 + seed) - .5), 84 + 88 * (R(i * 5 + seed) - .5), 26, 19, .5, 0, 7); c.fill(); } c.globalAlpha = 1;
+    c.fillStyle = '#23409a'; c.textAlign = 'left'; lines.forEach(([s, size, y]) => { c.font = `700 ${size}px Kalam`; c.save(); c.translate(96, y); c.rotate(-.025); c.fillText(s, 0, 0); c.restore(); });
+  }), [0, 0, .003]); return m;
+};
+export const slip1 = (p, w) => slip(p, w, [["Jiti's", 120, 170], ['AI Academy', 120, 286], ['AI aur digital marketing', 56, 372]], 3);
+export const slip2 = (p, w) => slip(p, w, [['Aaj saath', 120, 200], ['mein khaana.', 108, 330]], 40);
 export const phone = (p, tex) => { const m = box(p, [.16, .31, .018], '#16181f', [0, 0, 0]); if (tex) quad(m, .145, .29, tex, [0, 0, .011]); box(m, [.055, .075, .008], '#343844', [.042, .105, -.012]); for (const y of [.085, .122]) ball(m, .012, '#0d0e12', [.042, y, -.016]); return m; };
 export const AD = paint(580, 1160, c => {
   c.fillStyle = '#fff'; c.fillRect(0, 0, 580, 1160); c.fillStyle = '#2f8a86'; c.fillRect(0, 0, 580, 470); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = font(74); c.fillText('Hisaab', 290, 150); c.fillText('ki tension?', 290, 240); c.font = font(46, 700); c.fillText('GST, salary, bills', 290, 350);

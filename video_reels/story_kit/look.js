@@ -1,7 +1,7 @@
 // The film look for narrated stories: one scene, people who can sit and hold things, shots, colour, soft shadows, subtitles.
 import { track, vnoise } from './paper/lib.js';
 import { THREE, HAIR, clamp, ease, ramp, toon, flat, add, box, ball, cyl, limb, paint, person, stage } from './kit.js';
-await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load('700 20px Jakarta')]); // signs are painted once, so the font must be there
+await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load('700 20px Jakarta'), document.fonts.load('700 20px Kalam')]); // signs are painted once, so the font must be there
 export const V = (...a) => new THREE.Vector3(...a), P2 = Math.PI / 2, wave = Math.sin;
 export const R = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); }; // same "random" on every render
 export const mix = (a, b, k) => a + (b - a) * k, mix3 = (a, b, k) => a.map((x, i) => mix(x, b[i], k));
@@ -48,8 +48,8 @@ export const dive = (from, x, y, a, b) => t => { const c = from(t), k = clamp((t
 export const me = group(cam);
 export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands somewhere; things he holds are children of `me`
   const arms = [['l', 1], ['r', -1]].map(([k, s]) => { const id = { id: s > 0 ? .71 : .77 }; return [k, s, cyl(me, .056, .06, 1, sleeve, [0, 0, 0]), cyl(me, .06, .06, 1, cuff, [0, 0, 0]), ball(me, .053, skin, [0, 0, 0], id), cyl(me, .017, .017, 1, skin, [0, 0, 0], id), ball(me, .017, skin, [0, 0, 0], id)]; });
-  return ({ l = [.105, -.345, .03], r = [-.105, -.345, .03], at = [0, 0, 0], roll = 0, thumb = [.06, .034, .056] }) => {
-    me.visible = true; me.position.set(at[0], .03 + at[1], at[2] - .5 / Math.tan(cam.fov * Math.PI / 360)); me.rotation.z = roll; // same size on screen for every lens
+  return ({ l = [.105, -.345, .03], r = [-.105, -.345, .03], at = [0, 0, 0], roll = 0, thumb = [.06, .034, .056], near = 1 }) => { // near < 1: same picture, but closer to the eyes, so nothing in the room gets in front of it
+    me.visible = true; me.position.set(at[0], .03 + at[1], at[2] - .5 / Math.tan(cam.fov * Math.PI / 360)).multiplyScalar(near); me.scale.setScalar(near); me.rotation.z = roll; // same size on screen for every lens
     for (const [k, s, arm, cf, hand, th, tip] of arms) { const h = V(...(k === 'l' ? l : r)), from = V(s * .42, -.68, .3), d = from.clone().sub(h).normalize(), a = h.clone().addScaledVector(d, .06), b = h.clone().addScaledVector(d, .1), t0 = h.clone().add(V(-s * .02, .02, .035)), t1 = h.clone().add(V(-s * thumb[0], thumb[1], thumb[2])); lay(arm, b, from); lay(cf, a, b); hand.position.copy(h); lay(th, t0, t1); tip.position.copy(t1); }
   };
 }

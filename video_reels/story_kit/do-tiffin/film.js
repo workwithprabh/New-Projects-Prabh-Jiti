@@ -1,11 +1,12 @@
 // "Do Tiffin", the full film, seen through Rohan's eyes. We see him from outside only in the first and the last picture.
 // t = seconds in the film. v(x) turns seconds in the recorded take into film seconds:
-// the voice starts at .3 s and four silences were added (the audio file with pauses has the same ones).
+// the voice starts at .3 s; silences were added, the offer was cut out and new lines were joined in (audio/join-do-tiffin.py has the same numbers).
+// j(x) and n(x) do the same for the new lines: the first slip of paper and the second one.
 import LIPS from './lips.js';
 import { clamp, ramp, flat, box, ball, limb } from '../kit.js';
 import { film, cam, me, mine, gaze, dive, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
-import { rohan, papa, mummy, boss, tiffin, note, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv, CLASS, DRAFT } from './world.js';
-const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 112 ? .4 : 0) + (x > 123.9 ? 1 : 0), END = 131.6;
+import { rohan, papa, mummy, boss, tiffin, note, slip1, slip2, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv, CLASS, DRAFT } from './world.js';
+const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 123.9 ? 6.71 : x > 105 ? .83 : x > 82 ? 9.88 : 0), j = x => x + START + 76.1, n = x => x + START + 92.11, END = 137.4;
 const lips = t => { const i = Math.max(0, (t - START) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0; // this person speaks from a to b in the take
 const only = (all, ...on) => all.forEach(p => { (p.g || p).visible = on.includes(p); });
@@ -15,12 +16,12 @@ const wink = (t, k = 0) => (t + k * 1.3) % 3.1 < .13, on = (t, a, b = a + .5) =>
 /* ---------- his eyes and his hands ---------- */
 const eyes = (keys, walk, at = v, pace) => gaze(at, keys, walk, pace);
 const hands = mine({ sleeve: '#8fb8e8', cuff: '#a9caf0', skin: '#c98e62' });
-const T = tiffin(me), LAP = laptop(me), PHONE = Object.fromEntries(Object.entries({ quiet: screens.QUIET, ad: screens.AD, chat0: screens.CHAT[0], chat1: screens.CHAT[1], chat2: screens.CHAT[2] }).map(([k, s]) => [k, phone(me, s)])), RS = [note(me, 20, .3), note(me, 20, .3)], CASH = group(me), props = [T, LAP, CASH, ...RS, ...Object.values(PHONE)];
+const T = tiffin(me), LAP = laptop(me), PHONE = Object.fromEntries(Object.entries({ quiet: screens.QUIET, ad: screens.AD, chat0: screens.CHAT[0], chat1: screens.CHAT[1], chat2: screens.CHAT[2] }).map(([k, s]) => [k, phone(me, s)])), RS = [note(me, 20, .3), note(me, 20, .3)], CASH = group(me), S1 = slip1(me, .3), S2 = slip2(me, .3), props = [T, LAP, CASH, S1, S2, ...RS, ...Object.values(PHONE)];
 const fan = g => { for (let i = 0; i < 5; i++) { const n = note(g, 500, .24); n.position.set(.012 * i, .004 * i, .01 * i); n.rotation.z = -.32 + i * .16; } }; fan(CASH); T.scale.setScalar(.78);
 const bare = o => { props.forEach(p => p.visible = false); hands({ l: [.2, -.41, 0], r: [-.2, -.41, 0], ...o }); };
 const tif = (t, { at = [0, 0, 0], lid = 0, tilt = 0, roll = 0 } = {}) => { props.forEach(p => p.visible = false); T.visible = true; T.lid(lid); T.position.set(0, -.47, 0); T.rotation.set(tilt, 0, 0); hands({ at: [at[0] + .006 * wave(t * 1.3), at[1] + .004 * wave(t * 1.9), at[2]], roll }); };
 const cell = (k, { at = [0, 0, 0], turn = 0, size = 1.75 } = {}) => { props.forEach(p => p.visible = false); PHONE[k].visible = true; PHONE[k].scale.setScalar(size); PHONE[k].position.set(0, .03, 0); PHONE[k].rotation.set(-.08, turn, 0); hands({ l: [.088 * size, -.19, -.02], r: [-.088 * size, -.19, -.02], at, thumb: [.055, .05, .06] }); };
-const work = (t, n) => { props.forEach(p => p.visible = false); LAP.visible = true; LAP.show(n); LAP.scale.setScalar(1.08); LAP.position.set(0, -.1 - .22 * on(t, 105, 105.4), -.02); LAP.rotation.set(.3, 0, 0); const k = .012 * wave(t * 19); hands({ l: [.12, -.2 + k, .11], r: [-.12, -.2 - k, .11], thumb: [.05, .0, .05] }); };
+const work = (t, n) => { props.forEach(p => p.visible = false); LAP.visible = true; LAP.show(n); LAP.scale.setScalar(1.08); LAP.position.set(0, -.1, -.02); LAP.rotation.set(.3, 0, 0); const k = .012 * wave(t * 19); hands({ l: [.12, -.2 + k, .11], r: [-.12, -.2 - k, .11], thumb: [.05, .0, .05] }); };
 
 /* ---------- the park ---------- */
 const spoon = g => { const s = group(g); limb(s, [0, 0, 0], [0, 0, .16], .01, '#cfd6df'); ball(s, .032, '#cfd6df', [0, 0, -.025], { scale: [.8, .3, 1.25] }); return s; };
@@ -41,7 +42,19 @@ function books(t) { // twenty-five years of accounts, and nobody to do them for
   pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [mix(.1, .5, up), mix(-.9, 0, up)], brow: mix(-.1, .9, up), mood: up > .5 ? 'sad' : 'smile', shut: wink(t), head: [.22 * n, .1 + .25 * up, 0], l: [.2, 1.0, .33], r: [-.06 + .05 * wave(t * 3) * n, 1.06 + .012 * wave(t * 17) * n, .4] });
   place(book, pp.near(0, 1.0, .4), [-.75, .5, 0]); pen.position.set(...pp.near(-.05 + .05 * wave(t * 3) * n, 1.07 + .012 * wave(t * 17) * n, .45)); pen.visible = true;
 }
-function study(t) { only(parkAll, pp); peck(t); const course = t > v(100); CLASS.redraw({ now: t, ticks: course ? clamp((t - v(105)) / 1.7, 0, 4) : 1 + on(t, 81, 81.6), hand: course ? on(t, 107, 107.4) * (1 - on(t, 110, 110.4)) : 0 }); DRAFT.redraw({ cut: on(t, 83.4, 84), fix: on(t, 84.2, 84.6) }); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .75, look: [.4, -.4], brow: .4, mood: 'smile', shut: wink(t), head: [.1, .1, 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); work(t, t > v(82.44) && t < v(100) ? 1 : 0); }
+const inHand = (s, x, y, z, rot, size = 1) => { s.visible = true; s.position.set(x, y, z); s.rotation.set(-.1, 0, rot); s.scale.setScalar(size); };
+function chit(t) { // under the roti there is a slip of paper
+  only(parkAll, pp); peck(t); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [.1, -.85], brow: .2, mood: 'smile', shut: wink(t), head: [.24, 0, 0], ...HOLD }); const k = ramp(t, j(7), j(8.1)), gone = ramp(t, j(7.9), j(8.6)), low = ramp(t, j(12.9), j(13.4)), w = .006 * wave(t * 1.3);
+  props.forEach(p => p.visible = false); T.visible = gone < 1; T.lid(ramp(t, j(5.1), j(5.7))); T.position.set(.02, -.4 - .5 * gone, 0); T.rotation.set(.55, 0, 0);
+  const x = mix(.0, 0, k), y = mix(-.24, .14, k) - .5 * low, z = mix(0, .06, k), size = mix(.42, 1.3, k); inHand(S1, x, y + w, z, mix(.35, -.04, k), size);
+  const grip = ramp(t, j(6.2), j(6.9)); hands({ l: mix3([.13, -.36, .03], [.185, y - .16 + w, z], gone), r: mix3([-.13, -.36, .03], [x - .142 * size, y - .123 * size + w, z + .02], grip), thumb: [-.03, .05, .05] });
+}
+function guess(t) { // he thinks Papa put it there. Papa only smiles at him
+  only(parkAll, pp, pt, eat[0]); peck(t); const see = on(t, 80, 80) * ramp(t, j(13.9), j(14.3)), bite = (1 - see) * Math.max(0, wave(t * 4)); pt.lid(1);
+  pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [mix(.1, .35, see), mix(-.85, .15, see)], brow: .2 + .6 * see, mood: 'smile', shut: wink(t, 1), head: [.24 * (1 - see), .25 * see, .06 * see * wave(t * 5)], l: [.13, 1.02, .31], r: [-.13 + .08 * bite, 1.1 + .16 * bite, .33] }); hold(pp, pt); const h = pp.near(-.13 + .08 * bite, 1.1 + .16 * bite, .35); place(eat[0], [h[0], h[1] + .08, h[2] + .02], [P2 * .8, 0, .4]);
+  props.forEach(p => p.visible = false); const w = .005 * wave(t * 1.3); inHand(S1, 0, -.33 + w, .02, .05, 1); hands({ l: [.14, -.44 + w, .03], r: [-.14, -.44 + w, .03], thumb: [-.03, .05, .05], near: .5 });
+}
+function study(t) { only(parkAll, pp); peck(t); CLASS.redraw({ now: t, ticks: 1 + ramp(t, j(16.2), j(16.9)), hand: ramp(t, j(17), j(17.4)) }); DRAFT.redraw({ cut: on(t, 83.4, 84), fix: on(t, 84.2, 84.6) }); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .75, look: [.4, -.4], brow: .4, mood: 'smile', shut: wink(t), head: [.1, .1, 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); work(t, t > v(82.4) ? 1 : 0); }
 function silent(t) { only(parkAll, pp); peck(t); const s = on(t, 87.2, 87.6); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [mix(.6, .1, s), -.3 - .5 * s], brow: 1, mood: 'sad', shut: wink(t, 1), head: [.05 + .2 * s, .3 * (1 - s), 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); cell('quiet', { at: [.045, -.12, 0], size: 1.35 }); }
 function call(t) { // he stands up to answer, the way he did in his old office
   only(parkAll, pp, ring); peck(t); const see = on(t, 90.2, 90.5), up = on(t, 90.5, 91.1), s = 1 - up, buzz = see * s * .012 * wave(t * 90);
@@ -49,18 +62,18 @@ function call(t) { // he stands up to answer, the way he did in his old office
   const h = pp.near(e[0] - .03 * s + .02 * up, e[1] + .08, e[2] + .05 * s); place(ring, [h[0] + buzz, h[1], h[2]], [-.35 * s, pp.g.rotation.y + (1.35 + Math.PI) * up, .1]); bare({ l: [.24, -.5 + .1 * up, 0], r: [-.24, -.5 + .1 * up, 0] });
 }
 function last(t) { // out of his eyes again. Nine o'clock, two people, one tiffin
-  only(parkAll, pr, pp, big, ...eat); big.lid(0); peck(t); const us = on(t, 125.7, 126.5);
+  only(parkAll, pr, pp, big, ...eat); big.lid(0); peck(t); const us = ramp(t, 135.1, 135.9);
   pr.pose({ sit: 1, at: [-.33, 0, 0], yaw: .12, look: [.6 * (1 - us), 0], brow: .5, mood: 'smile', shut: wink(t), head: [0, .45 * (1 - us), .04], l: [.12, .95, .36], r: [-.16, 1.05, .34] });
   pp.pose({ sit: 1, at: [.33, 0, 0], yaw: -.12, look: [-.6 * (1 - us), 0], brow: .5, mood: 'smile', shut: wink(t, 1), head: [0, -.45 * (1 - us), -.04], l: [.16, 1.05, .34], r: [-.12, .95, .36] }); place(big, [0, .345, .26], [0, .2, 0]);
   [pr.near(-.16, 1.08, .36), pp.near(.16, 1.08, .36)].forEach((h, i) => place(eat[i], [h[0], h[1] + .13, h[2] + .02], [P2, 0, i ? -.15 : .15]));
 }
 
 /* ---------- home. hr is only his legs, for when he looks down ---------- */
-const H = home(), hr = rohan(H), hp = papa(H), hm = mummy(H), ht = tiffin(H, 1.45), cash = group(H), spoons = [0, 1].map(() => spoon(H)), drop = ball(H, .022, flat('#8fdcff'), [0, 0, 0], { scale: [.7, .4, .7] }); fan(cash);
+const H = home(), hr = rohan(H), hp = papa(H), hm = mummy(H), ht = tiffin(H, 1.45), cash = group(H), spoons = [0, 1].map(() => spoon(H)), packed = [0, 1].map(() => tiffin(H)), hs1 = slip1(H, .15), hs2 = slip2(H, .25), drop = ball(H, .022, flat('#8fdcff'), [0, 0, 0], { scale: [.7, .4, .7] }); fan(cash);
 const MUD = '#7d5a34', mud = [hr, hp].map(p => p.shoes.map((sh, n) => { const q = group(sh); box(q, [.145, .045, .285], MUD, [0, -.035, 0], { id: .81 }); for (let i = 0; i < 7; i++) ball(q, .03 + .012 * R(i + n * 9), MUD, [.066 * (i % 2 ? 1 : -1), -.02, -.12 + .04 * i], { scale: [.45, .8 + .8 * R(i + 4), 1.5], id: .81 }); for (const [x, z, r] of [[.01, .11, .05], [-.03, .02, .032], [.035, -.06, .036]]) ball(q, r, MUD, [x, .042, z], { scale: [1.2, .3, .9], id: .81 }); return q; }));
 const marks = group(H); for (const [x, z, a] of [[.42, -.17, .1], [.64, -.15, -.1], [.38, .2, .15], [.67, .28, -.05]]) { ball(marks, .5, MUD, [x, .004, z + .05], { scale: [.12, .008, .16], noInk: true, rot: [0, a, 0] }); ball(marks, .5, MUD, [x, .004, z - .1], { scale: [.095, .008, .09], noInk: true }); } // what Papa's shoes leave on the floor
 hr.g.children.forEach(m => { if (m.isMesh || m === hr.head) m.visible = false; });
-const homeAll = [hr, hp, hm, ht, cash, ...spoons, drop, H.table, marks], homeCast = (n, night, ...who) => { only(homeAll, ...who); H.when(n, night); H.plates.visible = n === 0; mud.flat().forEach(q => q.visible = false); };
+const homeAll = [hr, hp, hm, ht, cash, ...packed, hs1, hs2, ...spoons, drop, H.table, marks], homeCast = (n, night, ...who) => { only(homeAll, ...who); H.when(n, night); H.plates.visible = n === 0; mud.flat().forEach(q => q.visible = false); };
 function lie(t) { // "Papa, job lag gayi."
   homeCast(0, false, hp, hm); const joy = on(t, 15.7, 16.0), hug = on(t, 15.9, 16.6), say = on(t, 14.7, 15.0) * (1 - on(t, 16.2, 16.6)); bare({ l: [.17, -.41 + .1 * say, 0], r: [-.17, -.41 + .1 * say, 0] });
   hp.pose({ at: [mix(.2, .12, hug), 0, mix(-.3, .02, hug)], yaw: -.1, look: [0, .15], brow: .5 + .5 * joy, mood: joy > .3 ? 'smile' : undefined, shut: wink(t), head: [-.04, 0, .06 * wave(t * 6) * joy], l: mix3([.29, .72, .08], [.42, 1.3, .3], joy), r: mix3([-.29, .72, .08], [-.42, 1.3, .3], joy) });
@@ -90,12 +103,21 @@ function salary(t) {
 }
 function month(t) { homeCast(1, false); bare({ l: [.24, -.6, 0], r: [-.24, -.6, 0] }); }
 function truth(t) { // they are ready to confess. She already has the tiffin ready
-  const serve = on(t, 117.4, 118.5), k = on(t, 122.6, 123.1); homeCast(1, true, hp, hm, H.table, ...(serve > .02 ? [ht] : []), ...(k > .02 ? spoons : [])); table(.3); ht.lid(0); bare({ l: [.2, -.44 - .2 * serve, 0], r: [-.2, -.44 - .2 * serve, 0] });
+  const serve = on(t, 117.4, 118.5), k = on(t, 122.6, 123.1); homeCast(1, true, hp, hm, H.table, ...(serve > .02 ? [ht] : []), ...(k > .02 ? spoons : [])); table(.3); ht.lid(ramp(t, n(34.5), n(35.1))); bare({ l: [.2, -.44 - .2 * serve, 0], r: [-.2, -.44 - .2 * serve, 0] });
   hp.pose({ at: [-.62, 0, .38], yaw: 1.5, look: [mix(-.2, .5, on(t, 114, 114.4)), -.1], brow: 1, mood: 'sad', shut: wink(t, 1), head: [.05 + .16 * Math.max(0, wave((t - v(113.2)) * 5)) * (t > v(113.2) && t < v(114.4) ? 1 : 0), mix(-.55, .3, on(t, 114, 114.4)), 0], l: [.07, 1.0, .3], r: [-.07, 1.0, .3] });
   hm.pose({ at: [.08, 0, -.72], look: [0, mix(.1, -.8, serve)], brow: .35, mood: t > v(116) ? 'smile' : undefined, shut: wink(t), head: [.16 * serve, 0, 0], r: mix3([-.12, .95, .3], [mix(-.17, -.24, k), .88, .56], serve), l: mix3([.12, .95, .3], [mix(.17, .24, k), .88, .56], serve) });
   place(ht, mix3([.08, .5, -.35], [.08, .648, -.1], serve), [0, .2, 0]); ht.visible = serve > .02; spoons.forEach((s, i) => { place(s, [.08 + (i ? .075 : -.075), mix(.95, .665, k), .16], [0, i ? -.12 : .12, 0]); s.scale.setScalar(1.3); s.visible = k > .02; });
 }
-const tear = () => salary(v(41.9)); // the same tear again
+function inside(t) { // one big tiffin, and another slip. He holds the first one next to it
+  truth(t); const up = ramp(t, n(37.75), n(38.25)), w = .005 * wave(t * 1.3); if (up < .3) { place(hs2, [.08, .648 + .425, -.09], [-1.2, 0, .06]); hs2.visible = t > n(34.6); }
+  if (up > 0) { const d = -.7 * (1 - up); inHand(S1, -.09, .2 + d + w, 0, .07, .92); inHand(S2, .09, .01 + d - w, .03, -.05, .92); hands({ l: [.2, -.1 + d - w, .04], r: [-.22, .1 + d + w, .02], thumb: [-.03, .05, .05], near: .4 }); }
+}
+function secret(t) { // months ago, before they were awake: two tiffins, and the slip goes into his
+  homeCast(1, false, hm, H.table, ...packed, hs1); table(.1); bare({ l: [.3, -.9, 0], r: [-.3, -.9, 0] }); me.visible = false; const k = ramp(t, SECRET + .1, SECRET + .95), shy = ramp(t, SECRET + 1, SECRET + 1.35);
+  packed.forEach((p, i) => { place(p, [i ? .26 : -.16, .648, .1], [0, .3 - i * .6, 0]); p.lid(i ? 0 : 1); }); const s = mix3([-.02, 1.12, .12], [-.16, .9, .1], k); place(hs1, s, [-.25, 0, .25 * (1 - k)]);
+  hm.pose({ at: [-.05, 0, -.36], look: [mix(-.25, .2, shy), mix(-.8, -.2, shy)], brow: .4, mood: 'smile', shut: false, head: [.2 - .1 * shy, .1 * shy, 0], r: [s[0] - .03, s[1] + .03, s[2] + .35], l: [.32, .93, .38] });
+}
+const SECRET = 131.75, tear = () => salary(v(41.9)); // the same tear again
 
 /* ---------- the interviews ---------- */
 const O = office(), bosses = [boss(O, '#59637a', '#2a2526', { glasses: true }), boss(O, '#7a4b57', '#3a2420', { tie: '#e6ddc8' }), boss(O, '#46605a', '#77747a', { moustache: true })], paper = cv(O), offAll = [...bosses, paper];
@@ -148,13 +170,15 @@ const SHOTS = [
   [51.5, S, stranger, eyes([[0, 1, 1.55, -3.2, -.05, 1.2, .1, 74], [2.1, .72, 1.55, -2.1, 0, 1.12, 0, 72], [3, .62, 1.55, -1.65, .02, 1.02, 0, 68], [4.3, .78, 1.66, -.98, .1, .84, .2, 66], [5.2, .86, 1.62, -.96, .1, .92, .16, 66], [7, 1.04, 1.56, -.95, .06, 1.12, .06, 64], [8.5, 1.42, 1.5, .1, .06, 1.12, .12, 62], [10.4, 1.36, 1.46, .36, .08, 1.12, .14, 57], [14.1, 1.2, 1.42, .44, .1, 1.08, .16, 53]], steps, x => x + 51.5), 0, STORM, WARM],
   [v(63.18), H, dinner, eyes([[63.1, .02, 1.34, .85, 0, 1.12, -.6, 50], [65.7, .02, 1.34, .6, 0, 1.18, -.6, 46]]), 0, NIGHT, DULL],
   [v(65.66), S, bhindi, eyes([[65.6, ...seat, -.2, 1.12, .1, 62], [66.7, ...seat, -.15, 1.0, .25, 62], [68, ...seat, -.1, .9, .3, 60], [69.2, ...seat, 0, .86, .4, 60], [70.6, ...seat, -.02, .88, .4, 58], [71.2, ...seat, -.22, 1.15, .1, 58], [72.2, ...seat, -.24, 1.18, .1, 56], [73.2, ...seat, -.24, 1.18, .1, 52], [75, ...seat, -.24, 1.2, .1, 46]]), 0, STORM, WARM],
-  [v(75), P, books, eyes([[75, ...seat, -.2, 1.05, .15, 62], [77.4, ...seat, -.2, 1.08, .15, 58], [78.2, ...seat, .1, 1.1, 1.2, 60], [79.6, ...seat, .4, 1.0, 2.2, 62]]), 0, DAY], [v(79.56), P, study, eyes([[79.5, ...seat, .3, 1.2, 2, 64], [82.4, ...seat, .3, 1.18, 2, 60], [85.9, ...seat, .3, 1.18, 2, 56]]), 0, DAY], [v(85.9), P, silent, eyes([[85.9, ...seat, .1, 1.12, .9, 64], [88.1, ...seat, -.05, 1.12, .6, 60]]), 0, DULL],
+  [v(75), P, books, eyes([[75, ...seat, -.2, 1.05, .15, 62], [77.4, ...seat, -.2, 1.08, .15, 58], [78.2, ...seat, .1, 1.1, 1.2, 60], [79.6, ...seat, .4, 1.0, 2.2, 62]]), 0, DAY], [v(79.4), P, chit, eyes([[81, ...seat, .1, 1.05, 1, 62], [85, ...seat, .1, 1.12, 1, 60], [89.6, ...seat, .1, 1.12, 1, 58]], undefined, x => x), 0, DAY], [j(13.05), P, guess, eyes([[89, ...seat, -.2, 1.05, .15, 62], [91.9, ...seat, -.2, 1.12, .15, 55]], undefined, x => x), 0, DAY],
+  [j(15.6), P, study, eyes([[92, ...seat, .3, 1.2, 2, 64], [94.3, ...seat, .3, 1.18, 2, 60], [97.8, ...seat, .3, 1.18, 2, 56]], undefined, x => x), 0, DAY], [v(85.9), P, silent, eyes([[85.9, ...seat, .1, 1.12, .9, 64], [88.1, ...seat, -.05, 1.12, .6, 60]]), 0, DULL],
   [v(88.12), P, call, eyes([[88.1, ...seat, -.2, 1.12, .15, 62], [90.3, ...seat, -.2, 1.08, .2, 58], [91.2, .74, 1.36, .5, -.2, 1.42, .2, 62], [91.7, .74, 1.36, .5, -.2, 1.45, .2, 62]]), 0, MORNING],
   [v(91.64), O, yes, eyes([[91.6, 0, 1.36, 1.1, 0, 1.12, -.5, 60], [94, 0, 1.36, 1.0, 0, 1.14, -.5, 56], [95.4, 0, 1.36, .85, 0, 1.2, -.5, 52], [96, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [97.6, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [100.2, 0, 1.36, .95, 0, 1.15, -.5, 57], [101.4, 0, 1.38, 1.1, 0, .98, -.4, 62], [102.6, 0, 1.38, 1.08, 0, .98, -.4, 61]]), 0, OFFICE, HOME],
-  [v(102.6), P, study, eyes([[102.6, ...seat, .1, 1.24, 1.2, 66], [112, ...seat, .05, 1.24, 1.1, 64]]), 0, DAY],
   [v(112.15), H, truth, eyes([[112.1, .22, 1.58, 1.35, -.45, 1.28, .35, 62], [113.9, .22, 1.58, 1.3, -.4, 1.3, .3, 60], [114.7, .15, 1.58, 1.2, 0, 1.22, -.7, 60], [117.4, .12, 1.58, 1.1, .06, 1.26, -.7, 54], [118.8, .1, 1.58, 1.0, .08, 1.14, -.4, 60], [120.2, .1, 1.56, .85, .08, .88, -.1, 54], [122.4, .1, 1.55, .8, .08, .82, -.09, 54], [123.2, .1, 1.58, .82, .08, .72, -.04, 56]]), 0, NIGHT, HOME],
-  [v(123.95) - .75, H, tear, eyes([[123.1, 0, 1.62, .66, 0, 1.42, -.2, 50], [125.4, 0, 1.62, .55, 0, 1.45, -.25, 46]]), 0, HOME],
-  [v(125.45), P, last, c(0, 1.2, 2.25, 0, .95, 0, 46), c(0, 1.05, 3.0, 0, .66, 0, 45), MORNING],
+  [n(34.4), H, inside, eyes([[126.8, .1, 1.58, .82, .08, .72, -.04, 56], [128, .1, 1.62, .45, .08, .85, -.09, 48], [129.9, .1, 1.62, .4, .08, .9, -.09, 42], [131.8, .1, 1.62, .5, .08, .85, -.09, 44]], undefined, x => x), 0, HOME],
+  [SECRET, H, secret, c(.03, 1.42, 1.62, .03, 1.1, 0, 48), c(.03, 1.44, 1.45, .03, 1.16, -.05, 48), WARM],
+  [SECRET + 1.8, H, tear, eyes([[133.5, 0, 1.62, .66, 0, 1.42, -.2, 50], [134.7, 0, 1.62, .55, 0, 1.45, -.25, 46]], undefined, x => x), 0, HOME],
+  [SECRET + 2.95, P, last, c(0, 1.2, 2.25, 0, .95, 0, 46), c(0, 1.05, 3.0, 0, .66, 0, 45), MORNING],
 ];
 const SUBS = [
   [0, 3.05, 'Rohan roz subah nau baje<br><b>office</b> jaata tha.'], [3.1, 5.1, 'Bas ek problem thi.'], [5.15, 7.2, 'Uska koi <b>office</b><br>hi nahi tha.'], [7.28, 10.1, 'Har interview ek hi sawaal pe<br>khatam hota tha.'], [10.12, 11.45, '<b>"Experience?"</b>'], [11.49, 14.88, 'Toh teen mahine pehle usne<br>ghar pe <b>jhooth</b> bol diya.'], [14.9, 16.84, '"Papa, <b>job lag gayi.</b>"'],
@@ -162,9 +186,12 @@ const SUBS = [
   [32.32, 33.72, 'Pehli taareekh aayi.'], [33.76, 35.56, 'Rohan ne dost se<br><b>udhaar</b> liya,'], [35.6, 37.76, 'aur paise Mummy ke<br>haath mein rakh diye.'], [37.78, 39, '<b>"Meri salary."</b>'], [39.04, 40.48, 'Mummy <b>ro padi.</b>'], [40.56, 43.16, 'Rohan ko laga,<br><b>khushi ke aansu</b> hain.'], [43.2, 44.6, 'Ek mahina bach gaya.'], [44.64, 45.56, 'Par <b>agla?</b>'],
   [45.6, 47.6, 'Agle din zor ki<br><b>baarish</b> hui.'], [47.64, 50.28, 'Rohan bhaagkar park ke<br>doosre kone mein gaya,'], [50.32, 51.4, 'shed ke neeche.'], [51.44, 53.24, 'Wahan koi <b>pehle se</b><br>baitha tha.'], [53.28, 54.52, 'Press ki hui shirt.'], [54.56, 55.76, 'Haath mein <b>tiffin.</b>'], [55.84, 58.2, 'Rohan ko laga, koi<br>uske jaisa hi hoga.'], [59.1, 59.9, '<b>Papa.</b>'],
   [60.24, 63.16, 'Papa ki naukri <b>paanch<br>mahine</b> pehle ja chuki thi.'], [63.2, 65.6, 'Isliye <b>kiraya</b><br>Rohan se maanga tha.'], [65.68, 66.76, 'Dono chup.'], [66.8, 68.24, 'Papa ne tiffin khola.'], [68.32, 69.39, 'Rohan ne bhi khola.'], [70.04, 71.45, 'Dono mein <b>bhindi</b> thi.'], [71.52, 73.2, 'Ab sawaal ek hi tha.'], [73.28, 74.97, 'Mummy ko <b>kaun batayega?</b>'],
-  [75.04, 77.88, 'Papa ko <b>pachees saal</b> ka<br>hisaab-kitaab aata tha.'], [77.92, 79.56, 'Bas <b>customer</b> nahi the.'], [79.6, 82.4, 'Toh Rohan ne <b>digital<br>marketing</b> seekhni shuru ki.'], [82.48, 85.88, '<b>AI</b> ki madad se, Papa ke<br>kaam ka pehla ad banaya.'], [85.92, 88.12, 'Pehla hafta,<br><b>koi call nahi.</b>'], [88.16, 90.19, 'Phir ek subah,<br>usi bench pe,'], [90.21, 91.6, 'Papa ka <b>phone baja.</b>'],
-  [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'], [102.64, 103.9, '<b>Experience nahi hai?</b>'], [103.92, 104.98, '<b>Kaam karke dikhao.</b>'],
-  [112.24, 114.35, 'Us shaam dono ne<br><b>himmat</b> ki.'], [114.37, 115.9, '"Humein kuch <b>batana</b> hai."'], [115.92, 117.48, 'Mummy ne kuch nahi kaha.'], [117.52, 120.08, 'Bas agle din ka <b>tiffin</b><br>saamne rakh diya.'], [120.16, 121.7, 'Do nahi, <b>ek.</b>'], [121.72, 122.56, '<b>Bada wala.</b>'], [122.64, 123.85, '<b>Do chammach</b> ke saath.'], [124.24, 126.6, 'Unhe <b>pehle din</b> se<br>sab pata tha.'],
-].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
-film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, card: [v(105), v(112.15)], said: [105, 106.7, 108.3, 109.86, 110.9].map(v), lens: .42 });
+  [75.04, 77.88, 'Papa ko <b>pachees saal</b> ka<br>hisaab-kitaab aata tha.'], [77.92, 79.56, 'Bas <b>customer</b> nahi the.'], [82.48, 85.88, '<b>AI</b> ki madad se, Papa ke<br>kaam ka pehla ad banaya.'], [85.92, 88.12, 'Pehla hafta,<br><b>koi call nahi.</b>'], [88.16, 90.19, 'Phir ek subah,<br>usi bench pe,'], [90.21, 91.6, 'Papa ka <b>phone baja.</b>'],
+  [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'],
+  [112.24, 114.35, 'Us shaam dono ne<br><b>himmat</b> ki.'], [114.37, 115.9, '"Humein kuch <b>batana</b> hai."'], [115.92, 117.48, 'Mummy ne kuch nahi kaha.'], [117.52, 120.08, 'Bas agle din ka <b>tiffin</b><br>saamne rakh diya.'], [120.16, 121.7, 'Do nahi, <b>ek.</b>'], [121.72, 122.56, '<b>Bada wala.</b>'], [122.64, 123.8, '<b>Do chammach</b> ke saath.'], [124.24, 126.6, 'Unhe <b>pehle din</b> se<br>sab pata tha.'],
+].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]).concat([ // the new lines
+  [j(5.2), j(8.3), 'Phir ek din, Rohan ke tiffin<br>se ek <b>parchi</b> nikli.'], [j(8.74), j(10.55), '<b>"Jiti\'s AI Academy.</b>'], [j(10.9), j(12.8), '<b>AI aur digital<br>marketing."</b>'], [j(13.08), j(15.4), 'Rohan ko laga,<br><b>Papa</b> ne rakhi hai.'], [j(15.7), j(17.6), 'Usne wahin se<br><b>seekhna</b> shuru kiya.'],
+  [n(34.58), n(36.15), 'Andar phir ek <b>parchi</b> thi.'], [n(36.42), n(37.95), '"Aaj <b>saath</b> mein khaana."'], [n(38.26), n(39.3), '<b>Wahi likhawat.</b>'],
+]);
+film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, lens: .42 });
 window.v = v;

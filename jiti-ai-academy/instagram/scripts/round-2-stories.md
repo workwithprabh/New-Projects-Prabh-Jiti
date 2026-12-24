@@ -35,7 +35,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
-### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice waiting for a yes)
+### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice approved the same day; film being made)
 
 User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans video once and lets try to change the ending part". Same rule as story 3: no demo class, price or offer card; the academy is part of the story.
 **Idea:** a slip of paper in the tiffin. It brings Rohan to the academy, and at the end the same handwriting shows it was Mummy.
