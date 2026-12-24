@@ -53,8 +53,8 @@ and its last frame matches its first. Use the idea, not its look. In our stories
 4. **The worst moment, about 60%.** The one person who must not know, or the one place they must not be. Then silence, 1 to 1.5 s.
 5. **The turn.** It must explain an earlier scene. If the first half still means the same, it is not a turn.
 6. **Relief**, small and a little funny.
-7. **Course link, one or two lines**, growing out of the story's own problem.
-8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the course link starts, so people stay.
+7. **The course is part of the story, never an ad break** (user, 24 Dec 2026: "the course info is coming very abruptly"). Plant it early without a name, let it help at the worst moment, name it once when a character asks: they learned AI and digital marketing at Jiti's AI Academy. No demo class, price or offer card in the film; those go in the caption and the DM reply.
+8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the academy is named, so people stay.
 
 ## Framing
 
@@ -76,7 +76,7 @@ No written brand vision was found, so this comes from the live academy pages. A 
 - **Honest:** no job shown as the result of the course; it can stop at a good interview.
 - **For our people:** freshers, people stuck in non-digital jobs, parents. Never look down on them.
 - **Pictures are drawn in code only** (user, 23 Dec): no ElevenLabs image or video models. The user chose "through his eyes" (style A) for the academy. The reference is a cartoon seen through the hero's eyes: hands in the frame, big round eyes, black outlines, one unbroken shot, messages on a phone, a choice at the end. The side-on toy look was turned down.
-- **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object and the demo card.
+- **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object.
 
 **Lesson:** "Do Tiffin" v2 was a good story with no AI, and the boy never got near an interview.
 
