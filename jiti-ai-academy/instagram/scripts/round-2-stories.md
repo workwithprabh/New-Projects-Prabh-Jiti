@@ -35,7 +35,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
-### Do Tiffin, new ending (proposed 24 Dec 2026, waiting for the user's yes; no voice made)
+### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice waiting for a yes)
 
 User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans video once and lets try to change the ending part". Same rule as story 3: no demo class, price or offer card; the academy is part of the story.
 **Idea:** a slip of paper in the tiffin. It brings Rohan to the academy, and at the end the same handwriting shows it was Mummy.
@@ -48,7 +48,7 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 | 16 | Same line, one more picture | *(1 s)* Unhe pehle din se sab pata tha. | Mummy's hand puts the first slip into the tiffin; then her tears; then the bench with two people |
 
 - "Rohan ko laga" is now wrong three times: the tears, the man on the bench, the slip.
-- All other lines keep the approved voice. Length about 2 min 15 s (now 2 min 12 s).
+- **Voice:** `../audio/do-tiffin-voice-v2.mp3` (2:15): the approved take with the new lines (`do-tiffin-new-lines.mp3`, 292 credits) joined in by `join-do-tiffin.py`, which prints where each part starts.
 
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
