@@ -1,6 +1,6 @@
 # Round 2: stories (23 Dec 2026)
 
-**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); full film approved 23 Dec, not posted yet (`../posts/do-tiffin/`). Story 2 is rewritten (v2, 24 Dec) and waits for a yes. Story 3 is not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
+**Status: Do Tiffin v3 approved for voice ("lets go", 23 Dec), voice approved 23 Dec; user asked for another animation style, drawn only in code; the user chose "A, his eyes" (23 Dec); full film approved 23 Dec, not posted yet (`../posts/do-tiffin/`). Story 2 (v2) has an approved script (24 Dec) and a voice that waits for a yes. Story 3 is not reviewed yet.** Round 1 (three short skits) was rejected: "very bad scripts".
 Narrated, animated stories. All made up: never call them real people or real students. Skill: `academy-stories`.
 
 ## 1. Do Tiffin, v3 (students, parents) · Ghar wale
@@ -37,7 +37,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
-**Waiting for the user's yes (24 Dec).** v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
+**Script approved 24 Dec. Voice made, waiting for a yes.** v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
 
 | # | Step | Narrator | Picture (what Priya sees) |
 |---|---|---|---|
@@ -59,8 +59,9 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 - **Viewer knows:** the caller is his daughter. **Wrong guess:** that he does not. **New meaning after the turn:** "meri beti ko phone mat kijiyega" was
   said to her. **Object:** the badge, POOJA to PRIYA. **Who sends it:** a daughter to her father.
 - **Comment question:** "Aapke ghar mein yeh sawaal kaun poochhta hai?"
-- About 250 words, so roughly 1 min 50 s with pauses.
-- Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. Not checked: whether a lender's caller may use another name at work.
+- **Voice:** `../audio/recorded-call-voice.mp3` is the take (same voice as Do Tiffin, `eleven_v4`, 807 credits); word times in `recorded-call-words.json`.
+  `../audio/recorded-call-voice-with-pauses.mp3` (1:53) is the one to use: silence added at 52.2 s (+0.6), 97.7 (+0.5) and 109.0 (+1.0) of the take.
+- Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
 ## 3. Untaalees Fail (students) · Interview Room
