@@ -48,7 +48,7 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 | 16 | Same line, one more picture | *(1 s)* Unhe pehle din se sab pata tha. | Mummy's hand puts the first slip into the tiffin; then her tears; then the bench with two people |
 
 - "Rohan ko laga" is now wrong three times: the tears, the man on the bench, the slip.
-- **Voice:** `../audio/do-tiffin-voice-v2.mp3` (2:15): the approved take with the new lines (`do-tiffin-new-lines.mp3`, 292 credits) joined in by `join-do-tiffin.py`, which prints where each part starts.
+- **Voice:** `../audio/do-tiffin-voice-v2.mp3` (2:15): the approved take with the new lines (`do-tiffin-new-lines.mp3`, 292 credits; `-2.mp3`, 147 credits, has the name written "Jeeti's") joined in by `join-do-tiffin.py`, which prints where each part starts.
 
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 

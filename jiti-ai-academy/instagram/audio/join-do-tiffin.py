@@ -4,10 +4,11 @@ import numpy as np
 A = os.path.dirname(os.path.abspath(__file__)) + '/'
 R = 44100
 read = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + p, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')
-SRC = {'old': read('do-tiffin-voice.mp3'), 'new': read('do-tiffin-new-lines.mp3')}
+SRC = {'old': read('do-tiffin-voice.mp3'), 'new': read('do-tiffin-new-lines.mp3'),
+       'jeeti': read('do-tiffin-new-lines-2.mp3')}  # same lines, the name written "Jeeti's" so it is spoken right
 # (source, from, to) in seconds; every cut is inside a natural pause. ('pause', seconds)
 EDL = [('old', 0, 58.6), ('pause', .9), ('old', 58.6, 60), ('pause', .9), ('old', 60, 79.36),
-       ('new', 5.09, 17.72), ('old', 82.13, 102.4), ('pause', .55), ('old', 112, 123.83),
+       ('jeeti', 5.06, 17.71), ('old', 82.13, 102.4), ('pause', .55), ('old', 112, 123.83),
        ('new', 34.35, 39.45), ('pause', .9), ('old', 123.95, 126.58)]
 out, at = [], 0
 for e in EDL:

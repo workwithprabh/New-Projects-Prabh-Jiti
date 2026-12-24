@@ -62,6 +62,8 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **Words on props** (a CV, a date) must not be under a hand or under the caption: check stills at the start, middle and end of the shot.
 - **A sheet laid on a desk** needs its lower edge kept above the desk on every frame.
 
+- **The academy's name in voice prompts:** write "Jeeti's AI Academy" (user, 24 Dec 2026: "jiti's is not sounding correctly"). On screen and in captions it stays "Jiti's".
+
 ## Honesty
 
 - Say that the story is made up. No real customer, student or result unless that person agreed.
