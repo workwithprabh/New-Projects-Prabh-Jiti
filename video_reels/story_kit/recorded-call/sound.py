@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from sfx import *
-END = 115.8
+END = 116.4
 fx, music, rng, voice = start(END, sys.argv[1]); voice = 1.6 * voice  # this take is 4 dB quieter than Do Tiffin's
 v = lambda x: x + .3 + (.6 if x > 52.2 else 0) + (.5 if x > 97.7 else 0) + (1 if x > 109 else 0)  # same as film.js
 
@@ -23,8 +23,8 @@ for x in (9.2, 23.9, 45.4):  # other phones in the room
 n = np.arange(int(SR * 1.1)) / SR / 1.1; put(band(rng.standard_normal(len(n)), 200, 1500) * np.sin(np.pi * n) ** 3, v(6.0), .1)  # into her eyes
 n = np.arange(int(SR * .6)) / SR / .6; put(band(rng.standard_normal(len(n)), 500, 3500) * np.sin(np.pi * n) ** 2, v(13.35), .09)  # the next name slides in
 key(v(26.98), .16)  # she presses CALL
-for x in (27.4, 28.4): put(tone(425, .55, .6, (1, .25)) * np.hanning(int(SR * .55)) ** .3, v(x), .035)  # it rings
-put(tone(1400, .16, 14), v(29.35), .06)  # the recording starts
+for x in (27.15, 27.75): put(tone(425, .55, .6, (1, .25)) * np.hanning(int(SR * .55)) ** .3, v(x), .035)  # it rings
+put(tone(1400, .16, 14), v(28.3), .06)  # the recording starts
 line = gate(v(34.36), v(40.5), .05) + gate(v(49.95), v(52.1), .05); fx += .008 * line * noise(400, 2800)  # his end of the line
 for x in np.arange(v(58.0), v(59.7), .3): put(hiss(.08, 700, 3500, 55), x, .13)  # the supervisor claps
 put(tone(784, .3, 9, (1, .2)), v(57.95), .06); put(tone(1175, .4, 8, (1, .2)), v(57.95) + .12, .06)  # 50 / 50
@@ -33,6 +33,10 @@ paper(v(68.1), .04); thud(v(71.35), .22)  # the badge goes away
 typing(77.55, 79.1, .05, .09); typing(86.6, 88.0, .07)
 for i in range(10): put(hiss(.1, 1500, 6500, 26), v(84.9) + i / 8, .09)  # ten lines crossed out
 put(tone(880, .2, 18), v(104.25), .05); put(tone(1320, .22, 18), v(104.25) + .08, .05)  # the ad arrives
+put(hiss(.035, 1500, 7000, 90), v(76.75), .16); put(hiss(.03, 1200, 5000, 110), v(76.75) + .07, .11)  # the photo
+paper(v(18.25), .08)  # the letter goes behind his back
+for i in range(4): put(tone(1047 * 2 ** (i / 6), .16, 20), v(90.4) + 1.75 * (i + 1) - .25, .03)  # a step ticked in class
+put(hiss(.14, 900, 5000, 24), 115.08, .1); put(tone(1568, .5, 8, (1, .3)), 115.45, .06)  # the badge turns over
 put(tone(1175, .3, 10, (1, .2)), v(109.3), .1); put(tone(1568, .4, 9, (1, .2)), v(109.3) + .1, .09)  # Papa's comment
 
 # soft notes: the photo, the work, the end. Nothing during the call
