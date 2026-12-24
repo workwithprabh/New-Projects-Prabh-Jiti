@@ -79,6 +79,21 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
+### Recorded Call, without the offer (proposed 24 Dec 2026, waiting for the user's yes; no voice made)
+
+Same rule as Do Tiffin: no demo class, price or offer card; the academy is part of the story, and job assistance too.
+**Idea:** the class asks for her name. Her fingers type POOJA by themselves; she deletes it and types PRIYA. The academy is the first place where she uses her own name again.
+
+| Old scene | What changes | Narrator | Picture |
+|---|---|---|---|
+| 9 | "Toh weekend pe usne digital marketing seekhni shuru ki" goes; these lines come | Toh weekend pe usne ek live class join ki. "Jiti's AI Academy. AI aur digital marketing." Screen ne naam poochha. Ungliyon ne apne aap likh diya, Pooja. Usne mitaya. Aur likha, Priya. | A join screen with the academy's name and one empty box. POOJA types itself; a stop; deleted letter by letter; PRIYA. Then the class, her tile says Priya |
+| 12 | Whole offer part goes (9.8 s) | *(none)* | |
+| 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. Then the real room, the same question, and she turns the phone around |
+| 14 | No change | | The badge turning to PRIYA at the end now has a first half |
+
+- All other lines keep the approved voice. Write "Jeeti's" in the voice prompt. Length about 2 min 5 s (now 1 min 56 s).
+- We still do not say if she got the job. Practice interviews are on the landing pages ("mock interviews").
+
 ## 3. Untaalees Fail, v3 (students) · Interview Room
 
 **Waiting for the user's yes on the script (24 Dec 2026). No voice made.** Feedback on v2: "the course info is coming very abruptly, we have to plan it better also lets not say the demo class etc from this, just say that they learned AI and digital marketing from Jiti's Ai Academy". So there is no offer card: the course is planted on the CV, helps at the worst moment, and is named when HR asks. Seen through Sana's eyes. About 280 words.
