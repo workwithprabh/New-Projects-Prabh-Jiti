@@ -35,6 +35,21 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
+### Do Tiffin, new ending (proposed 24 Dec 2026, waiting for the user's yes; no voice made)
+
+User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans video once and lets try to change the ending part". Same rule as story 3: no demo class, price or offer card; the academy is part of the story.
+**Idea:** a slip of paper in the tiffin. It brings Rohan to the academy, and at the end the same handwriting shows it was Mummy.
+
+| Old scene | What changes | Narrator | Picture |
+|---|---|---|---|
+| 11 | "Toh Rohan ne digital marketing seekhni shuru ki" goes; these lines come | Phir ek din, Rohan ke tiffin se ek parchi nikli. "Jiti's AI Academy. AI aur digital marketing." Rohan ko laga, Papa ne rakhi hai. Usne wahin se seekhna shuru kiya. | The slip under the roti, handwritten. He looks at Papa; Papa is eating. Then the live class |
+| 14 | Whole offer part goes (9.5 s) | *(none)* | From the CV going down straight to that evening at home |
+| 15 | New lines after "Do chammach ke saath" | Andar phir ek parchi thi. "Aaj saath mein khaana." Wahi likhawat. | The lid opens, a second slip. Both slips side by side, same handwriting |
+| 16 | Same line, one more picture | *(1 s)* Unhe pehle din se sab pata tha. | Mummy's hand puts the first slip into the tiffin; then her tears; then the bench with two people |
+
+- "Rohan ko laga" is now wrong three times: the tears, the man on the bench, the slip.
+- All other lines keep the approved voice. Length about 2 min 15 s (now 2 min 12 s).
+
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
 **Script, voice and film approved 24 Dec 2026** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
