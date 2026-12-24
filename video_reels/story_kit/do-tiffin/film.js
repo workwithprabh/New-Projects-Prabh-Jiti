@@ -3,8 +3,8 @@
 // the voice starts at .3 s and four silences were added (the audio file with pauses has the same ones).
 import LIPS from './lips.js';
 import { clamp, ramp, flat, box, ball, limb } from '../kit.js';
-import { film, cam, me, mine, gaze, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
-import { rohan, papa, mummy, boss, tiffin, note, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv } from './world.js';
+import { film, cam, me, mine, gaze, dive, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
+import { rohan, papa, mummy, boss, tiffin, note, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv, CLASS, DRAFT } from './world.js';
 const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 112 ? .4 : 0) + (x > 123.9 ? 1 : 0), END = 131.6;
 const lips = t => { const i = Math.max(0, (t - START) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0; // this person speaks from a to b in the take
@@ -28,9 +28,10 @@ const P = park(), pr = rohan(P), pp = papa(P), pt = tiffin(P), big = tiffin(P, 1
 const hold = (p, tf) => place(tf, p.near(0, .87, .33), [0, p.g.rotation.y, 0]), HOLD = { l: [.13, 1.02, .31], r: [-.13, 1.02, .31] };
 const peck = t => birds.forEach((b, i) => { b.visible = true; b.peck(Math.max(0, wave(t * 7 + i * 2)) * (wave(t * .9 + i * 1.7) > .1 ? 1 : 0)); });
 function alone(t) { // nine o'clock on a bench; then we go into his eyes
-  only(parkAll, pr, pt); pt.lid(0); peck(t); const glance = on(t, 3.1, 3.4), front = on(t, 3.6, 4.1);
-  pr.pose({ sit: 1, look: [.5 * wave(t * 1.1) * (1 - glance) - .6 * glance * (1 - front), 0], brow: .1 + .8 * glance, shut: wink(t), head: [.02, .3 * wave(t * .8) * (1 - glance) - .35 * glance * (1 - front), 0], ...HOLD }); hold(pr, pt);
+  only(parkAll, pr, pt, ...work2, ...bags); pt.lid(0); walkers(t, .8, .62, -1.25, .5); peck(t); const glance = on(t, 3.1, 3.4), front = on(t, 3.6, 4.1);
+  pr.pose({ sit: 1, look: [.5 * wave(t * 1.1) * (1 - glance) - .6 * glance * (1 - front), 0], brow: .1 + .8 * glance, shut: t > 1 && t < 4 && wink(t), head: [.02, .3 * wave(t * .8) * (1 - glance) - .35 * glance * (1 - front), 0], ...HOLD }); hold(pr, pt);
 }
+const walkers = (t, x0, speed, z, apart) => work2.forEach((p, i) => { p.pose({ at: [x0 - t * speed + i * apart * 2.3, .012 * Math.abs(wave(t * 6 + i)), z + .3 * i], yaw: -P2, step: .5 * wave(t * 6 + i), look: [0, -.2 + .1 * i], shut: wink(t, i) }); place(bags[i], p.near(i ? .33 : -.33, .52, .05), [0, p.g.rotation.y, 0]); });
 function bench(t) { // everyone else is walking to an office
   only(parkAll, ...work2, ...bags); peck(t); work2.forEach((p, i) => { const x = 1.55 - (t - v(4.6)) * .95 + i * 1.15; p.pose({ at: [x, .012 * Math.abs(wave(t * 6 + i)), 2.5 + .45 * i], yaw: -P2, step: .5 * wave(t * 6 + i), look: [0, -.2 + .1 * i], shut: wink(t, i) }); place(bags[i], p.near(i ? .33 : -.33, .52, .05), [0, p.g.rotation.y, 0]); });
   tif(t, { at: [0, -.12 * on(t, 6.2, 6.9), 0] });
@@ -40,7 +41,7 @@ function books(t) { // twenty-five years of accounts, and nobody to do them for
   pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [mix(.1, .5, up), mix(-.9, 0, up)], brow: mix(-.1, .9, up), mood: up > .5 ? 'sad' : 'smile', shut: wink(t), head: [.22 * n, .1 + .25 * up, 0], l: [.2, 1.0, .33], r: [-.06 + .05 * wave(t * 3) * n, 1.06 + .012 * wave(t * 17) * n, .4] });
   place(book, pp.near(0, 1.0, .4), [-.75, .5, 0]); pen.position.set(...pp.near(-.05 + .05 * wave(t * 3) * n, 1.07 + .012 * wave(t * 17) * n, .45)); pen.visible = true;
 }
-function study(t) { only(parkAll, pp); peck(t); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .75, look: [.4, -.4], brow: .4, mood: 'smile', shut: wink(t), head: [.1, .1, 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); work(t, t > v(82.44) && t < v(100) ? 1 : 0); }
+function study(t) { only(parkAll, pp); peck(t); const course = t > v(100); CLASS.redraw({ now: t, ticks: course ? clamp((t - v(105)) / 1.7, 0, 4) : 1 + on(t, 81, 81.6), hand: course ? on(t, 107, 107.4) * (1 - on(t, 110, 110.4)) : 0 }); DRAFT.redraw({ cut: on(t, 83.4, 84), fix: on(t, 84.2, 84.6) }); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .75, look: [.4, -.4], brow: .4, mood: 'smile', shut: wink(t), head: [.1, .1, 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); work(t, t > v(82.44) && t < v(100) ? 1 : 0); }
 function silent(t) { only(parkAll, pp); peck(t); const s = on(t, 87.2, 87.6); pp.pose({ sit: 1, at: [-.3, 0, 0], yaw: .5, look: [mix(.6, .1, s), -.3 - .5 * s], brow: 1, mood: 'sad', shut: wink(t, 1), head: [.05 + .2 * s, .3 * (1 - s), 0], l: [.14, .92, .3], r: [-.14, .92, .3] }); cell('quiet', { at: [.045, -.12, 0], size: 1.35 }); }
 function call(t) { // he stands up to answer, the way he did in his old office
   only(parkAll, pp, ring); peck(t); const see = on(t, 90.2, 90.5), up = on(t, 90.5, 91.1), s = 1 - up, buzz = see * s * .012 * wave(t * 90);
@@ -72,7 +73,7 @@ function dinner(t) { // Papa asks for the rent and does not look up. After the t
   hm.pose({ at: [-.62, 0, -.5], yaw: .5, look: [.4, -.4], brow: .6, shut: wink(t, 2), head: [.08, .2, 0], l: [.12, 1.05, .28], r: [-.12, 1.05, .28] });
 }
 function pocket(t) { // ten days on the wall, forty rupees in the hand
-  homeCast(0, false); const up = on(t, 23.5, 24.2); bare({ l: [.13, mix(-.62, -.2, up), .02], r: [-.13, mix(-.62, -.2, up), .02], thumb: [.06, .05, .05] }); RS.forEach((n, i) => { n.visible = true; n.position.set(-.075 + i * .13, mix(-.95, -.09, up) + .02 * i, .02 + i * .012); n.rotation.set(-.15, 0, .16 - i * .3 + .02 * wave(t * 3)); });
+  homeCast(0, false); const up = on(t, 23, 23.5); bare({ l: [.13, mix(-.62, -.2, up), .02], r: [-.13, mix(-.62, -.2, up), .02], thumb: [.06, .05, .05] }); RS.forEach((n, i) => { n.visible = true; n.position.set(-.075 + i * .13, mix(-.95, -.09, up) + .02 * i, .02 + i * .012); n.rotation.set(-.15, 0, .16 - i * .3 + .02 * wave(t * 3)); });
 }
 function shoes(t) { // two pairs of muddy shoes. Only one pair is spoken about
   homeCast(0, false, hr, hp, hm, marks); mud.flat().forEach(q => q.visible = true); const ask = said(t, 28.5, 31), down = on(t, 26.3, 26.7) * (1 - on(t, 28.3, 28.6)), hide = on(t, 27.5, 28.2); bare({ l: [.24, -.5, 0], r: [-.24, -.5, 0] });
@@ -105,7 +106,8 @@ function no(t) { // three rooms, one word
 function yes(t) { // the same chair, the same word, another answer
   const b = bosses[2], out = on(t, 95.5, 95.9), turn = on(t, 96.7, 97.3), near = on(t, 97.3, 98), down = on(t, 101.2, 101.9), asks = said(t, 94.3, 95.4); only(offAll, b, paper); O.desk.position.set(0, 0, .05);
   b.pose({ sit: 1, lean: .1 * near, at: [0, 0, -.5], look: [0, mix(mix(-.9, .1, on(t, 94, 94.3)), -.35, near) + .4 * on(t, 99.5, 99.8)], brow: .2 + .7 * near, talk: asks, mood: t > v(99.6) ? 'smile' : undefined, shut: wink(t, 1), head: [.1, 0, .05 * near], r: mix3([-.15, .98, .42], [-.24, .92, .46], down), l: mix3([.15, .98, .42], [.24, .92, .46], down) });
-  place(paper, mix3(b.near(0, 1.0, .46), [-.02, .665, .1], down), [mix(-.6, -P2, down), mix(Math.PI, 0, down), .08 * down]);
+  const cvAt = mix3(b.near(0, 1.0, .46), [-.02, .665, .1], down), tip = mix(.6, P2, down); cvAt[1] = mix(cvAt[1], Math.max(cvAt[1], .665 + .19 * Math.cos(tip)), clamp(down * 5)); // its lower edge stays above the desk
+  place(paper, cvAt, [-tip, Math.PI, .08 * down]);
   if (out > .02 && t < v(100.9)) { cell('ad', { at: [.05 * near, mix(-.75, -.04, out) - .3 * near - .6 * on(t, 100.3, 100.9), -.1 * near], turn: Math.PI * turn, size: mix(1.75, 1.35, near) }); } else bare({ l: [.12, -.37, .02], r: [-.12, -.37, .02] });
 }
 
@@ -131,7 +133,7 @@ function bhindi(t) { // side by side on the bench
 
 const c = (...a) => a, STORM = [.98, 1.06, 1, '#c3d4ff', 1.5, 1.12], WARM = [1.02, 1.06, 1.02, '#fff0dc', 1.35, 1.2], seat = [.72, 1.34, .28];
 const SHOTS = [
-  [0, P, alone, c(0, 1.05, 3.0, 0, .66, 0, 45), c(0, 1.1, 2.75, 0, .72, 0, 45), MORNING], [v(3.1), P, alone, c(0, 1.1, 2.75, 0, .72, 0, 45), c(0, 1.36, .34, 0, 1.345, 0, 45), MORNING],
+  [0, P, alone, c(0, 1.05, 3.0, 0, .66, 0, 45), c(0, 1.1, 2.75, 0, .72, 0, 45), MORNING], [v(3.1), P, alone, dive(() => c(0, 1.1, 2.75, 0, .72, 0, 45), .081, 1.343, v(3.1), v(4.5)), 0, MORNING],
   [v(4.62), P, bench, eyes([[4.6, 0, 1.36, .1, .5, 1.12, 3, 74], [5.6, 0, 1.36, .1, .1, 1.25, 3, 72], [6.1, 0, 1.36, .1, 0, 1.2, 3, 70], [7.2, 0, 1.34, .12, 0, .72, 1.5, 66]]), 0, MORNING, DAY],
   [v(7.25), O, no, eyes([[7.2, 0, 1.36, 1.1, 0, 1.1, -.5, 60], [8.75, 0, 1.36, 1.05, 0, 1.12, -.5, 58]]), 0, OFFICE], [v(8.75), O, no, eyes([[8.7, 0, 1.36, 1.1, 0, 1.1, -.5, 60], [10.1, 0, 1.36, 1.05, 0, 1.12, -.5, 58]]), 0, OFFICE], [v(10.1), O, no, eyes([[10.1, 0, 1.36, 1.05, 0, 1.12, -.5, 58], [10.6, 0, 1.36, .95, 0, 1.18, -.5, 52], [11.5, 0, 1.36, .72, 0, 1.25, -.5, 48]]), 0, OFFICE],
   [v(11.49), H, lie, eyes([[11.4, 0, 1.58, 1.55, -.05, 1.25, -.4, 60], [14.8, 0, 1.6, 1.25, .02, 1.36, -.4, 58], [16.9, 0, 1.6, 1.15, .08, 1.4, -.2, 58]]), 0, HOME],
@@ -161,8 +163,8 @@ const SUBS = [
   [45.6, 47.6, 'Agle din zor ki<br><b>baarish</b> hui.'], [47.64, 50.28, 'Rohan bhaagkar park ke<br>doosre kone mein gaya,'], [50.32, 51.4, 'shed ke neeche.'], [51.44, 53.24, 'Wahan koi <b>pehle se</b><br>baitha tha.'], [53.28, 54.52, 'Press ki hui shirt.'], [54.56, 55.76, 'Haath mein <b>tiffin.</b>'], [55.84, 58.2, 'Rohan ko laga, koi<br>uske jaisa hi hoga.'], [59.1, 59.9, '<b>Papa.</b>'],
   [60.24, 63.16, 'Papa ki naukri <b>paanch<br>mahine</b> pehle ja chuki thi.'], [63.2, 65.6, 'Isliye <b>kiraya</b><br>Rohan se maanga tha.'], [65.68, 66.76, 'Dono chup.'], [66.8, 68.24, 'Papa ne tiffin khola.'], [68.32, 69.39, 'Rohan ne bhi khola.'], [70.04, 71.45, 'Dono mein <b>bhindi</b> thi.'], [71.52, 73.2, 'Ab sawaal ek hi tha.'], [73.28, 74.97, 'Mummy ko <b>kaun batayega?</b>'],
   [75.04, 77.88, 'Papa ko <b>pachees saal</b> ka<br>hisaab-kitaab aata tha.'], [77.92, 79.56, 'Bas <b>customer</b> nahi the.'], [79.6, 82.4, 'Toh Rohan ne <b>digital<br>marketing</b> seekhni shuru ki.'], [82.48, 85.88, '<b>AI</b> ki madad se, Papa ke<br>kaam ka pehla ad banaya.'], [85.92, 88.12, 'Pehla hafta,<br><b>koi call nahi.</b>'], [88.16, 90.19, 'Phir ek subah,<br>usi bench pe,'], [90.21, 91.6, 'Papa ka <b>phone baja.</b>'],
-  [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'], [102.64, 103.9, '<b>Experience nahi hai?</b>'], [103.92, 105.15, '<b>Kaam karke dikhao.</b>'],
+  [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'], [102.64, 103.9, '<b>Experience nahi hai?</b>'], [103.92, 104.98, '<b>Kaam karke dikhao.</b>'],
   [112.24, 114.35, 'Us shaam dono ne<br><b>himmat</b> ki.'], [114.37, 115.9, '"Humein kuch <b>batana</b> hai."'], [115.92, 117.48, 'Mummy ne kuch nahi kaha.'], [117.52, 120.08, 'Bas agle din ka <b>tiffin</b><br>saamne rakh diya.'], [120.16, 121.7, 'Do nahi, <b>ek.</b>'], [121.72, 122.56, '<b>Bada wala.</b>'], [122.64, 123.85, '<b>Do chammach</b> ke saath.'], [124.24, 126.6, 'Unhe <b>pehle din</b> se<br>sab pata tha.'],
-].map(([a, b, s]) => [v(a), v(b), s]);
-film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, card: [v(105.2), v(112)], lens: .42 });
+].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
+film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, card: [v(105), v(112.15)], said: [105, 106.7, 108.3, 109.86, 110.9].map(v), lens: .42 });
 window.v = v;

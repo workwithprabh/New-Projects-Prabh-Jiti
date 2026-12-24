@@ -54,6 +54,14 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **In the silence, show the hero's face** without leaving their eyes: a reflection in the dark monitor.
 - **Build the offer card line by line with the voice,** and keep the class behind it moving. A still card for 7 seconds is dead time.
 
+## From the user's check of both films (24 Dec 2026)
+
+- **Captions and the offer card sit exactly in the middle of the screen** (540 of 1080). They were 40 px left and the user saw it. Measure it, do not judge by eye. Lines up to about 820 px wide; split longer ones with `<br>`.
+- **Going into the hero's eye:** use `dive` in `look.js`: aim at one pupil, then zoom until the screen is black. Aiming between the eyes ends on the nose.
+- **First frame:** eyes open, caption already there, something moving.
+- **Words on props** (a CV, a date) must not be under a hand or under the caption: check stills at the start, middle and end of the shot.
+- **A sheet laid on a desk** needs its lower edge kept above the desk on every frame.
+
 ## Honesty
 
 - Say that the story is made up. No real customer, student or result unless that person agreed.

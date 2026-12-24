@@ -1,6 +1,7 @@
 // People, places and screens of "Recorded Call". Gold is kept for the name badge and the demo card.
 import { THREE, HAIR, clamp, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
+import { klass } from '../do-tiffin/world.js';
 const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
 const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
 const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
@@ -66,13 +67,7 @@ export const COLLEGE = paint(420, 520, c => { c.fillStyle = '#fffdf6'; c.fillRec
 const LOUD = ['Jaldi karo!', 'Aakhri mauka!', 'Abhi order karo!', 'Sirf aaj!', 'Der mat karo!', 'Turant call karo!', 'Last chance!', 'Offer khatam!', 'Mauka mat chhodo!', 'Abhi ya kabhi nahi!'], SCRIPT = ['Jaldi payment karo!', 'Aakhri mauka hai!', 'Aaj hi karo!', 'Der mat karo!'];
 export const DRAFTS = paint(1000, 640, (c, w, h, s = {}) => { // AI writes ten loud lines, she crosses them out
   const { step = 0, lines = 0, hot = -1, side = 0, cut = 0, typed = 0, blink = 1, ticks = 0, now = 0, hand = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
-  if (step === 0) { // the live class: the teacher ticks off the steps, students move, one raises a hand. Here she is Priya
-    c.fillStyle = '#17191f'; c.fillRect(0, 0, w, h); card(c, 30, 30, 590, 580, '#fff8e6', 0); text(c, 'Pehla ad', 80, 140, 66); card(c, 470, 60, 120, 52, RED, 14); text(c, 'LIVE', 491, 98, 32, '#fff');
-    ['Customer kaun?', 'AI se draft', 'Khud sahi karo', 'Chalao, seekho'].forEach((q, i) => { const y = 240 + i * 90, k = clamp((ticks - i) * 3); if (Math.floor(ticks) === i) card(c, 60, y - 52, 530, 74, '#dfe6f5', 14); text(c, (i + 1) + '. ' + q, 80, y, 40, INK, 'left', 700); if (k > 0) { c.strokeStyle = '#23935a'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(505, y - 16); c.lineTo(522, y); if (k > .4) c.lineTo(522 + 38 * k, y - 38 * k); c.stroke(); } });
-    for (let i = 0; i < 10; i++) { const x = 645 + (i % 2) * 168, y = 30 + Math.floor(i / 2) * 118, n = 4 * Math.sin(now * (1.3 + .17 * i) + i * 2), nod = 3 * Math.sin(now * 3 + i); c.save(); c.beginPath(); c.rect(x, y, 158, 108); c.clip(); c.fillStyle = ['#5b6f8f', '#7a5a68', '#4f7a68', '#80704e', '#5f5a86'][i % 5]; c.fillRect(x, y, 158, 108);
-      if (i === 0) face(c, x + 79 + n, y + 52 + nod, 34, GIRL); else { const skin = ['#c98e62', '#d9a57c', '#a87048'][i % 3]; c.fillStyle = skin; c.beginPath(); c.arc(x + 79 + n, y + 50 + nod, 25, 0, 7); c.fill(); c.fillStyle = '#1d1a1c'; c.beginPath(); c.arc(x + 79 + n, y + 44 + nod, 27, Math.PI, 0); c.fill(); c.fillStyle = ['#8fb8e8', '#e6ddc8', '#c77f8c'][i % 3]; c.fillRect(x + 45 + n * .5, y + 78, 68, 30); if (i === 5) { c.fillStyle = skin; c.beginPath(); c.arc(x + 130, y + 96 - 58 * hand, 13, 0, 7); c.fill(); c.fillRect(x + 123, y + 98 - 58 * hand, 14, 70); } }
-      if (i === 0) { c.fillStyle = 'rgba(15,15,15,.75)'; c.fillRect(x, y + 82, 74, 26); text(c, 'Priya', x + 8, y + 102, 22, '#fff'); } c.restore(); }
-    return; }
+  if (step === 0) return klass(c, { now, ticks, hand, name: 'Priya', hero: (x, y) => face(c, x, y, 34, GIRL) });
   if (step === 1) { card(c, 36, 30, 300, 76, INK, 20); text(c, 'AI: 10 lines', 186, 84, 42, '#fff', 'center');
     LOUD.forEach((l, i) => { if (i >= lines) return; const q = side > 0 ? 40 : i < 5 ? 40 : 520, y = side > 0 ? 160 + i * 50 : 200 + (i % 5) * 92, z = side > 0 ? 38 : 46; if (hot === i) card(c, q - 16, y - z, 470, z * 1.45, '#ffd9d2', 14); text(c, l, q, y, z, hot === i ? RED : INK); if (cut > i) { c.strokeStyle = RED; c.lineWidth = 9; c.beginPath(); c.moveTo(q - 8, y - 10); c.lineTo(q + Math.min(1, cut - i) * (side > 0 ? 400 : 440), y - 18); c.stroke(); } });
     if (side > 0) { const x = 1000 - 480 * side; card(c, x, 30, 460, 580, '#dfe6f5', 26); text(c, 'POOJA, YEH BOLO:', x + 28, 100, 40, '#4b5a86'); SCRIPT.forEach((l, i) => text(c, l, x + 28, 200 + i * 105, 42, RED)); } return; }

@@ -3,7 +3,7 @@
 // t = seconds in the film. v(x) turns seconds in the recorded take into film seconds (voice starts at .3 s, three silences were added).
 import LIPS from './lips.js';
 import { clamp, ramp, flat, box, cyl } from '../kit.js';
-import { film, cam, V, me, mine, gaze, put, mix, mix3, wave, P2, group, quad, HOME, NIGHT, OFFICE, MORNING, DAY } from '../look.js';
+import { film, cam, V, me, mine, gaze, dive, put, mix, mix3, wave, P2, group, quad, HOME, NIGHT, OFFICE, MORNING, DAY } from '../look.js';
 import { papa, boss, phone, laptop, home, office } from '../do-tiffin/world.js';
 import { priya, badge, headset, callroom, desk, SCREEN, COLLEGE, DRAFTS, PAPAFONE, SNAP, BILLS, LOAN, dhaba } from './world.js';
 const v = x => x + .3 + (x > 52.2 ? .6 : 0) + (x > 97.7 ? .5 : 0) + (x > 109 ? 1 : 0), END = 116.4;
@@ -29,7 +29,7 @@ const C = callroom(crew), sup = chief(C); desk(C, { z: .06, tex: SCREEN }); cons
 const busy = (room, t) => room.crew.forEach((p, i) => p.pose({ sit: 1, at: [i ? 1.45 : -1.25, 0, -2.45], yaw: i ? -.2 : .2, talk: Math.max(0, wave(t * 7 + i * 2)) * .7, look: [.3 * wave(t * .7 + i), -.3], shut: wink(t, i + 1), head: [.05, .15 * wave(t * .6 + i * 2), 0], l: [.14, 1.0, .3], r: [-.14, 1.0, .3] }));
 function first(t) { // a name badge that is not her name
   busy(F, t); F.target(0); pr.badge.name(0); pr.badge.rotation.y = 0; pr.phones.visible = true; const down = Math.max(1 - on(t, 1.4, 1.8), on(t, 4.1, 4.5) * (1 - on(t, 5.9, 6.2)));
-  pr.pose({ sit: 1, look: [.45 * wave(t * .9) * (1 - down), -.15 - .7 * down], brow: .15 + .5 * down, talk: .5 * said(t, .9, 4) * (wave(t * 1.2) > 0 ? 1 : 0), shut: wink(t), head: [.03 + .16 * down, .16 * wave(t * .7) * (1 - down), 0], l: [.17, .98 + .008 * wave(t * 17), .42], r: [-.17, .98 + .008 * wave(t * 19 + 1), .42] });
+  pr.pose({ sit: 1, look: [.45 * wave(t * .9) * (1 - down) * (1 - on(t, 6, 6.4)), -.15 - .7 * down], brow: .15 + .5 * down, talk: .5 * said(t, .9, 4) * (wave(t * 1.2) > 0 ? 1 : 0), shut: wink(t), head: [.03 + .16 * down, .16 * wave(t * .7) * (1 - down) * (1 - on(t, 6, 6.4)), 0], l: [.17, .98 + .008 * wave(t * 17), .42], r: [-.17, .98 + .008 * wave(t * 19 + 1), .42] });
 }
 const LINE1 = 'Sir, main Pooja bol|rahi hoon.', LINE2 = 'Aapki teen EMI|baaki hain.', LINE3 = 'Sir, kis|taareekh tak?';
 function call(t) { // everything on her screen and the man behind it
@@ -70,7 +70,7 @@ function need(t) { // she cannot leave: the badge, the bills, Papa looking at th
 }
 
 /* ---------- weekend: her laptop at home ---------- */
-const D = home(), dp = desk(D, { z: -.2, wall: false, monitor: false }); box(D, [2.6, .05, 1.8], '#c3a27c', [0, .629, -1.1]); D.table.visible = false; D.when(1, false);
+const D = home(), dp = desk(D, { z: -.2, wall: false, monitor: false }); box(D, [2.6, .05, 1.8], '#c3a27c', [0, .629, -1.1]); D.table.visible = false; D.when(-1, false); // no calendar behind the laptop
 const K = dhaba();
 function photo(t) { // the first job: she photographs the plate herself
   const up = on(t, 75.5, 75.9), click = t > v(76.75) ? Math.max(0, 1 - (t - v(76.75)) * 4) : 0; SNAP.redraw({ flash: click, shake: wave(t * 2.1) * (1 - on(t, 76.2, 76.6)) }); K.cook.pose({ at: [.1, 0, -.5], look: [0, mix(.05, -.5, on(t, 75.7, 76))], brow: .5, mood: 'smile', shut: wink(t), head: [.05, 0, .06 * wave(t * 4)], l: [.3, .98, .36], r: [-.42, 1.0 + .03 * wave(t * 8), .4] });
@@ -106,16 +106,16 @@ function last(t) { // the same chair, her own name
 const EVE = [.95, 1.05, 1.02, '#e6ecff', 1.5, 1.45], GREEN = [1.05, 1.05, 1.05, '#fff3dc', 1.8, 1.7], KITCHEN = [.92, 1.06, .98, '#ffc58a', 1.5, 1.15], SUNNY = [1.05, 1.04, 1.03, '#fff0d6', 1.9, 1.75], c = (...a) => a;
 const TAG = [0, 1.12, .95, 0, .6, .1, 37]; // close on the name badge: the first and the last picture of the film
 const SHOTS = [
-  [0, F, first, gaze(v, [[-.3, ...TAG], [1.2, 0, 1.12, .92, 0, .6, .1, 36], [2, 0, 1.2, 1.9, 0, 1.06, 0, 42], [3.8, 0, 1.2, 1.7, 0, 1.08, 0, 42], [4.6, ...TAG], [5.8, ...TAG], [6.3, 0, 1.34, .8, 0, 1.3, 0, 40], [6.95, 0, 1.36, .27, 0, 1.345, 0, 45]]), 0, EVE],
+  [0, F, first, dive(gaze(v, [[-.3, ...TAG], [1.2, 0, 1.12, .92, 0, .6, .1, 36], [2, 0, 1.2, 1.9, 0, 1.06, 0, 42], [3.8, 0, 1.2, 1.7, 0, 1.08, 0, 42], [4.6, ...TAG], [6.1, ...TAG], [6.6, 0, 1.34, .8, 0, 1.3, 0, 40], [7.2, 0, 1.34, .75, 0, 1.3, 0, 40]]), .081, 1.333, v(6.05), v(6.82)), 0, EVE],
   [v(6.9), C, call, gaze(v, [[6.9, 0, 1.36, 1.05, 0, .92, -.2, 62], [7.7, 0, 1.36, 1.05, 0, 1.12, -.3, 62], [8.8, 0, 1.36, 1.02, 0, 1.50, -.6, 60], [13, 0, 1.36, .95, 0, 1.55, -.6, 54], [13.5, 0, 1.36, 1.02, 0, .9, -.1, 60], [14.9, 0, 1.36, .98, 0, .9, -.1, 58], [15.6, -.02, 1.32, .86, -.03, .98, -.1, 55], [17, -.02, 1.32, .8, -.03, .98, -.1, 54]]), 0, EVE],
   [v(16.93), H, hides, gaze(v, [[16.8, 0, 1.5, 1.35, 0, 1.22, -.4, 60], [18.3, 0, 1.52, 1.25, 0, 1.24, -.4, 58], [20.6, 0, 1.54, .9, 0, 1.4, -.4, 54]]), 0, HOME],
-  [v(20.55), C, call, gaze(v, [[18.5, 0, 1.34, .9, 0, .93, -.1, 58], [20.5, 0, 1.34, .88, 0, .92, -.1, 58], [21.3, .05, 1.3, .84, .07, .93, -.1, 53], [22.3, .05, 1.3, .8, .07, .93, -.1, 52], [23, .05, 1.32, .55, .24, 1.12, -.05, 46], [25, .06, 1.32, .5, .26, 1.13, -.05, 44], [25.7, 0, 1.36, .98, 0, 1.50, -.6, 58], [26.7, 0, 1.36, .98, 0, 1.47, -.6, 58], [27.3, 0, 1.36, 1.0, 0, .88, -.1, 60], [29.5, 0, 1.36, .96, 0, .9, -.1, 58]]), 0, EVE],
+  [v(20.55), C, call, gaze(v, [[18.5, 0, 1.34, .9, 0, .93, -.1, 58], [20.5, 0, 1.34, .88, 0, .92, -.1, 58], [21.3, .05, 1.3, .84, .07, .93, -.1, 53], [22.3, .05, 1.3, .8, .07, .93, -.1, 52], [23, .05, 1.32, .55, .24, 1.128, -.05, 46], [25, .06, 1.32, .5, .26, 1.155, -.05, 44], [25.7, 0, 1.36, .98, 0, 1.50, -.6, 58], [26.7, 0, 1.36, .98, 0, 1.47, -.6, 58], [27.3, 0, 1.36, 1.0, 0, .88, -.1, 60], [29.5, 0, 1.36, .96, 0, .9, -.1, 58]]), 0, EVE],
   [v(29.42), H, far, c(-.2, 1.55, 1.3, .02, 1.36, -.4, 42), c(-.18, 1.55, 1.2, .02, 1.37, -.4, 42), KITCHEN],
   [v(30.2), C, call, gaze(v, [[30, 0, 1.36, .96, 0, .9, -.1, 58], [34.4, 0, 1.34, .84, 0, .91, -.1, 56]]), 0, EVE],
   [v(34.36), H, far, c(-.25, 1.55, 1.5, .04, 1.3, -.4, 44), c(-.1, 1.56, 1.1, .03, 1.36, -.4, 42), KITCHEN],
-  [v(40.5), C, call, gaze(v, [[40.4, .06, 1.32, .52, .25, 1.12, -.05, 46], [42.3, .06, 1.32, .46, .26, 1.13, -.05, 44], [42.9, 0, 1.36, .98, 0, 1.47, -.6, 58], [44.4, 0, 1.36, .96, 0, 1.50, -.6, 56], [45, 0, 1.36, 1.0, 0, .9, -.1, 60], [48.3, 0, 1.36, .84, 0, .92, -.1, 56], [50, 0, 1.36, .82, 0, .92, -.1, 55]]), 0, EVE],
+  [v(40.5), C, call, gaze(v, [[40.4, .06, 1.32, .52, .25, 1.139, -.05, 46], [42.3, .06, 1.32, .46, .26, 1.128, -.05, 44], [42.9, 0, 1.36, .98, 0, 1.47, -.6, 58], [44.4, 0, 1.36, .96, 0, 1.50, -.6, 56], [45, 0, 1.36, 1.0, 0, .9, -.1, 60], [48.3, 0, 1.36, .84, 0, .92, -.1, 56], [50, 0, 1.36, .82, 0, .92, -.1, 55]]), 0, EVE],
   [v(49.95), H, far, c(0, 1.58, 1.0, 0, 1.4, -.4, 42), c(0, 1.58, .72, 0, 1.45, -.4, 40), KITCHEN],
-  [v(52.1), C, call, gaze(v, [[52, 0, 1.36, .86, 0, .92, -.1, 56], [53.9, 0, 1.36, .82, 0, .93, -.1, 55], [54.9, .05, 1.32, .56, .24, 1.11, -.05, 48], [57.2, .06, 1.32, .44, .26, 1.13, -.05, 42], [58.1, 0, 1.36, 1.0, 0, 1.47, -.6, 60], [59.2, 0, 1.36, 1.0, 0, 1.49, -.6, 58], [59.7, 0, 1.36, 1.0, 0, .92, -.1, 58], [61.2, 0, 1.36, .96, 0, .92, -.1, 57]]), 0, EVE],
+  [v(52.1), C, call, gaze(v, [[52, 0, 1.36, .86, 0, .92, -.1, 56], [53.9, 0, 1.36, .82, 0, .93, -.1, 55], [54.9, .05, 1.32, .56, .24, 1.138, -.05, 48], [57.2, .06, 1.32, .44, .26, 1.122, -.05, 42], [58.1, 0, 1.36, 1.0, 0, 1.47, -.6, 60], [59.2, 0, 1.36, 1.0, 0, 1.49, -.6, 58], [59.7, 0, 1.36, 1.0, 0, .92, -.1, 58], [61.2, 0, 1.36, .96, 0, .92, -.1, 57]]), 0, EVE],
   [v(61.15), H, dinner, gaze(v, [[61.1, 0, 1.34, 1.05, 0, .95, -.5, 63], [64.9, 0, 1.34, 1.02, 0, .94, -.5, 62], [65.8, 0, 1.36, .98, 0, .74, -.05, 60], [66.7, 0, 1.36, .96, 0, .72, .0, 60], [67.3, 0, 1.35, .96, 0, 1.0, -.5, 58], [67.9, 0, 1.35, .94, 0, 1.02, -.5, 57]]), 0, NIGHT],
   [v(67.86), H, need, gaze(v, [[67.8, 0, 1.36, 1.05, 0, .82, .2, 60], [69.8, 0, 1.36, 1.05, 0, .82, .2, 60], [70.6, 0, 1.36, 1.05, 0, .9, -.1, 58], [71.6, 0, 1.36, 1.0, 0, .96, -.3, 56]]), 0, NIGHT],
   [v(71.6), D, learn, gaze(v, [[71.5, 0, 1.3, 1.1, 0, 1.12, -1, 62], [75, 0, 1.3, 1.08, 0, 1.1, -1, 57]]), 0, SUNNY],
@@ -130,13 +130,12 @@ const SUBS = [
   [0, 1.34, '<b>Priya</b> ka kaam tha,'], [1.36, 4.28, 'logon ko phone karke<br><b>loan ke paise</b> maangna.'], [4.3, 5.74, 'Office mein uska naam tha,'], [5.76, 6.88, '<b>Pooja.</b>'], [6.92, 8.76, 'Mahine ka <b>aakhri din</b> tha.'], [8.8, 11.3, 'Supervisor bola,<br>"Ek <b>payment</b> aur.'], [11.32, 13.16, 'Warna <b>kal se mat aana.</b>"'], [13.2, 15.28, 'Screen pe agla naam aaya.'], [15.33, 16.92, 'Uske <b>Papa</b> ka.'],
   [16.96, 20.56, 'Papa ne ghar pe kabhi kisi<br><b>loan</b> ki baat nahi ki thi.'], [20.59, 22.38, 'Priya ne <b>taareekh</b> dekhi.'], [22.4, 25.7, 'Wahi mahina, jab uska <b>college</b><br>mein admission hua tha.'], [25.72, 27.74, '"Kya hua, Pooja?<br><b>Call lagao.</b>"'], [27.76, 29.44, 'Call <b>record</b> ho rahi thi.'], [29.46, 30.2, '"Hello?"'], [30.24, 32.12, '"Sir, main <b>Pooja</b><br>bol rahi hoon.'], [32.16, 34.34, 'Aapki <b>teen EMI</b> baaki hain."'],
   [34.4, 36.04, 'Papa dheere se bole,'], [36.08, 38.28, '"Beta, thoda <b>time</b> de dijiye.'], [38.32, 40.52, 'Aur <b>meri beti</b> ko<br>phone mat kijiyega.'], [40.56, 42.6, 'Usko lagta hai<br><b>sab theek hai.</b>"'], [42.64, 44.64, 'Supervisor sun raha tha.'], [44.67, 46.52, 'Priya ne agli line padhi.'], [46.56, 48.26, '"Sir, kis <b>taareekh</b> tak?"'], [48.28, 49.95, 'Papa ne taareekh bata di.'], [49.97, 50.84, 'Phir bole,'], [50.87, 52.15, '<b>"Khana kha liya?"</b>'],
-  [52.96, 55.02, 'Yeh sawaal Papa duniya mein'], [55.04, 57.2, 'sirf <b>ek insaan</b> se poochhte the.'], [58, 59.6, '"Badhiya call, <b>Pooja!</b>"'], [59.68, 61.16, 'Naukri <b>bach gayi.</b>'], [61.2, 63.4, 'Us raat dono ne<br><b>saath</b> khana khaya.'], [63.44, 64.92, 'Kisi ne kuch nahi kaha.'], [64.96, 67.88, 'Bas Papa ne <b>ek roti zyada</b><br>rakh di.'],
+  [52.96, 55.02, 'Yeh sawaal Papa duniya mein'], [55.04, 57.2, 'sirf <b>ek insaan</b><br>se poochhte the.'], [58, 59.6, '"Badhiya call, <b>Pooja!</b>"'], [59.68, 61.16, 'Naukri <b>bach gayi.</b>'], [61.2, 63.4, 'Us raat dono ne<br><b>saath</b> khana khaya.'], [63.44, 64.92, 'Kisi ne kuch nahi kaha.'], [64.96, 67.88, 'Bas Papa ne <b>ek roti zyada</b><br>rakh di.'],
   [67.92, 70.06, 'Priya naukri <b>chhod nahi</b><br>sakti thi.'], [70.08, 71.64, 'Ghar usi se chalta tha.'], [71.68, 74.94, 'Toh weekend pe usne <b>digital marketing</b> seekhni shuru ki.'], [74.96, 77.5, 'Pehla kaam,<br>gali ke <b>dhabe ka ad.</b>'], [77.52, 79.23, '<b>AI</b> ne das line likhi.'], [79.25, 80.19, '"Jaldi karo!"'], [80.21, 81.42, '"Aakhri mauka!"'], [81.44, 84.76, 'Bilkul waise, jaise woh din bhar<br><b>phone pe</b> bolti thi.'], [84.8, 86.38, 'Priya ne <b>sab kaat di.</b>'], [86.4, 88.2, 'Aur ek line <b>khud likhi.</b>'],
   [88.24, 90.5, '<b>Naukri chhode bina</b><br>naya kaam seekhna hai?'],
   [98.3, 99.55, 'Interview mein sawaal aaya,'], [99.57, 100.98, '"Yeh line <b>kahan se</b> aayi?"'], [101, 101.87, 'Priya boli,'], [101.89, 103.5, '"Ek <b>recorded call</b> se."'], [103.52, 106.2, 'Us raat ad <b>Papa ke phone</b><br>pe bhi pahuncha.'], [106.24, 107.34, '<b>"Khana kha liya?"</b>'], [107.36, 109, 'Neeche <b>pehla comment</b> aaya.'], [109.36, 110.7, '"Haan, <b>Priya beta.</b>'], [110.72, 111.6, '<b>Tumne?"</b>'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
-document.querySelector('#card p').innerHTML = '<span style="display:block">Digital marketing + AI</span><span style="display:block">Live. Sirf weekend pe.</span>';
-const PARTS = [...document.querySelectorAll('#card span, #card h1, #card h2, #card h3')], SAID = [90.6, 92.2, 94.05, 95.65, 96.5];
-film({ shots: SHOTS, subs: SUBS, rooms: [F, C, H, D, O, K], end: END, card: [v(90.6), v(97.75)], lens: .42 });
+document.querySelectorAll('#card span')[1].textContent = 'Live. Sirf weekend pe.';
+film({ shots: SHOTS, subs: SUBS, rooms: [F, C, H, D, O, K], end: END, card: [v(90.6), v(97.75)], said: [90.6, 92.2, 94.05, 95.65, 96.5].map(v), lens: .42 });
 const draw = window.render; // her eyes fill up: the picture goes soft
-window.render = t => { draw(t); PARTS.forEach((e, i) => { const k = ramp(t, v(SAID[i]), v(SAID[i]) + .3); e.style.display = k > 0 ? i === 3 ? 'inline-block' : 'block' : 'none'; e.style.opacity = k; e.style.scale = i === 3 ? 1 + .35 * Math.sin(Math.PI * k) * (1 - k) : 1; }); const b = 7 * (on(t, 46.6, 48.2) * (t < v(49.95) ? 1 : 0)) * .5 + 6 * on(t, 55.6, 57) * (1 - on(t, 57.7, 58.1)); if (b > .1) document.getElementById('c').style.filter += ` blur(${b.toFixed(2)}px)`; };
+window.render = t => { draw(t); const b = 7 * (on(t, 46.6, 48.2) * (t < v(49.95) ? 1 : 0)) * .5 + 6 * on(t, 55.6, 57) * (1 - on(t, 57.7, 58.1)); if (b > .1) document.getElementById('c').style.filter += ` blur(${b.toFixed(2)}px)`; };

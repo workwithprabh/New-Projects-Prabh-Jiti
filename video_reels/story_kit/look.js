@@ -44,6 +44,7 @@ export const put = (parent, o) => {
 /* ---------- through his eyes: two arms fixed to the camera. Places are measured from a point in front of the eyes ---------- */
 // where the hero looks. keys: [time, from x,y,z, look x,y,z, lens]; at() turns key times into film time; the head is never quite still; walk(t) 0..1 adds steps
 export const gaze = (at, keys, walk = () => 0, pace = 5.6) => { const path = track(keys.map(([t, ...c]) => [at(t), c])); return t => { const c = path(t), w = walk(t), n = (a, f) => vnoise(t * f + a) - .5; c[0] += .012 * w * wave(t * pace); c[1] += .022 * w * Math.abs(wave(t * pace)) + .008 * n(3, 1.1); c[3] += .035 * n(9, .9); c[4] += .03 * n(20, .8) + .012 * w * wave(t * pace * 2); return c; }; };
+export const dive = (from, x, y, a, b) => t => { const c = from(t), k = clamp((t - a) / (b - a)), aim = ease(clamp(k / .45)), z = ease(clamp((k - .12) / .88)); return [mix(c[0], x, aim), mix(c[1], y, aim), mix(c[2], .62, z), mix(c[3], x, aim), mix(c[4], y, aim), mix(c[5], .19, aim), c[6] * (3.2 / c[6]) ** z]; }; // into a pupil at x, y: first aim, then zoom until all is black
 export const me = group(cam);
 export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands somewhere; things he holds are children of `me`
   const arms = [['l', 1], ['r', -1]].map(([k, s]) => { const id = { id: s > 0 ? .71 : .77 }; return [k, s, cyl(me, .056, .06, 1, sleeve, [0, 0, 0]), cyl(me, .06, .06, 1, cuff, [0, 0, 0]), ball(me, .053, skin, [0, 0, 0], id), cyl(me, .017, .017, 1, skin, [0, 0, 0], id), ball(me, .017, skin, [0, 0, 0], id)]; });
@@ -56,8 +57,9 @@ export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands
 /* ---------- colour: saturation, contrast, brightness, then light: sun colour, sun, sky ---------- */
 export const DAY = [1.05, 1.04, 1, '#fff0d6', 2, 1.75], DULL = [.78, 1.05, .97, '#fff0d6', 1.9, 1.7], HOME = [1, 1.04, 1.02, '#ffd9a6', 1.6, 1.7], NIGHT = [.88, 1.06, .96, '#ffc078', 1.6, 1.1], RAIN = [.76, 1.06, .97, '#cfe0ff', 1.2, 1.45], OFFICE = [.72, 1.04, 1.04, '#e8f0ff', 1.5, 1.7], MORNING = [1.12, 1.03, 1.03, '#ffe2ae', 2.2, 1.7];
 
-// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]   card: [from, to]
-export function film({ shots, subs, rooms, end, card = [0, 0], lens = .16 }) {
+// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]   card: [from, to]   said: when the voice says each line of the card
+export function film({ shots, subs, rooms, end, card = [0, 0], said = [], lens = .16 }) {
+  const lines = document.querySelectorAll('#card span, #card h1, #card h2, #card h3');
   const st = stage($('c'), 1080, 1920), tint = new THREE.Color();
   st.renderer.shadowMap.enabled = true; st.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   sun.castShadow = true; sun.position.set(2.6, 4.4, 4.2); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = .02; Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 14 });
@@ -71,5 +73,6 @@ export function film({ shots, subs, rooms, end, card = [0, 0], lens = .16 }) {
     st.draw(scene, cam);
     $('sub').innerHTML = subs.find(s => t >= s[0] && t < s[1])?.[2] || '';
     const on = t >= card[0] && t < card[1], q = ramp(t, card[0], card[0] + .3); $('card').style.display = on ? 'block' : 'none'; $('card').style.opacity = q; $('card').style.transform = `translateY(${40 * (1 - q)}px)`;
+    said.forEach((s, i) => { const k = ramp(t, s, s + .3), e = lines[i], price = e.tagName === 'H2'; e.style.display = k > 0 ? price ? 'inline-block' : 'block' : 'none'; e.style.opacity = k; e.style.scale = price ? 1 + .35 * Math.sin(Math.PI * k) * (1 - k) : 1; });
   };
 }

@@ -25,12 +25,14 @@ for t in np.arange(51.6, 56.2, .56): step(t, .13)
 n = np.arange(int(SR * 1.1)) / SR / 1.1; put(band(rng.standard_normal(len(n)), 200, 1500) * np.sin(np.pi * n) ** 3, v(3.75), .12)  # into his eyes
 tick = lambda a, b: [put(hiss(.03, 1500, 6000, 160), t, .1) for t in np.arange(v(a), v(b), .5)]
 for a, b in ((21.7, 23.1), (32.35, 33.4), (43.3, 45.5)): tick(a, b)
-for t in (7.35, 8.8, 10.0, 23.7, 36.2, 36.9, 75.6, 76.6, 101.3): paper(v(t))
+for t in (7.35, 8.8, 10.0, 23.2, 36.2, 36.9, 75.6, 76.6, 101.3): paper(v(t))
 for t, f in ((33.9, 620), (34.5, 880), (35.05, 880)): put(tone(f, .18, 22), v(t), .12); put(tone(f * 1.5, .2, 22), v(t) + .07, .1)  # messages
 put(tone(1500, .25, 24), v(39.2) + 1.45, .07); put(tone(2300, .2, 30), v(39.2) + 1.48, .04)  # the tear on the notes
 clack(60.12, .1); clack(60.24, .06); clack(v(66.95)); clack(v(68.45)); thud(v(101.8), .2); thud(v(118.45), .4); clack(v(118.45), .06); clack(v(122.95), .09); clack(v(123.15), .09)
 for t in np.arange(v(79.6), v(85.8), .13):
     if rng.random() < .75: put(hiss(.03, 900, 5000, 130), t, .04)  # typing
+for y in (83.4, 83.7): put(hiss(.24, 1800, 6000, 12), v(y), .07)  # he crosses out what AI wrote
+for i in range(4): put(tone(1047 * 2 ** (i / 6), .16, 20), v(105) + 1.7 * (i + 1) - .25, .03)  # a step ticked in class
 for k in range(2):  # the phone rings
     for j in range(8): put(tone(1318 if j % 2 else 1046, .09, 12, (1, .3)), v(90.02) + k * .62 + j * .06, .1)
 # a few soft notes: the start, the work, the end. Nothing in the rain
