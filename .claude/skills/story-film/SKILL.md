@@ -47,7 +47,7 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 | A cover or pinned comment that gives away the ending | Ask about the feeling, not the line |
 | A new voice take louder or quieter than the last film | Compare the levels; aim for about -16 LUFS, peak below -3 dB |
 
-## What lifted "Recorded Call" from its first cut (24 Dec 2026; made after the user asked for a 10/10, their verdict is still open)
+## What lifted "Recorded Call" from its first cut (24 Dec 2026; made after the user asked for a 10/10; approved the same day)
 
 - **Open on the clash, not on the person:** the badge says POOJA while the voice says Priya, in the first second. The last picture is the same badge, turning over.
 - **No screen for more than about 10 seconds.** Cut to what the line is about: Papa hiding the letter, Papa saying hello, the dhaba itself.

@@ -37,7 +37,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
-**Script and voice approved 24 Dec. Film made, waiting for a yes** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
+**Script, voice and film approved 24 Dec 2026** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
 
 | # | Step | Narrator | Picture (what Priya sees) |
 |---|---|---|---|
@@ -64,24 +64,30 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
-## 3. Untaalees Fail (students) · Interview Room
+## 3. Untaalees Fail, v2 (students) · Interview Room
 
-| # | Narrator | Picture |
-|---|---|---|
-| 1 | Chalees log interview dene aaye. Sawaal sirf ek tha. Untaalees fail ho gaye. | First frame: an empty room, a laptop, a slip of paper, a cup of tea. A long queue outside |
-| 2 | Kamre mein ek laptop tha. AI khula hua. Aur ek parchi. "Ramesh ki dukaan ko aaj das naye customer chahiye. Time, tees minute." | Close: the slip |
-| 3 | Pehle ne AI se pachaas page ka plan banwaya. HR ne poochha, "Ramesh bechta kya hai?" Woh chup. | Papers pile up. Someone puts tea on the table |
-| 4 | Doosre ne naya logo bana diya. "Ramesh bechta kya hai?" Woh bhi chup. | Again the tea; he does not look up |
-| 5 | Teesre ne Ramesh ke liye gaana bana diya. HR ne poochha hi nahi. | HR just drinks the tea |
-| 6 | Phir aayi Sana. Usne laptop khola hi nahi. Pehle chai pi. | She is the first one to look up at the tea man |
-| 7 | "Bhaiya, chai toh kamaal hai. Dukaan kahan hai?" "Neeche, madam. Gate ke peeche. Kisi ko dikhti hi nahi." "Aapka naam?" | Music stops |
-| 8 | *(1.5 s of silence)* "Ramesh." | Quick repeat of every scene: he was in all of them |
-| 9 | Ab Sana ne laptop khola. Ramesh se poochhkar, AI se do line likhwayi. "Gate ke peeche, Ramesh ki chai. Aaj biscuit free." Aur reception se building ke group mein bhijwa di. | Phones light up, floor by floor |
-| 10 | Das minute baad HR ne khidki se neeche dekha. Line lagi thi. | A queue at the tea stall |
-| 11 | HR ne kaha, "AI sabke paas tha. Sawaal sirf isne poochha." | The other candidates look at their cups |
-| 12 | AI se kaam karwana hai, toh pehle customer ko samjho. Dono seekho, Jiti's AI Academy mein. Demo class, two ninety-nine rupees. | ₹299 demo card |
-| 13 | Agle din phir interview the. Wahi kamra, wahi parchi. Bas chai nahi aayi. Ramesh ke paas time nahi tha. | An empty cup. Downstairs, Ramesh and a long queue. End card |
+**Waiting for the user's yes on the script (24 Dec 2026). No voice made.** v1 had no hero with something to lose, and gave HR's question away in the second scene. Seen through Sana's eyes. About 247 words, 85 to 95 seconds.
 
-- **Fair play:** Ramesh is in every shot, so a careful viewer can catch it. **Gets worse:** plan, logo, song. **New meaning:** the tea in every
-  scene. **Object:** the cup. **Who sends it:** a friend to a friend with an interview.
-- **Weak:** clever-interview stories are a known type, and it touches the heart less than the other two.
+| # | Step | Narrator | Picture (what Sana sees) |
+|---|---|---|---|
+| 1 | Stakes, **Question A: what was the question?** | Untaalees log fail ho chuke the. Sawaal sirf ek tha. | From outside: Sana on a chair, token 40 in one hand, a paper cup of tea next to her. The camera goes into her eye |
+| 2 | Stakes: who | Ab Sana ki baari thi. Chalees number. CV mein experience ki jagah khaali thi. | Her CV, "Experience:" and an empty box. Someone holds out tea; she waves it away without looking up |
+| 3 | Tighter | Pehle ne AI se pachaas page ka plan banwaya. HR ne ek hi baat poochhi. Woh chup. | Through the glass: papers pile up. A tray of tea goes past |
+| 4 | Tighter | Doosri ne naya logo bana diya. Phir wahi baat. Woh bhi chup. | Same angle, a big logo. The tray again |
+| 5 | Laugh | Teesre ne gaana bana diya. HR ne poochha hi nahi. | HR drinks tea, eyes shut |
+| 6 | Clock | Sana andar gayi. Table pe laptop, AI khula hua. Aur ek parchi. "Ramesh ki dukaan ko aaj das naye customer chahiye. Time, tees minute." | The slip, close. A clock starts: 30:00 |
+| 7 | She fails too. Answer A, **Question B: who is Ramesh?** | Sana ne bhi AI se plan banwaya. Phir HR ne wahi baat poochhi. "Ramesh bechta kya hai?" | A neat plan fills the screen. HR leans in |
+| 8 | Worst moment | Sana bhi chup. Baees minute bache the. | The clock, 22:00. Her hands leave the keyboard |
+| 9 | The turn | Tabhi kisi ne table pe chai rakhi. Sana ne pehli baar upar dekha. "Bhaiya, aapka naam?" *(1.5 s of silence)* "Ramesh." | A hand puts down a cup. For the first time we see his face |
+| 10 | New meaning | Subah se sab uski chai pee rahe the. Naam kisi ne nahi poochha. | Quick repeat of every scene: he was in all of them. In one, Sana waves him away |
+| 11 | AI and real work, **Question C: will ten people come?** | "Dukaan kahan hai?" "Gate ke peeche, madam. Kisi ko dikhti hi nahi." Ab Sana ne AI se do line likhwayi. "Gate ke peeche, Ramesh ki chai. Aaj biscuit free." Aur building ke group mein bhijwa di. | Ramesh nods at "biscuit free". Phones light up, floor by floor |
+| 12 | Course, while Question C is open | AI sabke paas hai. Customer ko samajhna seekhna padta hai. Dono seekho, zero se, live. Jiti's AI Academy. Demo class, two ninety-nine rupees. | ₹299 demo card, built line by line |
+| 13 | Answer C | Das minute baad HR ne khidki se neeche dekha. Line lagi thi. | A long queue at a small tea stall |
+| 14 | Her own problem answered | HR ne Sana ki CV uthayi. Experience ki khaali jagah mein likha, "Das customer. Tees minute." | The pen fills the empty box. We do not say if she got the job |
+| 15 | Last laugh | Agle din phir interview the. Wahi kamra, wahi parchi. Bas chai nahi aayi. Ramesh ke paas time nahi tha. | An empty cup where the tea used to be |
+
+- **Fair play:** Ramesh's tray is in every scene, and Sana ignores him too, so the viewer is caught with her. **Wrong guess:** that a cleverer AI answer wins.
+- **Object:** the tea cup, first and last picture. **Who sends it:** a friend to a friend with an interview.
+- **Comment question:** "Aapke office ya college ke chai wale bhaiya ka naam kya hai?" **DM keyword:** CHAI.
+- **Honest:** made-up story; nobody gets a job in it, and Sana is not called a student of the academy.
+- **Weak:** clever-interview stories are a known type; it is warmer and funnier than the other two, but will not make people cry.

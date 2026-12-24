@@ -1,6 +1,6 @@
 # Recorded Call: draft post
 
-**Status:** film made 24 Dec 2026, waiting for the user's yes on the film, the cover and this text. Not posted.
+**Status:** film approved 24 Dec 2026 ("Approve both videos"): `film.mp4`, 1 min 56 s. Still waiting for a yes on the cover and this text. Not posted.
 Do not post it next to "Do Tiffin": both end with a parent who knew.
 
 - DM keyword: **WEEKEND**
