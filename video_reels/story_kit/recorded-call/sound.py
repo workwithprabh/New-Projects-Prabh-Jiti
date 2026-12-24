@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from sfx import *
-END = 116.4
-fx, music, rng, voice = start(END, sys.argv[1]); voice = 1.6 * voice  # this take is 4 dB quieter than Do Tiffin's
-v = lambda x: x + .3 + (.6 if x > 52.2 else 0) + (.5 if x > 97.7 else 0) + (1 if x > 109 else 0)  # same as film.js
+END = 124.3
+fx, music, rng, voice = start(END, sys.argv[1]); n = lambda y: y + (68.43 if y < 22 else 76.36 if y < 30.15 else 76.86)  # the new lines, same as film.js
+v = lambda x: x + (10.27 if x > 109 else 9.27 if x > 98 else 12.83 if x > 73 else .9 if x > 52.2 else .3)  # same as film.js
 
 # places: a busy call centre, a quiet house. The call centre goes silent after "Khana kha liya?"
 N = len(fx); t = np.arange(N) / SR
@@ -20,8 +20,8 @@ def typing(a, b, vol=.04, gap=.13):
 typing(0, 4, .035); typing(17, 20.4, .025); typing(48.4, 49.3, .05)
 for x in (9.2, 23.9, 45.4):  # other phones in the room
     for j in range(6): put(tone(1318 if j % 2 else 1046, .09, 12, (1, .3)), v(x) + j * .06, .018)
-n = np.arange(int(SR * 1.1)) / SR / 1.1; put(band(rng.standard_normal(len(n)), 200, 1500) * np.sin(np.pi * n) ** 3, v(6.0), .1)  # into her eyes
-n = np.arange(int(SR * .6)) / SR / .6; put(band(rng.standard_normal(len(n)), 500, 3500) * np.sin(np.pi * n) ** 2, v(13.35), .09)  # the next name slides in
+w = np.arange(int(SR * 1.1)) / SR / 1.1; put(band(rng.standard_normal(len(w)), 200, 1500) * np.sin(np.pi * w) ** 3, v(6.0), .1)  # into her eyes
+w = np.arange(int(SR * .6)) / SR / .6; put(band(rng.standard_normal(len(w)), 500, 3500) * np.sin(np.pi * w) ** 2, v(13.35), .09)  # the next name slides in
 key(v(26.98), .16)  # she presses CALL
 for x in (27.15, 27.75): put(tone(425, .55, .6, (1, .25)) * np.hanning(int(SR * .55)) ** .3, v(x), .035)  # it rings
 put(tone(1400, .16, 14), v(28.3), .06)  # the recording starts
@@ -35,14 +35,16 @@ for i in range(10): put(hiss(.1, 1500, 6500, 26), v(84.9) + i / 8, .09)  # ten l
 put(tone(880, .2, 18), v(104.25), .05); put(tone(1320, .22, 18), v(104.25) + .08, .05)  # the ad arrives
 put(hiss(.035, 1500, 7000, 90), v(76.75), .16); put(hiss(.03, 1200, 5000, 110), v(76.75) + .07, .11)  # the photo
 paper(v(18.25), .08)  # the letter goes behind his back
-for i in range(4): put(tone(1047 * 2 ** (i / 6), .16, 20), v(90.4) + 1.75 * (i + 1) - .25, .03)  # a step ticked in class
-put(hiss(.14, 900, 5000, 24), 115.08, .1); put(tone(1568, .5, 8, (1, .3)), 115.45, .06)  # the badge turns over
+for i in range(5): key(n(12.7) + .3 * i, .12); key(n(15.95) + .17 * i, .15); key(n(17.2) + .18 * i, .12)  # POOJA, taken away, PRIYA
+key(n(18.35), .16); put(tone(988, .25, 12, (1, .2)), n(18.6), .06); put(tone(1319, .3, 11, (1, .2)), n(18.6) + .1, .06)  # she joins
+put(tone(784, .2, 14, (1, .2)), n(24.9), .05); put(tone(1175, .2, 16), n(29.8), .04)  # the practice call opens; the trainer writes
+put(hiss(.14, 900, 5000, 24), 115.08 + 7.87, .1); put(tone(1568, .5, 8, (1, .3)), 115.45 + 7.87, .06)  # the badge turns over
 put(tone(1175, .3, 10, (1, .2)), v(109.3), .1); put(tone(1568, .4, 9, (1, .2)), v(109.3) + .1, .09)  # Papa's comment
 
 # soft notes: the photo, the work, the end. Nothing during the call
 SAD = (0, 3, 7, 12, 10, 7, 3, 2)
 notes(v(22.5), v(25.4), SAD, .7, .03); notes(v(61.4), v(71.2), SAD, .7, .032)
-notes(v(71.9), v(97.6), RISE, .36, .04); notes(v(103.7), v(109), (0, 7, 12, 7), .72, .035); notes(v(110.7), END - 1.2, RISE, .42, .045)
+notes(v(71.9), n(12.4), RISE, .36, .04); notes(n(18.05), n(27.2), RISE, .36, .04); notes(v(103.7), v(109), (0, 7, 12, 7), .72, .035); notes(v(110.7), END - 1.2, RISE, .42, .045)
 music *= gate(0, END, 1)
 print('voice %.1f dB, call centre %.1f, silence after the question %.1f, notes %.1f' % (r(voice, 0, 40), r(fx, 10, 24), r(fx, 52.7, 53.6), r(music, v(76), v(90))))
 finish(fx + music, voice, sys.argv[2])

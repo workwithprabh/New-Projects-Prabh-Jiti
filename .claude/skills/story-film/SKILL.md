@@ -23,7 +23,7 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 
 - We see through the hero's eyes: two hands in the frame, big round eyes on the others, black outlines, long shots, a head that is never quite still.
 - From outside only in the first and the last picture. They match, and one thing has changed (a name badge, a tiffin).
-- One accent colour, kept for the story's object and the offer card. Everything else is quieter.
+- One accent colour, kept for the story's object. Everything else is quieter.
 - Turned down: side-on toy look, AI-made pictures or video, short skits that are ads with one joke.
 
 ## The files
@@ -52,11 +52,10 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **Open on the clash, not on the person:** the badge says POOJA while the voice says Priya, in the first second. The last picture is the same badge, turning over.
 - **No screen for more than about 10 seconds.** Cut to what the line is about: Papa hiding the letter, Papa saying hello, the dhaba itself.
 - **In the silence, show the hero's face** without leaving their eyes: a reflection in the dark monitor.
-- **If a film has an offer card** (stories from 24 Dec 2026 on have none, see `academy-stories`), build it line by line with the voice and keep the class behind it moving. A still card for 7 seconds is dead time.
 
 ## From the user's check of both films (24 Dec 2026)
 
-- **Captions and the offer card sit exactly in the middle of the screen** (540 of 1080). They were 40 px left and the user saw it. Measure it, do not judge by eye. Lines up to about 820 px wide; split longer ones with `<br>`.
+- **Captions sit exactly in the middle of the screen** (540 of 1080). They were 40 px left and the user saw it. Measure it, do not judge by eye. Lines up to about 820 px wide; split longer ones with `<br>`.
 - **Going into the hero's eye:** use `dive` in `look.js`: aim at one pupil, then zoom until the screen is black. Aiming between the eyes ends on the nose.
 - **First frame:** eyes open, caption already there, something moving.
 - **Words on props** (a CV, a date) must not be under a hand or under the caption: check stills at the start, middle and end of the shot.

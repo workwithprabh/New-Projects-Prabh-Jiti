@@ -1,15 +1,15 @@
-// People, places and screens of "Recorded Call". Gold is kept for the name badge and the demo card.
+// People, places and screens of "Recorded Call". Gold is kept for the name badge.
 import { THREE, HAIR, clamp, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
 import { klass } from '../do-tiffin/world.js';
 const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
 const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
 const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl } = {}) => { // small drawn portrait
+const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl, talk = 0, shut = false, down = 0 } = {}) => { // small drawn portrait
   c.save(); c.translate(x, y); c.scale(r / 100, r / 100); if (girl) { c.fillStyle = hair; c.beginPath(); c.roundRect(-84, -80, 168, 200, 70); c.fill(); }
   c.fillStyle = top; c.beginPath(); c.ellipse(0, 175, 120, 90, 0, Math.PI, 0); c.fill(); c.fillStyle = skin; c.fillRect(-22, 60, 44, 50); c.beginPath(); c.ellipse(0, 0, 70, 84, 0, 0, 7); c.fill(); c.fillStyle = hair; c.beginPath(); c.ellipse(0, -34, 76, 62, 0, Math.PI, 0); c.fill();
-  for (const s of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(s * 28, 0, 21, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(s * 28, 2, 8, 0, 7); c.fill(); if (old) { c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(s * 28, 0, 25, 0, 7); c.stroke(); } }
-  if (old) { c.fillStyle = hair; c.beginPath(); c.ellipse(0, 38, 32, 11, 0, 0, 7); c.fill(); } c.strokeStyle = '#3a1518'; c.lineWidth = 7; c.beginPath(); c.arc(0, old ? 44 : 28, 20, .3, Math.PI - .3); c.stroke(); c.restore();
+  for (const s of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(s * 28, 0, 21, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(s * 28, 2 + 11 * down, 8, 0, 7); c.fill(); if (shut) { c.fillStyle = skin; c.beginPath(); c.arc(s * 28, 0, 22, 0, 7); c.fill(); c.fillStyle = INK; c.fillRect(s * 28 - 19, 3, 38, 5); } if (old) { c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(s * 28, 0, 25, 0, 7); c.stroke(); } }
+  if (old) { c.fillStyle = hair; c.beginPath(); c.ellipse(0, 38, 32, 11, 0, 0, 7); c.fill(); } c.strokeStyle = c.fillStyle = '#3a1518'; c.lineWidth = 7; c.beginPath(); if (talk > .1) { c.ellipse(0, 44, 17, 5 + 13 * talk, 0, 0, 7); c.fill(); } else { if (down > .5) c.rect(-15, 44, 30, 1); else c.arc(0, old ? 44 : 28, 20, .3, Math.PI - .3); c.stroke(); } c.restore();
 };
 const GIRL = { skin: '#c98e62', hair: '#2a1c1e', top: '#7d6bb0', old: false, girl: true };
 
@@ -66,8 +66,18 @@ export const SCREEN = paint(1080, 1000, (c, w, h, s = {}) => { // the caller's s
 export const COLLEGE = paint(420, 520, c => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 420, 520); c.save(); c.beginPath(); c.rect(24, 24, 372, 380); c.clip(); c.fillStyle = '#bfe2ee'; c.fillRect(0, 0, 420, 420); c.fillStyle = '#d9b48a'; c.fillRect(60, 60, 300, 200); c.fillStyle = '#8a5a3c'; for (let i = 0; i < 4; i++) c.fillRect(82 + i * 72, 110, 36, 150); face(c, 130, 200, 82); face(c, 288, 232, 74, GIRL); c.restore(); text(c, 'College!', 210, 455, 52, INK, 'center'); text(c, 'July 2021', 210, 503, 40, RED, 'center'); });
 const LOUD = ['Jaldi karo!', 'Aakhri mauka!', 'Abhi order karo!', 'Sirf aaj!', 'Der mat karo!', 'Turant call karo!', 'Last chance!', 'Offer khatam!', 'Mauka mat chhodo!', 'Abhi ya kabhi nahi!'], SCRIPT = ['Jaldi payment karo!', 'Aakhri mauka hai!', 'Aaj hi karo!', 'Der mat karo!'];
 export const DRAFTS = paint(1000, 640, (c, w, h, s = {}) => { // AI writes ten loud lines, she crosses them out
-  const { step = 0, lines = 0, hot = -1, side = 0, cut = 0, typed = 0, blink = 1, ticks = 0, now = 0, hand = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
+  const { step = 0, lines = 0, hot = -1, side = 0, cut = 0, typed = 0, blink = 1, ticks = 0, now = 0, hand = 0, title = 0, what = 0, form = 0, name = '', wrong = 0, press = 0, talk = 0, shut = false, quiet = 0, note = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
   if (step === 0) return klass(c, { now, ticks, hand, name: 'Priya', hero: (x, y) => face(c, x, y, 34, GIRL) });
+  if (step === 3) { // the door of the class: it asks who she is
+    c.fillStyle = '#fff8e6'; c.fillRect(0, 0, w, h); card(c, 390, 36, 220, 62, RED, 16); text(c, 'LIVE CLASS', 500, 80, 34, '#fff', 'center'); if (title < 1) for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(now * 4) % 3 === i ? INK : '#d9cfb4'; c.beginPath(); c.arc(440 + i * 60, 330, 16, 0, 7); c.fill(); }
+    c.globalAlpha = title; text(c, "Jiti's AI Academy", 500, 330 - 130 * form, 100, INK, 'center'); c.globalAlpha = what; text(c, 'AI aur digital marketing', 500, 405 - 140 * form, 54, TEAL, 'center'); c.globalAlpha = form;
+    text(c, 'Aapka naam?', 110, 345, 46, '#6b7280'); card(c, 100, 366, 800, 130, INK, 26); card(c, 107, 373, 786, 116, '#fff', 20); text(c, name, 140, 466, 96, wrong > .5 ? RED : INK); if (blink) { c.fillStyle = INK; c.fillRect(146 + (name ? c.measureText(name).width : 0), 392, 8, 78); } card(c, 380, 520, 240, 86, press ? '#23935a' : name ? INK : '#b9b3a2', 26); text(c, 'Join', 500, 580, 50, '#fff', 'center'); c.globalAlpha = 1; return; }
+  if (step === 4) { // the practice interview: a trainer asks, she has no answer yet
+    c.fillStyle = '#17191f'; c.fillRect(0, 0, w, h); const tile = (x, y, a, b, color, paintIn) => { c.save(); c.beginPath(); c.roundRect(x, y, a, b, 22); c.clip(); c.fillStyle = color; c.fillRect(x, y, a, b); paintIn(); c.restore(); };
+    tile(28, 28, 590, 584, '#8fb0a4', () => { c.fillStyle = '#a9c5b8'; c.fillRect(60, 28, 150, 330); face(c, 323, 320 + 4 * Math.sin(now * 2), 200, { skin: '#d9a57c', hair: '#2a2526', top: '#3f5f8a', old: false, talk, shut }); }); card(c, 50, 50, 390, 64, RED, 16); text(c, 'Practice interview', 245, 95, 38, '#fff', 'center');
+    tile(642, 28, 330, 190, '#fffdf8', () => { text(c, 'Meri line:', 666, 90, 44, TEAL); for (let i = 0; i < 7; i++) { c.fillStyle = '#8a93a5'; c.beginPath(); c.arc(684 + i * 40, 150, 13, 0, 7); c.fill(); } });
+    tile(642, 240, 330, 372, '#7a6aa0', () => { face(c, 807, 410 + 8 * quiet, 118, { ...GIRL, top: '#9a8ac8', down: quiet, shut: !quiet && shut }); c.fillStyle = 'rgba(15,15,15,.75)'; c.fillRect(642, 556, 130, 56); text(c, 'Priya', 660, 598, 40, '#fff'); });
+    if (note > 0) { c.globalAlpha = note; card(c, 50, 478 + 30 * (1 - note), 546, 110, '#fff', 30); text(c, 'Jo sach hai, wahi bolo.', 323, 550 + 30 * (1 - note), 46, INK, 'center'); c.globalAlpha = 1; } return; }
   if (step === 1) { card(c, 36, 30, 300, 76, INK, 20); text(c, 'AI: 10 lines', 186, 84, 42, '#fff', 'center');
     LOUD.forEach((l, i) => { if (i >= lines) return; const q = side > 0 ? 40 : i < 5 ? 40 : 520, y = side > 0 ? 160 + i * 50 : 200 + (i % 5) * 92, z = side > 0 ? 38 : 46; if (hot === i) card(c, q - 16, y - z, 470, z * 1.45, '#ffd9d2', 14); text(c, l, q, y, z, hot === i ? RED : INK); if (cut > i) { c.strokeStyle = RED; c.lineWidth = 9; c.beginPath(); c.moveTo(q - 8, y - 10); c.lineTo(q + Math.min(1, cut - i) * (side > 0 ? 400 : 440), y - 18); c.stroke(); } });
     if (side > 0) { const x = 1000 - 480 * side; card(c, x, 30, 460, 580, '#dfe6f5', 26); text(c, 'POOJA, YEH BOLO:', x + 28, 100, 40, '#4b5a86'); SCRIPT.forEach((l, i) => text(c, l, x + 28, 200 + i * 105, 42, RED)); } return; }

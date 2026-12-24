@@ -35,7 +35,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
-### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice approved the same day; film being made)
+### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice and film approved the same day; `posts/do-tiffin/film.mp4`)
 
 User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans video once and lets try to change the ending part". Same rule as story 3: no demo class, price or offer card; the academy is part of the story.
 **Idea:** a slip of paper in the tiffin. It brings Rohan to the academy, and at the end the same handwriting shows it was Mummy.
@@ -79,7 +79,7 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
-### Recorded Call, without the offer (script approved 24 Dec 2026; voice made, waiting for a yes)
+### Recorded Call, without the offer (script and voice approved 24 Dec 2026; film being made)
 
 Same rule as Do Tiffin: no demo class, price or offer card; the academy is part of the story, and job assistance too.
 **Idea:** the class asks for her name. Her fingers type POOJA by themselves; she deletes it and types PRIYA. The academy is the first place where she uses her own name again.
@@ -88,7 +88,7 @@ Same rule as Do Tiffin: no demo class, price or offer card; the academy is part 
 |---|---|---|---|
 | 9 | "Toh weekend pe usne digital marketing seekhni shuru ki" goes; these lines come | Toh weekend pe usne ek live class join ki. "Jiti's AI Academy. AI aur digital marketing." Screen ne naam poochha. Ungliyon ne apne aap likh diya, Pooja. Usne mitaya. Aur likha, Priya. | A join screen with the academy's name and one empty box. POOJA types itself; a stop; deleted letter by letter; PRIYA. Then the class, her tile says Priya |
 | 12 | Whole offer part goes (9.8 s) | *(none)* | |
-| 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. Then the real room, the same question, and she turns the phone around |
+| 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. The trainer writes one line in the chat: "Jo sach hai, wahi bolo." (picture only) Then the real room, the same question, and she turns the phone around |
 | 14 | No change | | The badge turning to PRIYA at the end now has a first half |
 
 - All other lines keep the approved voice. Write "Jeeti's" in the voice prompt. 
