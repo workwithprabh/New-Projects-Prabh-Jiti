@@ -74,7 +74,7 @@ const D = home(), dp = desk(D, { z: -.2, wall: false, monitor: false }); box(D, 
 const K = dhaba();
 function photo(t) { // the first job: she photographs the plate herself
   const up = on(t, 75.5, 75.9), click = t > v(76.75) ? Math.max(0, 1 - (t - v(76.75)) * 4) : 0; SNAP.redraw({ flash: click, shake: wave(t * 2.1) * (1 - on(t, 76.2, 76.6)) }); K.cook.pose({ at: [.1, 0, -.5], look: [0, mix(.05, -.5, on(t, 75.7, 76))], brow: .5, mood: 'smile', shut: wink(t), head: [.05, 0, .06 * wave(t * 4)], l: [.3, .98, .36], r: [-.42, 1.0 + .03 * wave(t * 8), .4] });
-  use(her, { l: [.088 * 1.35, -.17, -.02], r: [-.088 * 1.35, -.17, -.02], thumb: [.05, .05 + .05 * (click > 0 ? 1 : 0), .06], at: [0, -.07 - .55 * (1 - up), 0] }, CAMERA); CAMERA.scale.setScalar(1.25); CAMERA.position.set(0, .03, 0); CAMERA.rotation.set(-.08, 0, 0);
+  use(her, { l: [.088 * 1.35, -.17, -.02], r: [-.088 * 1.35, -.17, -.02], thumb: [.05, .05 + .05 * (click > 0 ? 1 : 0), .06], at: [0, -.07 - .95 * (1 - up), 0] }, CAMERA); CAMERA.scale.setScalar(1.25); CAMERA.position.set(0, .03, 0); CAMERA.rotation.set(-.08, 0, 0);
 }
 function learn(t) {
   const course = t > v(88.1), klass = t < v(75) || course, lines = clamp((t - v(77.55)) * 7, 0, 10), side = on(t, 81.4, 82.1), near = on(t, 81.6, 82.6) * (1 - on(t, 86.2, 86.6));

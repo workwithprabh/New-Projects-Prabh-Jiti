@@ -47,6 +47,13 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 | A cover or pinned comment that gives away the ending | Ask about the feeling, not the line |
 | A new voice take louder or quieter than the last film | Compare the levels; aim for about -16 LUFS, peak below -3 dB |
 
+## What lifted "Recorded Call" from its first cut (24 Dec 2026; made after the user asked for a 10/10, their verdict is still open)
+
+- **Open on the clash, not on the person:** the badge says POOJA while the voice says Priya, in the first second. The last picture is the same badge, turning over.
+- **No screen for more than about 10 seconds.** Cut to what the line is about: Papa hiding the letter, Papa saying hello, the dhaba itself.
+- **In the silence, show the hero's face** without leaving their eyes: a reflection in the dark monitor.
+- **Build the offer card line by line with the voice,** and keep the class behind it moving. A still card for 7 seconds is dead time.
+
 ## Honesty
 
 - Say that the story is made up. No real customer, student or result unless that person agreed.
