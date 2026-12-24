@@ -37,7 +37,7 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
-**Script approved 24 Dec. Voice made, waiting for a yes.** v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
+**Script and voice approved 24 Dec. Film made, waiting for a yes** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
 
 | # | Step | Narrator | Picture (what Priya sees) |
 |---|---|---|---|

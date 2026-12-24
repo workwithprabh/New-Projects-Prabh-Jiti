@@ -1,0 +1,35 @@
+# Recorded Call: draft post
+
+**Status:** film made 24 Dec 2026, waiting for the user's yes on the film, the cover and this text. Not posted.
+Do not post it next to "Do Tiffin": both end with a parent who knew.
+
+- DM keyword: **WEEKEND**
+- Reel name for tracking: `recorded-call`
+
+## Caption
+
+Office mein uska naam Pooja tha. Ghar pe Priya.
+
+Mahine ke aakhri din, screen pe jo naam aaya, woh usne socha bhi nahi tha.
+
+Yeh kahani banayi hui hai. Par jo log din bhar phone pe kaam karte hain, woh samjhenge.
+
+Naukri chhode bina naya kaam seekhna hai? Digital marketing aur AI, live, sirf weekend pe.
+₹299 demo class, har Saturday, 12 baje, Google Meet pe.
+
+Link chahiye? "WEEKEND" DM karo.
+
+#DigitalMarketing #AIMarketing #BPOLife #CareerChange #Hinglish
+
+## Pinned comment
+
+Aapke ghar mein aapka haal roz kaun poochhta hai? 👇
+
+It must not give away the line in the ad: people read comments while the film plays.
+
+## DM reply to WEEKEND
+
+Hi! Yeh raha demo class ka link: https://academy.becarrot.com/professionals/?src=instagram&utm_content=recorded-call
+Saturday, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
+
+If they have no job yet: https://academy.becarrot.com/?src=instagram&utm_content=recorded-call
