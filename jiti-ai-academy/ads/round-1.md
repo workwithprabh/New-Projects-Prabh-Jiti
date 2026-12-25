@@ -1,84 +1,99 @@
 # Ads, round 1: bookings for the ₹299 demo
 
-**Status, 25 Dec 2026:** scripts waiting for a yes. No voice made, no money spent, nothing published.
+**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". No voice made, no money spent, nothing published.
 
-**The path:** ad, then ₹299 demo (Saturday, 12 noon, live), then Jiti picks, then the course. So each ad sells only the demo.
-**Why these:** about 1,267 active ads in India match "digital marketing course AI placement" (Meta Ad Library, 25 Dec 2026). The headlines I read are nearly all course names, "free demo" or "become a digital marketer". Ours start with a person and tell the truth about jobs.
-**Facts:** from the three live pages, read 25 Dec 2026. They now say the batch starts **Saturday, 9 January 2027**. No date is spoken in an ad, so it can run again.
-**Ads are not story films:** price and offer are shown here. The story films stay free of them.
+**What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
 
-| # | Ad | For | Page | Length | Own rating |
+**How version 2 is built**
+
+- One ad changes **one** belief. Everything else stays on the page.
+- A small story with something at stake in the first 3 seconds, a silence, and an answer nobody expects.
+- The course is the reason the story turns, never a list.
+- **One line for the whole campaign: "___ baad mein. Pehle demo."** It asks for a small step, not for ₹35,000.
+
+**The path:** ad, then ₹299 demo (Saturday, 12 noon, live), then Jiti picks, then the course.
+**Facts:** from the three live pages, read 25 Dec 2026. They say the batch starts **Saturday, 9 January 2027**. No date is spoken, so the ads can run again.
+**Small text through ads 1 to 3:** "Kahani banayi hui hai. Naukri ki guarantee nahi."
+
+| # | Ad | For | They believe | We show | Length |
 |---|---|---|---|---|---|
-| 1 | Papa ke teen sawaal | Parents, and their children | /parents/ | 35 s | 9 |
-| 2 | Do saal ka experience | Students, freshers | / | 32 s | 8.5 |
-| 3 | Aath sau rupaye | BPO, sales, other jobs | /professionals/ | 33 s | 8.5 |
-| 4 | Jiti khud (real video) | People who saw 1 to 3 or the page, but did not book | the page they saw | 25 s | 8, best once filmed |
+| 1 | Teen phone | Parents | "Sab institute jhooth bolte hain" | The one that says no | about 45 s |
+| 2 | Chaar certificate | Freshers | "Certificate se naukri milti hai" | Work you did, even if it failed | about 50 s |
+| 3 | Galti se print | BPO, sales, other jobs | "Seekhne ke liye naukri chhodni padegi" | Learn first, leave later | about 45 s |
+| 4 | Jiti ka "nahi" (real video) | People who saw an ad or the page, but did not book | "Pata nahi kaun hai" | Jiti, honest, face to face | about 25 s |
 
-Same last card on 1 to 3: Jiti's real photo, "Jiti AI Academy", "₹299 live demo", "Saturday, 12 baje, Google Meet". Big captions, clear without sound.
+Last card on 1 to 3: Jiti's real photo, "Jiti AI Academy", "₹299 live demo", "Saturday, 12 baje, Google Meet".
 Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad name>`.
 
-## 1. Papa ke teen sawaal (`ad-teen-sawaal`)
+## 1. Teen phone (`ad-teen-phone`), page /parents/
 
-First picture: a father's hand writes "3 sawaal" on a page. His daughter stands behind him with a phone. Object: the page; each answer gets a pen mark.
+**Question in the viewer's head:** why does he cross out the ones who say yes? **Object:** Papa's list and pen.
 
-| s | Voice | Picture |
+| Voice | Picture |
+|---|---|
+| Papa ne teen institute ko phone kiya. Ek hi sawaal poochha. "Naukri pakki hai?" | A list of three. Papa's face, phone at his ear. His daughter behind the door |
+| Pehla bola, "Hundred percent, uncle!" Papa ne naam kaat diya. | A happy voice; the pen crosses it out |
+| Doosra bola, "Likh ke de denge!" Papa ne woh bhi kaat diya. | Crossed out harder. She holds her head |
+| "Papa, aap chahte kya ho?" "Tere bhaiya ke time bhi, sabne haan bola tha." | The brother's certificate on the wall, dusty |
+| Teesra phone. Jiti AI Academy. "Naukri pakki hai?" "Nahi." *(silence)* | The pen stops in the air |
+| "Vaada koi nahi kar sakta. Digital marketing sikhayenge, AI ke saath. CV banwayenge. Interview ki practice karwayenge. Aur pehle hafte mein theek na lage, toh poori fee wapas." | Papa sits down. He starts to write |
+| "Papa, inhone toh mana kar diya!" "Isiliye." | He draws a circle round the third name |
+| Bharosa baad mein. Pehle demo dekhiye. Saath mein. Do sau ninyanve rupaye, Saturday, barah baje. | Both at one phone, then the card |
+
+The answer on the phone comes from the academy, not from Jiti by name.
+
+## 2. Chaar certificate (`ad-chaar-certificate`), page /
+
+**Question:** why would anyone say that in an interview? **Object:** the pile of certificates.
+
+| Voice | Picture |
+|---|---|
+| Chaar log. Chaar certificate. Ek naukri. | Four people on four chairs, the same paper in every hand |
+| Sir sabse ek hi baat bolte. "Kuch kiya hua dikhao." Pehla, chup. Doosra, chup. Teesra bola, "Sir, certificate hai." "Hum call karenge." | Three papers land on a pile. He does not look up |
+| Phir Ritu. "Sir, mera pehla ad fail ho gaya tha." *(silence)* | The other three stare. Sir looks up for the first time |
+| "Kyun?" "AI ne likha tha, 'Best parlour in town.' Kisi ne dhyan nahi diya. Phir maine khud likha, 'Shaadi Sunday ko hai? Mehendi Saturday ko.'" | Her phone: the loud ad, then her own line |
+| Sir ne kursi aage kheenchi. "Dikhao." | He pushes the pile aside and leans in |
+| Yeh ad Ritu ne seekhte hue chalaya tha. Chachi ke parlour ke liye. Jiti AI Academy mein aap apna chhota business online laate ho. Ads khud chalate ho. AI ke saath. | Class on the laptop; Chachi at her parlour door; Ritu corrects the AI |
+| Certificate baad mein. Pehle demo dekho. Do sau ninyanve rupaye, Saturday, barah baje. | The pile of certificates, her phone on top, then the card |
+
+It stops at "Dikhao". No job is shown.
+
+## 3. Galti se print (`ad-galti-se-print`), page /professionals/
+
+**Question:** will the boss read it? **Object:** the resignation letter.
+
+| Voice | Picture |
+|---|---|
+| Aman ko resign letter delete karna tha. Galti se print ho gaya. | His finger, the wrong button, the printer starts far away |
+| Printer boss ke cabin ke bahar tha. | He gets up and runs past the headsets |
+| Yeh uska chautha letter tha. Har saal appraisal aata. Aath sau rupaye. Aman letter likhta. Phir EMI ka message aata. Delete. | Quick: "+ ₹800", typing, EMI message, delete |
+| Is baar, boss pehle pahunch gaye. "Toh, jaa rahe ho?" *(silence)* | The page is in the boss's hand |
+| "Abhi nahi, sir. Weekend pe seekh raha hoon. Digital marketing, AI ke saath. Taiyaar ho jaaunga, tab." | Aman stands straight for the first time |
+| Boss ne letter moda. Cabin ka darwaza band kiya. Dheere se poochha, "Kaunsi class?" | He looks left and right; his own old appraisal letter is on the desk |
+| Jiti AI Academy. Live, weekend pe. Naukri chhode bina. | Two laptops, two homes, the same class |
+| Resign baad mein. Pehle demo dekho. Do sau ninyanve rupaye, Saturday, barah baje. | The letter becomes a paper plane, then the card |
+
+## 4. Jiti ka "nahi" (`ad-jiti`): real video, filmed by phone
+
+Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face to a window, quiet room, two takes.
+
+> "Main aapko naukri ki guarantee nahi dungi. *(pause)* Koi de, toh sambhal ke.
+> Main Jiti. Saat saal se digital marketing kar rahi hoon.
+> Main aapko kaam sikha sakti hoon. AI ke saath. Aapka CV theek karwa sakti hoon. Interview ki practice karwa sakti hoon.
+> Baaki mehnat aapki.
+> Fee baad mein. Pehle demo mein aao, dekho main kaise padhati hoon.
+> Do sau ninyanve rupaye. Saturday, barah baje."
+
+## Text under each ad
+
+| # | Text | Headline |
 |---|---|---|
-| 0–4 | Beti ne course chuna. Papa ne teen sawaal likhe. | Pen writes. She waits, worried |
-| 4–10 | "Padhayega kaun?" Jiti. IIM Visakhapatnam alumna. Saat saal se digital marketing mein. | Jiti's real photo on the phone. First tick |
-| 10–16 | "Achha na laga toh?" Pehle hafte mein poori fee wapas. | Papa's eyebrows go up. Second tick |
-| 16–20 | "Naukri pakki hai?" "Nahi." *(silence, 1 s)* | The pen stops. She looks down |
-| 20–28 | "Naukri ka vaada koi nahi kar sakta. Par CV, mock interview, aur job assistance, yeh milega." | Papa looks up |
-| 28–31 | Papa ne teesra tick bhi laga diya. Sach bolne ke liye. | Third tick. She smiles |
-| 31–35 | Demo saath mein dekhiye. Live, do sau ninyanve rupaye. Saturday, barah baje. | Last card; both at one phone |
+| 1 | Humne "haan" nahi bola. Isiliye Papa ne demo book kiya. Bachche ke saath join kijiye, sawaal khud poochhiye. | Bharosa baad mein. Pehle demo. |
+| 2 | Certificate sabke paas hai. Kuch kiya hua dikhao. Apna pehla ad khud chalana seekho, AI ke saath. | Certificate baad mein. Pehle demo. |
+| 3 | Aapne bhi letter likh ke delete kiya hai? Naukri chhode bina seekho. Weekend pe kaam hai toh weekday class bhi hai. | Resign baad mein. Pehle demo. |
+| 4 | Naukri ka vaada nahi. Kaam sikhane ka hai. | Fee baad mein. Pehle demo. |
 
-- Text: "Naukri ka vaada hum nahi karte. Jo karte hain, woh ₹299 ke live demo mein khud dekh lijiye. Bachche ke saath join kijiye."
-- Headline: Demo saath mein dekhiye · Button: Book Now
-
-## 2. Do saal ka experience (`ad-experience`)
-
-First picture: a job post, "FRESHER CHAHIYE", and below it a big stamp: "Experience: 2 saal". The hero's face beside it.
-
-| s | Voice | Picture |
-|---|---|---|
-| 0–4 | "Fresher chahiye. Do saal experience ke saath." | The stamp lands |
-| 4–9 | Experience naukri se milega. Naukri experience se. | He runs round between two doors |
-| 9–12 | Toh pehla kaam khud banao. | He stops, and opens his laptop |
-| 12–21 | Jiti AI Academy mein aap apna chhota business online laate ho. Uske Google aur Meta ads chalate ho. AI ke saath. | A small tiffin shop goes online; AI writes, he corrects one line; the ad goes live |
-| 21–26 | Phir CV mein sirf certificate nahi, apna kaam hota hai. | "Experience: 0" is crossed out; "Mera project" is written |
-| 26–32 | Pehle demo dekho. Live, do sau ninyanve rupaye. Saturday, barah baje. | Last card |
-
-- Text: "Experience nahi hai? Pehla project class mein banta hai: apna chhota business, apne ads, AI ke saath. Shuruaat ₹299 ke live demo se."
-- Headline: Pehla project khud banao · Button: Book Now
-
-## 3. Aath sau rupaye (`ad-aath-sau`)
-
-First picture: a manager hands over an envelope, "BADHAI HO!". The hero's hands open it: "+ ₹800". Object: the envelope.
-
-| s | Voice | Picture |
-|---|---|---|
-| 0–5 | "Badhai ho! Salary badh gayi." Aath sau rupaye. | Clap, envelope, his smile goes |
-| 5–10 | Saal bhar, roz sau call. Aur naukri chhod bhi nahi sakte. EMI hai. | Headset, call counter, EMI message |
-| 10–19 | Toh chhodo mat. Weekend pe seekho. Digital marketing, AI ke saath. Live, ghar se. | Same man, Saturday, at home, class on the laptop |
-| 19–23 | Weekend pe duty? Weekday class bhi hai. | Roster: SAT, SUN; the class moves to weekdays |
-| 23–28 | Saath mein CV, mock interview, job assistance. | He writes his CV on the back of the envelope |
-| 28–33 | Pehle demo dekho. Do sau ninyanve rupaye. Saturday, barah baje. | Last card |
-
-- Text: "Naukri chhode bina digital marketing + AI seekho. Live classes weekend pe, ya weekday, agar aap weekend pe kaam karte ho. Shuruaat ₹299 ke demo se."
-- Headline: Naukri ke saath seekho · Button: Book Now
-
-## 4. Jiti khud (`ad-jiti`): real video, filmed by phone
-
-Jiti changes any line that is not how she would say it. Upright phone, face to a window, quiet room, two takes.
-
-> "₹35,000 dene se pehle, mujhse mil lo.
-> Main Jiti. Main saat brands ki digital marketing aur AI sambhaalti hoon.
-> Ek batch mein sirf das students leti hoon, kyunki sabka kaam main khud dekhti hoon.
-> Demo mein aana. Dekhna main kaise padhati hoon. Jo poochhna hai, poochhna.
-> Do sau ninyanve rupaye. Join kiya, toh fee mein se kam.
-> Saturday, barah baje. Milte hain."
-
-- Text on screen: "86% of 160+ students placed in 2 months" only as this full line, with the list ready if anyone asks.
-- Headline: Pehle Jiti se miliye · Button: Book Now
+Button on all: Book Now.
 
 ## Before any ad runs
 
