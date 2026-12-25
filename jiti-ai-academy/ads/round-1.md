@@ -22,6 +22,7 @@
 | 1 | Teen phone | Parents | "Sab institute jhooth bolte hain" | The one that says no | about 39 s |
 | 2 | Chaar certificate | Freshers | "Certificate se naukri milti hai" | Work you did, even if it failed | about 50 s |
 | 3 | Galti se print | BPO, sales, other jobs | "Seekhne ke liye naukri chhodni padegi" | Learn first, leave later | about 45 s |
+| 5 | Seedhi baat (direct ad) | People already looking for a course | "Course sab jagah same hai" | Help until the interview, and the facts | about 42 s |
 | 4 | Jiti ka "nahi" (real video) | People who saw an ad or the page, but did not book | "Pata nahi kaun hai" | Jiti, honest, face to face | about 25 s |
 
 Last card on 1 to 3: Jiti's real photo, "Jiti AI Academy", "₹299 live demo", "Saturday, 12 baje, Google Meet".
@@ -29,7 +30,7 @@ Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad 
 
 ## 1. Teen phone (`ad-teen-phone`), page /parents/
 
-**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). Waiting for a yes on the voice.
+**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). User on 25 Dec: "this is okay". Pictures next.
 
 **Version 3, 25 Dec 2026** (user: "make the changes and then suggest if we should go ahead"): opens on the voices, and Papa asks "Toh phir, aap karenge kya?", so the help is answers, not a list. About 39 s at the pace of our last voice.
 
@@ -93,6 +94,24 @@ Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face 
 > Interview mein bolna aapko hai.
 > Fee baad mein. Pehle demo mein aao, dekho main kaise padhati hoon.
 > Do sau ninyanve rupaye. Saturday, barah baje."
+
+## 5. Seedhi baat (`ad-seedhi-baat`): the direct ad, pages / and /professionals/
+
+**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script waiting for a yes. About 42 s at the pace of our last voice. No story, so no "made up" text.
+
+| s | Voice | Picture |
+|---|---|---|
+| 0–5 | Course toh sab sikha dete hain. Par interview tak saath kaun deta hai? | Big words. A row of certificates; then one closed door, "INTERVIEW". The last two words light up in gold |
+| 5–10 | Agar aap AI aur digital marketing seekhna chahte hain, toh Jiti AI Academy hai aapke liye. | Jiti's real photo, the name, "AI + Digital Marketing" |
+| 10–18 | Jab hamare hiring partners ke paas aapke layak jagah khulti hai, hum aapki profile unhe bhejte hain. Jaise Cognizant, Accenture aur Genpact. | A profile card flies out; six names come up: Cognizant, Accenture, Genpact, WNS, Concentrix, Teleperformance. Small text: "Har company khud chunti hai. Naukri ka vaada nahi" |
+| 18–27 | Teen mahine. Live classes, weekend pe. Google ads, Meta ads, aur roz ka kaam AI se. Sab apne chhote business par, khud karke. | Month 1, 2, 3 as three cards; a small shop goes online; AI writes, a hand corrects |
+| 27–37 | Ek batch mein sirf das log. Jiti khud padhati hain, IIM Visakhapatnam alumna. CV aur mock interview bhi. Aur pehle hafte mein theek na lage, toh poori fee wapas. | Four big ticks, one at a time: 10 log, Jiti teaching (real photo from the page), CV + mock interview, full refund in week 1 |
+| 37–42 | Pehle demo dekh lijiye. Live, do sau ninyanve rupaye. Saturday, barah baje. Abhi book kijiye. | The door from the start, now open. Card: ₹299 live demo, Saturday 12 baje, Google Meet |
+
+- "Hiring partners", as on the page, not "placement partners": that sounds like a promised job. The six names are the ones the live page shows (read 25 Dec 2026).
+- Text: "AI + digital marketing, live, weekend pe. Naukri ka vaada nahi. Interview tak saath: CV, mock interview, aur profile hiring partners tak."
+- Headline: Fee baad mein. Pehle demo. · Button: Book Now
+- [ ] The user confirms that these companies are hiring partners and that we may show their names or logos in a paid ad.
 
 ## Text under each ad
 
