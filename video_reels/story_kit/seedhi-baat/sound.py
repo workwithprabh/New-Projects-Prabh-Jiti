@@ -16,7 +16,7 @@ for x in (5.0, 5.15, 5.3, 34.3, 34.45): put(hiss(.03, 900, 5000, 130), v(x), .04
 tick(8.2, 740); tick(9.0)
 tick(12.95); put(hiss(.8, 400, 3000, 4), v(14.4), .05); tick(15.45, 1175)  # a place is free, the profile flies
 for x in (16.35, 17.15, 18.0): thud(v(x), .05); tick(x, 880, .025)
-for i in range(3): tick(19.0 + i * .22, (740, 880, 988)[i])
+for i in range(3): tick(18.95 + i * .1, (740, 880, 988)[i])
 tick(21.95, 740); tick(22.7, 880); tick(23.6, 988)
 for i, x in enumerate((25.7, 26.4, 27.0)): tick(x, (988, 1109, 1319)[i], .045)  # an order, one more, one more
 for i in range(10): put(tone(520 + i * 40, .08, 26, (1, .2)), v(28.1) + i * (v(29.35) - v(28.1)) / 10, .03)

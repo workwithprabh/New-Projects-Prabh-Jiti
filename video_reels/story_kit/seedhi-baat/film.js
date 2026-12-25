@@ -44,8 +44,9 @@ function ten(t) { PHONE.redraw({ step: 2, now: t, count: Math.floor(10 * clamp((
 /* ---------- offices, whole pictures, her small shop ---------- */
 const CT = city(), PIC = set(), pics = [BOARD, CARD].map(m => quad(PIC, 1.08, 1.92, m, [0, 0, 0])), pic = i => pics.forEach((p, j) => p.visible = i === j);
 function sends(t) { const lit = on(t, 12.95, 13.2), k = ramp(t, v(14.3), v(15.35)), s = (1 - .72 * k) * (1 - ramp(t, v(15.3), v(15.55))); CV.redraw({ k: 1 }); CT.b.forEach((b, i) => b.lit(i === 1 ? lit : 0)); place(CT.cv, [-.26 * (1 - k) + .02 * wave(t * 3) * (1 - k), mix(.72, .4, k) + .5 * Math.sin(Math.PI * k), mix(1.0, -1.05, k)], [-.12 - .3 * k, 0, .12 * wave(t * 4) * (1 - k)]); CT.cv.scale.setScalar(Math.max(.03, s)); CT.cv.visible = s > .03; say(t, 'Hiring partners', false); }
-function names(t) { pic(0); BOARD.redraw({ step: 0, k: [on(t, 16.35, 16.6), on(t, 17.15, 17.4), on(t, 18.0, 18.25), on(t, 18.35, 18.6), on(t, 18.45, 18.7), on(t, 18.55, 18.8)], hot: t < v(17.15) ? 0 : t < v(18.0) ? 1 : 2 }); }
-function months(t) { pic(0); BOARD.redraw({ step: 1, k: [0, 1, 2].map(i => on(t, 19.0 + i * .22, 19.22 + i * .22)) }); }
+const NAMED = [0, 1, 2, 3, 4, 5]; // all six stand there from the start, long enough to read
+function names(t) { pic(0); BOARD.redraw({ step: 0, k: NAMED.map(() => 1), hot: t < v(16.35) ? -1 : t < v(17.15) ? 0 : t < v(18.0) ? 1 : 2 }); }
+function months(t) { pic(0); BOARD.redraw({ step: 1, k: [0, 1, 2].map(i => on(t, 18.86 + i * .1, 19.0 + i * .1)) }); }
 function teaches(t) { pic(0); BOARD.redraw({ step: 2, k: [on(t, 31.5, 31.8)] }); say(t, 'Jiti khud padhati hain'); }
 function card(t) { pic(1); CARD.redraw({ price: on(t, 40.2, 40.45), day: on(t, 42.12, 42.35), time: on(t, 42.75, 43.0), cta: on(t, 43.5, 43.75), foot: 'Naukri ki guarantee nahi.' }); }
 const ST = stall(), DS = riya(ST), HANDY = phone(ST, null), TALLY = quad(ST, .62, .188, ORDER, [0, 0, 0]);
@@ -60,11 +61,11 @@ const SHOTS = [
   [v(10.35), CT, sends, g([[10.3, 0, 1.45, 2.75, 0, 1.12, -1.2, 58], [16, 0, 1.4, 2.3, 0, 1.06, -1.2, 58]]), 0, DAY],
   [v(15.95), PIC, names, FLAT, FLAT, PLAIN],
   [v(18.9), PIC, months, FLAT, FLAT, PLAIN],
-  [v(20.0), H, klass, g([[20, ...HELD], [23, ...HELD]]), 0, HOME],
+  [v(20.55), H, klass, g([[20, ...HELD], [23, ...HELD]]), 0, HOME],
   [v(21.9), H, ads, g([[20, ...HELD], [26, ...HELD]]), 0, HOME],
   [v(25.4), ST, shop, g([[25.4, 0, 1.55, 1.9, .02, 1.36, -.6, 58], [28, 0, 1.55, 1.65, .02, 1.38, -.6, 58]]), 0, MORNING],
   [v(28.0), H, ten, g([[28, ...HELD], [31, ...HELD]]), 0, HOME],
-  [v(29.97), PIC, teaches, FLAT, FLAT, PLAIN],
+  [v(29.97), PIC, teaches, FLAT, [0, 0, 2.2, 0, 0, 0, 45], PLAIN],
   [v(33.6), H, mock, g([[33.6, 0, 1.5, 1.85, 0, 1.24, -.8, 56], [35.4, 0, 1.5, 1.75, 0, 1.24, -.8, 56]]), 0, DAY],
   [v(35.36), H, refund, g([[35.3, ...TABLE], [38.7, 0, 1.5, 1.35, 0, 1.24, -.8, 56]]), 0, MORNING],
   [v(38.6), HL, withher, g([[38.6, ...DOOR], [40.3, -.1, 1.45, 1.95, -.1, 1.28, -1.2, 58]]), 0, MORNING],
@@ -76,4 +77,4 @@ const SUBS = [
   [28.05, 29.95, 'Ek batch mein<br>sirf <b>das log.</b>'], [30.02, 31.48, '<b>Jiti khud</b> padhati hain,'], [31.5, 33.55, 'IIM Visakhapatnam<br><b>alumna.</b>'], [33.65, 35.33, '<b>CV</b> aur<br><b>mock interview</b> bhi.'], [35.4, 37.13, 'Aur <b>pehle hafte</b> mein<br>theek na lage,'], [37.15, 38.58, 'toh <b>poori fee wapas.</b>'], [38.68, 40.12, 'Pehle <b>demo</b><br>dekh lijiye.'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
 const inner = SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { NOTE.visible = false; act(t, k); }, ...x]);
-film({ shots: inner, subs: SUBS, rooms: [HL, H, CT, PIC, ST], end: END, lens: t => (t > v(15.95) && t < v(20)) || (t > v(29.97) && t < v(33.6)) || t > v(40.12) ? 0 : .2 });
+film({ shots: inner, subs: SUBS, rooms: [HL, H, CT, PIC, ST], end: END, lens: t => (t > v(15.95) && t < v(20.55)) || (t > v(29.97) && t < v(33.6)) || t > v(40.12) ? 0 : .2 });
