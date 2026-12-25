@@ -81,6 +81,11 @@ eyes, showed Amit, Neha or a wall. Every technical check had passed. So, before 
 - **A place that returns keeps one angle and one big sign** (GATE 2), so the last scene is understood as the first one turned round.
 - **Two people talking at the end: both faces whole in the frame.** Check left and right edges, not only top and bottom.
 - **A number the line is about** (0 call, 11 call) is large, on a clean place, never over a head.
+- **Phones are held upright** and fill the picture (`SCR` in `gate/world.js`, 1000 x 1600, nothing to read between y 1010 and 1190 where the caption lies). A sideways phone left half the screen as empty wall for 28 seconds.
+- **If the voice says something is switched on, it switches on in the picture** (mic turns green, then the camera).
+- **No blink and no smile in a shock**, also not on the people around. Who says the key line is shown with their own face.
+- **A paper people must read** stays at least 1.5 s; bring it in while the line before ends, or keep it in the next picture.
+- **Rate the editing from numbers** (shot lengths, seconds on the same kind of picture), not from the feeling of having finished.
 
 ## Honesty
 

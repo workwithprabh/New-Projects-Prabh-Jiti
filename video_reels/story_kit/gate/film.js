@@ -6,7 +6,7 @@ import { clamp, ramp, flat, box } from '../kit.js';
 import { film, cam, V, me, mine, gaze, mix, mix3, wave, quad, put, HOME, OFFICE, MORNING, DAY } from '../look.js';
 import { boss, phone, laptop } from '../do-tiffin/world.js';
 import { office } from '../achaar/world.js';
-import { deepak, himself, newGuard, neha, staff, pass, street, front, shop, cabin, DEGREE, BOOK, CV as CVS, SCR, GROUP, COUNT, LABEL } from './world.js';
+import { deepak, himself, newGuard, neha, staff, pass, street, front, shop, cabin, DEGREE, BOOK, CV as CVS, SCR, GROUP, COUNT, LABEL, nest } from './world.js';
 const GAPS = [[3.3, .5], [5.8, .4], [10.77, .3], [14.05, .2], [16.6, .4], [24.37, .3], [29, .5], [35.92, .3], [37.46, .8], [41.2, .3], [43.1, .4], [47.47, .4], [49.42, 1.6], [53.1, .8], [57.54, .3], [60, .8], [63.95, .3], [68.41, .4], [75.38, .5], [77.07, .7], [79.62, .4], [83.68, .3], [84.47, .5], [87.4, .3], [89.59, .6], [92.84, .4], [94.14, .9], [95.32, .3]];
 const v = x => GAPS.reduce((s, [at, g]) => s + (at < x ? g : 0), x + .3), END = 113.2;
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
@@ -21,7 +21,7 @@ const swinging = (t, w = 7.4, a = .2) => ({ l: [.29, .8, .06 + a * wave(t * w)],
 /* ---------- his hands: in uniform, and later in his own white shirt ---------- */
 let plain = false; const dress = o => { const n = me.children.length, h = mine({ skin: '#b97f52', ...o }); return [h, me.children.slice(n)]; };
 const UNI = dress({ sleeve: '#6f86a6', cuff: '#2c3a55' }), OWN = dress({ sleeve: '#f1efe8', cuff: '#ffffff' });
-const FONE = phone(me, GROUP), CV = box(me, [.3, .411, .006], flat('#fffdf6'), [0, 0, 0]), WIDE = box(me, [.5, .315, .02], '#16181f', [0, 0, 0]), props = [FONE, CV, WIDE]; quad(CV, .3, .411, CVS, [0, 0, .005]); quad(WIDE, .452, .289, SCR, [0, 0, .012]); box(WIDE, [.012, .03, .004], '#3a4050', [-.238, 0, .011], { noInk: true });
+const FONE = phone(me, GROUP), CV = box(me, [.3, .411, .006], flat('#fffdf6'), [0, 0, 0]), TALL = box(me, [.5, .775, .02], '#16181f', [0, 0, 0]), props = [FONE, CV, TALL]; quad(CV, .3, .411, CVS, [0, 0, .005]); quad(TALL, .468, .749, SCR, [0, 0, .012]);
 const use = (o, ...show) => { props.forEach(p => p.visible = show.includes(p)); UNI[1].forEach(m => m.visible = !plain); OWN[1].forEach(m => m.visible = plain); (plain ? OWN : UNI)[0](o); };
 const spot = (x, y, z) => cam.worldToLocal(V(x, y, z)).sub(V(0, .03, -.5 / Math.tan(cam.fov * Math.PI / 360))).toArray(); // a place in the room, for a hand
 const REST = { l: [.2, -.6, 0], r: [-.2, -.6, 0] }, bare = o => use({ ...REST, ...o });
@@ -90,15 +90,17 @@ function shy(t) { // why the camera stays off: he looks at his own uniform
 }
 function idea(t) { days(22); DEG.visible = false; HANDY.visible = true; const k = on(t, 38.1, 38.5); sits(t, { look: [mix(0, .55, k * (1 - on(t, 39.1, 39.4))), mix(-.55, .6, k * (1 - on(t, 39.1, 39.4)))], brow: k, mood: k > .5 ? 'smile' : 'sad', head: [.14 - .18 * k, .12 * k, 0] }); } // he looks up at the board: GATE 2
 function caught(t) { // the silence after "camera bhi"
-  days(14); DEG.visible = false; HANDY.visible = true; const at = v(49.42), k = ramp(t, at - .3, at), low = ramp(t, at + .95, at + 1.4); sits(t, { look: [0, mix(-.55, .02, k) - .85 * low], brow: 1, mood: low > .4 ? 'sad' : undefined, talk: k * (1 - low) * .4, shut: t > at + .4 && t < at + .52, head: [mix(.12, -.05, k) + .2 * low, 0, 0] });
+  days(14); DEG.visible = false; HANDY.visible = true; const at = v(49.42), k = ramp(t, at - .3, at), low = ramp(t, at + .95, at + 1.4); sits(t, { look: [0, mix(-.55, .02, k) - .85 * low], brow: 1, mood: low > .4 ? 'sad' : undefined, talk: k * (1 - low) * .7, shut: false, head: [mix(.12, -.05, k) + .2 * low, 0, 0] });
 }
 function screen(t) { // the class, on the phone in his hands
-  const step = t < v(24.6) ? 0 : t < v(29.23) ? 1 : t < v(31.9) ? 2 : t < v(37.7) ? 3 : t < v(43.33) ? 4 : t < v(46.02) ? 5 : t < v(49.6) ? 1 : t < v(60.3) ? 6 : 7, late = t > v(46); days(t < v(37) ? 30 : 14);
-  SCR.redraw({ step, now: t, title: on(t, 19.75, 20.05), what: on(t, 21.6, 22), net: step === 1 && !late ? on(t, 28.3, 28.6) : step === 2 ? on(t, 30.4, 30.8) : 0, chat: late ? 0 : on(t, 27.45, 27.75), ads: on(t, 34.2, 35.5), line: clamp((t - v(39.76)) / (v(41.15) - v(39.76))), calls: 11, vid: t > v(48.95), talk: step === 5 ? said(t, 44.68, 45.9) : step === 6 ? said(t, 51.46, 53.2) : said(t, 67.4, 68.4) || .3 * Math.abs(wave(t * 8)), hush: step === 6 ? 1 - .7 * on(t, 52.2, 52.7) : 0, down: 0, shut: wink(t), blink: t % 1 < .55 });
-  const type = step === 4 && t < v(41.2) && t > v(39.7) ? .02 * wave(t * 21) : 0, big = late && step === 1 ? 1.75 * on(t, 48.75, 49.1) : 0, y = .14 + .008 * wave(t * 1.4); WIDE.scale.setScalar(1.04 + .5 * (big > 0) * on(t, 48.75, 49.1)); WIDE.position.set(0, y + .06 * on(t, 48.75, 49.1) * (big > 0), 0); WIDE.rotation.set(-.05, 0, .008 * wave(t * 1.1)); const e = .262 * WIDE.scale.x; use({ l: [e, y - .09 + type, .02], r: [-e, y - .09 - type, .02], thumb: [.05, .03, .04] }, WIDE);
+  const step = t < v(24.6) ? 0 : t < v(29.23) ? 1 : t < v(31.9) ? 2 : t < v(37.7) ? 3 : t < v(43.33) ? 4 : t < v(46.02) ? 5 : t < v(49.6) ? 1 : t < v(60.3) ? 6 : 7, late = t > v(46), mic = t > v(46.95), vid = t > v(48.95); days(t < v(37) ? 30 : 14);
+  SCR.redraw({ step, now: t, title: on(t, 19.75, 20.05), what: on(t, 21.6, 22), net: step === 1 && !late ? on(t, 28.3, 28.6) : step === 2 ? on(t, 30.4, 30.8) : 0, chat: late ? 0 : on(t, 27.45, 27.75), ads: on(t, 34.2, 35.5), line: clamp((t - v(39.76)) / (v(41.15) - v(39.76))), calls: 11, mic, vid, press: late ? on(t, vid ? 48.95 : 46.95, vid ? 49.4 : 47.4) : 0, still: late, talk: step === 5 ? said(t, 44.68, 45.9) : step === 7 ? said(t, 67.4, 68.4) || .3 * Math.abs(wave(t * 8)) : 0, hush: step === 6 ? 1 : 0, shut: wink(t), blink: t % 1 < .55 });
+  const type = step === 4 && t < v(41.2) && t > v(39.7) ? .015 * wave(t * 21) : 0, near = late && step === 1 ? .25 * on(t, 47.75, 48.4) + .6 * on(t, 48.95, 49.25) : 0, k = .96 * (1 + near); TALL.scale.setScalar(k); TALL.position.set(0, -.02 + .006 * wave(t * 1.4) + .1 * near, 0); TALL.rotation.set(-.03, 0, .006 * wave(t * 1.1)); const e = .235 * k; use({ l: [e, -.2 + type, .02], r: [-e, -.2 - type, .02], thumb: [.05, .03, .04] }, TALL);
 }
-function group10(t) { days(9); HANDY.visible = DEG.visible = false; const up = on(t, 60.5, 60.9), size = 1.75; GROUP.redraw({ a: on(t, 61.9, 62.2), b: on(t, 64.6, 64.9), d: on(t, 65.5, 65.8) }); use({ l: [.088 * size, -.19, -.02], r: [-.088 * size, -.19 + .008 * wave(t * 2), -.02], thumb: [.055, .05, .06], at: [0, -1.1 * (1 - up), 0] }, FONE); FONE.scale.setScalar(size); FONE.position.set(.006 * wave(t * 70) * [61.9, 64.6, 65.5].reduce((s, a) => s + on(t, a - .1, a) * (1 - on(t, a + .25, a + .35)), 0), .03, 0); FONE.rotation.set(-.08, 0, 0); }
-function resume(t) { days(9); use({ l: [.145, -.085, -.02], r: [-.145, -.085, -.02], thumb: [.05, .03, .05], at: [0, -.8 * (1 - on(t, 66.35, 66.65)), 0] }, CV); CV.scale.setScalar(.94); CV.position.set(0, .13, 0); CV.rotation.set(-.1, 0, .01 * wave(t * 1.3)); }
+const NE = nest(), nehaN = neha(NE), LN = laptop(NE); nehaN.pass.visible = false; nehaN.cords.forEach(c => c.visible = false); LN.position.set(0, .665, -.18); LN.rotation.y = Math.PI;
+function knows(t) { const k = on(t, 51.42, 51.75); nehaN.pose({ at: [0, 0, -.85], sit: 1, look: [0, mix(-.55, .02, k)], brow: .3 + .6 * k, talk: said(t, 51.46, 53.33), shut: false, head: [.1 * (1 - k), .05 * wave(t * 2), 0], l: [.16, .95, .42], r: [-.16, .95, .42] }); }
+function group10(t) { days(9); HANDY.visible = DEG.visible = false; const up = on(t, 60.5, 60.9), size = 1.75; GROUP.redraw({ a: on(t, 61.4, 61.7), b: on(t, 63.2, 63.5), d: on(t, 64.7, 65) }); use({ l: [.088 * size, -.19, -.02], r: [-.088 * size, -.19 + .008 * wave(t * 2), -.02], thumb: [.055, .05, .06], at: [0, -1.1 * (1 - up), 0] }, FONE); FONE.scale.setScalar(size); FONE.position.set(.006 * wave(t * 70) * [61.4, 63.2, 64.7].reduce((s, a) => s + on(t, a - .1, a) * (1 - on(t, a + .25, a + .35)), 0), .03, 0); FONE.rotation.set(-.08, 0, 0); }
+function resume(t) { days(9); use({ l: [.145, -.085, -.02], r: [-.145, -.085, -.02], thumb: [.05, .03, .05], at: [0, -.8 * (1 - on(t, 65.8, 66.05)), 0] }, CV); CV.scale.setScalar(.94); CV.position.set(0, .13, 0); CV.rotation.set(-.1, 0, .01 * wave(t * 1.3)); }
 
 /* ---------- the cycle shop ---------- */
 const SH = shop(), bell = phone(SH, null), tally = quad(SH, 1.02, .437, COUNT, [0, 0, 0]); bell.scale.setScalar(.8); tally.renderOrder = 9;
@@ -139,11 +141,12 @@ const SHOTS = [
   [v(39.66), CA, screen, gaze(v, [[19, ...HELD], [70, ...HELD]]), 0, HOME],
   [v(41.48), SH, ringing, gaze(v, [[41.4, 0, 1.6, 3.6, 0, 1.3, -.2, 58], [43.4, 0, 1.6, 3.5, 0, 1.3, -.2, 58]]), 0, MORNING],
   [v(43.33), CA, screen, gaze(v, [[19, ...HELD], [70, ...HELD]]), 0, HOME],
-  [v(49.42) + .12, CA, caught, gaze(v, [[49.3, 0, 1.45, 1.3, .03, 1.2, -.85, 50], [49.7, .0, 1.45, .95, .03, 1.22, -.85, 48]]), 0, HOME],
+  [v(49.42) + .12, CA, caught, gaze(v, [[49.41, 0, 1.45, 1.25, .02, 1.22, -.85, 50], [49.66, 0, 1.45, .92, .02, 1.24, -.85, 48]]), 0, HOME],
   [v(49.66), CA, screen, gaze(v, [[19, ...HELD], [70, ...HELD]]), 0, HOME],
+  [v(51.42), NE, knows, gaze(v, [[51.4, .04, 1.45, 1.15, .06, 1.24, -.85, 50], [53.2, .03, 1.45, .9, .05, 1.26, -.85, 48]]), 0, MORNING],
   [v(53.15), ST, hers, gaze(v, [[53.1, ...GATE], [55.4, -.26, 1.5, 2.6, -.28, 1.28, -.3, 58], [57.6, -.28, 1.5, 2.45, -.3, 1.3, -.1, 57], [59.2, -.4, 1.52, 2.0, -.62, 1.36, 0, 50], [60.3, -.4, 1.52, 1.9, -.64, 1.38, 0, 48]]), 0, MORNING],
   [v(60.28), CA, group10, gaze(v, [[60.2, 0, 1.4, .95, 0, 1.1, -.9, 54], [66.5, 0, 1.4, .9, 0, 1.12, -.9, 52]]), 0, HOME],
-  [v(66.42), CA, resume, gaze(v, [[66.4, 0, 1.4, .9, 0, 1.1, -.9, 52], [67.5, 0, 1.4, .86, 0, 1.1, -.9, 50]]), 0, HOME],
+  [v(65.85), CA, resume, gaze(v, [[65.8, 0, 1.4, .9, 0, 1.1, -.9, 52], [67.5, 0, 1.4, .86, 0, 1.1, -.9, 50]]), 0, HOME],
   [v(67.42), CA, screen, gaze(v, [[19, ...HELD], [70, ...HELD]]), 0, HOME],
   [v(68.6), ST, back, gaze(v, [[68.6, ...GATE], [71.2, -.18, 1.5, 2.3, -.18, 1.28, -.5, 56], [72.7, -.08, 1.5, 1.9, -.06, 1.3, -.6, 50]]), 0, MORNING],
   [v(72.66), FR, outside, gaze(v, [[72.6, 0, 1.6, .9, 0, 1.35, -.9, 60], [75.3, 0, 1.6, .85, 0, 1.35, -.9, 59], [75.65, 0, 1.6, .6, 0, .82, -.2, 58], [77.05, 0, 1.6, .58, 0, .82, -.2, 56]]), 0, MORNING],
@@ -167,4 +170,4 @@ const SUBS = [
   [84.79, 87.54, 'Do hafte baad, <b>Deepak ke</b><br><b>gale mein</b> bhi card tha.'], [87.67, 89.75, 'Ad team ki sabse<br><b>chhoti post.</b>'], [89.83, 91.17, 'Subah, <b>nau baje.</b>'], [91.19, 92.13, '<b>Card</b> lagaya.'], [92.15, 92.97, '<b>Gate khula.</b>'], [93.03, 94.36, 'Par Deepak <b>ruk gaya.</b>'], [94.39, 95.45, 'Guard se poochha,'], [95.5, 97.6, '"Bhaiya, <b>aapka naam</b><br>kya hai?"'],
 ].map(([a, b, s]) => [a < .2 ? 0 : v(a), v(b), s]);
 const inner = SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { ST.shop.owner.pose({ at: [0, 0, -.42], look: [.3 * wave(t), -.6], brow: .2, shut: wink(t), head: [.1, 0, 0], l: [.2, .9, .3 + .06 * wave(t * 6)], r: [-.2, .9, .3 - .06 * wave(t * 6)] }); plain = t >= v(68.5); DC.g.visible = [degree, studies, shy, idea, caught].includes(act); nameS(0, 0, 0); nameF(0, 0, 0); act(t, k); }, ...x]);
-film({ shots: inner, subs: SUBS, rooms: [ST, FR, CA, SH, O], end: END, lens: .3 });
+film({ shots: inner, subs: SUBS, rooms: [ST, FR, CA, SH, O, NE], end: END, lens: .3 });

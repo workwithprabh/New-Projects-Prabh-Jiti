@@ -35,8 +35,8 @@ for x in np.arange(v(41.5), v(43.1), .36): buzz(x, .055)  # eleven calls
 key(v(46.95), .1); put(tone(880, .1, 18), v(46.95), .05); key(v(48.95), .12); put(tone(1175, .12, 16), v(48.95), .06)  # mic, then the camera
 for x in np.arange(v(53.2), v(54.9), .42): step(x, .04)
 for x in np.arange(v(57.1), v(57.6), .42): step(x, .05)
-for x in (62.0, 64.6, 65.5): buzz(v(x))
-paper(v(66.4), .07); key(v(67.42), .06)
+for x in (61.4, 63.2, 64.7): buzz(v(x))
+paper(v(65.85), .07); key(v(67.42), .06)
 for x in np.arange(v(68.7), v(71.2), .5): step(x, .045)  # back to the same gate
 paper(v(73.1), .06)
 for x in np.arange(v(75.55), v(76.4), .13): put(hiss(.09, 1800, 6000, 26), x, .035)  # the pen
