@@ -1,6 +1,6 @@
 # Ads, round 1: bookings for the ₹299 demo
 
-**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". Only "Teen phone" has a voice. No ad money spent, nothing published.
+**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". "Teen phone" and "Seedhi baat" have voices. No ad money spent, nothing published.
 
 **What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
 
@@ -97,7 +97,7 @@ Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face 
 
 ## 5. Seedhi baat (`ad-seedhi-baat`): the direct ad, pages / and /professionals/
 
-**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script waiting for a yes. About 42 s at the pace of our last voice. No story, so no "made up" text.
+**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script approved the same day ("Approve Seedhi baat"), with Cognizant, Accenture and Genpact spoken by name. Voice made (Mayank, one take, 360 credits): `audio/seedhi-baat-voice-paused.mp3`, from `audio/join-seedhi-baat.py`. Waiting for a yes on the voice. No story, so no "made up" text.
 
 | s | Voice | Picture |
 |---|---|---|
