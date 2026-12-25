@@ -5,11 +5,11 @@ import { klass, jiti } from '../do-tiffin/world.js';
 export const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
 export const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
 export const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-export const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl, talk = 0, shut = false, down = 0 } = {}) => { // small drawn portrait
+export const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl, talk = 0, shut = false, down = 0, calm = false } = {}) => { // small drawn portrait
   c.save(); c.translate(x, y); c.scale(r / 100, r / 100); if (girl) { c.fillStyle = hair; c.beginPath(); c.roundRect(-84, -80, 168, 200, 70); c.fill(); }
   c.fillStyle = top; c.beginPath(); c.ellipse(0, 175, 120, 90, 0, Math.PI, 0); c.fill(); c.fillStyle = skin; c.fillRect(-22, 60, 44, 50); c.beginPath(); c.ellipse(0, 0, 70, 84, 0, 0, 7); c.fill(); c.fillStyle = hair; c.beginPath(); c.ellipse(0, -34, 76, 62, 0, Math.PI, 0); c.fill();
   for (const s of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(s * 28, 0, 21, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(s * 28, 2 + 11 * down, 8, 0, 7); c.fill(); if (shut) { c.fillStyle = skin; c.beginPath(); c.arc(s * 28, 0, 22, 0, 7); c.fill(); c.fillStyle = INK; c.fillRect(s * 28 - 19, 3, 38, 5); } if (old) { c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(s * 28, 0, 25, 0, 7); c.stroke(); } }
-  if (old) { c.fillStyle = hair; c.beginPath(); c.ellipse(0, 38, 32, 11, 0, 0, 7); c.fill(); } c.strokeStyle = c.fillStyle = '#3a1518'; c.lineWidth = 7; c.beginPath(); if (talk > .1) { c.ellipse(0, 44, 17, 5 + 13 * talk, 0, 0, 7); c.fill(); } else { if (down > .5) c.rect(-15, 44, 30, 1); else c.arc(0, old ? 44 : 28, 20, .3, Math.PI - .3); c.stroke(); } c.restore();
+  if (old) { c.fillStyle = hair; c.beginPath(); c.ellipse(0, 38, 32, 11, 0, 0, 7); c.fill(); } c.strokeStyle = c.fillStyle = '#3a1518'; c.lineWidth = 7; c.beginPath(); if (talk > .1) { c.ellipse(0, 44, 17, 5 + 13 * talk, 0, 0, 7); c.fill(); } else { if (down > .5 || calm) c.rect(-15, 44, 30, 1); else c.arc(0, old ? 44 : 28, 20, .3, Math.PI - .3); c.stroke(); } c.restore();
 };
 const GIRL = { skin: '#c98e62', hair: '#2a1c1e', top: '#7d6bb0', old: false, girl: true };
 

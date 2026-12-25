@@ -54,11 +54,13 @@ export const kitchen = () => { // the same kind of home, but this family's: a sh
 const SKIN = ['#c98e62', '#d9a57c', '#a87048'], TOPS = ['#8fb8e8', '#e6ddc8', '#c77f8c', '#9ac0a4'], WALL = ['#5b6f8f', '#7a5a68', '#4f7a68', '#80704e', '#5f5a86'];
 const KABIR = { skin: '#d9a57c', hair: '#2a2526', top: '#4f7a68', old: false };
 const tag = (c, s, x, y, bg, w) => { card(c, x, y, w, 66, bg, 18); text(c, s, x + w / 2, y + 47, 40, '#fff', 'center'); };
+export const intro = (c, { now = 0, title = 0, what = 0 }) => { // who the academy is
+    c.fillStyle = '#fff8e6'; c.fillRect(0, 0, 1000, 640); card(c, 390, 36, 220, 60, RED, 16); text(c, 'LIVE CLASS', 500, 80, 34, '#fff', 'center'); if (title < 1) for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(now * 4) % 3 === i ? INK : '#d9cfb4'; c.beginPath(); c.arc(440 + i * 60, 330, 16, 0, 7); c.fill(); }
+    c.globalAlpha = title; jiti(c, 70, 140, 330, 412); text(c, 'Jiti AI Academy', 430, 320, 72); c.globalAlpha = what; text(c, 'Digital marketing,', 430, 400, 52, TEAL); text(c, 'AI ke saath', 430, 466, 52, TEAL); c.globalAlpha = 1;
+};
 export const SCR = paint(1000, 640, (c, w, h, s = {}) => {
-  const { step = 0, now = 0, title = 0, what = 0, ticks = 0, hand = 0, talk = 0, down = 0, shut = false, feed = 0, count = 0, years = 0, line1 = 0, line2 = 0, chips = 0, blink = 1, wow = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
-  if (step === 0) { // who the academy is
-    c.fillStyle = '#fff8e6'; c.fillRect(0, 0, w, h); card(c, 390, 36, 220, 60, RED, 16); text(c, 'LIVE CLASS', 500, 80, 34, '#fff', 'center'); if (title < 1) for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(now * 4) % 3 === i ? INK : '#d9cfb4'; c.beginPath(); c.arc(440 + i * 60, 330, 16, 0, 7); c.fill(); }
-    c.globalAlpha = title; jiti(c, 70, 140, 330, 412); text(c, 'Jiti AI Academy', 430, 320, 72); c.globalAlpha = what; text(c, 'Digital marketing,', 430, 400, 52, TEAL); text(c, 'AI ke saath', 430, 466, 52, TEAL); c.globalAlpha = 1; return; }
+  const { step = 0, now = 0, ticks = 0, hand = 0, talk = 0, down = 0, shut = false, feed = 0, count = 0, years = 0, line1 = 0, line2 = 0, chips = 0, blink = 1, wow = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
+  if (step === 0) return intro(c, s);
   if (step === 1) return klass(c, { now, ticks, hand, name: 'Meera', hero: (x, y) => face(c, x, y, 34, MEERA), title: 'Aaj: CV', steps: ['Kya karte ho?', 'Kiske liye?', 'Kitne customer?', 'Khud likho'] });
   if (step === 2) { // a classmate asks; her CV is empty
     c.fillStyle = '#17191f'; c.fillRect(0, 0, w, h); const tile = (x, y, a, b, color, f) => { c.save(); c.beginPath(); c.roundRect(x, y, a, b, 22); c.clip(); c.fillStyle = color; c.fillRect(x, y, a, b); f(); c.restore(); };

@@ -1,7 +1,7 @@
 # Round 4: placement stories (real students)
 
 **Asked for by the user, 25 Dec 2026:** a story that shows how the course helped someone get a job at Cognizant, learn digital marketing and reshape their career, "this type of funnel we should also try".
-**Status, 25 Dec 2026:** the user chose a made-up story instead of asking the student: "Write a made-up story". That is **"Gate Number Do"**, just below: **script approved, 25 Dec 2026** ("Approve Gate script"). Voice made (769 credits): `../audio/gate-voice.mp3`, with silences added by `join-gate.py` = `gate-voice-paused.mp3` (1:51); word times in `gate-words.json`. Waiting for a yes on the voice. "Dawai" (real student) stays here for later.
+**Status, 25 Dec 2026:** the user chose a made-up story instead of asking the student: "Write a made-up story". That is **"Gate Number Do"**, just below: **script approved, 25 Dec 2026** ("Approve Gate script"). Voice made (769 credits): `../audio/gate-voice.mp3`, with silences added by `join-gate.py` = `gate-voice-paused.mp3` (1:51); word times in `gate-words.json`. Voice approved the same day ("Approve Gate voice"). Film: `../posts/gate-number-do/`. "Dawai" (real student) stays here for later.
 
 ## The one rule that makes this type different
 
