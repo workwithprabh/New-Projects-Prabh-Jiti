@@ -16,6 +16,8 @@ First read `jiti-ai-academy/instagram/PLAN.md` (facts and rules). For hook patte
 - **Approved before, for another brand:** a calm narrator telling one person's trouble step by step, one repeated excuse, one absurd line, then the lesson.
 - **Ad scripts v1, 25 Dec 2026:** "topics ... somewhat correct, but scripting part, I think we should think a bit more". They had a good first line and then read the landing page aloud. An ad is also a story: one belief to change, something at stake, a silence, an unexpected answer; facts go on the page. Scripts: `jiti-ai-academy/ads/round-1.md`.
 
+- **Rejected, 25 Dec 2026:** short 45 to 60 second Interview Room scripts. "Why we are doing short scripts now? ... let's just follow the previous rules that we have done for the four social media videos for gate number 2, achar, and then the tiffin, that type of scripts. I liked it." So: full stories of about 1:40 to 2:20, never shortened to post faster.
+
 Add every new verdict here in the user's own words. It beats everything below.
 
 ## Why people stay, and why they send

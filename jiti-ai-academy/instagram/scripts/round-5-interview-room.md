@@ -1,6 +1,6 @@
 # Round 5: Interview Room, short (for Tuesday 29 December onwards)
 
-**Status, 25 Dec 2026:** the user asked for three ("Write three scripts"). Waiting for a yes on the scripts. No voice made, no credits spent.
+**Turned down by the user, 25 Dec 2026:** "why we are doing short scripts now? ... let's just follow the previous rules that we have done for the four social media videos". Do not make these. No credits were spent.
 
 **The show:** same room, same table, same strict interviewer with one pen. A new candidate each time. 45 to 60 seconds. Same room every time, so it is built once.
 **Lesson kept from round 1** (rejected: skits that were ads with one joke): each one has something to lose, a wrong guess and a last picture that changes what we saw before. The academy is named once, inside the story. No price, no offer card, nobody gets a job because of the course.

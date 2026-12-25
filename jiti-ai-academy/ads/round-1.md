@@ -1,5 +1,7 @@
 # Ads, round 1: bookings for the ₹299 demo
 
+**On hold, 25 Dec 2026:** the user said "I think the add ones we can ignore". No new work on ads until the user brings them up.
+
 **Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". **"Seedhi baat": film approved 25 Dec 2026** (the user asked Claude to check and approve; picture, sound level, timing and facts passed, not judged by ear). **"Teen phone": approval taken back the same day.** The user saw what Claude missed: the daughter speaks with the narrator's male voice ("Papa, aap chahte kya ho?" and "Papa, inhone toh mana kar diya!"). Fixed the same evening with a young woman's voice; waiting for the user's yes. "Seedhi baat" must not run until the user confirms that the six hiring partners may be named in a paid ad. No ad money spent, nothing published.
 
 **What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
