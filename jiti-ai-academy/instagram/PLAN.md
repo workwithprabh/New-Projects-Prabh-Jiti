@@ -7,8 +7,25 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. "Do Tiffin"
-(`scripts/round-2-stories.md`) has an approved script and an approved voice (`audio/do-tiffin-voice-with-pauses.mp3`). Pictures are made in `video_reels/story_kit/do-tiffin/`; the user asked for another style, **drawn only in code** (no ElevenLabs image or video models). Two 14-second tests are in `looks/`; the user chose **A, through his eyes** (23 Dec). The full film was **approved 23 Dec**; film, cover, caption, pinned comment and DM reply are in `posts/do-tiffin/`. Not posted yet. "Recorded Call": script and voice approved 24 Dec, film approved the same day (`posts/recorded-call/`), together with a better cut of "Do Tiffin". "Untaalees Fail" v3 (no offer card, the course is part of the story): script on hold until both films are reworked without the offer card (user, 24 Dec); both new films are approved ("Do Tiffin" 24 Dec, "Recorded Call" 25 Dec) and in `posts/`. ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
+**Status (25 Dec 2026):** the account is **@jitiaiacademy**, linked to the Facebook page "Jiti Ai Academy". It has no posts yet. Four story films are ready in `posts/`; see "First posts" below. Nothing is posted.
+The connected Meta tool can read the account and run ads, but it **cannot publish a reel**. Posting needs the academy's own page key (saved in the secure form, never in chat or here), or someone posts from the phone with the files in `posts/`.
+The ad account has no payment method and is marked read-only, so ads cannot run yet.
+
+## First posts (proposed 25 Dec 2026, waiting for a yes)
+
+| Day | Time (India) | Reel | DM keyword | Why here |
+|---|---|---|---|---|
+| Sunday 27 Dec | 8 pm | Do Tiffin | TIFFIN | Strongest story, for freshers; opens the page |
+| Wednesday 30 Dec | 8 pm | Gate Number Do | GATE | For people with a job; asks for Saturday's demo |
+| Sunday 3 Jan | 8 pm | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
+| Thursday 7 Jan | 8 pm | Achaar | CV | Two reels after Do Tiffin; two days before Saturday's demo |
+
+- 8 pm is a guess, there is no data yet. Change it after the first results.
+- Two a week for now, because four films exist. Four a week starts when Interview Room and Sach bolo reels are ready.
+- Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
+- With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
+- DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.
+- Fill in the results table after 24 and 72 hours.
 
 ## Facts
 

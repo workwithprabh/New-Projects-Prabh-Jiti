@@ -2,7 +2,7 @@
 // (v1, 25 Dec 2026, was all through his eyes: the voice said "Deepak" over pictures of other people, and the user could not follow it.)
 // x = seconds in the take; v(x) = seconds in the film, with the silences of audio/join-gate.py.
 import LIPS from './lips.js';
-import { clamp, ramp, flat, box } from '../kit.js';
+import { THREE, add, clamp, ramp, flat, box } from '../kit.js';
 import { film, cam, V, me, mine, gaze, mix, mix3, wave, quad, put, HOME, OFFICE, MORNING, DAY } from '../look.js';
 import { boss, phone, laptop } from '../do-tiffin/world.js';
 import { office } from '../achaar/world.js';
@@ -15,7 +15,7 @@ const only = (all, ...who) => all.forEach(p => { (p.g || p).visible = who.includ
 const place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); };
 const stand = (p, at, yaw = 0) => { p.g.position.set(...at); p.g.rotation.set(0, yaw, 0, 'YXZ'); p.g.updateWorldMatrix(true, true); }; // before p.to(): on the first frame of a shot the person is still where the last shot left them
 const reach = (p, k, at, rest) => { const h = p.to(at), s = V(k === 'l' ? .25 : -.25, 1.2, 0), d = V(...h).sub(s); return d.length() > .57 ? s.add(d.setLength(.57)).toArray() : h; }; // an arm is .58 long
-const name = room => { const q = quad(room, .5, .226, LABEL, [0, 0, 0]); q.renderOrder = 9; return (k, x, z, y = 2.02) => { q.visible = k > .01; q.scale.setScalar(Math.max(.01, k)); q.position.set(x, y, z); }; };
+const name = room => { const g = add(room, new THREE.PlaneGeometry(.4, .148).translate(0, .027, -.002), flat('#141414'), [0, 0, 0], { noInk: true }), q = quad(g, .5, .226, LABEL, [0, 0, 0]); q.renderOrder = 9; return (k, x, z, y = 2.02) => { g.visible = k > .01; g.scale.setScalar(Math.max(.01, k)); g.position.set(x, y, z); }; }; // g: solid plate, keeps the wall's ink lines off the letters
 const swinging = (t, w = 7.4, a = .2) => ({ l: [.29, .8, .06 + a * wave(t * w)], r: [-.29, .8, .06 - a * wave(t * w)] });
 
 /* ---------- his hands: in uniform, and later in his own white shirt ---------- */

@@ -1,6 +1,6 @@
 # Ads, round 1: bookings for the ₹299 demo
 
-**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". "Teen phone" and "Seedhi baat" have approved voices and are being shown as films. No ad money spent, nothing published.
+**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". **"Teen phone" and "Seedhi baat": films approved 25 Dec 2026.** The user asked Claude to check and approve them; both passed (picture, sound level, timing, facts; not judged by ear). "Seedhi baat" must not run until the user confirms that the six hiring partners may be named in a paid ad. No ad money spent, nothing published.
 
 **What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
 
@@ -30,7 +30,7 @@ Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad 
 
 ## 1. Teen phone (`ad-teen-phone`), page /parents/
 
-**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). User on 25 Dec: "this is okay". Film made: `teen-phone.mp4` (53 s), code in `video_reels/story_kit/teen-phone/`. Waiting for a yes on the film.
+**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). User on 25 Dec: "this is okay". Film made: `teen-phone.mp4` (53 s), code in `video_reels/story_kit/teen-phone/`. Film approved 25 Dec.
 
 **Version 3, 25 Dec 2026** (user: "make the changes and then suggest if we should go ahead"): opens on the voices, and Papa asks "Toh phir, aap karenge kya?", so the help is answers, not a list. About 39 s at the pace of our last voice.
 

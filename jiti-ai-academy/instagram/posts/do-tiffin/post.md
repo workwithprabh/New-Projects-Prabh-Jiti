@@ -4,7 +4,7 @@
 
 **Status:** film approved 23 Dec 2026 ("Approve the film"); new ending with no offer card approved 24 Dec ("Approve Priya's voice and Rohan's video"). Not posted: the user will connect the page later (24 Dec), and still has to say yes to the caption and replies.
 
-- Film: `film.mp4` (lighter copy, 1080×1920, 2 min 19 s). Cover: `cover.jpg`.
+- Film: `film.mp4` (1080×1920, 2 min 19 s, 38 MB: files over about 40 MB have failed to upload to Instagram). Cover: `cover.jpg`.
 - DM keyword: **TIFFIN**
 - Reel name for tracking: `do-tiffin`
 
