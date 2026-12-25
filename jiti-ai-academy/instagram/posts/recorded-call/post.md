@@ -1,6 +1,6 @@
 # Recorded Call: draft post
 
-**Status:** film approved 24 Dec 2026 ("Approve both videos"): `film.mp4`, 1 min 56 s. Still waiting for a yes on the cover and this text. Not posted.
+**Status:** new version with no offer card approved 25 Dec 2026 ("Approve Priya's video"): `film.mp4`, 2 min 4 s. Still waiting for a yes on the cover and this text. Not posted.
 Do not post it next to "Do Tiffin": both end with a parent who knew.
 
 - DM keyword: **WEEKEND**
@@ -14,7 +14,7 @@ Mahine ke aakhri din, screen pe jo naam aaya, woh usne socha bhi nahi tha.
 
 Yeh kahani banayi hui hai. Par jo log din bhar phone pe kaam karte hain, woh samjhenge.
 
-Naukri chhode bina naya kaam seekhna hai? Digital marketing aur AI, live, sirf weekend pe.
+Naukri chhode bina naya kaam seekhna hai? Jiti's AI Academy: digital marketing aur AI, live, sirf weekend pe.
 ₹299 demo class, har Saturday, 12 baje, Google Meet pe.
 
 Link chahiye? "WEEKEND" DM karo.

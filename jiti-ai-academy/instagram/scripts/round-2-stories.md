@@ -79,7 +79,7 @@ User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
-### Recorded Call, without the offer (script and voice approved 24 Dec 2026; film being made)
+### Recorded Call, without the offer (script and voice approved 24 Dec 2026, film 25 Dec; `posts/recorded-call/film.mp4`)
 
 Same rule as Do Tiffin: no demo class, price or offer card; the academy is part of the story, and job assistance too.
 **Idea:** the class asks for her name. Her fingers type POOJA by themselves; she deletes it and types PRIYA. The academy is the first place where she uses her own name again.
