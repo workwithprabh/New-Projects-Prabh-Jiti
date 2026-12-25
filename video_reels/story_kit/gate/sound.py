@@ -24,9 +24,8 @@ def buzz(x, vol=.075):  # the phone, then a small bell
 step = lambda x, vol=.05: (thud(x, vol), key(x, vol * .5))
 
 beep(.55); swing(.72)
-for x in np.arange(1.1, 2.9, .42): step(x)  # he walks past
-for x in np.arange(v(3.5), v(5.2), .42): step(x, .035)
-put(hiss(.5, 300, 2200, 5), v(3.8), .05); put(hiss(.55, 300, 2200, 5), v(5.1), .06); thud(v(5.65), .16)  # the doors open, and close
+for x in np.arange(1.1, 4.5, .42): step(x, .05 - .009 * (x - 1.1))  # he walks past
+put(hiss(.5, 300, 2200, 5), 3.2, .05); put(hiss(.55, 300, 2200, 5), 4.6, .06); thud(5.1, .16)  # the doors open, and close
 for x in np.arange(v(6.2), v(10.9), .33): step(x, .03 + .015 * rng.random())  # a hundred people
 paper(v(11.0), .06); paper(v(13.8), .05)
 key(v(27.8), .06); put(tone(988, .3, 9, (1, .2)), v(27.8), .035)  # the network is full
@@ -40,7 +39,9 @@ for x in (62.0, 64.6, 65.5): buzz(v(x))
 paper(v(66.4), .07); key(v(67.42), .06)
 for x in np.arange(v(68.7), v(71.2), .5): step(x, .045)  # back to the same gate
 paper(v(73.1), .06)
-for x in np.arange(v(75.65), v(77.0), .13): put(hiss(.09, 1800, 6000, 26), x, .035)  # the pen
+for x in np.arange(v(75.55), v(76.4), .13): put(hiss(.09, 1800, 6000, 26), x, .035)  # the pen
+put(hiss(.5, 300, 2200, 5), v(76.45), .06)  # the doors open for him
+for x in np.arange(v(76.5), v(77.1), .42): step(x, .045)
 key(v(84.45), .1); thud(v(84.47), .08)  # the pen goes down
 put(hiss(.25, 700, 4000, 12), v(84.9), .05)
 beep(v(91.95), .1); swing(v(92.2))

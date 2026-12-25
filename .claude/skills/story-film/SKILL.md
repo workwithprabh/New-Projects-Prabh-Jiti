@@ -21,7 +21,7 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 
 ## The look the user chose (23 Dec 2026)
 
-- We see through the hero's eyes: two hands in the frame, big round eyes on the others, black outlines, long shots, a head that is never quite still.
+- We see through the hero's eyes (for a narrated story read "When the voice says a name" below first): two hands in the frame, big round eyes on the others, black outlines, long shots, a head that is never quite still.
 - From outside only in the first and the last picture. They match, and one thing has changed (a name badge, a tiffin).
 - One accent colour, kept for the story's object. Everything else is quieter.
 - Turned down: side-on toy look, AI-made pictures or video, short skits that are ads with one joke.
@@ -69,6 +69,18 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **Held paper going behind something in the room:** `hands({ near: .4 })` draws the same picture closer to the eyes.
 - **The academy's name:** "Jiti AI Academy" on screen and in captions, written "Jeeti AI Academy" in voice prompts (user, 24 and 25 Dec 2026). Jiti's photo: `jiti()` in `do-tiffin/world.js`.
 - **Small change to a finished film:** cut the new line to exactly the old length, then render only the changed seconds (last argument of `render.js`) and join by frame number.
+
+## When the voice says a name, show that person ("Gate Number Do", 25 Dec 2026)
+
+The user on the first cut: "the visuals are not making sense at all ... it is not connecting with the story". The narrator said "Deepak" while the picture, through his
+eyes, showed Amit, Neha or a wall. Every technical check had passed. So, before the full render:
+
+- **Match test:** one still per spoken line, caption hidden in your mind. Who is it about, and is that person in the picture? What happens, and can a stranger see it? Any "no": redraw.
+- **Narrated "he/she" stories: the camera stands beside the hero.** Their face carries the shame, the idea, the relief. Through their eyes only for what they read or hold (class, ad, chat, CV, register).
+- **First second:** a name label over the hero, and the hero in the same picture as the person they are compared with. Put the label back when their clothes change.
+- **A place that returns keeps one angle and one big sign** (GATE 2), so the last scene is understood as the first one turned round.
+- **Two people talking at the end: both faces whole in the frame.** Check left and right edges, not only top and bottom.
+- **A number the line is about** (0 call, 11 call) is large, on a clean place, never over a head.
 
 ## Honesty
 
