@@ -4,9 +4,10 @@ import numpy as np
 A = os.path.dirname(os.path.abspath(__file__)) + '/'
 R = 44100
 read = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + p, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')
-SRC = {'old': read('recorded-call-voice.mp3'), 'new': read('recorded-call-new-lines.mp3') * 10 ** (-1 / 20)}  # the new take is 1 dB louder
+SRC = {'old': read('recorded-call-voice.mp3'), 'new': read('recorded-call-new-lines.mp3') * 10 ** (-1 / 20),
+       'name': read('new-name-lines.mp3') * 10 ** (-1 / 20)}  # these takes are 1 dB louder. 'name': the new brand name, Jiti AI Academy (25 Dec)
 # (source, from, to) in seconds; every cut is inside a natural pause. ('pause', seconds)
-EDL = [('old', 0, 52.2), ('pause', .6), ('old', 52.2, 71.45), ('new', 3.92, 18.8), ('pause', .3), ('old', 74.7, 87.93),
+EDL = [('old', 0, 52.2), ('pause', .6), ('old', 52.2, 71.45), ('new', 3.92, 6.8), ('name', 3.0, 6.7), ('new', 10.5, 18.8), ('pause', .3), ('old', 74.7, 87.93),
        ('pause', .3), ('new', 24.7, 30.15), ('pause', .5), ('new', 30.15, 35.66), ('old', 103.25, 109), ('pause', 1), ('old', 109, len(SRC['old']) / R)]
 out, at = [], 0
 for e in EDL:

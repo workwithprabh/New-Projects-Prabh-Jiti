@@ -102,7 +102,7 @@ Ad (Meta / Google)
 
 | Question | Default if not decided |
 |---|---|
-| Brand name | "Jiti's AI Academy" (working title) |
+| Brand name | "Jiti AI Academy" (user, 25 Dec 2026; was "Jiti's AI Academy") |
 | Language | Hinglish, with English slides |
 | Track prices | As suggested above |
 | Masterclass: free or ₹99 | ₹99 |

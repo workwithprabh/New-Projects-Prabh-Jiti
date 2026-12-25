@@ -190,7 +190,7 @@ const SUBS = [
   [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'],
   [112.24, 114.35, 'Us shaam dono ne<br><b>himmat</b> ki.'], [114.37, 115.9, '"Humein kuch <b>batana</b> hai."'], [115.92, 117.48, 'Mummy ne kuch nahi kaha.'], [117.52, 120.08, 'Bas agle din ka <b>tiffin</b><br>saamne rakh diya.'], [120.16, 121.7, 'Do nahi, <b>ek.</b>'], [121.72, 122.56, '<b>Bada wala.</b>'], [122.64, 123.8, '<b>Do chammach</b> ke saath.'], [124.24, 126.6, 'Unhe <b>pehle din</b> se<br>sab pata tha.'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]).concat([ // the new lines
-  [j(5.2), j(8.3), 'Phir ek din, Rohan ke tiffin<br>se ek <b>parchi</b> nikli.'], [j(8.74), j(10.55), '<b>"Jiti\'s AI Academy.</b>'], [j(10.9), j(12.8), '<b>AI aur digital<br>marketing."</b>'], [j(13.08), j(15.4), 'Rohan ko laga,<br><b>Papa</b> ne rakhi hai.'], [j(15.7), j(17.6), 'Usne wahin se<br><b>seekhna</b> shuru kiya.'],
+  [j(5.2), j(8.3), 'Phir ek din, Rohan ke tiffin<br>se ek <b>parchi</b> nikli.'], [j(8.74), j(10.55), '<b>"Jiti AI Academy.</b>'], [j(10.9), j(12.8), '<b>AI aur digital<br>marketing."</b>'], [j(13.08), j(15.4), 'Rohan ko laga,<br><b>Papa</b> ne rakhi hai.'], [j(15.7), j(17.6), 'Usne wahin se<br><b>seekhna</b> shuru kiya.'],
   [n(34.58), n(36.15), 'Andar phir ek <b>parchi</b> thi.'], [n(36.42), n(37.95), '"Aaj <b>saath</b> mein khaana."'], [n(38.26), n(39.3), '<b>Wahi likhawat.</b>'],
 ]);
 film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, lens: .42 });

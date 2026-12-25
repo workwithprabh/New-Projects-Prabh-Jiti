@@ -1,6 +1,6 @@
 ---
 name: academy-stories
-description: How to find, write, frame and judge story reels for Jiti's AI Academy. Load before writing, rewriting or reviewing any academy script or reel, together with storytelling-hooks for hook patterns.
+description: How to find, write, frame and judge story reels for Jiti AI Academy. Load before writing, rewriting or reviewing any academy script or reel, together with storytelling-hooks for hook patterns.
 ---
 
 # Academy stories
@@ -53,7 +53,8 @@ and its last frame matches its first. Use the idea, not its look. In our stories
 4. **The worst moment, about 60%.** The one person who must not know, or the one place they must not be. Then silence, 1 to 1.5 s.
 5. **The turn.** It must explain an earlier scene. If the first half still means the same, it is not a turn.
 6. **Relief**, small and a little funny.
-7. **The course is part of the story, never an ad break** (user, 24 Dec 2026: "the course info is coming very abruptly"). Plant it early without a name, let it help at the worst moment, name it once when a character asks: they learned AI and digital marketing at Jiti's AI Academy. No demo class, price or offer card in the film; those go in the caption and the DM reply.
+7. **The course is part of the story, never an ad break** (user, 24 Dec 2026: "the course info is coming very abruptly"). Plant it early without a name, let it help at the worst moment, name it once when a character asks: they learned AI and digital marketing at Jiti AI Academy. No demo class, price or offer card in the film; those go in the caption and the DM reply.
+   **Show Jiti's photo** when the academy is named or teaching (user, 25 Dec 2026): `story_kit/jiti.jpg`, as a real object in the scene (taped on a note, the teacher's tile in class). Crop only, never redraw or animate the face, and give Jiti no invented lines.
    **Job assistance can also be part of the story** (user, 24 Dec 2026: "in the future reels as we are pushing job placement assistance also so we can plan like that also"). Use the real help from the landing pages as scenes: a mock interview, building the CV, LinkedIn, the profile shared with hiring partners, the WhatsApp job community. Say "job assistance", never a promised job.
 8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the academy is named, so people stay.
 

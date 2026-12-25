@@ -64,7 +64,8 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 - **Changing a finished film:** record only the new lines, with one old sentence before and after so the tone matches; join at natural pauses; finish with the same `loudnorm` as the first voice, or mouths and loudness change. `jiti-ai-academy/instagram/audio/join-do-tiffin.py` is the example.
 - **Handwriting:** font Kalam (Google, free licence), blue ink on ruled paper. One mark (a turmeric thumb) on every page from the same hand lets the viewer make the link.
 - **Held paper going behind something in the room:** `hands({ near: .4 })` draws the same picture closer to the eyes.
-- **The academy's name in voice prompts:** write "Jeeti's AI Academy" (user, 24 Dec 2026: "jiti's is not sounding correctly"). On screen and in captions it stays "Jiti's".
+- **The academy's name:** "Jiti AI Academy" on screen and in captions, written "Jeeti AI Academy" in voice prompts (user, 24 and 25 Dec 2026). Jiti's photo: `jiti()` in `do-tiffin/world.js`.
+- **Small change to a finished film:** cut the new line to exactly the old length, then render only the changed seconds (last argument of `render.js`) and join by frame number.
 
 ## Honesty
 

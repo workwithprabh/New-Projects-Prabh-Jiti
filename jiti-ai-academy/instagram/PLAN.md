@@ -1,4 +1,6 @@
-# Jiti's AI Academy: Instagram plan
+# Jiti AI Academy: Instagram plan
+
+**Name (user, 25 Dec 2026):** "Jiti AI Academy", no longer "Jiti's AI Academy". Jiti's real photo is shown in a film when the academy is named or teaching. The landing page still has the old name.
 
 Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude plans, writes, makes and posts.
 

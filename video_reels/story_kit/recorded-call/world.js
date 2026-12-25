@@ -1,7 +1,7 @@
 // People, places and screens of "Recorded Call". Gold is kept for the name badge.
 import { THREE, HAIR, clamp, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
-import { klass } from '../do-tiffin/world.js';
+import { klass, jiti } from '../do-tiffin/world.js';
 const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
 const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
 const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
@@ -69,8 +69,8 @@ export const DRAFTS = paint(1000, 640, (c, w, h, s = {}) => { // AI writes ten l
   const { step = 0, lines = 0, hot = -1, side = 0, cut = 0, typed = 0, blink = 1, ticks = 0, now = 0, hand = 0, title = 0, what = 0, form = 0, name = '', wrong = 0, press = 0, talk = 0, shut = false, quiet = 0, note = 0 } = s; c.fillStyle = '#fffdf8'; c.fillRect(0, 0, w, h);
   if (step === 0) return klass(c, { now, ticks, hand, name: 'Priya', hero: (x, y) => face(c, x, y, 34, GIRL) });
   if (step === 3) { // the door of the class: it asks who she is
-    c.fillStyle = '#fff8e6'; c.fillRect(0, 0, w, h); card(c, 390, 36, 220, 62, RED, 16); text(c, 'LIVE CLASS', 500, 80, 34, '#fff', 'center'); if (title < 1) for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(now * 4) % 3 === i ? INK : '#d9cfb4'; c.beginPath(); c.arc(440 + i * 60, 330, 16, 0, 7); c.fill(); }
-    c.globalAlpha = title; text(c, "Jiti's AI Academy", 500, 330 - 130 * form, 100, INK, 'center'); c.globalAlpha = what; text(c, 'AI aur digital marketing', 500, 405 - 140 * form, 54, TEAL, 'center'); c.globalAlpha = form;
+    c.fillStyle = '#fff8e6'; c.fillRect(0, 0, w, h); const go = (a, b) => a + (b - a) * form; card(c, 390, go(36, 32), 220, 60, RED, 16); text(c, 'LIVE CLASS', 500, go(80, 75), 34, '#fff', 'center'); if (title < 1) for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(now * 4) % 3 === i ? INK : '#d9cfb4'; c.beginPath(); c.arc(440 + i * 60, 330, 16, 0, 7); c.fill(); }
+    c.globalAlpha = title; jiti(c, go(70, 100), go(140, 28), go(330, 206), go(412, 257)); text(c, 'Jiti AI Academy', go(430, 336), go(335, 172), go(72, 82)); c.globalAlpha = what; text(c, 'AI aur digital marketing', go(430, 336), go(405, 240), 46, TEAL); c.globalAlpha = form;
     text(c, 'Aapka naam?', 110, 345, 46, '#6b7280'); card(c, 100, 366, 800, 130, INK, 26); card(c, 107, 373, 786, 116, '#fff', 20); text(c, name, 140, 466, 96, wrong > .5 ? RED : INK); if (blink) { c.fillStyle = INK; c.fillRect(146 + (name ? c.measureText(name).width : 0), 392, 8, 78); } card(c, 380, 520, 240, 86, press ? '#23935a' : name ? INK : '#b9b3a2', 26); text(c, 'Join', 500, 580, 50, '#fff', 'center'); c.globalAlpha = 1; return; }
   if (step === 4) { // the practice interview: a trainer asks, she has no answer yet
     c.fillStyle = '#17191f'; c.fillRect(0, 0, w, h); const tile = (x, y, a, b, color, paintIn) => { c.save(); c.beginPath(); c.roundRect(x, y, a, b, 22); c.clip(); c.fillStyle = color; c.fillRect(x, y, a, b); paintIn(); c.restore(); };

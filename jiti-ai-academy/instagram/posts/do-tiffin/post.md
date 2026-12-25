@@ -16,7 +16,7 @@ Yeh kahani banayi hui hai. Par "Experience?" wala sawaal har fresher ne suna hai
 
 Jawab? Kaam karke dikhao.
 
-Jiti's AI Academy: digital marketing aur AI, zero se, live classes mein.
+Jiti AI Academy: digital marketing aur AI, zero se, live classes mein.
 ₹299 demo class, har Saturday, 12 baje, Google Meet pe.
 
 Link chahiye? "TIFFIN" DM karo.

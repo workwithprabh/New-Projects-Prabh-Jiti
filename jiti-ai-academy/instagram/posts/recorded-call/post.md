@@ -14,7 +14,7 @@ Mahine ke aakhri din, screen pe jo naam aaya, woh usne socha bhi nahi tha.
 
 Yeh kahani banayi hui hai. Par jo log din bhar phone pe kaam karte hain, woh samjhenge.
 
-Naukri chhode bina naya kaam seekhna hai? Jiti's AI Academy: digital marketing aur AI, live, sirf weekend pe.
+Naukri chhode bina naya kaam seekhna hai? Jiti AI Academy: digital marketing aur AI, live, sirf weekend pe.
 ₹299 demo class, har Saturday, 12 baje, Google Meet pe.
 
 Link chahiye? "WEEKEND" DM karo.
