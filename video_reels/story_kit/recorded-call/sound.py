@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from sfx import *
-END = 124.3
-fx, music, rng, voice = start(END, sys.argv[1]); n = lambda y: y + (68.43 if y < 22 else 76.36 if y < 30.15 else 76.86)  # the new lines, same as film.js
-v = lambda x: x + (10.27 if x > 109 else 9.27 if x > 98 else 12.83 if x > 73 else .9 if x > 52.2 else .3)  # same as film.js
+END = 126
+fx, music, rng, voice = start(END, sys.argv[1]); n = lambda y: y + (68.43 if y < 10.5 else 70.13 if y < 22 else 78.06 if y < 30.15 else 78.56)  # the new lines, same as film.js
+v = lambda x: x + (11.97 if x > 109 else 10.97 if x > 98 else 14.53 if x > 73 else .9 if x > 52.2 else .3)  # same as film.js
 
 # places: a busy call centre, a quiet house. The call centre goes silent after "Khana kha liya?"
 N = len(fx); t = np.arange(N) / SR
@@ -38,7 +38,7 @@ paper(v(18.25), .08)  # the letter goes behind his back
 for i in range(5): key(n(12.7) + .3 * i, .12); key(n(15.95) + .17 * i, .15); key(n(17.2) + .18 * i, .12)  # POOJA, taken away, PRIYA
 key(n(18.35), .16); put(tone(988, .25, 12, (1, .2)), n(18.6), .06); put(tone(1319, .3, 11, (1, .2)), n(18.6) + .1, .06)  # she joins
 put(tone(784, .2, 14, (1, .2)), n(24.9), .05); put(tone(1175, .2, 16), n(29.8), .04)  # the practice call opens; the trainer writes
-put(hiss(.14, 900, 5000, 24), 115.08 + 7.87, .1); put(tone(1568, .5, 8, (1, .3)), 115.45 + 7.87, .06)  # the badge turns over
+put(hiss(.14, 900, 5000, 24), 115.08 + 9.57, .1); put(tone(1568, .5, 8, (1, .3)), 115.45 + 9.57, .06)  # the badge turns over
 put(tone(1175, .3, 10, (1, .2)), v(109.3), .1); put(tone(1568, .4, 9, (1, .2)), v(109.3) + .1, .09)  # Papa's comment
 
 # soft notes: the photo, the work, the end. Nothing during the call

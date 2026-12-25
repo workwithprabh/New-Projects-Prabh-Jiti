@@ -91,17 +91,17 @@ Same rule as Do Tiffin: no demo class, price or offer card; the academy is part 
 | 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. The trainer writes one line in the chat: "Jo sach hai, wahi bolo." (picture only) Then the real room, the same question, and she turns the phone around |
 | 14 | No change | | The badge turning to PRIYA at the end now has a first half |
 
-- All other lines keep the approved voice. Name re-recorded as "Jeeti AI Academy" for both films (`new-name-lines.mp3`, 132 credits, 25 Dec). 
+- All other lines keep the approved voice. Name re-recorded as "Jeeti AI Academy" for both films (132 credits, 25 Dec; replaced the same day by `intro-line.mp3`). 
 - **Voice:** `../audio/recorded-call-voice-v2.mp3` (2:01), joined by `join-recorded-call.py` from the old take and `recorded-call-new-lines.mp3` (306 credits; word times in `recorded-call-new-words.json`). It is levelled to -16 LUFS, the old one was not: check the voice gain in the film's `sound.py`.
 - We still do not say if she got the job. Practice interviews are on the landing pages ("mock interviews").
 
-### How the academy is introduced, both films (proposed 25 Dec 2026, waiting for the user's yes; no voice made)
+### How the academy is introduced, both films (25 Dec 2026; voice `intro-line.mp3`, 155 credits)
 
 User: "Rather than writing this, let's just say that Jiti AI Academy, jahan par digital marketing AI ke saath sikhayi jaati hai, something like that. Or ... implementation sikhaya jaata hai real world mein." It replaces "Jiti AI Academy. AI aur digital marketing."
 
-- **Priya:** Toh weekend pe usne ek live class join ki. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. Real projects pe.
-- **Rohan:** Phir ek din, Rohan ke tiffin se ek parchi nikli. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. (No "real projects": the next line shows him making Papa's ad.) Handwritten on the slip: "Digital marketing, AI ke saath".
-- "Real projects" is true: the landing page lists live projects.
+- **Priya:** Toh weekend pe usne ek live class join ki. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai.
+- **Rohan:** Phir ek din, Rohan ke tiffin se ek parchi nikli. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. Handwritten on the slip: "Digital marketing, AI ke saath".
+- User: "For now, we can ignore real projects pe".
 
 ## 3. Untaalees Fail, v3 (students) · Interview Room
 

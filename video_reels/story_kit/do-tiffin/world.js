@@ -37,7 +37,7 @@ const slip = (p, w, lines, seed, photo) => { // a page torn from a kitchen noteb
     if (photo) { c.save(); c.translate(664, 318); c.rotate(.05); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(-111, -139, 230, 290); c.fillStyle = '#fff'; c.fillRect(-115, -143, 230, 286); jiti(c, -103, -131, 206, 262, 0); c.fillStyle = 'rgba(240,222,160,.85)'; c.fillRect(-42, -164, 84, 34); c.restore(); } // cut out and taped on
   }), [0, 0, .003]); return m;
 };
-export const slip1 = (p, w) => slip(p, w, [['Jiti AI', 120, 170], ['Academy', 112, 284], ['AI aur digital', 58, 370], ['marketing', 58, 440]], 3, true);
+export const slip1 = (p, w) => slip(p, w, [['Jiti AI', 120, 170], ['Academy', 112, 284], ['Digital marketing,', 52, 370], ['AI ke saath', 58, 440]], 3, true);
 export const slip2 = (p, w) => slip(p, w, [['Aaj saath', 120, 200], ['mein khaana.', 108, 330]], 40);
 export const phone = (p, tex) => { const m = box(p, [.16, .31, .018], '#16181f', [0, 0, 0]); if (tex) quad(m, .145, .29, tex, [0, 0, .011]); box(m, [.055, .075, .008], '#343844', [.042, .105, -.012]); for (const y of [.085, .122]) ball(m, .012, '#0d0e12', [.042, y, -.016]); return m; };
 export const AD = paint(580, 1160, c => {

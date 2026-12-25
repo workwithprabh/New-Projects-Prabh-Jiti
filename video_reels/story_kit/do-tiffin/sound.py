@@ -4,11 +4,11 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from sfx import *
-END = 137.4
+END = 138.6
 fx, music, rng, voice = start(END, sys.argv[1])
-v = lambda x: x + .3 + (.9 if x > 58.6 else 0) + (.9 if x > 60 else 0) + (6.71 if x > 123.9 else .83 if x > 105 else 9.88 if x > 82 else 0)  # same as film.js
-j, n2 = lambda x: x + 76.4, lambda x: x + 92.41  # the two slips of paper, same as j and n in film.js
-SECRET = 131.75
+v = lambda x: x + .3 + (.9 if x > 58.6 else 0) + (.9 if x > 60 else 0) + (7.91 if x > 123.9 else 2.03 if x > 105 else 11.08 if x > 82 else 0)  # same as film.js
+j, n2 = lambda x: x + (76.4 if x < 12.9 else 77.6), lambda x: x + 93.61  # the two slips of paper, same as j and n in film.js
+SECRET = 132.95
 
 # places
 wind, room, dull, bright = noise(80, 500), noise(60, 220), noise(150, 1300), noise(2500, 9000)

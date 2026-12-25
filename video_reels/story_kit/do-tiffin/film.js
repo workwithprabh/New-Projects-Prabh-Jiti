@@ -1,12 +1,12 @@
 // "Do Tiffin", the full film, seen through Rohan's eyes. We see him from outside only in the first and the last picture.
 // t = seconds in the film. v(x) turns seconds in the recorded take into film seconds:
 // the voice starts at .3 s; silences were added, the offer was cut out and new lines were joined in (audio/join-do-tiffin.py has the same numbers).
-// j(x) and n(x) do the same for the new lines: the first slip of paper and the second one.
+// j(x) and n(x) do the same for the new lines: the first slip of paper and the second one. i(x): the line about the academy.
 import LIPS from './lips.js';
 import { clamp, ramp, flat, box, ball, limb } from '../kit.js';
 import { film, cam, me, mine, gaze, dive, mix, mix3, wave, R, V, P2, group, DAY, DULL, HOME, NIGHT, OFFICE, MORNING } from '../look.js';
 import { rohan, papa, mummy, boss, tiffin, note, slip1, slip2, phone, screens, laptop, ledger, pigeon, park, wetPark, shed, rain, home, office, cv, CLASS, DRAFT } from './world.js';
-const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 123.9 ? 6.71 : x > 105 ? .83 : x > 82 ? 9.88 : 0), j = x => x + START + 76.1, n = x => x + START + 92.11, END = 137.4;
+const START = .3, v = x => x + START + (x > 58.6 ? .9 : 0) + (x > 60 ? .9 : 0) + (x > 123.9 ? 7.91 : x > 105 ? 2.03 : x > 82 ? 11.08 : 0), j = x => x + START + (x < 12.9 ? 76.1 : 77.3), i = x => x + START + 71.42, n = x => x + START + 93.31, END = 138.6;
 const lips = t => { const i = Math.max(0, (t - START) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0; // this person speaks from a to b in the take
 const only = (all, ...on) => all.forEach(p => { (p.g || p).visible = on.includes(p); });
@@ -117,7 +117,7 @@ function secret(t) { // months ago, before they were awake: two tiffins, and the
   packed.forEach((p, i) => { place(p, [i ? .26 : -.16, .648, .1], [0, .3 - i * .6, 0]); p.lid(i ? 0 : 1); }); const s = mix3([-.02, 1.12, .12], [-.16, .9, .1], k); place(hs1, s, [-.25, 0, .25 * (1 - k)]);
   hm.pose({ at: [-.05, 0, -.36], look: [mix(-.25, .2, shy), mix(-.8, -.2, shy)], brow: .4, mood: 'smile', shut: false, head: [.2 - .1 * shy, .1 * shy, 0], r: [s[0] - .03, s[1] + .03, s[2] + .35], l: [.32, .93, .38] });
 }
-const SECRET = 131.75, tear = () => salary(v(41.9)); // the same tear again
+const SECRET = 132.95, tear = () => salary(v(41.9)); // the same tear again
 
 /* ---------- the interviews ---------- */
 const O = office(), bosses = [boss(O, '#59637a', '#2a2526', { glasses: true }), boss(O, '#7a4b57', '#3a2420', { tie: '#e6ddc8' }), boss(O, '#46605a', '#77747a', { moustache: true })], paper = cv(O), offAll = [...bosses, paper];
@@ -170,14 +170,14 @@ const SHOTS = [
   [51.5, S, stranger, eyes([[0, 1, 1.55, -3.2, -.05, 1.2, .1, 74], [2.1, .72, 1.55, -2.1, 0, 1.12, 0, 72], [3, .62, 1.55, -1.65, .02, 1.02, 0, 68], [4.3, .78, 1.66, -.98, .1, .84, .2, 66], [5.2, .86, 1.62, -.96, .1, .92, .16, 66], [7, 1.04, 1.56, -.95, .06, 1.12, .06, 64], [8.5, 1.42, 1.5, .1, .06, 1.12, .12, 62], [10.4, 1.36, 1.46, .36, .08, 1.12, .14, 57], [14.1, 1.2, 1.42, .44, .1, 1.08, .16, 53]], steps, x => x + 51.5), 0, STORM, WARM],
   [v(63.18), H, dinner, eyes([[63.1, .02, 1.34, .85, 0, 1.12, -.6, 50], [65.7, .02, 1.34, .6, 0, 1.18, -.6, 46]]), 0, NIGHT, DULL],
   [v(65.66), S, bhindi, eyes([[65.6, ...seat, -.2, 1.12, .1, 62], [66.7, ...seat, -.15, 1.0, .25, 62], [68, ...seat, -.1, .9, .3, 60], [69.2, ...seat, 0, .86, .4, 60], [70.6, ...seat, -.02, .88, .4, 58], [71.2, ...seat, -.22, 1.15, .1, 58], [72.2, ...seat, -.24, 1.18, .1, 56], [73.2, ...seat, -.24, 1.18, .1, 52], [75, ...seat, -.24, 1.2, .1, 46]]), 0, STORM, WARM],
-  [v(75), P, books, eyes([[75, ...seat, -.2, 1.05, .15, 62], [77.4, ...seat, -.2, 1.08, .15, 58], [78.2, ...seat, .1, 1.1, 1.2, 60], [79.6, ...seat, .4, 1.0, 2.2, 62]]), 0, DAY], [v(79.4), P, chit, eyes([[81, ...seat, .1, 1.05, 1, 62], [85, ...seat, .1, 1.12, 1, 60], [89.6, ...seat, .1, 1.12, 1, 58]], undefined, x => x), 0, DAY], [j(13.05), P, guess, eyes([[89, ...seat, -.2, 1.05, .15, 62], [91.9, ...seat, -.2, 1.12, .15, 55]], undefined, x => x), 0, DAY],
-  [j(15.6), P, study, eyes([[92, ...seat, .3, 1.2, 2, 64], [94.3, ...seat, .3, 1.18, 2, 60], [97.8, ...seat, .3, 1.18, 2, 56]], undefined, x => x), 0, DAY], [v(85.9), P, silent, eyes([[85.9, ...seat, .1, 1.12, .9, 64], [88.1, ...seat, -.05, 1.12, .6, 60]]), 0, DULL],
+  [v(75), P, books, eyes([[75, ...seat, -.2, 1.05, .15, 62], [77.4, ...seat, -.2, 1.08, .15, 58], [78.2, ...seat, .1, 1.1, 1.2, 60], [79.6, ...seat, .4, 1.0, 2.2, 62]]), 0, DAY], [v(79.4), P, chit, eyes([[81, ...seat, .1, 1.05, 1, 62], [85, ...seat, .1, 1.12, 1, 60], [90.8, ...seat, .1, 1.12, 1, 58]], undefined, x => x), 0, DAY], [j(13.05), P, guess, eyes([[90.2, ...seat, -.2, 1.05, .15, 62], [93.1, ...seat, -.2, 1.12, .15, 55]], undefined, x => x), 0, DAY],
+  [j(15.6), P, study, eyes([[93.2, ...seat, .3, 1.2, 2, 64], [95.5, ...seat, .3, 1.18, 2, 60], [99, ...seat, .3, 1.18, 2, 56]], undefined, x => x), 0, DAY], [v(85.9), P, silent, eyes([[85.9, ...seat, .1, 1.12, .9, 64], [88.1, ...seat, -.05, 1.12, .6, 60]]), 0, DULL],
   [v(88.12), P, call, eyes([[88.1, ...seat, -.2, 1.12, .15, 62], [90.3, ...seat, -.2, 1.08, .2, 58], [91.2, .74, 1.36, .5, -.2, 1.42, .2, 62], [91.7, .74, 1.36, .5, -.2, 1.45, .2, 62]]), 0, MORNING],
   [v(91.64), O, yes, eyes([[91.6, 0, 1.36, 1.1, 0, 1.12, -.5, 60], [94, 0, 1.36, 1.0, 0, 1.14, -.5, 56], [95.4, 0, 1.36, .85, 0, 1.2, -.5, 52], [96, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [97.6, 0, 1.36, 1.0, 0, 1.14, -.5, 58], [100.2, 0, 1.36, .95, 0, 1.15, -.5, 57], [101.4, 0, 1.38, 1.1, 0, .98, -.4, 62], [102.6, 0, 1.38, 1.08, 0, .98, -.4, 61]]), 0, OFFICE, HOME],
   [v(112.15), H, truth, eyes([[112.1, .22, 1.58, 1.35, -.45, 1.28, .35, 62], [113.9, .22, 1.58, 1.3, -.4, 1.3, .3, 60], [114.7, .15, 1.58, 1.2, 0, 1.22, -.7, 60], [117.4, .12, 1.58, 1.1, .06, 1.26, -.7, 54], [118.8, .1, 1.58, 1.0, .08, 1.14, -.4, 60], [120.2, .1, 1.56, .85, .08, .88, -.1, 54], [122.4, .1, 1.55, .8, .08, .82, -.09, 54], [123.2, .1, 1.58, .82, .08, .72, -.04, 56]]), 0, NIGHT, HOME],
-  [n(34.4), H, inside, eyes([[126.8, .1, 1.58, .82, .08, .72, -.04, 56], [128, .1, 1.62, .45, .08, .85, -.09, 48], [129.9, .1, 1.62, .4, .08, .9, -.09, 42], [131.8, .1, 1.62, .5, .08, .85, -.09, 44]], undefined, x => x), 0, HOME],
+  [n(34.4), H, inside, eyes([[128, .1, 1.58, .82, .08, .72, -.04, 56], [129.2, .1, 1.62, .45, .08, .85, -.09, 48], [131.1, .1, 1.62, .4, .08, .9, -.09, 42], [133, .1, 1.62, .5, .08, .85, -.09, 44]], undefined, x => x), 0, HOME],
   [SECRET, H, secret, c(.03, 1.42, 1.62, .03, 1.1, 0, 48), c(.03, 1.44, 1.45, .03, 1.16, -.05, 48), WARM],
-  [SECRET + 1.8, H, tear, eyes([[133.5, 0, 1.62, .66, 0, 1.42, -.2, 50], [134.7, 0, 1.62, .55, 0, 1.45, -.25, 46]], undefined, x => x), 0, HOME],
+  [SECRET + 1.8, H, tear, eyes([[134.7, 0, 1.62, .66, 0, 1.42, -.2, 50], [135.9, 0, 1.62, .55, 0, 1.45, -.25, 46]], undefined, x => x), 0, HOME],
   [SECRET + 2.95, P, last, c(0, 1.2, 2.25, 0, .95, 0, 46), c(0, 1.05, 3.0, 0, .66, 0, 45), MORNING],
 ];
 const SUBS = [
@@ -190,7 +190,7 @@ const SUBS = [
   [91.68, 94.27, 'Agle interview mein sawaal<br>wahi purana tha.'], [94.29, 95.4, '<b>"Experience?"</b>'], [95.44, 97.84, 'Is baar Rohan ne<br><b>phone</b> aage kar diya.'], [97.88, 99.47, '"Yeh mera <b>pehla<br>customer</b> hai.'], [99.49, 100.37, 'Mere <b>Papa.</b>"'], [100.4, 102.57, 'Interviewer ne<br><b>CV</b> neeche rakh di.'],
   [112.24, 114.35, 'Us shaam dono ne<br><b>himmat</b> ki.'], [114.37, 115.9, '"Humein kuch <b>batana</b> hai."'], [115.92, 117.48, 'Mummy ne kuch nahi kaha.'], [117.52, 120.08, 'Bas agle din ka <b>tiffin</b><br>saamne rakh diya.'], [120.16, 121.7, 'Do nahi, <b>ek.</b>'], [121.72, 122.56, '<b>Bada wala.</b>'], [122.64, 123.8, '<b>Do chammach</b> ke saath.'], [124.24, 126.6, 'Unhe <b>pehle din</b> se<br>sab pata tha.'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]).concat([ // the new lines
-  [j(5.2), j(8.3), 'Phir ek din, Rohan ke tiffin<br>se ek <b>parchi</b> nikli.'], [j(8.74), j(10.55), '<b>"Jiti AI Academy.</b>'], [j(10.9), j(12.8), '<b>AI aur digital<br>marketing."</b>'], [j(13.08), j(15.4), 'Rohan ko laga,<br><b>Papa</b> ne rakhi hai.'], [j(15.7), j(17.6), 'Usne wahin se<br><b>seekhna</b> shuru kiya.'],
+  [j(5.2), j(8.3), 'Phir ek din, Rohan ke tiffin<br>se ek <b>parchi</b> nikli.'], [i(13.42), i(15.05), '<b>"Jiti AI Academy,</b>'], [i(15.25), i(16.8), 'jahan <b>digital marketing</b>'], [i(16.84), i(18.7), '<b>AI ke saath</b><br>sikhayi jaati hai."'], [j(13.08), j(15.4), 'Rohan ko laga,<br><b>Papa</b> ne rakhi hai.'], [j(15.7), j(17.6), 'Usne wahin se<br><b>seekhna</b> shuru kiya.'],
   [n(34.58), n(36.15), 'Andar phir ek <b>parchi</b> thi.'], [n(36.42), n(37.95), '"Aaj <b>saath</b> mein khaana."'], [n(38.26), n(39.3), '<b>Wahi likhawat.</b>'],
 ]);
 film({ shots: SHOTS, subs: SUBS, rooms: [P, H, O, W, S], end: END, lens: .42 });

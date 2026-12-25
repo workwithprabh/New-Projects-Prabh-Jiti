@@ -6,8 +6,8 @@ import { clamp, ramp, flat, box, cyl } from '../kit.js';
 import { film, cam, V, me, mine, gaze, dive, put, mix, mix3, wave, P2, group, quad, HOME, NIGHT, OFFICE, MORNING, DAY } from '../look.js';
 import { papa, boss, phone, laptop, home, office } from '../do-tiffin/world.js';
 import { priya, badge, headset, callroom, desk, SCREEN, COLLEGE, DRAFTS, PAPAFONE, SNAP, BILLS, LOAN, dhaba } from './world.js';
-const v = x => x + (x > 109 ? 10.27 : x > 98 ? 9.27 : x > 73 ? 12.83 : x > 52.2 ? .9 : .3), n = y => y + (y < 22 ? 68.43 : y < 30.15 ? 76.36 : 76.86), END = 124.3;
-const JOINED = n(18.55), PRACTICE = n(24.85), LAST = 7.87; // the class opens; the practice interview; how much later the last picture is than before
+const v = x => x + (x > 109 ? 11.97 : x > 98 ? 10.97 : x > 73 ? 14.53 : x > 52.2 ? .9 : .3), n = y => y + (y < 10.5 ? 68.43 : y < 22 ? 70.13 : y < 30.15 ? 78.06 : 78.56), i = y => y + 72.53, END = 126;
+const JOINED = n(18.55), PRACTICE = n(24.85), LAST = 9.57; // the class opens; the practice interview; how much later the last picture is than before
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b, m = v) => t > m(a) && t < m(b) ? lips(t) : 0, onN = (t, a, b = a + .4) => ramp(t, n(a), n(b)), on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.1 < .13, tick = t => t % 1 < .55;
 const only = (all, ...who) => all.forEach(p => { (p.g || p).visible = who.includes(p); });
@@ -83,7 +83,7 @@ function learn(t) {
   const step = t < JOINED ? 3 : t < v(76) ? 0 : t < v(86.35) ? 1 : t < PRACTICE ? 2 : 4, lines = clamp((t - v(77.55)) * 7, 0, 10), side = on(t, 81.4, 82.1), quiet = onN(t, 29.2, 29.5);
   const near = on(t, 81.6, 82.6) * (1 - on(t, 86.2, 86.6)) + onN(t, 10.9, 12.2) * (1 - ramp(t, JOINED, JOINED + .3)) + .8 * onN(t, 25, 27.5), stop = onN(t, 14.6, 14.9) * (1 - onN(t, 15.6, 15.9));
   DRAFTS.redraw({ step, now: t, ticks: ramp(t, JOINED + .5, JOINED + .9), hand: ramp(t, JOINED + .3, JOINED + .7), lines: Math.floor(lines), hot: t > v(79.2) && t < v(80.18) ? 0 : t > v(80.18) && t < v(81.45) ? 1 : -1, side, cut: clamp((t - v(84.9)) * 8, 0, 10), typed: step === 4 ? 14 : clamp((t - v(86.6)) * 9, 0, 14), blink: tick(t * 2),
-    title: onN(t, 6.9, 7.2), what: onN(t, 8.8, 9.1), form: onN(t, 10.75, 11.1), name: named(t), wrong: stop, press: t > n(18.35) ? 1 : 0, talk: said(t, 27.5, 28.95, n), shut: wink(t), quiet, note: onN(t, 29.75, 30) });
+    title: onN(t, 6.9, 7.2), what: ramp(t, i(4.7), i(5)), form: onN(t, 10.75, 11.1), name: named(t), wrong: stop, press: t > n(18.35) ? 1 : 0, talk: said(t, 27.5, 28.95, n), shut: wink(t), quiet, note: onN(t, 29.75, 30) });
   const type = step === 4 ? .3 * (1 - quiet) : (t > v(86.4) && t < v(88.1)) || (t > n(12.6) && t < n(14.1)) || (t > n(15.9) && t < n(18.1)) ? 1 : t > n(14.1) && t < n(15.9) ? 0 : .3, k = .016 * wave(t * 21) * type, back = -.05 * stop - .06 * quiet;
   use(her, { l: [.12, -.2 + k - .03 * near + back, .11 + .1 * near], r: [-.12, -.2 - k - .03 * near + back, .11 + .1 * near], thumb: [.05, 0, .05] }, LAP);
   LAP.scale.setScalar(1.08 + .2 * near); LAP.position.set(0, -.1 - .05 * near, -.02); LAP.rotation.set(.3, 0, 0);
@@ -124,7 +124,7 @@ const SHOTS = [
   [v(52.1), C, call, gaze(v, [[52, 0, 1.36, .86, 0, .92, -.1, 56], [53.9, 0, 1.36, .82, 0, .93, -.1, 55], [54.9, .05, 1.32, .56, .24, 1.138, -.05, 48], [57.2, .06, 1.32, .44, .26, 1.122, -.05, 42], [58.1, 0, 1.36, 1.0, 0, 1.47, -.6, 60], [59.2, 0, 1.36, 1.0, 0, 1.49, -.6, 58], [59.7, 0, 1.36, 1.0, 0, .92, -.1, 58], [61.2, 0, 1.36, .96, 0, .92, -.1, 57]]), 0, EVE],
   [v(61.15), H, dinner, gaze(v, [[61.1, 0, 1.34, 1.05, 0, .95, -.5, 63], [64.9, 0, 1.34, 1.02, 0, .94, -.5, 62], [65.8, 0, 1.36, .98, 0, .74, -.05, 60], [66.7, 0, 1.36, .96, 0, .72, .0, 60], [67.3, 0, 1.35, .96, 0, 1.0, -.5, 58], [67.9, 0, 1.35, .94, 0, 1.02, -.5, 57]]), 0, NIGHT],
   [v(67.86), H, need, gaze(v, [[67.8, 0, 1.36, 1.05, 0, .82, .2, 60], [69.8, 0, 1.36, 1.05, 0, .82, .2, 60], [70.6, 0, 1.36, 1.05, 0, .9, -.1, 58], [71.6, 0, 1.36, 1.0, 0, .96, -.3, 56]]), 0, NIGHT],
-  [v(71.6), D, learn, gaze(x => x, [[72.4, 0, 1.3, 1.1, 0, 1.12, -1, 62], [79, 0, 1.3, 1.08, 0, 1.1, -1, 58], [88.4, 0, 1.3, 1.08, 0, 1.1, -1, 54]]), 0, SUNNY],
+  [v(71.6), D, learn, gaze(x => x, [[72.4, 0, 1.3, 1.1, 0, 1.12, -1, 62], [79, 0, 1.3, 1.08, 0, 1.1, -1, 58], [90.1, 0, 1.3, 1.08, 0, 1.1, -1, 54]]), 0, SUNNY],
   [v(75.5), K, photo, gaze(v, [[74.9, 0, 1.5, 3.4, 0, 1.62, 0, 62], [75.5, 0, 1.5, 3.1, 0, 1.58, 0, 62], [76.1, 0, 1.5, 1.75, 0, 1.12, 0, 62], [77.5, 0, 1.5, 1.68, 0, 1.1, 0, 60]]), 0, DAY],
   [v(77.5), D, learn, gaze(v, [[77.4, 0, 1.3, 1.1, 0, 1.12, -1, 60], [88.1, 0, 1.3, 1.08, 0, 1.08, -1, 55]]), 0, SUNNY],
   [PRACTICE, D, learn, gaze(n, [[24.8, 0, 1.3, 1.1, 0, 1.12, -1, 62], [30.1, 0, 1.3, 1.08, 0, 1.06, -1, 56]]), 0, SUNNY],
@@ -140,9 +140,9 @@ const SUBS = [
   [67.92, 70.06, 'Priya naukri <b>chhod nahi</b><br>sakti thi.'], [70.08, 71.64, 'Ghar usi se chalta tha.'], [74.96, 77.5, 'Pehla kaam,<br>gali ke <b>dhabe ka ad.</b>'], [77.52, 79.23, '<b>AI</b> ne das line likhi.'], [79.25, 80.19, '"Jaldi karo!"'], [80.21, 81.42, '"Aakhri mauka!"'], [81.44, 84.76, 'Bilkul waise, jaise woh din bhar<br><b>phone pe</b> bolti thi.'], [84.8, 86.38, 'Priya ne <b>sab kaat di.</b>'], [86.4, 88.2, 'Aur ek line <b>khud likhi.</b>'],
   [103.52, 106.2, 'Us raat ad <b>Papa ke phone</b><br>pe bhi pahuncha.'], [106.24, 107.34, '<b>"Khana kha liya?"</b>'], [107.36, 109, 'Neeche <b>pehla comment</b> aaya.'], [109.36, 110.7, '"Haan, <b>Priya beta.</b>'], [110.72, 111.6, '<b>Tumne?"</b>'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]).concat([ // the new lines
-  [4.1, 6.98, 'Toh weekend pe usne ek<br><b>live class</b> join ki.'], [7.02, 8.75, '<b>"Jiti AI Academy.</b>'], [8.86, 10.65, '<b>AI aur digital<br>marketing."</b>'], [10.76, 12.3, 'Screen ne <b>naam</b> poochha.'], [12.36, 14.15, 'Ungliyon ne apne aap<br>likh diya,'], [14.17, 15.3, '<b>Pooja.</b>'], [15.82, 16.98, 'Usne <b>mitaya.</b>'], [17.02, 18, 'Aur likha,'], [18.02, 18.8, '<b>Priya.</b>'],
+  [4.1, 6.98, 'Toh weekend pe usne ek<br><b>live class</b> join ki.'], [10.76, 12.3, 'Screen ne <b>naam</b> poochha.'], [12.36, 14.15, 'Ungliyon ne apne aap<br>likh diya,'], [14.17, 15.3, '<b>Pooja.</b>'], [15.82, 16.98, 'Usne <b>mitaya.</b>'], [17.02, 18, 'Aur likha,'], [18.02, 18.8, '<b>Priya.</b>'],
   [24.92, 27.5, 'Academy ke <b>practice<br>interview</b> mein sawaal aaya,'], [27.52, 29.15, '"Yeh line <b>kahan se</b> aayi?"'], [29.22, 30.14, 'Priya <b>chup.</b>'], [30.38, 32.92, 'Phir <b>asli interview</b> mein bhi<br>wahi sawaal aaya.'], [32.94, 34.27, 'Is baar Priya boli,'], [34.29, 35.85, '"Ek <b>recorded call</b> se."'],
-].map(([a, b, s]) => [n(a), n(b), s]));
+].map(([a, b, s]) => [n(a), n(b), s])).concat([[i(2.86), i(4.5), '<b>Jiti AI Academy,</b>'], [i(4.63), i(6.1), 'jahan <b>digital marketing</b>'], [i(6.14), i(8), '<b>AI ke saath</b><br>sikhayi jaati hai.']]); // i(x): the line about the academy
 film({ shots: SHOTS, subs: SUBS, rooms: [F, C, H, D, O, K], end: END, lens: .42 });
 const draw = window.render; // her eyes fill up: the picture goes soft
 window.render = t => { draw(t); const b = 7 * (on(t, 46.6, 48.2) * (t < v(49.95) ? 1 : 0)) * .5 + 6 * on(t, 55.6, 57) * (1 - on(t, 57.7, 58.1)); if (b > .1) document.getElementById('c').style.filter += ` blur(${b.toFixed(2)}px)`; };
