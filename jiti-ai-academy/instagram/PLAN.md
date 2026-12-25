@@ -7,8 +7,8 @@ Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (25 Dec 2026):** the account is **@jitiaiacademy**, linked to the Facebook page "Jiti Ai Academy". It has no posts yet. Four story films are ready in `posts/`; see "First posts" below. Nothing is posted.
-The connected Meta tool can read the account and run ads, but it **cannot publish a reel**. Posting needs the academy's own page key (saved in the secure form, never in chat or here), or someone posts from the phone with the files in `posts/`.
+**Status (25 Dec 2026):** the account is **@jitiaiacademy**, linked to the Facebook page "Jiti Ai Academy". "Do Tiffin" went out first, 25 Dec 2026. The other three films are in `posts/`; see "First posts" below.
+Posting works with `post_reel.py` and the academy's key, saved as a network secret of this environment (never in chat or here). The connected Meta tool is only for ads.
 The ad account has no payment method and is marked read-only, so ads cannot run yet.
 
 ## First posts (user, 25 Dec 2026: "Let's start posting from today, and then we can post daily")
@@ -17,7 +17,7 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 
 | Day | Reel | DM keyword | Why here |
 |---|---|---|---|
-| Friday 25 Dec | Do Tiffin | TIFFIN | Strongest story, for freshers; opens the page |
+| Friday 25 Dec, **posted** | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | TIFFIN | Strongest story, for freshers; opens the page |
 | Saturday 26 Dec | Gate Number Do | GATE | For people with a job |
 | Sunday 27 Dec | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
 | Monday 28 Dec | Achaar | CV | Two reels after Do Tiffin |
@@ -112,3 +112,4 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 
 | Posted | Reel | Show | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
 |---|---|---|---|---|---|---|---|---|---|
+| 25 Dec 2026, evening | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | Ghar wale | | | | | | | |

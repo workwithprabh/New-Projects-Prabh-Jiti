@@ -1,10 +1,10 @@
-# Do Tiffin: ready to post
+# Do Tiffin: posted 25 Dec 2026, https://www.instagram.com/reel/DhX_EN-A3eF/
 
 **Final version, 25 Dec 2026:** new name, Jiti's photo and the new line. Approved by the user ("Approve all three"); the user then asked Claude to check and approve it: passed.
 
 **25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
 
-**Status:** film approved 23 Dec 2026 ("Approve the film"); new ending with no offer card approved 24 Dec ("Approve Priya's voice and Rohan's video"). Not posted: the user will connect the page later (24 Dec), and still has to say yes to the caption and replies.
+**Status:** film approved 23 Dec 2026 ("Approve the film"); new ending with no offer card approved 24 Dec ("Approve Priya's voice and Rohan's video"). Posted after the user wrote "post Do Tiffin now" (25 Dec).
 
 - Film: `film.mp4` (1080×1920, 2 min 19 s, 38 MB: files over about 40 MB have failed to upload to Instagram). Cover: `cover.jpg`.
 - DM keyword: **TIFFIN**
