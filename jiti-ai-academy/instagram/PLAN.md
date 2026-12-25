@@ -21,6 +21,7 @@ names, photos or salaries, leads, DMs, client numbers, tokens.
 - Jiteshwari Jain: IIM Visakhapatnam alumna, 7+ years in digital marketing, has trained teams at IRCTC and HCLTech.
 - "86% of 160+ students placed in 2 months": always the full line.
 - Job assistance, as the landing pages say it (read 24 Dec 2026): mock interviews, CV building, LinkedIn help, profile shared with hiring partners (Delhi NCR and Hyderabad, mostly ad support roles) when they have openings, and a WhatsApp job community. The pages also say "we can't promise a job".
+- **Our commitment (user, 25 Dec 2026):** no promise of a job, but we help them until they land an interview: CV, practice, and their profile shared with companies. Say "Naukri ka vaada nahi. Interview tak saath." Never "interview guaranteed".
 - Check the batch date with Jiti before using it. The academy pages in `becarrot-website/academy/` win over this file.
 
 ## Links

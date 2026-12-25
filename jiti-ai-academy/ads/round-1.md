@@ -11,6 +11,8 @@
 - The course is the reason the story turns, never a list.
 - **One line for the whole campaign: "___ baad mein. Pehle demo."** It asks for a small step, not for ₹35,000.
 
+**The promise (user, 25 Dec 2026):** "We are not committing that we will land them a job, but we are committing that we will help till interview to land the interview." In ads: **"Naukri ka vaada nahi. Interview tak saath."** We share the profile with companies when an opening fits. Never say "interview guaranteed" or give a number of interviews.
+
 **The path:** ad, then ₹299 demo (Saturday, 12 noon, live), then Jiti picks, then the course.
 **Facts:** from the three live pages, read 25 Dec 2026. They say the batch starts **Saturday, 9 January 2027**. No date is spoken, so the ads can run again.
 **Small text through ads 1 to 3:** "Kahani banayi hui hai. Naukri ki guarantee nahi."
@@ -36,7 +38,7 @@ Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad 
 | Doosra bola, "Likh ke de denge!" Papa ne woh bhi kaat diya. | Crossed out harder. She holds her head |
 | "Papa, aap chahte kya ho?" "Tere bhaiya ke time bhi, sabne haan bola tha." | The brother's certificate on the wall, dusty |
 | Teesra phone. Jiti AI Academy. "Naukri pakki hai?" "Nahi." *(silence)* | The pen stops in the air |
-| "Vaada koi nahi kar sakta. Digital marketing sikhayenge, AI ke saath. CV banwayenge. Interview ki practice karwayenge. Aur pehle hafte mein theek na lage, toh poori fee wapas." | Papa sits down. He starts to write |
+| "Naukri ka vaada koi nahi kar sakta. Par interview tak, hum saath hain. Digital marketing sikhayenge, AI ke saath. CV banwayenge. Jahan jagah khulegi, wahan profile bhejenge. Interview ki practice bhi karwayenge." | Papa sits down. He writes: seekhna, CV, profile, interview. The refund ("pehle hafte mein poori fee wapas") is on the last card |
 | "Papa, inhone toh mana kar diya!" "Isiliye." | He draws a circle round the third name |
 | Bharosa baad mein. Pehle demo dekhiye. Saath mein. Do sau ninyanve rupaye, Saturday, barah baje. | Both at one phone, then the card |
 
@@ -53,7 +55,7 @@ The answer on the phone comes from the academy, not from Jiti by name.
 | Phir Ritu. "Sir, mera pehla ad fail ho gaya tha." *(silence)* | The other three stare. Sir looks up for the first time |
 | "Kyun?" "AI ne likha tha, 'Best parlour in town.' Kisi ne dhyan nahi diya. Phir maine khud likha, 'Shaadi Sunday ko hai? Mehendi Saturday ko.'" | Her phone: the loud ad, then her own line |
 | Sir ne kursi aage kheenchi. "Dikhao." | He pushes the pile aside and leans in |
-| Yeh ad Ritu ne seekhte hue chalaya tha. Chachi ke parlour ke liye. Jiti AI Academy mein aap apna chhota business online laate ho. Ads khud chalate ho. AI ke saath. | Class on the laptop; Chachi at her parlour door; Ritu corrects the AI |
+| Yeh ad Ritu ne seekhte hue chalaya tha. Chachi ke parlour ke liye. Jiti AI Academy mein aap apna chhota business online laate ho. Ads khud chalate ho. AI ke saath. Phir hum aapki profile companies ko bhejte hain. Interview tak saath. | Class on the laptop; Chachi at her parlour door; Ritu corrects the AI; her profile goes out, and we are back at this same door |
 | Certificate baad mein. Pehle demo dekho. Do sau ninyanve rupaye, Saturday, barah baje. | The pile of certificates, her phone on top, then the card |
 
 It stops at "Dikhao". No job is shown.
@@ -70,17 +72,17 @@ It stops at "Dikhao". No job is shown.
 | Is baar, boss pehle pahunch gaye. "Toh, jaa rahe ho?" *(silence)* | The page is in the boss's hand |
 | "Abhi nahi, sir. Weekend pe seekh raha hoon. Digital marketing, AI ke saath. Taiyaar ho jaaunga, tab." | Aman stands straight for the first time |
 | Boss ne letter moda. Cabin ka darwaza band kiya. Dheere se poochha, "Kaunsi class?" | He looks left and right; his own old appraisal letter is on the desk |
-| Jiti AI Academy. Live, weekend pe. Naukri chhode bina. | Two laptops, two homes, the same class |
+| Jiti AI Academy. Live, weekend pe. Naukri chhode bina. Aur interview tak, saath. | Two laptops, two homes, the same class |
 | Resign baad mein. Pehle demo dekho. Do sau ninyanve rupaye, Saturday, barah baje. | The letter becomes a paper plane, then the card |
 
 ## 4. Jiti ka "nahi" (`ad-jiti`): real video, filmed by phone
 
 Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face to a window, quiet room, two takes.
 
-> "Main aapko naukri ki guarantee nahi dungi. *(pause)* Koi de, toh sambhal ke.
+> "Main aapko naukri ki guarantee nahi dungi. *(pause)* Par interview tak, main saath hoon.
 > Main Jiti. Saat saal se digital marketing kar rahi hoon.
-> Main aapko kaam sikha sakti hoon. AI ke saath. Aapka CV theek karwa sakti hoon. Interview ki practice karwa sakti hoon.
-> Baaki mehnat aapki.
+> Main kaam sikhaungi, AI ke saath. CV banwaungi. Jahan jagah khulegi, wahan aapki profile bhejungi. Interview ki practice karwaungi.
+> Interview mein bolna aapko hai.
 > Fee baad mein. Pehle demo mein aao, dekho main kaise padhati hoon.
 > Do sau ninyanve rupaye. Saturday, barah baje."
 
@@ -88,16 +90,17 @@ Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face 
 
 | # | Text | Headline |
 |---|---|---|
-| 1 | Humne "haan" nahi bola. Isiliye Papa ne demo book kiya. Bachche ke saath join kijiye, sawaal khud poochhiye. | Bharosa baad mein. Pehle demo. |
+| 1 | Naukri ka vaada nahi. Interview tak saath: CV, practice, aur profile companies tak. Bachche ke saath demo join kijiye, sawaal khud poochhiye. | Bharosa baad mein. Pehle demo. |
 | 2 | Certificate sabke paas hai. Kuch kiya hua dikhao. Apna pehla ad khud chalana seekho, AI ke saath. | Certificate baad mein. Pehle demo. |
 | 3 | Aapne bhi letter likh ke delete kiya hai? Naukri chhode bina seekho. Weekend pe kaam hai toh weekday class bhi hai. | Resign baad mein. Pehle demo. |
-| 4 | Naukri ka vaada nahi. Kaam sikhane ka hai. | Fee baad mein. Pehle demo. |
+| 4 | Naukri ka vaada nahi. Interview tak saath. | Fee baad mein. Pehle demo. |
 
 Button on all: Book Now.
 
 ## Before any ad runs
 
 - [ ] Yes on each script, then on each voice, then on each video.
+- [ ] The landing pages say the same: they already list CV, mock interviews and "we share your profile when an opening fits"; the line "interview tak saath" is not there yet.
 - [ ] Batch date: 9 January 2027 on the pages. Confirm it.
 - [ ] The academy's own page and ad account. No other client's.
 - [ ] A test booking shows up as a paid booking in the ad account, so Meta looks for people who book, not people who watch.
