@@ -44,6 +44,7 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 | A face that smiles while the voice says something sad | Set `mood` for each part of the line |
 | Lines through a flat picture that hangs in the air | Give it a thin box behind |
 | Text or face cut in the profile grid | Cover: keep them between y 240 and 1680 |
+| A girl or woman on screen, mouth moving, with the narrator's male voice (user, 25 Dec 2026, "Teen phone") | Before the voice is made, list who says each line; every character who speaks on screen gets a voice that fits |
 | A cover or pinned comment that gives away the ending | Ask about the feeling, not the line |
 | Eyebrows or hair coming through a cap | Hide them under it (`guard()` in `gate/world.js`) |
 | The same screen from the same angle for long, even when its content changes | Start on the room, then move in on the part the line is about |
