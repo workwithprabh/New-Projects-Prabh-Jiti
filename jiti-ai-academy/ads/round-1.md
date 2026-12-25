@@ -1,6 +1,6 @@
 # Ads, round 1: bookings for the ₹299 demo
 
-**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". "Teen phone" and "Seedhi baat" have voices. No ad money spent, nothing published.
+**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". "Teen phone" and "Seedhi baat" have approved voices and are being shown as films. No ad money spent, nothing published.
 
 **What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
 
@@ -97,7 +97,7 @@ Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face 
 
 ## 5. Seedhi baat (`ad-seedhi-baat`): the direct ad, pages / and /professionals/
 
-**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script approved the same day ("Approve Seedhi baat"), with Cognizant, Accenture and Genpact spoken by name. Voice made (Mayank, one take, 360 credits): `audio/seedhi-baat-voice-paused.mp3`, from `audio/join-seedhi-baat.py`. Voice approved 25 Dec 2026 ("Approve the voice"). Film next. No story, so no "made up" text.
+**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script approved the same day ("Approve Seedhi baat"), with Cognizant, Accenture and Genpact spoken by name. Voice made (Mayank, one take, 360 credits): `audio/seedhi-baat-voice-paused.mp3`, from `audio/join-seedhi-baat.py`. Voice approved 25 Dec 2026 ("Approve the voice"). Film code in `video_reels/story_kit/seedhi-baat/`; result `seedhi-baat.mp4` (50 s), waiting for a yes. Jiti's teaching photo is from the academy page, cropped so that no company logo or other person shows. No story, so no "made up" text.
 
 | s | Voice | Picture |
 |---|---|---|
