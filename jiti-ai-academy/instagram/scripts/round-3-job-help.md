@@ -13,9 +13,9 @@ Real help used, from the landing page: CV building, mock interviews, LinkedIn, p
 | 4 | Why, and what is at stake | Par yeh usne kabhi nahi bataya. Dar tha, log hasenge. Chaar interview ho chuke the. Chaaron mein CV khaali thi. | CV: "Experience:" and nothing |
 | 5 | Tighter, a laugh | Paanchve interview mein dabba khul gaya. Poore kamre mein nimbu ke achaar ki khushboo. Interviewer ne khidki khol di. | Oil spreads from the bag; two people stop writing and sniff |
 | 6 | Worst moment | Us raat Meera ne Mummy se kaha, "Mere bag mein achaar mat rakha karo." Mummy ne kuch nahi kaha. Agle din dabba nahi tha. *(silence)* | Mummy's hands stop on the jar. Next morning: an empty place in the bag |
-| 7 | Clock. The academy, once | Somvaar ko chhatha interview tha. Meera weekend pe Jiti AI Academy mein seekhti thi, jahan digital marketing AI ke saath sikhayi jaati hai. Us din class mein CV ban rahi thi. Phir wahi sawaal aaya. "Shaam ko kya karti ho?" "Kuch nahi." | The class on her laptop. An empty CV |
-| 8 | **The turn** | Tabhi uska phone baja. "Didi, do dabbe nimbu." Phir baja. Phir baja. "Yeh kaun hain?" "Customer." "Kitne?" Meera ne pehli baar gina. "Do sau chaalis." *(silence)* | Messages stack up. A counter: 238, 239, 240. The whole class has stopped moving |
-| 9 | AI drafts, she corrects | AI ne likha, "Dynamic marketing professional." Meera ne kaat diya. Khud likha, "Do saal se Mummy ka achaar bechti hoon. WhatsApp pe. Do sau chaalis customer." | The line crossed out, hers typed under Experience |
+| 7 | Clock. The academy, once | Somvaar ko chhatha interview tha. Meera weekend pe Jiti AI Academy mein seekhti thi, jahan digital marketing AI ke saath sikhayi jaati hai. Us din sabki CV ban rahi thi. Ek student ne poochha, "Shaam ko kya karti ho?" "Kuch nahi." | The class on her laptop, Jiti's photo as the teacher. An empty CV |
+| 8 | **The turn** | Tabhi uska phone baja. "Didi, do dabbe nimbu." Phir baja. Phir baja. "Yeh kaun hain?" "Customer." "Kitne?" Meera ko khud nahi pata tha. | Messages stack up. The class tiles stop moving one by one |
+| 9 | AI does the counting, she writes | Usne apne saare order AI ko diye. AI ne gine. Do saal. Do sau chaalis customer. *(silence)* CV ki khaali jagah pe Meera ne khud likha, "Mummy ka achaar bechti hoon. WhatsApp pe." | Only dates and jars go in, names are hidden. A counter runs to 240. Under Experience, her own line |
 | 10 | She repairs scene 6. **Question B: what will she do with it?** | Somvaar subah Meera ne khud kaha, "Mummy, aaj do dabbe dena." | Mummy turns round; her eyes fill; two jars |
 | 11 | The same question | "Ghar pe kya karti ho?" Is baar Meera ne bag khola. | Same angle as scene 2. The jar lands on the table |
 | 12 | Last laugh | Naukri ka jawab aana baaki tha. Par us shaam ek naya order aaya. Number do sau iktaalis. Interviewer ka. | Phone: "Namaste, subah wala interviewer. Ek dabba nimbu ka." Last picture: the yellow lid closing |
@@ -25,6 +25,7 @@ Real help used, from the landing page: CV building, mock interviews, LinkedIn, p
 - **Who sends it:** a friend to a friend who says "mere paas experience nahi hai"; a daughter to her mother.
 - **Comment question:** "Aap CV mein kya nahi likhte, jo likhna chahiye?" **DM keyword:** CV.
 - **Honest:** made-up story and number; no job shown as the result; "naukri ka jawab aana baaki tha".
+- **Changed 25 Dec, before the voice:** AI no longer writes a loud line that she crosses out (Rohan and Priya both do that); it counts her orders. A student asks the questions, so Jiti is given no invented words.
 - **Weak:** a mother and food, like Do Tiffin: keep at least two other reels between them. Our rating 9/10 on paper.
 
 ## 2. Ek Hi Kamra (idea) · help shown: mock interviews
