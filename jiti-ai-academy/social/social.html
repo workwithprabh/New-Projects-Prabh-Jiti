@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<!-- Facebook cover and the profile picture for Facebook and Instagram. Render: node jiti-ai-academy/social/render.js -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Plus Jakarta Sans";color:#fff}
+/* Phones show only the middle 1120px of the cover (x 291 to 1411), and the profile picture covers the bottom left: keep text out of both. */
+#cover{position:relative;width:1702px;height:630px;background:#0f0f0f;overflow:hidden}
+#cover .photo{position:absolute;left:920px;top:-46px;width:782px;height:978px;background:url(jiti-wide.webp) center/cover;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 26%)}
+#cover .text{position:absolute;left:345px;top:62px;width:600px}
+.name{color:#FFC527;font-weight:700;font-size:30px;letter-spacing:.02em}
+h1{font-size:62px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px}h1 b{color:#FFC527}
+#cover p{font-size:28px;line-height:1.4;font-weight:500;color:#ddd}
+#profile{position:relative;width:1080px;height:1080px;background:#FFC527;overflow:hidden}
+#profile div{position:absolute;inset:38px;border-radius:50%;background:url(jiti.webp) no-repeat;background-size:2000px auto;background-position:-491px -390px}
+</style>
+<div id="cover"><div class="photo"></div><div class="text"><div class="name">JITI AI ACADEMY</div><h1>Learn AI and<br>digital marketing,<br><b>live with Jiti</b></h1><p>Weekend batches of 10, or your own<br>one-to-one course</p></div></div>
+<div id="profile"><div></div></div>
