@@ -19,7 +19,7 @@
 
 | # | Ad | For | They believe | We show | Length |
 |---|---|---|---|---|---|
-| 1 | Teen phone | Parents | "Sab institute jhooth bolte hain" | The one that says no | about 45 s |
+| 1 | Teen phone | Parents | "Sab institute jhooth bolte hain" | The one that says no | about 39 s |
 | 2 | Chaar certificate | Freshers | "Certificate se naukri milti hai" | Work you did, even if it failed | about 50 s |
 | 3 | Galti se print | BPO, sales, other jobs | "Seekhne ke liye naukri chhodni padegi" | Learn first, leave later | about 45 s |
 | 4 | Jiti ka "nahi" (real video) | People who saw an ad or the page, but did not book | "Pata nahi kaun hai" | Jiti, honest, face to face | about 25 s |
@@ -29,20 +29,26 @@ Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad 
 
 ## 1. Teen phone (`ad-teen-phone`), page /parents/
 
+**Version 3, 25 Dec 2026** (user: "make the changes and then suggest if we should go ahead"): opens on the voices, and Papa asks "Toh phir, aap karenge kya?", so the help is answers, not a list. About 39 s at the pace of our last voice.
+
 **Question in the viewer's head:** why does he cross out the ones who say yes? **Object:** Papa's list and pen.
 
 | Voice | Picture |
 |---|---|
-| Papa ne teen institute ko phone kiya. Ek hi sawaal poochha. "Naukri pakki hai?" | A list of three. Papa's face, phone at his ear. His daughter behind the door |
-| Pehla bola, "Hundred percent, uncle!" Papa ne naam kaat diya. | A happy voice; the pen crosses it out |
-| Doosra bola, "Likh ke de denge!" Papa ne woh bhi kaat diya. | Crossed out harder. She holds her head |
+| "Naukri pakki hai?" "Hundred percent, uncle!" Papa ne naam kaat diya. | First frame: Papa's pen on a list of three names, phone at his ear. The happy "yes", and the pen crosses it out |
+| Teen institute. Ek hi sawaal. | The list, close. Two names left. His daughter watches from the door |
+| Doosra bola, "Likh ke de denge!" Woh bhi kaat diya. | Crossed out harder. She holds her head |
 | "Papa, aap chahte kya ho?" "Tere bhaiya ke time bhi, sabne haan bola tha." | The brother's certificate on the wall, dusty |
-| Teesra phone. Jiti AI Academy. "Naukri pakki hai?" "Nahi." *(silence)* | The pen stops in the air |
-| "Naukri ka vaada koi nahi kar sakta. Par interview tak, hum saath hain. Digital marketing sikhayenge, AI ke saath. CV banwayenge. Jahan jagah khulegi, wahan profile bhejenge. Interview ki practice bhi karwayenge." | Papa sits down. He writes: seekhna, CV, profile, interview. The refund ("pehle hafte mein poori fee wapas") is on the last card |
-| "Papa, inhone toh mana kar diya!" "Isiliye." | He draws a circle round the third name |
-| Bharosa baad mein. Pehle demo dekhiye. Saath mein. Do sau ninyanve rupaye, Saturday, barah baje. | Both at one phone, then the card |
+| Teesra phone. Jiti AI Academy. "Naukri pakki hai?" "Nahi." *(silence)* | The pen is already on the name. It stops in the air |
+| "Naukri ka vaada koi nahi kar sakta." "Toh phir, aap karenge kya?" | Papa sits up. Now he really asks |
+| "Digital marketing sikhayenge, AI ke saath." | He writes **Seekhna**; the class, with Jiti's real photo |
+| "CV banwayenge." | He writes **CV**; the daughter's page fills up |
+| "Jahan jagah khulegi, wahan profile bhejenge." | He writes **Profile**; it goes out to companies (no names, no logos) |
+| "Practice karwayenge. Interview tak, hum saath hain." | He writes **Interview**; she sits outside an interview room, and the door opens |
+| "Papa, inhone toh mana kar diya!" "Isiliye." | He draws a circle round the third name. She looks at the four words |
+| Bharosa baad mein. Pehle demo dekhiye. Saath mein. Do sau ninyanve rupaye, Saturday, barah baje. | Both at one phone, then the card, with "Pehle hafte mein poori fee wapas" |
 
-The answer on the phone comes from the academy, not from Jiti by name.
+The answer on the phone comes from the academy, not from Jiti by name. The small text says the story is made up; the interview room shows no company and no job.
 
 ## 2. Chaar certificate (`ad-chaar-certificate`), page /
 
