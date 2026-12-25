@@ -95,6 +95,14 @@ Same rule as Do Tiffin: no demo class, price or offer card; the academy is part 
 - **Voice:** `../audio/recorded-call-voice-v2.mp3` (2:01), joined by `join-recorded-call.py` from the old take and `recorded-call-new-lines.mp3` (306 credits; word times in `recorded-call-new-words.json`). It is levelled to -16 LUFS, the old one was not: check the voice gain in the film's `sound.py`.
 - We still do not say if she got the job. Practice interviews are on the landing pages ("mock interviews").
 
+### How the academy is introduced, both films (proposed 25 Dec 2026, waiting for the user's yes; no voice made)
+
+User: "Rather than writing this, let's just say that Jiti AI Academy, jahan par digital marketing AI ke saath sikhayi jaati hai, something like that. Or ... implementation sikhaya jaata hai real world mein." It replaces "Jiti AI Academy. AI aur digital marketing."
+
+- **Priya:** Toh weekend pe usne ek live class join ki. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. Real projects pe.
+- **Rohan:** Phir ek din, Rohan ke tiffin se ek parchi nikli. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. (No "real projects": the next line shows him making Papa's ad.) Handwritten on the slip: "Digital marketing, AI ke saath".
+- "Real projects" is true: the landing page lists live projects.
+
 ## 3. Untaalees Fail, v3 (students) · Interview Room
 
 **Waiting for the user's yes on the script (24 Dec 2026). No voice made.** Feedback on v2: "the course info is coming very abruptly, we have to plan it better also lets not say the demo class etc from this, just say that they learned AI and digital marketing from Jiti's Ai Academy". So there is no offer card: the course is planted on the CV, helps at the worst moment, and is named when HR asks. Seen through Sana's eyes. About 280 words.
