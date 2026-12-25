@@ -1,5 +1,7 @@
 # Achaar: draft post
 
+**25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
+
 **Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 40 s: checked and shown to the user 25 Dec, waiting for a yes. Not posted.
 Keep at least two other reels between this and "Do Tiffin": both have a mother and food.
 

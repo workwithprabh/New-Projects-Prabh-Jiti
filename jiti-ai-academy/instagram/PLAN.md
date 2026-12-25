@@ -11,17 +11,20 @@ names, photos or salaries, leads, DMs, client numbers, tokens.
 The connected Meta tool can read the account and run ads, but it **cannot publish a reel**. Posting needs the academy's own page key (saved in the secure form, never in chat or here), or someone posts from the phone with the files in `posts/`.
 The ad account has no payment method and is marked read-only, so ads cannot run yet.
 
-## First posts (proposed 25 Dec 2026, waiting for a yes)
+## First posts (user, 25 Dec 2026: "Let's start posting from today, and then we can post daily")
 
-| Day | Time (India) | Reel | DM keyword | Why here |
-|---|---|---|---|---|
-| Sunday 27 Dec | 8 pm | Do Tiffin | TIFFIN | Strongest story, for freshers; opens the page |
-| Wednesday 30 Dec | 8 pm | Gate Number Do | GATE | For people with a job; asks for Saturday's demo |
-| Sunday 3 Jan | 8 pm | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
-| Thursday 7 Jan | 8 pm | Achaar | CV | Two reels after Do Tiffin; two days before Saturday's demo |
+One a day, 8 pm India time. Two a day is fine with the user, but would use up all four films in two days.
 
+| Day | Reel | DM keyword | Why here |
+|---|---|---|---|
+| Friday 25 Dec | Do Tiffin | TIFFIN | Strongest story, for freshers; opens the page |
+| Saturday 26 Dec | Gate Number Do | GATE | For people with a job |
+| Sunday 27 Dec | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
+| Monday 28 Dec | Achaar | CV | Two reels after Do Tiffin |
+
+- To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.
-- Two a week for now, because four films exist. Four a week starts when Interview Room and Sach bolo reels are ready.
+- After 28 December new films are needed: short Interview Room and Sach bolo reels come first.
 - Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
 - With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
 - DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.

@@ -2,6 +2,8 @@
 
 **Final version, 25 Dec 2026:** new name, Jiti's photo and the new line. Approved by the user ("Approve all three"); the user then asked Claude to check and approve it: passed.
 
+**25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
+
 **Status:** new version with no offer card approved 25 Dec 2026 ("Approve Priya's video"): `film.mp4`, 2 min 6 s. Still waiting for a yes on the cover and this text. Not posted.
 Do not post it next to "Do Tiffin": both end with a parent who knew.
 
