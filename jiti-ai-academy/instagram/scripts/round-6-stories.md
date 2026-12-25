@@ -1,6 +1,6 @@
 # Round 6: long story films, same rules as Do Tiffin, Gate Number Do and Achaar
 
-**Status, 25 Dec 2026:** written after the user turned down the short Interview Room scripts ("let's just follow the previous rules that we have done for the four social media videos"). Waiting for a yes. No voice made, no credits spent.
+**Status, 25 Dec 2026:** written after the user turned down the short Interview Room scripts ("let's just follow the previous rules that we have done for the four social media videos"). **Both scripts approved the same day ("Approve both scripts").** Voices: one take each, eleven_v4, about 2,056 credits in all; waiting for a yes on them.
 Post "Ek Shirt" first: "Dadi" ends with someone at home who knew, like Do Tiffin and Recorded Call, so keep other reels between them.
 
 ## 1. Ek Shirt, Do Dost (freshers) · help shown: WhatsApp job group
@@ -27,7 +27,7 @@ Object: the one white shirt. First picture: two hands hold it. Last: it hangs be
 
 - **Viewer knows:** Nikhil hid the message. **Gets worse:** tickets, hidden message, the note. **Wrong guess:** that Sameer will find out and they will fight.
 - **Who sends it:** one friend to the friend who did this for them. **Comment question:** "Aapka Sameer kaun hai? Tag karo." **DM keyword:** SHIRT. Reel name: `ek-shirt`.
-- **Who speaks:** narrator and Nikhil: Mayank. Sameer (two notes, "Kyun?"): a second young male voice. Interviewer: a deeper male voice. Nobody else speaks.
+- **Who speaks:** narrator and Nikhil (also the button note): the storyteller of the first four films, `3AMU7jXQuQa3oRvRqUmb`. Sameer ("Kyun?" and the first note): Abhii, `tVeibrRmkweME2rrFZAs`. Interviewer: Aaditya, `DQuoFsZ3oda1diTerwpq`. Nobody else speaks.
 - **Honest:** made-up story and numbers, no job shown; caption says so.
 - **Weak:** a friend's sacrifice is a known kind of story; the shirt, the note and the button make it ours. **Rating 9/10 on paper.**
 
@@ -55,6 +55,6 @@ Object: Dadi's small white hearing machine. First and last picture: the machine 
 - **Viewer knows:** Kavya can shout at home. **Gets worse:** nobody hears her in class, AI cannot fix it, she hurts Dadi. **Wrong guess:** that Dadi is the problem.
 - **Fair play:** in scene 6 the TV is at 1 bar and Dadi laughs at the right time; in scene 8 she turns her head when a sweet box opens.
 - **Who sends it:** a granddaughter to the family group; a friend to a shy friend. **Comment question:** "Aapke ghar mein kaun sab sunta hai, par bolta hai 'Kya?'" **DM keyword:** DADI. Reel name: `dadi`.
-- **Who speaks:** narrator: Mayank. Kavya: a young woman. Dadi: an old woman, the funniest voice we have used. Interviewer: a man. Mummy does not speak.
+- **Who speaks:** narrator: the same storyteller. Kavya: Reyanshi, `UrB5rVw5j9MDZWDZJtOJ`. Dadi: Dulari Didi, `wSMP2ehaozb5I36yi8vg`. Interviewer: Aaditya. Mummy does not speak.
 - **Honest:** made-up story, no job shown, only "Achha gaya". We never joke about people who really cannot hear: the joke is that she can.
 - **Weak:** someone at home knew all along, as in two of our films. **Rating 9/10 on paper, and the best ending of all our scripts.**
