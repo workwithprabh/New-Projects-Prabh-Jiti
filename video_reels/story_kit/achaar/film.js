@@ -11,6 +11,7 @@ const v = x => GAPS.reduce((s, [at, g]) => s + (at < x ? g : 0), x + .3), END = 
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.1 < .13;
 const only = (all, ...who) => all.forEach(p => { (p.g || p).visible = who.includes(p); });
+const stand = (p, at, yaw = 0) => { p.g.position.set(...at); p.g.rotation.set(0, yaw, 0, 'YXZ'); }; // before p.to(): on the first frame of a shot the person is still where the last shot left them
 const place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); };
 
 /* ---------- her hands ---------- */
@@ -26,8 +27,8 @@ const COVER = location.search.includes('cover'); // film.html?achaar&cover at 3.
 const F = waiting(), her = meera(F), FB = bag(F);
 function first(t) {
   const push = on(t, 1.1, 2.5), up = on(t, 2.7, 3.3), again = on(t, 3.8, 4.3) * (1 - on(t, 5.3, 5.7)), y = COVER ? .15 : mix(.2, .012, push) + .012 * wave(t * 11) * (1 - push) * push * 4; FB.jar.position.y = y; place(FB, [0, .5, .36], [-.16, 0, 0]);
-  const top = FB.localToWorld(V(0, y + .175, 0)).toArray(), h = her.to([top[0], Math.max(top[1], .79), top[2]]);
-  her.pose({ sit: 1, look: [.75 * wave(t * 2.1) * (up - again), mix(-.8, .05, up) - .75 * again], brow: .8, mood: again > .3 ? 'sad' : undefined, shut: wink(t), head: [.22 * (1 - up) + .16 * again, .28 * wave(t * 2.1) * (up - again) * (1 - on(t, 5.3, 5.7)), 0], r: [h[0], h[1] + .012, h[2]], l: [.19, .98, .44] });
+  stand(her, [0, -.3, 0]); const top = FB.localToWorld(V(0, y + .175, 0)).toArray(), h = her.to([top[0], Math.max(top[1], .79), top[2]]);
+  her.pose({ sit: 1, look: [.75 * wave(t * 2.1) * (up - again), mix(-.8, .05, up) - .75 * again], brow: .8, mood: again > .3 ? 'sad' : undefined, shut: wink(t), head: [.22 * (1 - up) + .16 * again, .28 * wave(t * 2.1) * (up - again) * (1 - on(t, 5.3, 5.7)), 0], r: mix3([-.3, 1.12, .4], [h[0], h[1] + .012, h[2]], COVER ? 0 : ramp(t, .45, 1.0)), l: [.19, .98, .44] });
 }
 
 /* ---------- interview rooms ---------- */
@@ -60,14 +61,14 @@ function truth(t) { // the same question. This time the bag opens
 /* ---------- home ---------- */
 const K = kitchen(), m = maa(K), KB = bag(K), work = jar(K, 1.25), two = [jar(K, 1.25), jar(K, 1.25)], kAll = [m, KB, work, ...two, K.barni, K.spoon, ...K.row];
 const row = n => K.row.forEach((j, i) => { place(j, [-.62 + (i % 3) * .19, .645, .22 - Math.floor(i / 3) * .2]); j.visible = i < n; });
-const stir = (t, k = 1) => { const a = t * 3.2; place(K.barni, [.1, .645, -.12]); const tip = [.1 + .035 * Math.cos(a), .92, -.12 + .035 * wave(a)], top = [.1 + .07 * Math.cos(a), 1.2, -.12 + .07 * wave(a) - .06]; K.spoon.visible = true; const A = V(...tip), B = V(...top); K.spoon.position.copy(A).lerp(B, .5); K.spoon.quaternion.setFromUnitVectors(V(0, 1, 0), B.sub(A).normalize()); return m.to(top); };
+const stir = t => { stand(m, [.1, 0, -.68]); const a = t * 3.2; place(K.barni, [.1, .645, -.12]); const tip = [.1 + .035 * Math.cos(a), .92, -.12 + .035 * wave(a)], top = [.1 + .07 * Math.cos(a), 1.2, -.12 + .07 * wave(a) - .06]; K.spoon.visible = true; const A = V(...tip), B = V(...top); K.spoon.position.copy(A).lerp(B, .5); K.spoon.quaternion.setFromUnitVectors(V(0, 1, 0), B.sub(A).normalize()); return m.to(top); };
 function trade(t) { // Mummy makes it, Meera sells it, and nobody is told
   only(kAll, m, K.barni, K.spoon, ...K.row); K.when(-1, false); K.mon.visible = false; row(6); const h = stir(t), smile = on(t, 11.9, 12.2), up = on(t, 13.1, 13.5), hide = on(t, 15.2, 15.8);
   m.pose({ at: [.1, 0, -.68], look: [0, mix(-.7, .02, smile * (1 - on(t, 13, 13.3)))], brow: .25, mood: 'smile', shut: wink(t), head: [.16 * (1 - smile), .05 * wave(t * 1.6), 0], r: h, l: [.2, .98, .42] });
   PHONE.redraw({ step: 0, scroll: on(t, 13.4, 15) }); cell(t, up * (1 - hide));
 }
 function hurt(t) { // the worst line in the film
-  only(kAll, m, KB, work); K.when(-1, true); K.mon.visible = false; KB.zip(0); KB.oil(.9); KB.jar.visible = false; place(KB, [.27, .645, .02], [-.12, -.2, 0]); const lift = on(t, 30.2, 31.2), stop = on(t, 33.1, 33.4), back = on(t, 34.5, 35.5), p = mix3(mix3([-.18, .645, -.05], [.2, .99, -.05], lift), [-.16, .66, -.12], back); place(work, p); work.lid(0); const q = m.to([p[0], p[1] + .08, p[2]]);
+  only(kAll, m, KB, work); K.when(-1, true); K.mon.visible = false; KB.zip(0); KB.oil(.9); KB.jar.visible = false; place(KB, [.27, .645, .02], [-.12, -.2, 0]); const lift = on(t, 30.2, 31.2), stop = on(t, 33.1, 33.4), back = on(t, 34.5, 35.5), p = mix3(mix3([-.18, .645, -.05], [.2, .99, -.05], lift), [-.16, .66, -.12], back); place(work, p); work.lid(0); stand(m, [0, 0, -.66]); const q = m.to([p[0], p[1] + .08, p[2]]);
   m.pose({ at: [0, 0, -.66], look: [mix(.35, 0, on(t, 32, 32.4)), mix(mix(-.4, .08, on(t, 32, 32.4)), -.85, on(t, 34.1, 34.6))], brow: mix(.2, 1, stop), mood: stop > .5 ? 'sad' : 'smile', shut: wink(t), head: [.05 + .2 * on(t, 34.1, 34.8), 0, 0], l: [q[0] + .1, q[1], q[2]], r: [q[0] - .1, q[1], q[2]] }); bare();
 }
 function gone(t) { // next morning: a clean bag with an empty place
@@ -78,9 +79,17 @@ function mends(t) { // she asks for two
   m.pose({ at: [0, 0, -.72], yaw: Math.PI * (1 - turn), look: [0, mix(.05, .0, give)], brow: .9, mood: turn > .8 ? 'smile' : undefined, shut: wink(t, 1), head: [mix(.15, .02, turn), 0, .06 * y], cry: y > .3 ? .01 : 0, l: mix3([.14, 1.02, .34], [.15, 1.0, .52], give), r: mix3([-.14, 1.02, .34], [-.15, 1.0, .52], give) });
   two.forEach((j, i) => { const s = i ? .15 : -.15, h = m.near(i ? .14 : -.14, .92, .4); place(j, mix3(h, [s, .647, .02], give)); j.visible = turn > .3; });
 }
+function sold(t) { // jars leave the table and nobody counts them
+  only(kAll, m, ...K.row, ...two); K.when(-1, false); K.mon.visible = false; [...K.row, ...two].forEach((j, i) => { const x = ((i * .22 + (t - v(59.3)) * .62) % 1.76) - .88; place(j, [x, .647 + .02 * Math.abs(wave(t * 9 + i * 2)), .12]); j.visible = Math.abs(x) < .72; });
+  m.pose({ at: [0, 0, -.68], look: [.5 * wave(t * 2.6), -.5], brow: .8, mood: 'smile', shut: wink(t), head: [.1, .22 * wave(t * 2.6), 0], l: [.24, 1.0 + .05 * wave(t * 9), .42], r: [-.24, 1.0 - .05 * wave(t * 9), .42] }); bare();
+}
+const COUNTED = v(67.42) + .4;
+function proud(t) { // two years of work, and the person who did it
+  only(kAll, m, K.barni, K.spoon, ...K.row); K.when(-1, false); K.mon.visible = false; row(6); const h = stir(t), up = ramp(t, COUNTED + .15, COUNTED + .5); m.pose({ at: [.1, 0, -.68], look: [0, mix(-.7, .04, up)], brow: .3 + .4 * up, mood: 'smile', shut: false, head: [.16 * (1 - up), 0, .06 * up], r: h, l: [.2, .98, .42] }); bare();
+}
 function order(t) { // the last message, then the lid
-  only(kAll, m, K.barni, K.spoon, ...K.row); K.when(-1, true); K.mon.visible = false; row(6); const h = stir(t); m.pose({ at: [.1, 0, -.68], look: [0, -.6], brow: .2, mood: 'smile', shut: wink(t), head: [.14, 0, 0], r: h, l: [.2, .98, .42] });
-  const buzz = ramp(t, v(83.3), v(83.6)); PHONE.redraw({ step: 2, a: buzz, b: on(t, 85, 85.4), who: ramp(t, v(86.96) - .1, v(86.96) + .15) }); cell(t, on(t, 80.75, 81.2) || .01, 1.7 + .1 * on(t, 85, 86.6)); FONE.position.x += .006 * wave(t * 70) * buzz * (1 - ramp(t, v(83.6), v(83.9)));
+  only(kAll, m, K.barni, K.spoon, ...K.row); K.when(-1, true); K.mon.visible = false; row(6); const h = stir(t), seen = on(t, 82.35, 82.6) * (1 - on(t, 83.4, 83.8)); m.pose({ at: [.1, 0, -.68], look: [0, mix(-.6, .03, seen)], brow: .2 + .4 * seen, mood: 'smile', shut: wink(t), head: [.14 * (1 - seen), 0, .05 * seen], r: h, l: [.2, .98, .42] });
+  const buzz = ramp(t, v(83.3), v(83.6)); PHONE.redraw({ step: 2, a: buzz, b: on(t, 85, 85.4), who: ramp(t, v(86.96) - .1, v(86.96) + .15) }); cell(t, on(t, 80.75, 81.2) * (1 - on(t, 82.2, 82.6)) + on(t, 83.2, 83.55), 1.7 + .1 * on(t, 85, 86.6)); FONE.position.x += .006 * wave(t * 70) * buzz * (1 - ramp(t, v(83.6), v(83.9)));
 }
 const LASTAT = v(87.83) + .35;
 function shutlid(t) { // the first object of the film, closed on purpose
@@ -91,7 +100,7 @@ function shutlid(t) { // the first object of the film, closed on purpose
 /* ---------- weekend: the class on her laptop ---------- */
 const D = home(); desk(D, { z: -.2, wall: false, monitor: false }); box(D, [2.6, .05, 1.8], '#c3a27c', [0, .629, -1.1]); D.table.visible = false; D.when(-1, false);
 function learn(t) {
-  const step = t < v(46.5) ? 0 : t < v(48.45) ? 1 : t < v(57) ? 2 : t < v(61.2) ? 5 : t < v(67.42) + 1 ? 3 : 4, ph = on(t, 52.5, 53) * (1 - on(t, 56.84, 57)), big = step === 4 ? on(t, 69, 70.4) : step === 3 ? .6 * on(t, 64.6, 66.4) : step === 5 ? .5 * on(t, 57.2, 58.4) : .5 * on(t, 50.8, 51.6);
+  const step = t < v(46.5) ? 0 : t < v(48.45) ? 1 : t < v(57) ? 2 : t < v(61.2) ? 5 : t < COUNTED + .1 ? 3 : 4, ph = on(t, 52.5, 53) * (1 - on(t, 56.84, 57)), big = step === 4 ? on(t, 69, 70.4) : step === 3 ? .6 * on(t, 64.6, 66.4) : step === 5 ? .5 * on(t, 57.2, 58.4) : .5 * on(t, 50.8, 51.6);
   const n = clamp((t - v(65.4)) / (v(67.26) - v(65.4))); // the counter lands on 240 with the voice
   SCR.redraw({ step, now: t, title: on(t, 41.4, 41.8), what: on(t, 44.3, 44.7), ticks: on(t, 47.2, 47.7), hand: 0, talk: said(t, 49.89, 50.85), down: on(t, 51, 51.3), shut: wink(t), feed: on(t, 61.4, 64.5), years: on(t, 64.88, 65.2), count: 240 * (1 - (1 - n) ** 2), wow: step === 5 ? (t < v(58.4) ? lips(t) * .6 + .4 : 0) * (t < v(57.62) || t > v(57.62) ? 1 - on(t, 57.6, 57.75) : 0) : ramp(t, v(67.2), v(67.2) + .25) * (1 - ramp(t, v(67.2) + .25, v(67.2) + .6)), line1: ramp(t, v(68.2), v(71.75)), line2: ramp(t, v(72.02), v(72.66)), chips: ramp(t, v(72.75), v(72.75) + .3), blink: t % 1 < .55 });
   if (ph > .01) { PHONE.redraw({ step: 1, a: on(t, 53.4, 53.7), b: on(t, 55.35, 55.6), d: on(t, 56.2, 56.45) }); cell(t, ph); FONE.position.x += .007 * wave(t * 70) * [53.4, 55.35, 56.2].reduce((s, a) => s + on(t, a - .1, a) * (1 - on(t, a + .25, a + .35)), 0); return; }
@@ -101,6 +110,7 @@ function learn(t) {
 const KITCH = [1.06, 1.04, 1.03, '#ffe6bd', 1.9, 1.75], EVE = [.95, 1.05, 1.02, '#ffc98e', 1.6, 1.3], FEAR = [.55, 1.08, .98, '#dfe4ff', 1.5, 1.6], SUNNY = [1.05, 1.04, 1.03, '#fff0d6', 1.9, 1.75];
 const TAG = [0, 1.28, 1.12, 0, .73, .36, 36], AT = [0, 1.36, 1.12, 0, 1.12, -.5, 56], DOWN = [0, 1.36, 1.14, 0, .56, .8, 60];
 const cut = (z, from, a, b) => gaze(v, [[from, ...a], [z, ...b]]);
+const LOOK = gaze(v, [[40.2, 0, 1.3, 1.1, 0, 1.12, -1, 62], [48.4, 0, 1.3, 1.08, 0, 1.1, -1, 56], [57, 0, 1.3, 1.08, 0, 1.08, -1, 56], [73, 0, 1.3, 1.08, 0, 1.08, -1, 54]]);
 const SHOTS = [
   [0, F, first, dive(gaze(v, [[-.3, ...TAG], [1.6, ...TAG], [2.6, 0, 1.28, 1.95, 0, 1.0, .1, 42], [3.6, 0, 1.28, 1.9, 0, 1.02, .1, 42], [4.3, 0, 1.3, 1.45, 0, .92, .3, 40], [5.2, 0, 1.3, 1.4, 0, .92, .3, 40], [5.8, 0, 1.34, .95, 0, 1.3, 0, 40]]), .081, 1.333, v(5.75), v(6.55)), 0, OFFICE],
   [v(6.62), O, lie, gaze(v, [[6.6, ...AT], [7.75, ...AT], [8.2, ...DOWN], [9.2, ...DOWN]]), 0, OFFICE],
@@ -108,9 +118,13 @@ const SHOTS = [
   [v(16.72), O, laugh, gaze(v, [[16.7, 0, 1.36, 1.2, 0, 1.16, -.5, 60], [18.7, 0, 1.36, 1.0, 0, 1.2, -.5, 66]]), 0, FEAR],
   [v(18.85), O, four, gaze(v, [[18.8, ...AT], [20.6, ...AT], [22.7, 0, 1.36, 1.06, 0, 1.1, -.5, 52]]), 0, OFFICE],
   [v(22.75), O, leak, gaze(v, [[22.7, ...DOWN], [24.7, 0, 1.36, 1.1, 0, .58, .8, 54], [25.35, 0, 1.38, 1.18, .03, 1.12, -.5, 60], [27.7, 0, 1.38, 1.14, .02, 1.14, -.5, 58], [28.3, 0, 1.4, 1.1, -.36, 1.38, -1, 56], [29.8, 0, 1.4, 1.0, -.42, 1.42, -1, 54]]), 0, OFFICE],
-  [v(29.75), K, hurt, gaze(v, [[29.7, 0, 1.38, 1.14, .02, 1.1, -.4, 60], [33, 0, 1.38, 1.04, .02, 1.2, -.5, 56], [34.2, 0, 1.38, 1.0, .0, 1.2, -.5, 55], [35.8, 0, 1.38, .95, 0, 1.16, -.5, 54]]), 0, NIGHT],
+  [v(29.75), K, hurt, gaze(v, [[29.7, 0, 1.38, 1.14, .02, 1.1, -.4, 60], [33, 0, 1.38, 1.04, .02, 1.2, -.5, 56], [34.2, 0, 1.38, 1.0, .0, 1.2, -.5, 55], [35.8, 0, 1.38, .98, 0, 1.08, -.5, 56]]), 0, NIGHT],
   [v(35.72), K, gone, gaze(v, [[35.7, 0, 1.4, 1.0, 0, .9, -.1, 60], [36.8, 0, 1.4, .82, 0, .72, .2, 52], [38.02, 0, 1.4, .72, 0, .72, .2, 46], [38.3, 0, 1.4, .72, 0, .74, .2, 46], [39, .15, 1.5, .5, .32, 1.75, -1.6, 38], [40.2, .16, 1.52, .4, .32, 1.75, -1.6, 35]]), 0, MORNING],
-  [v(40.2), D, learn, gaze(v, [[40.2, 0, 1.3, 1.1, 0, 1.12, -1, 62], [48.4, 0, 1.3, 1.08, 0, 1.1, -1, 56], [57, 0, 1.3, 1.08, 0, 1.08, -1, 56], [73, 0, 1.3, 1.08, 0, 1.08, -1, 54]]), 0, SUNNY],
+  [v(40.2), D, learn, LOOK, 0, SUNNY],
+  [v(59.3), K, sold, gaze(v, [[59.2, 0, 1.38, 1.2, 0, 1.02, -.2, 62], [61.2, 0, 1.38, 1.12, 0, 1.03, -.2, 60]]), 0, KITCH],
+  [v(61.15), D, learn, LOOK, 0, SUNNY],
+  [COUNTED, K, proud, gaze(v, [[67, .02, 1.38, 1.05, .1, 1.2, -.5, 54], [68, .02, 1.38, .95, .1, 1.24, -.5, 50]]), 0, KITCH],
+  [v(67.7), D, learn, LOOK, 0, SUNNY],
   [v(72.85), K, mends, gaze(v, [[72.8, 0, 1.38, 1.2, 0, 1.14, -.6, 56], [75.3, 0, 1.38, 1.1, 0, 1.16, -.6, 52], [76.1, 0, 1.38, .95, 0, 1.22, -.6, 48], [76.9, 0, 1.38, 1.0, 0, 1.02, -.4, 54]]), 0, MORNING],
   [v(76.92), O, truth, gaze(v, [[76.9, ...AT], [78.1, ...AT], [78.6, ...DOWN], [79.25, ...DOWN], [79.8, 0, 1.38, 1.12, 0, .92, -.05, 58], [80.6, 0, 1.38, 1.04, 0, .98, -.3, 57], [80.8, 0, 1.38, 1.03, 0, .98, -.3, 57]]), 0, OFFICE],
   [v(80.72), K, order, gaze(v, [[80.7, .02, 1.38, 1.1, .1, 1.08, -.5, 58], [87, .02, 1.38, 1.04, .1, 1.08, -.5, 54]]), 0, EVE],

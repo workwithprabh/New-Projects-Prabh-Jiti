@@ -42,6 +42,7 @@ put(tone(988, .5, 7, (1, .2)), v(67.2), .06); put(tone(1319, .6, 6, (1, .2)), v(
 for x in np.arange(v(68.25), v(71.7), .115): key(x, .05 * (.7 + .5 * rng.random()))  # she writes it herself
 for x in np.arange(v(72.05), v(72.6), .1): key(x, .05)
 glass(v(76.72), .07)
+for x in np.arange(v(59.5), v(61.1), .355): glass(x, .035)  # jars leave the table
 zipper(v(78.75), .4, False); glass(v(80.12), .15)  # the bag opens, the jar lands
 buzz(v(83.3)); put(tone(1319, .4, 9, (1, .2)), v(86.96), .05)
 put(tone(1900, .1, 30), LAST + .74, .05); lid(LAST + .8, .11)  # the lid
