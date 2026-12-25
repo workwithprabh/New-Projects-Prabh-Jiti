@@ -1,6 +1,6 @@
 # Ads, round 1: bookings for the ₹299 demo
 
-**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". No voice made, no money spent, nothing published.
+**Status, 25 Dec 2026:** version 2 of the scripts, waiting for a yes. The user on version 1: topics "somewhat correct, but scripting part, I think we should think a bit more". Only "Teen phone" has a voice. No ad money spent, nothing published.
 
 **What was wrong with version 1:** one good first line, then the landing page read aloud. Nobody wanted anything, nothing could go wrong, and all three ended the same way.
 
@@ -28,6 +28,8 @@ Last card on 1 to 3: Jiti's real photo, "Jiti AI Academy", "₹299 live demo", "
 Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad name>`.
 
 ## 1. Teen phone (`ad-teen-phone`), page /parents/
+
+**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). Waiting for a yes on the voice.
 
 **Version 3, 25 Dec 2026** (user: "make the changes and then suggest if we should go ahead"): opens on the voices, and Papa asks "Toh phir, aap karenge kya?", so the help is answers, not a list. About 39 s at the pace of our last voice.
 
