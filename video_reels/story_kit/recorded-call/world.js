@@ -2,10 +2,10 @@
 import { THREE, HAIR, clamp, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
 import { klass, jiti } from '../do-tiffin/world.js';
-const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
-const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
-const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl, talk = 0, shut = false, down = 0 } = {}) => { // small drawn portrait
+export const font = (n, w = 800) => `${w} ${n}px Jakarta`, GOLD = '#ffc527', TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414';
+export const text = (c, s, x, y, size, color = INK, align = 'left', w) => { c.fillStyle = color; c.font = font(size, w); c.textAlign = align; c.fillText(s, x, y); };
+export const card = (c, x, y, w, h, color, r = 28) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+export const face = (c, x, y, r, { skin = '#bd8556', hair = '#67646b', top = '#f1efe8', old = true, girl, talk = 0, shut = false, down = 0 } = {}) => { // small drawn portrait
   c.save(); c.translate(x, y); c.scale(r / 100, r / 100); if (girl) { c.fillStyle = hair; c.beginPath(); c.roundRect(-84, -80, 168, 200, 70); c.fill(); }
   c.fillStyle = top; c.beginPath(); c.ellipse(0, 175, 120, 90, 0, Math.PI, 0); c.fill(); c.fillStyle = skin; c.fillRect(-22, 60, 44, 50); c.beginPath(); c.ellipse(0, 0, 70, 84, 0, 0, 7); c.fill(); c.fillStyle = hair; c.beginPath(); c.ellipse(0, -34, 76, 62, 0, Math.PI, 0); c.fill();
   for (const s of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(s * 28, 0, 21, 0, 7); c.fill(); c.fillStyle = INK; c.beginPath(); c.arc(s * 28, 2 + 11 * down, 8, 0, 7); c.fill(); if (shut) { c.fillStyle = skin; c.beginPath(); c.arc(s * 28, 0, 22, 0, 7); c.fill(); c.fillStyle = INK; c.fillRect(s * 28 - 19, 3, 38, 5); } if (old) { c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(s * 28, 0, 25, 0, 7); c.stroke(); } }

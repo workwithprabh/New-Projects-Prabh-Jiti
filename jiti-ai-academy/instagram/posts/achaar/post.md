@@ -1,0 +1,34 @@
+# Achaar: draft post
+
+**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 40 s: waiting for a yes. Not posted.
+Keep at least two other reels between this and "Do Tiffin": both have a mother and food.
+
+- DM keyword: **CV**
+- Reel name for tracking: `achaar`
+
+## Caption
+
+"Ghar pe kya karti ho?"
+"Kuch nahi."
+
+Meera ne yeh jhooth har interview mein bola. Sach uske bag mein tha.
+
+Yeh kahani banayi hui hai. Par "mere paas experience nahi hai" bahut log bolte hain.
+
+Jiti AI Academy: digital marketing, AI ke saath. Live classes, sirf weekend pe. CV banane aur mock interview mein bhi madad.
+₹299 demo class, har Saturday, 12 baje, Google Meet pe.
+
+Link chahiye? "CV" DM karo.
+
+#DigitalMarketing #AIMarketing #FresherJobs #CVTips #Hinglish
+
+## Pinned comment
+
+Aap CV mein kya nahi likhte, jo likhna chahiye? 👇
+
+## DM reply to CV
+
+Hi! Yeh raha demo class ka link: https://academy.becarrot.com/?src=instagram&utm_content=achaar
+Saturday, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
+
+If they already have a job: https://academy.becarrot.com/professionals/?src=instagram&utm_content=achaar
