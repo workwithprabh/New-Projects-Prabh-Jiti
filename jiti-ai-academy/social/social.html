@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8">
-<!-- Facebook cover, profile picture (Facebook, Instagram, WhatsApp), WhatsApp cover and catalogue images. Render: node jiti-ai-academy/social/render.js -->
+<!-- Facebook cover (profile picture: profile.py), WhatsApp cover and catalogue images. Render: node jiti-ai-academy/social/render.js -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:"Plus Jakarta Sans";color:#fff}
@@ -10,8 +10,6 @@
 .name{color:#FFC527;font-weight:700;font-size:30px;letter-spacing:.02em}
 h1{font-size:62px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px}h1 b{color:#FFC527}
 #cover p{font-size:28px;line-height:1.4;font-weight:500;color:#ddd}
-#profile{position:relative;width:1080px;height:1080px;background:#FFC527;overflow:hidden}
-#profile div{position:absolute;inset:38px;border-radius:50%;background:url(jiti.webp) no-repeat;background-size:2000px auto;background-position:-491px -390px}
 /* Catalogue images: shown small in chat, so few words and no prices (WhatsApp shows the price itself). */
 .item{position:relative;width:1080px;height:1080px;background:#0f0f0f;overflow:hidden;padding:64px 70px}
 .item h2{font-size:104px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:14px 0 16px}.item h2 b{color:#FFC527}
@@ -23,7 +21,6 @@ h1{font-size:62px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:1
 .tools i{height:214px;background:#fff;border-radius:36px;display:grid;place-items:center}.tools img{width:112px;height:112px;object-fit:contain}
 </style>
 <div id="cover"><div class="photo"></div><div class="text"><div class="name">JITI AI ACADEMY</div><h1>Learn AI and<br>digital marketing,<br><b>live with Jiti</b></h1><p>Weekend batches of 10, or your own<br>one-to-one course</p></div></div>
-<div id="profile"><div></div></div>
 <div id="demo" class="item"><div class="name">JITI AI ACADEMY</div><h2>Live <b>demo class</b></h2><p>Saturday, 12 noon, on Google Meet</p><div class="photo"></div></div>
 <div id="course" class="item"><div class="name">JITI AI ACADEMY</div><h2><b>3-month</b> course</h2><p>AI + digital marketing, live on weekends</p><div class="photo"></div></div>
 <div id="custom" class="item"><div class="name">JITI AI ACADEMY</div><h2><b>Customise</b><br>your course</h2><p>Pick your skills. Learn one-to-one, live.</p><div class="tools"><i><img src="tools/claude.svg"></i><i><img src="tools/meta.svg"></i><i><img src="tools/google-ads.svg"></i><i><img src="tools/canva.svg"></i><i><img src="tools/gemini.svg"></i><i><img src="tools/google-analytics.svg"></i><i><img src="tools/sheets.svg"></i><i><img src="tools/whatsapp.svg"></i></div></div>

@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.fonts.ready);
   // WhatsApp's cover is 16:9: the part of the Facebook cover that phones show. First, before other shots scroll the page.
   await p.screenshot({ path: `${__dirname}/whatsapp-cover.png`, clip: { x: 291, y: 0, width: 1120, height: 630 } });
-  for (const [id, file] of [['cover', 'facebook-cover'], ['profile', 'profile-facebook-instagram'], ['demo', 'whatsapp-catalogue-1-demo'], ['course', 'whatsapp-catalogue-2-course'], ['custom', 'whatsapp-catalogue-3-custom']])
+  for (const [id, file] of [['cover', 'facebook-cover'], ['demo', 'whatsapp-catalogue-1-demo'], ['course', 'whatsapp-catalogue-2-course'], ['custom', 'whatsapp-catalogue-3-custom']])
     await p.locator('#' + id).screenshot({ path: `${__dirname}/${file}.png` });
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
