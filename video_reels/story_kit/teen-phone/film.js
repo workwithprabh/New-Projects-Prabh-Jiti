@@ -60,7 +60,7 @@ quad(TALL, .468, .749, CLASS, [0, 0, .012]); quad(SHEET, .44, .595, CV, [0, 0, .
 const word = (t, i, a) => { NOTE.visible = true; NOTE.position.set(0, .335, -.5 / Math.tan(cam.fov * Math.PI / 360)); NOTE.write(WORDS[i], clamp((t - v(a)) / .45)); };
 const shows = (m, y, tilt, e) => { hide(); hers[1].forEach(q => q.visible = true); place(m, [0, y, -.03], [-.04, 0, tilt]); hers[0]({ l: [e, -.25, 0], r: [-e, -.25, 0], thumb: [.05, .03, .04] }); };
 function klass(t) { CLASS.redraw({ now: t }); shows(TALL, -.115 + .005 * wave(t * 1.4), .006 * wave(t * 1.1), .24); word(t, 0, 20); }
-function sheet(t) { CV.redraw({ k: on(t, 27.6, 28.6) }); shows(SHEET, -.045, .01 * wave(t * 1.3), .215); word(t, 1, 27.55); }
+function sheet(t) { CV.redraw({ k: on(t, 27.55, 28.35) }); shows(SHEET, -.045, .01 * wave(t * 1.3), .215); word(t, 1, 27.55); }
 const CT = city();
 function sends(t) { // one office has a free place: her profile flies there
   const lit = on(t, 29.5, 29.7), k = ramp(t, v(30.15), v(31.1)), s = (1 - .72 * k) * (1 - ramp(t, v(31.05), v(31.3))); CV.redraw({ k: 1 }); CT.b.forEach((b, i) => b.lit(i === 1 ? lit : 0)); place(CT.cv, [-.26 * (1 - k) + .02 * wave(t * 3) * (1 - k), mix(.72, .4, k) + .5 * Math.sin(Math.PI * k), mix(1.0, -1.05, k)], [-.12 - .3 * k, 0, .12 * wave(t * 4) * (1 - k)]); CT.cv.scale.setScalar(Math.max(.03, s)); CT.cv.visible = s > .03; word(t, 2, 28.85);
@@ -100,7 +100,7 @@ const SHOTS = [
 const SUBS = [
   [0, 1.15, '"Naukri <b>pakki hai?"</b>'], [1.2, 2.8, '<b>"Hundred percent,</b><br>uncle!"'], [2.87, 4.4, 'Papa ne <b>naam kaat diya.</b>'], [4.5, 5.95, '<b>Teen</b> institute.'], [6.0, 7.25, '<b>Ek hi</b> sawaal.'], [7.36, 8.28, 'Doosra bola,'], [8.3, 9.55, '<b>"Likh ke de denge!"</b>'], [9.6, 10.85, 'Woh bhi <b>kaat diya.</b>'],
   [10.9, 12.8, '"Papa, aap<br><b>chahte kya ho?"</b>'], [12.86, 14.52, '"Tere <b>bhaiya</b> ke time bhi,'], [14.55, 15.95, '<b>sabne haan</b> bola tha."'], [16, 17.1, '<b>Teesra</b> phone.'], [17.2, 18.92, '<b>Jiti AI Academy.</b>'], [18.97, 20.1, '"Naukri <b>pakki hai?"</b>'], [20.18, 20.86, '<b>"Nahi."</b>'],
-  [20.87, 23.08, '"Naukri ka vaada<br><b>koi nahi</b> kar sakta."'], [23.12, 24.8, '"Toh phir, aap<br><b>karenge kya?"</b>'], [24.88, 26.6, '<b>"Digital marketing</b><br>sikhayenge,'], [26.62, 27.6, '<b>AI ke saath.</b>'], [27.7, 28.88, '<b>CV</b> banwayenge.'], [28.9, 30.18, 'Jahan <b>jagah khulegi,</b>'], [30.2, 31.6, 'wahan <b>profile</b> bhejenge.'], [31.65, 32.74, '<b>Practice</b> karwayenge.'], [32.76, 34.9, '<b>Interview tak,</b><br>hum saath hain."'],
+  [20.87, 23.08, '"Naukri ka vaada<br><b>koi nahi</b> kar sakta."'], [23.12, 24.8, '"Toh phir, aap<br><b>karenge kya?"</b>'], [24.88, 26.6, '<b>"Digital marketing</b><br>sikhayenge,'], [26.62, 27.6, '<b>AI ke saath.</b>'], [27.7, 28.7, '<b>CV</b> banwayenge.'], [28.9, 30.18, 'Jahan <b>jagah khulegi,</b>'], [30.2, 31.6, 'wahan <b>profile</b> bhejenge.'], [31.65, 32.74, '<b>Practice</b> karwayenge.'], [32.76, 34.56, '<b>Interview tak,</b><br>hum saath hain."'],
   [34.85, 36.8, '"Papa, inhone toh<br><b>mana kar diya!"</b>'], [36.84, 37.7, '<b>"Isiliye."</b>'], [37.74, 38.9, 'Bharosa <b>baad mein.</b>'], [38.92, 40.37, 'Pehle <b>demo</b> dekhiye.'], [40.38, 41.15, '<b>Saath mein.</b>'],
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
 const inner = SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { me.children.forEach(m => m.visible = false); NOTE.visible = false; act(t, k); }, ...x]);

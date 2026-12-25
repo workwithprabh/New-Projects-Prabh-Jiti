@@ -25,7 +25,7 @@ export const bubble = (g, i, name) => {
 };
 
 /* ---------- Papa's list: 1000 x 1400, lies on the table ---------- */
-export const ROW = [360, 500, 640], WORDY = [[96, 850], [500, 850], [96, 990], [500, 990]], WORDS = ['Seekhna', 'CV', 'Profile', 'Interview'];
+export const ROW = [360, 500, 640], WORDY = [[96, 850], [545, 850], [96, 990], [545, 990]], WORDS = ['Seekhna', 'CV', 'Profile', 'Interview'];
 const hand = (c, s, x, y, size) => { c.fillStyle = '#23409a'; c.textAlign = 'left'; c.font = `700 ${size}px Kalam`; c.fillText(s, x, y); };
 export const zig = [[90, 505], [760, 440], [110, 485], [770, 470], [120, 460], [740, 505]]; // how he crosses out the second one
 export const along = (pts, k) => { const n = (pts.length - 1) * clamp(k, 0, .9999), i = Math.floor(n), f = n - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; };
@@ -33,7 +33,7 @@ export const ring = a => [495 + 440 * Math.cos(-2.2 + 6.6 * a), 606 + (74 - 6 * 
 export const LIST = paint(1000, 1400, (c, w, h, { a = 0, b = 0, words = [0, 0, 0, 0], loop = 0 } = {}) => {
   c.fillStyle = CREAM; c.fillRect(0, 0, w, h); c.fillStyle = '#c4d5ea'; for (let y = 250; y < 1380; y += 135) c.fillRect(0, y + 125, w, 4); c.fillStyle = '#e3a9a0'; c.fillRect(66, 0, 4, h); for (let i = 0; i < 12; i++) { c.fillStyle = '#d8d2c0'; c.beginPath(); c.arc(60 + i * 80, 26, 12, 0, 7); c.fill(); }
   hand(c, 'Naukri pakki hai?', 96, 190, 118); c.fillStyle = RED; c.fillRect(96, 212, 800, 9); ['1. Institute A', '2. Institute B', '3. Jiti AI Academy'].forEach((s, i) => hand(c, s, 96, ROW[i], 100));
-  WORDS.forEach((s, i) => { const k = words[i]; if (!k) return; hand(c, '- ' + s.slice(0, Math.ceil(k * s.length)), ...WORDY[i], 94); });
+  WORDS.forEach((s, i) => { const k = words[i]; if (!k) return; hand(c, '- ' + s.slice(0, Math.ceil(k * s.length)), ...WORDY[i], 88); });
   c.strokeStyle = '#1b2f78'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = 17; if (a > 0) { c.beginPath(); c.moveTo(80, 335); c.lineTo(80 + 680 * a, 335 - 18 * a); c.stroke(); } if (b > 0) { c.beginPath(); c.moveTo(...zig[0]); for (let i = 1; i <= 40; i++) c.lineTo(...along(zig, b * i / 40)); c.stroke(); }
   if (loop > 0) { c.beginPath(); for (let i = 0; i <= 50; i++) c[i ? 'lineTo' : 'moveTo'](...ring(loop * i / 50)); c.stroke(); }
 });

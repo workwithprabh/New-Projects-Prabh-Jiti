@@ -30,7 +30,7 @@ Links: page + `?src=instagram&utm_source=meta&utm_campaign=demo&utm_content=<ad 
 
 ## 1. Teen phone (`ad-teen-phone`), page /parents/
 
-**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). User on 25 Dec: "this is okay". Pictures next.
+**Script approved, voice made 25 Dec 2026** ("Make the voice"): `audio/teen-phone-voice.mp3` (44 s, one take, 395 credits); with silences from `audio/join-teen-phone.py` = `teen-phone-voice-paused.mp3` (50 s). User on 25 Dec: "this is okay". Film made: `teen-phone.mp4` (53 s), code in `video_reels/story_kit/teen-phone/`. Waiting for a yes on the film.
 
 **Version 3, 25 Dec 2026** (user: "make the changes and then suggest if we should go ahead"): opens on the voices, and Papa asks "Toh phir, aap karenge kya?", so the help is answers, not a list. About 39 s at the pace of our last voice.
 
@@ -97,7 +97,7 @@ Only if Jiti agrees with every word; Jiti changes any line. Upright phone, face 
 
 ## 5. Seedhi baat (`ad-seedhi-baat`): the direct ad, pages / and /professionals/
 
-**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script approved the same day ("Approve Seedhi baat"), with Cognizant, Accenture and Genpact spoken by name. Voice made (Mayank, one take, 360 credits): `audio/seedhi-baat-voice-paused.mp3`, from `audio/join-seedhi-baat.py`. Waiting for a yes on the voice. No story, so no "made up" text.
+**Asked for by the user, 25 Dec 2026:** hook with job assistance, then the partners, the course, its strong points, the demo; "a bit direct". Script approved the same day ("Approve Seedhi baat"), with Cognizant, Accenture and Genpact spoken by name. Voice made (Mayank, one take, 360 credits): `audio/seedhi-baat-voice-paused.mp3`, from `audio/join-seedhi-baat.py`. Voice approved 25 Dec 2026 ("Approve the voice"). Film next. No story, so no "made up" text.
 
 | s | Voice | Picture |
 |---|---|---|
