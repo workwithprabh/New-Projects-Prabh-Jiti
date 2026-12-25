@@ -1,8 +1,8 @@
-# Achaar: draft post
+# Achaar: approved
 
 **25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
 
-**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 40 s: checked and shown to the user 25 Dec, waiting for a yes. Not posted.
+**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 40 s: checked and shown to the user 25 Dec, film with the women's new voices and caption approved by the user the same evening ("Approve Achaar"): goes out Monday 28 Dec 2026, 8 pm India time.
 Keep at least two other reels between this and "Do Tiffin": both have a mother and food.
 
 - DM keyword: **CV**
