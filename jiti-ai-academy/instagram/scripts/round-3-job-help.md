@@ -1,6 +1,6 @@
 # Round 3: job assistance stories
 
-**Waiting for the user's yes (25 Dec 2026). No voice made.** User: "after that we'll make some videos for job assistance part also."
+**Achaar script approved by the user, 25 Dec 2026.** Voice: `../audio/achaar-voice.mp3` (676 credits), with silences added by `join-achaar.py` = `achaar-voice-paused.mp3` (1:37); word times in `achaar-words.json`. Waiting for the user's yes on the voice. The other two are ideas only. User: "after that we'll make some videos for job assistance part also."
 Real help used, from the landing page: CV building, mock interviews, LinkedIn, profile shared with hiring partners when an opening fits, WhatsApp job community. Never a promised job.
 
 ## 1. Achaar (students, freshers) · help shown: CV building · recommended first
