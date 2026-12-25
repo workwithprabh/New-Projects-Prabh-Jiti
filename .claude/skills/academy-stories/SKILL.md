@@ -98,5 +98,6 @@ Any blank answer: not ready. Read each line alone, aloud: would someone at home 
 ## Honesty
 
 - The story is made up: never call it a real student. The character does not "get a job because of the course".
+  The user asked for stories that end with a job (25 Dec 2026). Then: no real company, a small first post, the narrator does not credit the course, and the caption says it is made up and that no job is guaranteed. A real company needs a real student and their written yes.
 - No scams, deaths, suicide or shaming jobless people. Parents are frightened, not villains.
 - Facts about jobs, loans or law are checked before the script is shown.
