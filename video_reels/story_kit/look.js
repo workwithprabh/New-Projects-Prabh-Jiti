@@ -68,7 +68,7 @@ export function film({ shots, subs, rooms, end, lens = .16 }) {
     const c = a.call ? a(t) : mix3(a, z, ease(k)), h = .006; cam.position.set(c[0] + h * wave(t * 1.9), c[1] + h * wave(t * 2.7 + 1), c[2]); cam.lookAt(c[3], c[4], c[5]); cam.fov = c[6]; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     rooms.forEach(r => r.visible = r === room); me.visible = false; act(t, k); // after the camera, so that hands can reach from it
     const w = ramp(k, .3, .75), g = n => mix(g0[n], g1[n], w); sun.color.set(g0[3]).lerp(tint.set(g1[3]), w); sun.intensity = g(4); hemi.intensity = g(5);
-    st.uniforms.vig.value = .42; st.uniforms.lens.value = lens; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
+    st.uniforms.vig.value = .42; st.uniforms.lens.value = lens.call ? lens(t) : lens; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
     st.draw(scene, cam);
     $('sub').innerHTML = subs.find(s => t >= s[0] && t < s[1])?.[2] || '';
   };
