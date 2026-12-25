@@ -39,7 +39,7 @@ const WALK = 1.35; // metres in a second
 const queue = (t, t0, gap) => walkers.forEach((p, i) => { p.pass.visible = p.fone.visible = true; walk(p, t, -1.5 + (t - t0 - i * gap) * WALK); });
 function crowd(t) { only(sAll); ST.gate.light(true); ST.gate.open(1); queue(t, v(6.1), 1.3); hold(1); } // nobody looks up
 function hers(t) { // the same morning again; now we look at one person
-  only(sAll, nehaS); ST.gate.light(true); ST.gate.open(1); const z = mix(-2.3, -.45, clamp((t - v(53.1)) / 1.9)), out = clamp((t - v(57.0)) / 1.3); nehaS.pass.visible = nehaS.fone.visible = true; const moving = z < -.46 || out > 0; walk(nehaS, t, z + out * 1.5, { step: moving ? .42 * wave(t * 7.4) : 0, r: [-.24, 1.02, .33] }); hold(1);
+  only(sAll, nehaS); ST.gate.light(true); ST.gate.open(1); const z = mix(-2.3, -.45, clamp((t - v(53.1)) / 1.9)), out = clamp((t - v(57.05)) / 1.9); nehaS.pass.visible = nehaS.fone.visible = true; const moving = z < -.46 || out > 0; walk(nehaS, t, z + out * 1.5, { step: moving ? .42 * wave(t * 7.4) : 0, r: [-.24, 1.02, .33] }); hold(1);
 }
 function choose(t) { only(sAll); ST.gate.open(0); ST.gate.light(false); }
 function way(t) { // what people ask first at a gate
@@ -82,7 +82,7 @@ function papers(t) { // a degree that nobody asked about, and the days that are 
 const tab = o => { TEL.visible = true; bare(o); };
 function learn(t) {
   const step = t < v(24.6) ? 0 : t < v(29.23) ? 1 : t < v(31.9) ? 2 : t < v(37.7) ? 3 : t < v(43.33) ? 4 : t < v(49.6) ? 5 : t < v(60.3) ? 6 : 7, press = clamp((t - v(46.9)) / .5);
-  SCR.redraw({ step, now: t, title: on(t, 19.75, 20.1), what: on(t, 21.6, 22), net: step === 1 ? on(t, 27.75, 28.1) : on(t, 30.4, 30.8), ads: on(t, 34.55, 35.7), line: clamp((t - v(39.76)) / (v(41.15) - v(39.76))), calls: 11, mic: t > v(46.95), vid: t > v(48.95), press: press > 0 && press < 1 ? press : 0, talk: step === 5 ? said(t, 44.68, 45.9) : step === 6 ? said(t, 51.46, 53.2) : said(t, 67.4, 68.4) || .3 * Math.abs(wave(t * 8)), hush: step === 6 ? 1 - .9 * on(t, 52.2, 52.7) + .9 * on(t, 57.7, 58.1) : 0, down: step === 6 ? on(t, 57.8, 58.3) : 0, shut: wink(t), blink: t % 1 < .55 });
+  SCR.redraw({ step, now: t, title: on(t, 19.75, 20.1), what: on(t, 21.6, 22), net: step === 1 ? on(t, 27.75, 28.1) : on(t, 30.4, 30.8), ads: on(t, 34.2, 35.5), line: clamp((t - v(39.76)) / (v(41.15) - v(39.76))), calls: 11, mic: t > v(46.95), vid: t > v(48.95), press: press > 0 && press < 1 ? press : 0, talk: step === 5 ? said(t, 44.68, 45.9) : step === 6 ? said(t, 51.46, 53.2) : said(t, 67.4, 68.4) || .3 * Math.abs(wave(t * 8)), hush: step === 6 ? 1 - .9 * on(t, 52.2, 52.7) + .9 * on(t, 57.7, 58.1) : 0, down: step === 6 ? on(t, 57.8, 58.3) : 0, shut: wink(t), blink: t % 1 < .55 });
   const type = step === 4 && t < v(41.2) && t > v(39.7) ? 1 : 0, k = .02 * wave(t * 21) * type, tapm = step === 5 ? on(t, 46.3, 46.8) * (1 - on(t, 47.1, 47.4)) + on(t, 48.4, 48.85) * (1 - on(t, 49.0, 49.1)) : 0, cx = t < v(48) ? -.031 : .031;
   const L = spot(.14, .69 + .01 * wave(t), .17), Rr = spot(-.14, .69, .17); tab(type ? { l: spot(.09, .69 + k, .13), r: spot(-.09, .69 - k, .13), thumb: [.03, .05, .02] } : { l: L, r: mix3(Rr, spot(cx - .01, .675, -.06), tapm), thumb: [mix(.05, .0, tapm), .035, mix(.05, -.04, tapm)] });
 }
@@ -109,7 +109,7 @@ function badge(t) { // his own card, then the smallest desk in the team
 }
 
 const GATE = [-.32, 1.4, 1.35, .1, 1.18, -.6, 56], TABLE = [0, 1.22, .95, 0, .72, -.25, 47], ROOM = [0, 1.36, 1.12, 0, 1.12, -.5, 56];
-const LOOK = gaze(v, [[16.8, 0, 1.26, 1.05, 0, .74, -.25, 52], [19.5, ...TABLE], [24.5, 0, 1.2, .9, 0, .72, -.25, 47.5], [29.2, 0, 1.2, .9, 0, .72, -.25, 47.5], [34.3, ...TABLE], [41, 0, 1.2, .9, 0, .72, -.25, 47], [43.3, ...TABLE], [49.6, ...TABLE], [53.3, 0, 1.2, .88, 0, .73, -.25, 47.5], [68.6, 0, 1.2, .9, 0, .73, -.25, 47]]);
+const LOOK = gaze(v, [[16.8, .05, 1.5, 1.5, .05, 1.22, -1.2, 62], [18.2, .05, 1.48, 1.35, .05, 1.16, -1.1, 60], [19.5, ...TABLE], [24.6, 0, 1.2, .9, 0, .72, -.25, 47.5], [25.7, 0, 1.2, .9, 0, .69, -.25, 27], [27.3, 0, 1.2, .9, 0, .69, -.25, 25], [27.9, 0, 1.2, .9, .1, .69, -.25, 31], [29.1, 0, 1.2, .9, .1, .69, -.25, 30], [29.3, 0, 1.2, .9, 0, .72, -.25, 47.5], [34.3, ...TABLE], [41, 0, 1.2, .9, 0, .72, -.25, 47], [43.3, ...TABLE], [49.6, ...TABLE], [53.3, 0, 1.2, .88, 0, .73, -.25, 47.5], [68.6, 0, 1.2, .9, 0, .73, -.25, 47]]);
 const SHOTS = [
   [0, ST, first, gaze(x => x, [[-.3, .4, 1.22, .8, .5, 1.0, -.2, 46], [.6, .38, 1.24, .8, .5, 1.0, -.2, 46], [1.5, -.32, 1.4, 1.3, .1, 1.18, -.5, 56], [4.2, ...GATE]]), 0, MORNING],
   [v(3.35), FR, inside, gaze(v, [[3.3, .0, 1.5, -.7, 0, 1.3, -4.4, 64], [6.1, .0, 1.5, -.95, 0, 1.45, -4.4, 60]]), 0, MORNING],

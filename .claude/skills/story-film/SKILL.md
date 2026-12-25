@@ -45,6 +45,9 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 | Lines through a flat picture that hangs in the air | Give it a thin box behind |
 | Text or face cut in the profile grid | Cover: keep them between y 240 and 1680 |
 | A cover or pinned comment that gives away the ending | Ask about the feeling, not the line |
+| Eyebrows or hair coming through a cap | Hide them under it (`guard()` in `gate/world.js`) |
+| The same screen from the same angle for long, even when its content changes | Start on the room, then move in on the part the line is about |
+| Standing people cut at the forehead | Their eyes are at y 1.62, seated people at 1.34: put the camera there |
 | A new voice take louder or quieter than the last film | Compare the levels; aim for about -16 LUFS, peak below -3 dB |
 
 ## What lifted "Recorded Call" from its first cut (24 Dec 2026; made after the user asked for a 10/10; approved the same day)
