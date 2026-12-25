@@ -1,8 +1,8 @@
-# Gate Number Do: draft post
+# Gate Number Do: approved
 
 **25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
 
-**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 53 s: the user turned down the first cut ("visuals are not making sense"); second cut with Deepak in the picture, then five editing fixes the user asked for, 25 Dec; then a clean name tag in the film and on the cover (wall lines ran through "Deepak"); waiting for a yes. Not posted.
+**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 53 s: the user turned down the first cut ("visuals are not making sense"); second cut with Deepak in the picture, then five editing fixes the user asked for, 25 Dec; then a clean name tag in the film and on the cover (wall lines ran through "Deepak"); film and caption approved by the user the same evening ("Approve Gate for 8 pm"): goes out Saturday 26 Dec 2026, 8 pm India time.
 
 - DM keyword: **GATE**
 - Reel name for tracking: `gate-number-do`
