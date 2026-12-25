@@ -1,6 +1,6 @@
 # Jiti AI Academy: Instagram plan
 
-**Name (user, 25 Dec 2026):** "Jiti AI Academy", no longer "Jiti's AI Academy". Jiti's real photo is shown in a film when the academy is named or teaching. The landing page still has the old name.
+**Name (user, 25 Dec 2026):** "Jiti AI Academy", no longer "Jiti's AI Academy". Jiti's real photo is shown in a film when the academy is named or teaching. The landing pages have the new name too (seen 25 Dec 2026).
 
 Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude plans, writes, makes and posts.
 
@@ -13,6 +13,7 @@ names, photos or salaries, leads, DMs, client numbers, tokens.
 ## Facts
 
 - 3 months of live weekend classes, in Hinglish, recorded, with job assistance. 10 students a batch.
+- The live pages (read 25 Dec 2026) say the next batch starts Saturday, 9 January 2027. Ad scripts: `../ads/round-1.md`.
 - ₹35,000 at once, or 3 monthly payments (₹11,667, ₹11,667, ₹11,666). Full refund in the first week.
 - Demo: ₹299, every Saturday, 12 noon, Google Meet. It comes off the fee if they join. Refunded if they cancel 24 hours
   before, not if they attend and are not picked.
