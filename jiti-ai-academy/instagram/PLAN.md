@@ -1,0 +1,89 @@
+# Jiti's AI Academy: Instagram plan
+
+Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude plans, writes, makes and posts.
+
+**This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
+names, photos or salaries, leads, DMs, client numbers, tokens.
+
+**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. "Do Tiffin"
+(`scripts/round-2-stories.md`) has an approved script and an approved voice (`audio/do-tiffin-voice-with-pauses.mp3`). Pictures are made in `video_reels/story_kit/do-tiffin/`; the user asked for another style, **drawn only in code** (no ElevenLabs image or video models). Two 14-second tests are in `looks/`; the user chose **A, through his eyes** (23 Dec). The full film was **approved 23 Dec**; film, cover, caption, pinned comment and DM reply are in `posts/do-tiffin/`. Not posted yet. "Recorded Call": script and voice approved 24 Dec, film made the same day and waiting for a yes (`posts/recorded-call/`). ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
+
+## Facts
+
+- 3 months of live weekend classes, in Hinglish, recorded, with job assistance. 10 students a batch.
+- ₹35,000 at once, or 3 monthly payments (₹11,667, ₹11,667, ₹11,666). Full refund in the first week.
+- Demo: ₹299, every Saturday, 12 noon, Google Meet. It comes off the fee if they join. Refunded if they cancel 24 hours
+  before, not if they attend and are not picked.
+- Jiti picks the 10 students. They must be comfortable in English.
+- Jiteshwari Jain: IIM Visakhapatnam alumna, 7+ years in digital marketing, has trained teams at IRCTC and HCLTech.
+- "86% of 160+ students placed in 2 months": always the full line.
+- Check the batch date with Jiti before using it. The academy pages in `becarrot-website/academy/` win over this file.
+
+## Links
+
+| For | Link |
+|---|---|
+| Students | https://academy.becarrot.com/?src=instagram |
+| Working people | https://academy.becarrot.com/professionals/?src=instagram |
+| Parents | https://academy.becarrot.com/parents/?src=instagram |
+
+Each reel gets a DM keyword. The reply is the right link plus `&utm_content=<reel name>`, so the leads sheet shows which
+reel brought the booking.
+
+## Rules
+
+- No "guaranteed job", "100% placement" or promised salary. No IIM logo. No logo shown as a hiring partner unless it is one.
+- Nothing invented is called real: no made-up reviews, results or student stories.
+- A student appears only with their yes. Client ads and dashboards only with that client's yes; hide names, spend and leads.
+- Script yes before spending credits. **Nothing is posted until Jiti says yes to the final video.** No ad spend without a yes.
+- Start with 4 reels a week. Stories can be long, 60 to 120 seconds (user, 23 Dec). One reel, one idea, one next step.
+- Load the `academy-stories` skill before writing. Add every script verdict there.
+- Post only with the academy's own access, never JPP World's or another client's.
+- Comments and DMs: scheduled check, 9 am to 10 pm. Never promise a job or salary. Refunds, complaints and partnerships go to Jiti.
+
+## Bio (proposed)
+
+Name: Jiti | Digital Marketing + AI Course
+
+```
+Zero se digital marketing + AI 💻
+Live weekend classes, 10 students a batch
+Job assistance, no false promises
+👇 ₹299 demo, Saturday 12 baje
+```
+
+## The five shows (locked, 23 Dec 2026)
+
+Same format every time, so people recognise it. No script without a show.
+
+| Show | What happens every time | In 10 reels | Needs |
+|---|---|---|---|
+| Interview Room | Same room, same strict interviewer, new candidate, one task; stuck, then the right way | 3 | Claude makes it; Jiti checks the answer is right |
+| 90 Din | One or two real students from the first class to month 3, good weeks and bad | 2 | Written consent, 15 s of phone video a week, filming in class |
+| Jiti, sach bolo | One real doubt, one honest answer, 30 s | 2 | Jiti's answer and one clip to camera |
+| AI vs Main | One job-related task, by hand and with AI, timer on screen | 2 | A real screen recording, by anyone on the team |
+| Ghar wale | The same animated family: Mummy, Papa, a job-hunting son or daughter | 1 | Claude makes it |
+
+- Working people: 2 of 10 (one in Interview Room, one in Sach bolo).
+- If no student agrees to 90 Din, its two reels go to Interview Room and Sach bolo. The agreement must come before 2 January.
+- 90 Din shows the truth, even if a student struggles. Never promise how it ends. No other student's face or name without their yes.
+- AI vs Main: real times and real answers only. Never mock the jobless person. Every story must reach the course.
+- Week: Monday Interview Room, Wednesday AI vs Main, Thursday Sach bolo or 90 Din (ask for Saturday's demo), Sunday Ghar wale or Interview Room.
+
+## Topics for later
+
+| Show | Topic | First line |
+|---|---|---|
+| Interview Room | The fresher job that wants experience | "Fresher chahiye. Do saal experience ke saath." |
+| Interview Room | A BPO worker opens the appraisal letter (working people) | "Badhai ho! Salary badh gayi. Aath sau rupaye." |
+| AI vs Main | Practise tonight with an AI interviewer | "Kal interview hai? Aaj raat AI se practice kar lo." |
+| Sach bolo | The other 14% (needs Jiti's true answer) | "86% placed. Toh baaki 14% ka kya hua?" |
+| Sach bolo | Switching without quitting (working people) | "Naukri chhode bina switch ho sakta hai?" |
+| Sach bolo | An ad Jiti really switched off (only if true) | "Sabse sundar ad maine band kar diya." |
+
+## Results
+
+Fill in after 24 and 72 hours. Compare after 10 reels.
+
+| Posted | Reel | Show | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
+|---|---|---|---|---|---|---|---|---|---|
