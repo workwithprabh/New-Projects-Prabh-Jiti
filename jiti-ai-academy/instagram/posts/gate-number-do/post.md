@@ -1,6 +1,6 @@
 # Gate Number Do: draft post
 
-**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 53 s: the user turned down the first cut ("visuals are not making sense"); second cut with Deepak in the picture made 25 Dec, waiting for a yes. Not posted.
+**Status:** script and voice approved by the user, 25 Dec 2026. Film `film.mp4`, 1 min 53 s: the user turned down the first cut ("visuals are not making sense"); second cut with Deepak in the picture, then five editing fixes the user asked for, 25 Dec; waiting for a yes. Not posted.
 
 - DM keyword: **GATE**
 - Reel name for tracking: `gate-number-do`
