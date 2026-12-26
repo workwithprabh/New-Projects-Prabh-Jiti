@@ -14,17 +14,18 @@ const BRANDS = `<div class="logos">${[['hyundai.svg',34],['tata-motors.svg',32],
   .map(([f, h]) => `<span>${img('brands/'+f, h)}</span>`).join('')}</div>`;
 const tools = (...t) => t.map(x => img(`tools/${x}.svg`, 62)).join('');
 const row = a => `<div class="row">${a.map(([f, h]) => img(f, h)).join('')}</div>`;
-const JITI = '<h3>Your teacher Jiti runs marketing for</h3>' + row([['brands/hyundai.svg',30],['brands/tata-motors.svg',28],['brands/mahindra.svg',28],['brands/fortis.svg',58]]);
-const HIRING = '<h3>Our hiring partners</h3>' + row([['partners/accenture.svg',52],['partners/cognizant.svg',46],['partners/genpact.png',72],['partners/wns.png',62]]);
+const HIRING = row([['partners/accenture.svg',50],['partners/cognizant.svg',43],['partners/genpact.png',70],['partners/wns.png',60]]);
+const BRANDROW = row([['brands/hyundai.svg',25],['brands/tata-motors.svg',23],['brands/fortis.svg',48]]);
 const list = a => `<ul>${a.map(([b, t]) => `<li><b>${b}</b>${t ? `<i>${t}</i>` : ''}</li>`).join('')}</ul>`;
 const cta = `<div class="btn">Register for demo <em>₹299</em></div>`;
 const small = 'Job assistance, not a job guarantee. Each company decides who it hires.';
 
-// Five things only: course, job assistance, one row of logos, fee, button. The user found more than that cluttered (26 Dec 2026).
-const poster = (h, logos) => ({ w: 1080, h, html: `<div class="poster">
-    <div class="hero"><div class="txt"><p class="name">Jiti AI Academy</p><h1>Digital<br>Marketing<br>+&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div>
-      <div class="photo" style="background-image:url(${uri('jiti.webp')})"></div></div>
-    <div class="proof">${logos}</div>
+// Order = the viewer's questions: what is it, will I get a job, can I trust them, how much, what now.
+// Gold stops the scroll, white holds the proof, black is the action. Keep it to these (user, 26 Dec 2026: not cluttered).
+const poster = h => ({ w: 1080, h, html: `<div class="poster">
+    <p class="name">Jiti AI Academy</p><h1>Digital Marketing<br>+&nbsp;AI Course</h1><p class="with">with Job Assistance</p>
+    <div class="proof"><h3>Our hiring partners</h3>${HIRING}
+      <div class="jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
     <div class="fee"><div><p>3-month course fee</p><strong>${FEE}</strong></div><div class="btn">Register for<br><em>₹299 demo</em></div></div>
   </div>` });
 const card = (cls, html) => ({ w: 1080, h: 1080, html: `<div class="card ${cls}">${html}</div>` });
@@ -36,7 +37,7 @@ const fee = card('gold', `<p class="lab">Course fee</p><strong class="big">${FEE
     <p class="line">Full refund in the first week if the course isn't right.</p>${cta}<p class="when">Saturday, 12 noon, live on Google Meet.<br>The ₹299 comes off the fee if you join.</p>`);
 
 const ads = {
-  'career-static-4x5': poster(1350, JITI), 'career-static-4x5-option-b': poster(1350, HIRING),
+  'career-static-4x5': poster(1350),
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
@@ -50,9 +51,11 @@ const ads = {
 
 const css = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",sans-serif;color:#0F0F0F;-webkit-font-smoothing:antialiased}
 u,em,i{text-decoration:none;font-style:normal}h1,h2,h3,b,strong{font-weight:800;letter-spacing:-.02em}
-.poster{height:100vh;background:#fff;display:flex;flex-direction:column}.hero{display:flex;flex:1;min-height:0}.hero .txt{padding:72px 0 0 64px}.hero h1{font-size:102px;margin-top:118px}
-.with{display:inline-block;background:#FFC527;font-size:50px;font-weight:800;letter-spacing:-.025em;padding:12px 20px 18px;margin-top:44px;white-space:nowrap}.hero .photo{width:440px;background-position:44% 30%}
-.proof{padding:52px 64px 56px}.proof h3{font-size:36px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
+.poster{height:100vh;background:#FFC527;display:flex;flex-direction:column;justify-content:space-between;padding:58px 64px 60px}.poster .name{font-size:32px}.poster h1{font-size:114px;margin-top:0;white-space:nowrap}
+.with{align-self:flex-start;background:#0F0F0F;color:#fff;font-size:62px;font-weight:800;letter-spacing:-.03em;padding:12px 28px 20px;white-space:nowrap}
+.proof{background:#fff;border-radius:28px;padding:42px 44px 40px}.proof h3{font-size:36px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.jiti{display:flex;align-items:center;gap:32px;border-top:2px solid #E4E4E4;margin-top:38px;padding-top:34px}.jiti>div:last-child{flex:1}.jiti .row{margin-top:20px}
+.face{flex:none;width:172px;height:172px;border-radius:50%;border:6px solid #FFC527;background-size:400px;background-position:-128px -106px}
 .top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
 h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}
@@ -60,7 +63,7 @@ h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{c
 h3{font-size:34px}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);row-gap:20px;column-gap:56px;align-items:center;margin:18px 0 14px}.logos span{display:flex;align-items:center}.logos img{max-width:100%;object-fit:contain}.logos b{font-weight:800}
 .small{font-size:22px;font-weight:500;color:#4A4A4A}
-.fee{background:#FFC527;display:flex;justify-content:space-between;align-items:center;padding:44px 64px 52px}.fee p{font-size:32px;font-weight:700}.fee strong{display:block;font-size:138px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
+.fee{display:flex;justify-content:space-between;align-items:center}.fee p{font-size:32px;font-weight:700}.fee strong{display:block;font-size:138px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
 .btn{background:#0F0F0F;color:#fff;font-size:36px;font-weight:800;padding:26px 34px;border-radius:14px;white-space:nowrap;display:inline-block}.btn em{color:#FFC527}
 .card{width:1080px;height:1080px;padding:80px 76px;display:flex;flex-direction:column}.dark{background:#0F0F0F;color:#fff}.light{background:#fff}.gold{background:#FFC527}
 .offer{padding:0}.offer .txt{padding-left:60px}.offer .txt h1{font-size:104px;margin-top:44px}.offer .photo{width:415px}.feeline{display:flex;justify-content:space-between;align-items:center;padding:34px 60px 44px;font-size:36px;font-weight:700;line-height:1.3}.feeline .r{text-align:right;color:#FFC527;font-size:30px;line-height:1.1}.feeline strong{display:block;font-size:92px;letter-spacing:-.045em;line-height:1.05}
@@ -78,7 +81,7 @@ h2{font-size:84px;line-height:1.05;letter-spacing:-.035em}ul{list-style:none;mar
     // Fails instead of saving a picture with text cut off or the wrong font.
     const bad = await p.evaluate(() => [document.fonts.check('800 40px "Plus Jakarta Sans"') && document.fonts.size > 0 ? '' : 'font missing',
       document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth ? 'too big for the page' : '',
-      ...[...document.querySelectorAll('.top .txt,.hero .txt,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className)].filter(Boolean));
+      ...[...document.querySelectorAll('.top .txt,.poster,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className)].filter(Boolean));
     if (bad.length) { console.error(name, bad); process.exitCode = 1; }
     await p.screenshot({ path: path.join(__dirname, name + '.png') });
   }
