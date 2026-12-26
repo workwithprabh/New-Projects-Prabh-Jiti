@@ -1,6 +1,6 @@
 # Round 6: long story films, same rules as Do Tiffin, Gate Number Do and Achaar
 
-**Status, 25 Dec 2026:** written after the user turned down the short Interview Room scripts ("let's just follow the previous rules that we have done for the four social media videos"). **Both scripts approved the same day ("Approve both scripts").** Voices: one take each, eleven_v4, about 2,056 credits in all; waiting for a yes on them.
+**Status, 25 Dec 2026:** written after the user turned down the short Interview Room scripts ("let's just follow the previous rules that we have done for the four social media videos"). **Both scripts approved the same day ("Approve both scripts").** Voices: one take each, eleven_v4, about 2,056 credits in all; **both approved on 26 Dec 2026 ("Approve both voices").**
 Post "Ek Shirt" first: "Dadi" ends with someone at home who knew, like Do Tiffin and Recorded Call, so keep other reels between them.
 
 ## 1. Ek Shirt, Do Dost (freshers) · help shown: WhatsApp job group

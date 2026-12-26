@@ -1,0 +1,32 @@
+# Ek Shirt, Do Dost: waiting for the user's yes on the film
+
+**Status:** script approved 25 Dec 2026, both voices approved 26 Dec 2026. Film `film.mp4`, 2 min 14 s, made 26 Dec 2026. **Not approved for posting yet.**
+
+- DM keyword: **SHIRT**
+- Reel name for tracking: `ek-shirt`
+
+## Caption
+
+Do dost. Interview ki shirt ek. Aur interview kal subah, das baje.
+
+Nikhil ne message chhupa liya. Phir jeb mein ek parchi mili.
+
+Yeh kahani banayi hui hai. Isliye hum bhi nahi bataate ki naukri kise mili.
+
+Jiti AI Academy: digital marketing, AI ke saath. Live classes, sirf weekend pe. CV, mock interview aur job group mein bhi madad.
+₹299 demo class, har Saturday, 12 baje, Google Meet pe.
+
+Link chahiye? "SHIRT" DM karo.
+
+#DigitalMarketing #AIMarketing #FresherJobs #Dosti #Hinglish
+
+## Pinned comment
+
+Aapka Sameer kaun hai? Tag karo 👇
+
+## DM reply to SHIRT
+
+Hi! Yeh raha demo class ka link: https://academy.becarrot.com/?src=instagram&utm_content=ek-shirt
+Saturday, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
+
+If they already have a job: https://academy.becarrot.com/professionals/?src=instagram&utm_content=ek-shirt

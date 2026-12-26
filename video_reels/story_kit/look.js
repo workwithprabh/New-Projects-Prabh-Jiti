@@ -13,7 +13,7 @@ export const group = p => { const g = new THREE.Group(); p.add(g); return g; };
 export const quad = (p, w, h, tex, pos, o) => add(p, new THREE.PlaneGeometry(w, h), flat('#fff', { map: tex, transparent: true }), pos, { noInk: true, ...o });
 
 /* ---------- people: hands and knees are placed again on every frame. Hand places are measured from the person ---------- */
-const UP = V(0, 1, 0), lay = (m, a, b) => { const d = b.clone().sub(a); m.position.copy(a).addScaledVector(d, .5); m.scale.y = d.length(); m.quaternion.setFromUnitVectors(UP, d.normalize()); };
+const UP = V(0, 1, 0); export const lay = (m, a, b) => { const d = b.clone().sub(a); m.position.copy(a).addScaledVector(d, .5); m.scale.y = d.length(); m.quaternion.setFromUnitVectors(UP, d.normalize()); };
 export const put = (parent, o) => {
   const p = person(parent, { arms: [], openFace: true, eyes: 1.28, ...o }), mouth = p.head.children.at(-1), hairTop = p.head.children[3], T = toon(o.top), L = toon(o.legs);
   p.g.children.slice(0, 4).forEach(m => p.g.remove(m)); // the kit's straight legs

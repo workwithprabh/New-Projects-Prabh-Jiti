@@ -16,7 +16,7 @@ export const mummy = g => { // teal suit, maroon dupatta, bun, bindi
   ball(p.head, .1, '#2b2022', [0, .02, -.25]); ball(p.head, .015, '#b3261e', [0, .115, .172], { noInk: true }); for (const s of [-1, 1]) ball(p.head, .017, '#cfd6df', [s * .185, -.07, .03]); return p;
 };
 export const boss = (g, top, hair, o = {}) => { const p = put(g, { skin: '#d0a077', top, legs: '#2f333d', hair, ...o }); collar(p, '#ffffff'); limb(p.g, [0, 1.27, .17], [0, 1.02, .2], .022, o.tie || '#7c2f3b'); return p; };
-function collar(p, c) { for (const s of [-1, 1]) limb(p.g, [s * .02, 1.27, .165], [s * .085, 1.335, .105], .02, c); for (let i = 0; i < 3; i++) ball(p.g, .009, flat('#6b7280'), [0, 1.2 - i * .1, .176 + .004 * i], { noInk: true }); }
+export function collar(p, c) { for (const s of [-1, 1]) limb(p.g, [s * .02, 1.27, .165], [s * .085, 1.335, .105], .02, c); for (let i = 0; i < 3; i++) ball(p.g, .009, flat('#6b7280'), [0, 1.2 - i * .1, .176 + .004 * i], { noInk: true }); }
 
 /* ---------- things ---------- */
 export const tiffin = (g, big = 1) => { // round tiers, clip and handle. t.lid(0..1) lifts the top
