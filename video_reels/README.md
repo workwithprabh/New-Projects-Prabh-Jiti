@@ -169,7 +169,8 @@ film has its own folder (`do-tiffin/`, `recorded-call/`: `world.js` places and p
 - Render: `node render.js academy_ai_hiring/scene_v4.html silent.mp4 45.8 30`, then in the folder `python3 mix_v4.py`, then join the two with ffmpeg.
 - Effects and music are read from `academy_students/` (`sfx/`, `music_v2.mp3`). Older versions and the student ad are on branch `claude/funny-faraday-yb62rh`.
 - The student ad's v7 files are **not** in the repo: they show a student's name and photo, and this repo is public. The user was sent them as student-ad-v7-source.zip.
-- Brand logos: use them in a live ad only with the brand's written permission (COURSE-PLAN.md).
+- Brand logos (Hyundai, Mahindra, Tata, Myntra, Zepto, Medanta, Fortis): the user said on 26 Dec 2026 that written permission is there. Any other brand needs its own.
+- Still to confirm before the ads run: the six hiring partners, student consent, records for the 86%, and that all seven brands are current (the voice says "aaj").
 
 ## 9. Next steps
 
