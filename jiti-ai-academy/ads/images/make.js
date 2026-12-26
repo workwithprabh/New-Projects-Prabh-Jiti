@@ -10,9 +10,11 @@ const PARTNERS = k => `<div class="logos">${[
   img('partners/accenture.svg', 50*k), img('partners/cognizant.svg', 46*k), img('partners/genpact.png', 68*k),
   img('partners/concentrix.svg', 38*k), img('partners/wns.png', 66*k), `<b style="font-size:${31*k}px">Teleperformance</b>`,
 ].map(x => `<span>${x}</span>`).join('')}</div>`;
-const BRANDS = `<div class="logos">${[['hyundai.svg',34],['tata.svg',62],['mahindra.svg',34],['myntra.svg',54],['zepto.svg',48],['fortis.svg',56]]
+const BRANDS = `<div class="logos">${[['hyundai.svg',34],['tata-motors.svg',32],['mahindra.svg',34],['myntra.svg',54],['zepto.svg',48],['fortis.svg',56]]
   .map(([f, h]) => `<span>${img('brands/'+f, h)}</span>`).join('')}</div>`;
 const tools = (...t) => t.map(x => img(`tools/${x}.svg`, 62)).join('');
+const RUNS = tall => `<div class="runs"><h3>Taught live by Jiti. She runs marketing for</h3>${tall ? BRANDS : `<div>${[['hyundai.svg',29],['tata-motors.svg',27],['mahindra.svg',27],['fortis.svg',54]]
+  .map(([f, h]) => img('brands/'+f, h)).join('')}</div>`}</div>`;
 const list = a => `<ul>${a.map(([b, t]) => `<li><b>${b}</b>${t ? `<i>${t}</i>` : ''}</li>`).join('')}</ul>`;
 const cta = `<div class="btn">Register for demo <em>₹299</em></div>`;
 const small = 'Job assistance, not a job guarantee. Each company decides who it hires.';
@@ -22,6 +24,7 @@ const poster = (h, who, lead) => ({ w: 1080, h, html: `
     <div class="top"><div class="txt"><p class="name">Jiti AI Academy</p>${who ? `<p class="who">${who}</p>` : ''}
       <h1>Digital<br>Marketing<br><u>+&nbsp;AI</u> Course</h1></div><div class="photo" style="background-image:url(${uri('jiti.webp')})"></div></div>
     <div class="job">with Job Assistance</div>
+    ${RUNS(h > 1500)}
     <div class="facts"><span><b>3 months</b>live on Google Meet</span><span><b>Sat and Sun</b>every class recorded</span><span><b>10 students</b>in a batch</span></div>
     <div class="white"><h3>Our hiring partners</h3>${PARTNERS(1)}<p class="small">${small}</p></div>
     <div class="fee"><div><p>Course fee</p><strong>${FEE}</strong><p>or ${PART}</p></div><div>${cta}<p class="when">Saturday, 12 noon, live with Jiti</p></div></div>
@@ -51,19 +54,20 @@ const ads = {
 const css = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",sans-serif;color:#0F0F0F;-webkit-font-smoothing:antialiased}
 u,em,i{text-decoration:none;font-style:normal}h1,h2,h3,b,strong{font-weight:800;letter-spacing:-.02em}
 .poster{width:1080px;height:100vh;background:#0F0F0F;color:#fff;display:flex;flex-direction:column}
-.top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:56px 0 30px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:22px;font-size:32px;font-weight:700;color:#FFC527}
-h1{font-size:98px;line-height:1.02;margin-top:26px;letter-spacing:-.035em}h1 u{color:#FFC527}
+.top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
+h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}
-.job{background:#FFC527;color:#0F0F0F;font-size:76px;font-weight:800;letter-spacing:-.03em;padding:14px 60px 22px;line-height:1.1}
-.facts{display:flex;justify-content:space-between;padding:30px 60px;font-size:26px;font-weight:500;color:#D6D6D6}.facts b{display:block;font-size:38px;color:#fff}
-.white{background:#fff;color:#0F0F0F;padding:30px 60px 24px}h3{font-size:36px}
-.logos{display:grid;grid-template-columns:repeat(3,1fr);row-gap:30px;column-gap:56px;align-items:center;margin:26px 0 22px}.logos span{display:flex;align-items:center}.logos img{max-width:100%;object-fit:contain}.logos b{font-weight:800}
+.job{background:#FFC527;color:#0F0F0F;font-size:72px;font-weight:800;letter-spacing:-.03em;padding:8px 60px 16px;line-height:1.1}
+.facts{display:flex;justify-content:space-between;padding:20px 60px 22px;font-size:25px;font-weight:500;color:#D6D6D6}.facts b{display:block;font-size:38px;color:#fff}
+.runs{background:#fff;color:#0F0F0F;padding:24px 60px 26px}.runs h3{font-size:39px}.runs>div:not(.logos){display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.white{background:#fff;color:#0F0F0F;padding:24px 60px 20px}h3{font-size:34px}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);row-gap:20px;column-gap:56px;align-items:center;margin:18px 0 14px}.logos span{display:flex;align-items:center}.logos img{max-width:100%;object-fit:contain}.logos b{font-weight:800}
 .small{font-size:22px;font-weight:500;color:#4A4A4A}
-.fee{background:#FFC527;color:#0F0F0F;display:flex;justify-content:space-between;align-items:center;padding:30px 60px 38px}.fee p{font-size:28px;font-weight:700}.fee strong{display:block;font-size:104px;line-height:1.05;letter-spacing:-.045em}
+.fee{background:#FFC527;color:#0F0F0F;display:flex;justify-content:space-between;align-items:center;padding:22px 60px 28px}.fee p{font-size:28px;font-weight:700}.fee strong{display:block;font-size:104px;line-height:1.05;letter-spacing:-.045em}
 .btn{background:#0F0F0F;color:#fff;font-size:36px;font-weight:800;padding:26px 34px;border-radius:14px;white-space:nowrap;display:inline-block}.btn em{color:#FFC527}.fee .when{font-size:23px;margin-top:14px;text-align:center;font-weight:600}
-.tall .txt{padding-top:150px}.tall h1{font-size:112px}.tall .photo{width:470px}.tall .job{font-size:86px}.tall .facts{padding:40px 60px}.tall .white{padding:44px 60px 34px}.tall .logos{row-gap:46px;margin:40px 0 34px}.tall .fee{padding:44px 60px 190px}
+.tall .txt{padding-top:140px}.tall .runs{padding:36px 60px 40px}.who~h1{font-size:84px}.tall h1{font-size:100px}.tall .photo{width:470px}.tall .job{font-size:86px}.tall .facts{padding:40px 60px}.tall .white{padding:36px 60px 30px}.tall .logos{row-gap:36px;margin:30px 0 26px}.tall .fee{padding:36px 60px 130px}
 .card{width:1080px;height:1080px;padding:80px 76px;display:flex;flex-direction:column}.dark{background:#0F0F0F;color:#fff}.light{background:#fff}.gold{background:#FFC527}
-.offer{padding:0}.offer .txt{padding-left:60px}.offer h1{font-size:104px;margin-top:44px}.offer .photo{width:415px}.feeline{display:flex;justify-content:space-between;align-items:center;padding:34px 60px 44px;font-size:36px;font-weight:700;line-height:1.3}.feeline .r{text-align:right;color:#FFC527;font-size:30px;line-height:1.1}.feeline strong{display:block;font-size:92px;letter-spacing:-.045em;line-height:1.05}
+.offer{padding:0}.offer .txt{padding-left:60px}.offer .txt h1{font-size:104px;margin-top:44px}.offer .photo{width:415px}.feeline{display:flex;justify-content:space-between;align-items:center;padding:34px 60px 44px;font-size:36px;font-weight:700;line-height:1.3}.feeline .r{text-align:right;color:#FFC527;font-size:30px;line-height:1.1}.feeline strong{display:block;font-size:92px;letter-spacing:-.045em;line-height:1.05}
 h2{font-size:84px;line-height:1.05;letter-spacing:-.035em}ul{list-style:none;margin-top:50px;flex:1;display:flex;flex-direction:column;justify-content:space-between}li{display:flex;justify-content:space-between;align-items:center;font-size:44px;line-height:1.2;border-top:3px solid #ddd;padding-top:28px;padding-bottom:20px}.dark li{border-color:#3a3a3a}li b{font-weight:700}li i{display:flex;gap:16px}li i img{background:#fff;border-radius:12px;padding:9px;width:62px;object-fit:contain}
 .light .small{margin-top:auto;font-size:26px;padding-top:24px}.light>.logos{grid-template-columns:repeat(2,1fr);row-gap:80px;margin:84px 0 76px}.note{font-size:40px;font-weight:600;line-height:1.35}
 .gold{justify-content:space-between}.lab{font-size:52px;font-weight:700}.big{font-size:226px;line-height:.95;letter-spacing:-.06em;margin-left:-8px}.or{font-size:56px;font-weight:800;letter-spacing:-.02em}.line{font-size:38px;font-weight:600;border-top:3px solid #0F0F0F;padding-top:34px;margin-top:20px}.gold .btn{font-size:62px;padding:36px;text-align:center;border-radius:18px}.gold .when{font-size:33px;font-weight:600;line-height:1.4}
