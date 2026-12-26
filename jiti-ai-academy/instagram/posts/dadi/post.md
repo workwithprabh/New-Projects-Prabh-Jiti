@@ -1,6 +1,6 @@
 # Dadi Ko Sunai Nahi Deta: waiting for the user's yes
 
-**Status:** script approved 25 Dec 2026, all voices approved 26 Dec 2026. Film `film.mp4`, 2 min 13 s, made 26 Dec 2026. **Not approved yet.** Next free slot: Wednesday 30 Dec 2026, 8 pm India time.
+**Status:** script approved 25 Dec 2026, all voices approved 26 Dec 2026. Film `film.mp4`, 2 min 13 s, made 26 Dec 2026, corrected the same day after the user's hard check (machine shown and named at the start, several times of day, quiet lines raised). **Not approved yet.** Next free slot: Wednesday 30 Dec 2026, 8 pm India time.
 
 - DM keyword: **DADI**
 - Reel name for tracking: `dadi`

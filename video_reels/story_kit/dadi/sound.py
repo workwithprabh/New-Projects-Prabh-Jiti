@@ -7,6 +7,9 @@ from sfx import *
 END = 133.4
 fx, music, rng, voice = start(END, sys.argv[1])
 v = lambda x: x + .3  # same as film.js
+voice = voice.copy()
+for a, b, db in ((49.35, 50.8, 9), (108.8, 109.75, 5), (130.0, 131.0, 3)):  # three lines the voice says too softly to be followed on a phone
+    voice *= 1 + (10 ** (db / 20) - 1) * gate(a, b, .06)[:len(voice)]
 
 # places: a room at home, an office, a night. Nothing at all while her voice is gone and after the worst sentence
 home = sum(gate(v(a), v(b)) for a, b in ((-.3, 5.8), (22.9, 37.5), (45.5, 74.5), (104.7, 133)))
@@ -36,7 +39,7 @@ for x in np.arange(v(40.4), v(41.75), .1): key(x, .045 * (.7 + .5 * rng.random()
 put(tone(988, .3, 9), v(42.1), .04); key(v(44.62), .1); thud(v(44.7), .07)
 laughs(v(45.6)); laughs(v(46.35), 3); cloth(v(46.9), .04)
 cloth(v(51.05), .04); put(tone(392, .16, 12), v(52.65), .03); put(tone(294, .3, 8), v(52.85), .03)
-for x in (53.65, 60.35, 63.45): put(tone(740, .1, 18), v(x), .035); key(v(x), .05)  # a new day
+for x in (53.65, 54.5, 55.4, 56.3, 60.35, 63.45): put(tone(740, .1, 18), v(x), .035); key(v(x), .05)  # a new day
 for x in (58.45, 58.9, 60.6, 61.0): shout(v(x), .03)
 for x in (59.3, 61.5): cloth(v(x), .04)
 key(v(64.52), .09); put(hiss(.2, 1500, 6000, 14), v(64.55), .05); put(tone(1568, .3, 10), v(64.75), .04)  # the lid, and she turns
@@ -53,7 +56,7 @@ cloth(v(94.0), .05); put(tone(1175, .5, 6, (1, .3)), v(96.32), .045)
 put(hiss(.45, 700, 2600, 4), v(97.45), .035); cloth(v(98.35), .07); thud(v(98.55), .1)
 for x in np.arange(v(98.8), v(101.4), .55): shout(x, .035)
 put(tone(150, .2, 10, (1, .5)), v(102.25), .04); cloth(v(103.8), .04)
-cloth(v(106.0), .03, .4); cloth(v(112.3), .05)
+cloth(v(106.0), .03, .4); thud(v(111.78), .05)
 for x in np.arange(v(111.2), v(113.3), .4): key(x, .015)  # needles
 put(tone(196, .5, 6, (1, .5)), v(114.98), .05)
 key(v(117.55), .08); put(hiss(.35, 600, 2800, 7), v(119.5), .05)
@@ -65,7 +68,7 @@ for i, f in enumerate((1568, 2093)): put(tone(f, .5, 8), v(131.17) + .06 * i, .0
 SAD = (0, 3, 7, 12, 10, 7, 3, 2)
 notes(.5, v(5.7), RISE, .42, .032); notes(v(10.1), v(15.4), SAD, .5, .032); notes(v(19.0), v(22.6), SAD, .5, .034); notes(v(23.1), v(35.0), RISE, .5, .03); notes(v(37.9), v(44.4), SAD, .6, .03); notes(v(46.0), v(52.5), RISE, .5, .03)
 notes(v(53.7), v(71.7), RISE, .34, .036); notes(v(75.0), v(79.0), SAD, .72, .03); notes(v(84.2), v(87.8), SAD, .8, .032); notes(v(97.6), v(104.5), RISE, .26, .042)
-notes(v(105.0), v(113.2), RISE, .5, .032); notes(v(117.0), v(121.4), RISE, .5, .03); notes(v(123.0), v(129.6), RISE, .5, .032); notes(v(131.2), END - .3, RISE, .3, .048)
+notes(v(105.0), v(111.2), RISE, .5, .032); notes(v(117.0), v(121.4), RISE, .5, .03); notes(v(123.0), v(129.6), RISE, .5, .032); notes(v(131.2), END - .3, RISE, .3, .048)
 music *= gate(0, END, 1)
 print('voice %.1f dB, silence in the first interview %.1f, silence after the shout %.1f, notes %.1f' % (r(voice, 0, 40), r(fx + music, v(16.7), v(18.4)), r(fx + music, v(82.8), v(84.0)), r(music, v(55), v(62))))
 finish(fx + music, voice, sys.argv[2])

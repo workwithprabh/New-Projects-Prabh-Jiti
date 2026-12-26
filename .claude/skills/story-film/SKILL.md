@@ -97,3 +97,14 @@ eyes, showed Amit, Neha or a wall. Every technical check had passed. So, before 
 - Say that the story is made up. No real customer, student or result unless that person agreed.
 - Only facts and prices the brand confirmed. No other company's logo as if it were a partner.
 - Tell the user what you could not judge: how it sounds, how the movement feels.
+
+## From the hard check of "Dadi" (26 Dec 2026)
+
+The film had passed every technical check and was rated 9 too early. Before giving any rating, look at **two pictures from every second** of the finished film:
+
+- **The object the ending needs is fully visible in the first shot,** named once by a small label or the voice. A hand covered Dadi's machine. Show it again just before the turn.
+- **"Every day" needs several days or times of day on screen.** One picture for five seconds is the slowest part of a film. No picture stays still for more than about 3 seconds.
+- **No empty screens.** A phone page opens with its first line already there.
+- **Captions off the mouth in close-ups:** the mouth sits above y 1100.
+- **Nobody hides the person behind them** when that person is the point of the shot.
+- **Measure each spoken line.** A line 10 dB under the next one is lost on a phone; raise it in `sound.py`, no new recording needed.
