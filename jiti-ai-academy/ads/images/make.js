@@ -22,7 +22,15 @@ const small = 'Job assistance, not a job guarantee. Each company decides who it 
 
 // Order = the viewer's questions: what is it, will I get a job, can I trust them, how much, what now.
 // Gold stops the scroll, white holds the proof, black is the action. Keep it to these (user, 26 Dec 2026: not cluttered).
-const poster = h => ({ w: 1080, h, html: `<div class="poster">
+const COLOURS = { // background, text on it, block behind "with Job Assistance" and its text, button, its text, ₹299
+  gold: ['#FFC527', '#0F0F0F', '#0F0F0F', '#fff', '#0F0F0F', '#fff', '#FFC527'],
+  blue: ['#1437D8', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
+  black: ['#0F0F0F', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
+  green: ['#064E3B', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
+  red: ['#C8102E', '#fff', '#fff', '#C8102E', '#0F0F0F', '#fff', '#FFC527'],
+  purple: ['#4B1FB8', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
+};
+const poster = (h, c) => ({ w: 1080, h, html: `<div class="poster ${h > 1500 ? 'tall' : ''}" style="${['bg','ink','tag','tagink','btn','btnink','em'].map((k, i) => `--${k}:${COLOURS[c][i]}`).join(';')}">
     <p class="name">Jiti AI Academy</p><h1>Digital Marketing<br>+&nbsp;AI Course</h1><p class="with">with Job Assistance</p>
     <div class="proof"><h3>Our hiring partners</h3>${HIRING}
       <div class="jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
@@ -37,7 +45,7 @@ const fee = card('gold', `<p class="lab">Course fee</p><strong class="big">${FEE
     <p class="line">Full refund in the first week if the course isn't right.</p>${cta}<p class="when">Saturday, 12 noon, live on Google Meet.<br>The ₹299 comes off the fee if you join.</p>`);
 
 const ads = {
-  'career-static-4x5': poster(1350),
+  ...Object.fromEntries(Object.keys(COLOURS).flatMap(c => [[`career-static-1x1-${c}`, poster(1080, c)], [`career-static-9x16-${c}`, poster(1920, c)]])),
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
@@ -51,11 +59,13 @@ const ads = {
 
 const css = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",sans-serif;color:#0F0F0F;-webkit-font-smoothing:antialiased}
 u,em,i{text-decoration:none;font-style:normal}h1,h2,h3,b,strong{font-weight:800;letter-spacing:-.02em}
-.poster{height:100vh;background:#FFC527;display:flex;flex-direction:column;justify-content:space-between;padding:58px 64px 60px}.poster .name{font-size:32px}.poster h1{font-size:114px;margin-top:0;white-space:nowrap}
-.with{align-self:flex-start;background:#0F0F0F;color:#fff;font-size:62px;font-weight:800;letter-spacing:-.03em;padding:12px 28px 20px;white-space:nowrap}
-.proof{background:#fff;border-radius:28px;padding:42px 44px 40px}.proof h3{font-size:36px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
-.jiti{display:flex;align-items:center;gap:32px;border-top:2px solid #E4E4E4;margin-top:38px;padding-top:34px}.jiti>div:last-child{flex:1}.jiti .row{margin-top:20px}
-.face{flex:none;width:172px;height:172px;border-radius:50%;border:6px solid #FFC527;background-size:400px;background-position:-128px -106px}
+.poster{height:100vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:44px 60px 46px}.poster .name{font-size:29px}.poster h1{font-size:102px;margin-top:-4px;line-height:1;white-space:nowrap}
+.with{align-self:flex-start;background:var(--tag);color:var(--tagink);font-size:54px;font-weight:800;letter-spacing:-.03em;padding:7px 24px 14px;white-space:nowrap}
+.proof{background:#fff;color:#0F0F0F;border-radius:26px;padding:28px 40px 28px}.poster .btn{background:var(--btn);color:var(--btnink)}.poster .btn em{color:var(--em)}
+.proof h3{font-size:34px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.jiti{display:flex;align-items:center;gap:32px;border-top:2px solid #E4E4E4;margin-top:22px;padding-top:22px}.jiti>div:last-child{flex:1}.jiti .row{margin-top:16px}
+.face{flex:none;width:138px;height:138px;border-radius:50%;border:5px solid #FFC527;background-size:320px;background-position:-102px -85px}
+.poster.tall{padding:236px 64px 300px}.tall .name{font-size:34px}.poster.tall h1{font-size:114px}.tall .with{font-size:64px;padding:12px 28px 20px}.tall .proof{padding:44px 44px 42px}.tall .row{margin-top:32px}.tall .jiti{margin-top:40px;padding-top:36px}.tall .face{width:172px;height:172px;background-size:400px;background-position:-128px -106px}.poster.tall .fee strong{font-size:138px}
 .top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
 h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}
@@ -63,7 +73,7 @@ h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{c
 h3{font-size:34px}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);row-gap:20px;column-gap:56px;align-items:center;margin:18px 0 14px}.logos span{display:flex;align-items:center}.logos img{max-width:100%;object-fit:contain}.logos b{font-weight:800}
 .small{font-size:22px;font-weight:500;color:#4A4A4A}
-.fee{display:flex;justify-content:space-between;align-items:center}.fee p{font-size:32px;font-weight:700}.fee strong{display:block;font-size:138px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
+.fee{display:flex;justify-content:space-between;align-items:center}.fee p{font-size:32px;font-weight:700}.fee strong{display:block;font-size:124px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
 .btn{background:#0F0F0F;color:#fff;font-size:36px;font-weight:800;padding:26px 34px;border-radius:14px;white-space:nowrap;display:inline-block}.btn em{color:#FFC527}
 .card{width:1080px;height:1080px;padding:80px 76px;display:flex;flex-direction:column}.dark{background:#0F0F0F;color:#fff}.light{background:#fff}.gold{background:#FFC527}
 .offer{padding:0}.offer .txt{padding-left:60px}.offer .txt h1{font-size:104px;margin-top:44px}.offer .photo{width:415px}.feeline{display:flex;justify-content:space-between;align-items:center;padding:34px 60px 44px;font-size:36px;font-weight:700;line-height:1.3}.feeline .r{text-align:right;color:#FFC527;font-size:30px;line-height:1.1}.feeline strong{display:block;font-size:92px;letter-spacing:-.045em;line-height:1.05}

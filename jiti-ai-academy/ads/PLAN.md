@@ -49,13 +49,14 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
   company logos, the course fee large, "Register for demo".
 - **User, 26 Dec:** a static with stripes and two full sets of logos was "very cluttered". The next one (large photo, one set of logos) got: show the
   hiring partners in the same post too, keep Jiti's photo small in a circle or frame, use colours that matter, think about human psychology.
-- **Static, version 4 (waiting for a yes):** `images/career-static-4x5.png`. It answers the viewer's questions in order: what is it, will I get a job (hiring
+- **Static layout approved, 26 Dec.** Sizes: **1:1 and 9:16 only** (user). Six colours to choose from: `images/career-static-<size>-<colour>.png`;
+  Claude's pick is gold against blue, at most two colours running. It answers the viewer's questions in order: what is it, will I get a job (hiring
   partners straight under "Job Assistance"), can I trust them (Jiti in a circle, three brands), how much, what now. Gold stops the scroll, white
-  holds the proof, black marks job assistance and the button.
+  holds the proof, black marks job assistance and the button (on the other colours, gold does that job).
 - Evidence behind it: in 1,363 print ads, a larger picture did not raise attention to the ad, more text area did (Pieters and Wedel, 2004). No study
   found that one colour always wins; contrast is what we rely on. None of it is tested on our audience: our own cost per paid demo decides.
 - Timings, instalments and "not a job guarantee, each company decides who it hires" go in the ad text, always.
-- **Finish the static first** (user), then: 9:16, the parents version, and the carousels again in this look.
+- **Next, once the colours are picked:** delete the unused colours, make the parents version, and the carousels again in this look.
 - Files come from `images/make.js`. Nothing is in the Meta draft yet. After the yes: add the ads to the draft and their names to the sheet's `Ad results` tab.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
