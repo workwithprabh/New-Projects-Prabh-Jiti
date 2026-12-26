@@ -4,13 +4,13 @@ import subprocess, sys
 import numpy as np
 sys.path.insert(0, "../story_kit")
 import sfx as k
-SP, D = 1.06, 58.3
+SP, D = 1.06, 59.6
 q = lambda x: (x + (1 if x > 12.2 else 0)) / SP   # seconds in the ad
 subprocess.run(["ffmpeg","-y","-v","error","-i","voice_devika.mp3","-filter_complex",
   f"[0]asplit=2[a][b];[a]atrim=0:12.2,apad=pad_dur=1[a1];[b]atrim=12.2,asetpts=PTS-STARTPTS[b1];[a1][b1]concat=n=2:v=0:a=1,atempo={SP}","-ar","44100","/tmp/parents_voice.wav"], check=True)
 fx, music, rng, voice = k.start(D, "/tmp/parents_voice.wav")
 # the room, the cups, and a clock that is only heard when nobody speaks
-fx += .008 * k.noise(60, 220) * (k.gate(0, q(17.9)) + k.gate(q(46.6), q(56.7)))
+fx += .008 * k.noise(60, 220) * (k.gate(0, q(17.9)) + k.gate(q(46.6), q(58.3)))
 for t in (q(2.95), q(5.95), q(53.0)): k.clack(t, .06)
 for t in np.arange(q(9.0), q(12.4), .5): k.put(k.hiss(.03, 1500, 6000, 160), t, .16 if t > q(11.9) else .05)
 for t in (q(15.6), q(25.85)): k.paper(t, .1)
@@ -21,9 +21,9 @@ for t in np.arange(q(52.3), q(54.1), .45): k.step(t, .1)
 k.notes(.1, q(8.6), (0, 3, 7, 10, 7, 3), .62, .04); k.notes(q(12.5), q(17.4), (0, 3, 7, 3), .62, .035); music *= k.gate(0, D, .6)
 subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar","44100","-ac","1","-i","-","/tmp/parents_fx.wav"], input=(fx + music).astype("f4").tobytes(), check=True)
 A = "../academy_students/"
-SFX = [("whoosh",17.9,.6),("pop",21.5,.6),("pop",23.44,.6),("pop",24.74,.6),("whoosh",27.95,.7),("pop",32.96,.7),("whoosh",34,.7)] + [("pop",34.1+i*.09,.3) for i in range(7)] + [
- ("ding",35.95,.5),("whoosh",37.45,.7),("pop",38.8,.7),("ding",40.1,.5),("whoosh",41.4,.7)] + [("pop",41.6+i*.1,.3) for i in range(6)] + [("ding",43.9,.6),("confetti",43.9,.6),
- ("whoosh",46.6,.6),("pop",46.8,.6),("whoosh",56.7,.7),("ding",57.0,.5)]
+SFX = [("whoosh",17.9,.6),("whoosh",20.5,.5),("pop",23.1,.6),("pop",24.6,.6),("whoosh",27.95,.7),("ding",30.6,.4),("whoosh",31.9,.5),("pop",32.96,.7),("whoosh",34,.7)] + [("pop",34.1+i*.09,.3) for i in range(7)] + [
+ ("ding",35.95,.5),("whoosh",37.45,.7),("pop",38.8,.7),("ding",40.1,.5),("whoosh",41.4,.7)] + [("ding",43.9,.6),("confetti",43.9,.6),
+ ("whoosh",46.6,.6),("pop",46.8,.6),("pop",54.75,.6),("whoosh",58.35,.7),("ding",58.6,.5)]
 cmd = ["ffmpeg","-y","-v","error","-i","/tmp/parents_voice.wav","-i",A+"music_v2.mp3","-i","/tmp/parents_fx.wav"]
 for n,_,_ in SFX: cmd += ["-i", f"{A}sfx/{n}.mp3"]
 f = [f"[{i+3}]volume={v*.5},adelay={int(q(t)*1000)}:all=1[s{i}]" for i,(n,t,v) in enumerate(SFX)]

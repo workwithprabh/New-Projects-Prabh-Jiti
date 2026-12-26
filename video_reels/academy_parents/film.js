@@ -36,22 +36,24 @@ const L = set(); {
   box(L, [1.5, .34, .72], '#c77f5a', [-.42, .2, -.62]); box(L, [1.5, .62, .2], '#b56c48', [-.42, .62, -.98]); for (const s of [-1, 1]) box(L, [.18, .52, .74], '#b56c48', [-.42 + s * .75, .33, -.62]);
 }
 const leaf = group(L); leaf.position.set(1.24, 0, -1.74); box(leaf, [.88, 2.06, .05], '#9a5f3a', [-.44, 1.04, 0]); for (const y of [.6, 1.5]) box(leaf, [.6, .62, .06], '#8a5232', [-.44, y, 0]); const knob = ball(leaf, .035, '#e8d27a', [-.8, 1.02, .05]);
+const books = group(L); box(books, [.5, .07, .36], '#4f7a68', [0, .035, 0]); box(books, [.46, .06, .34], '#b3563e', [.01, .1, 0]);
+const door = k => { leaf.rotation.y = mix(-.46, -1.25, k); }; // 0 = a gap with his dark shape in it
 const table = group(L); box(table, [1.15, .05, .6], '#8a5a3c', [0, .5, 0]); for (const x of [-.5, .5]) for (const z of [-.23, .23]) box(table, [.06, .5, .06], '#754a31', [x, .25, z]); table.position.set(-.2, 0, .42);
 const tea = cup(L), dish = group(L); cyl(dish, .15, .12, .02, '#fdf8ee', [0, 0, 0]); for (let i = 0; i < 4; i++) cyl(dish, .045, .045, .016, '#d9a25e', [.06 * Math.cos(i * 1.6), .02 + .004 * i, .06 * Math.sin(i * 1.6)]);
-const ask = aunty(L), boy = rohan(L), LAP = laptop(L), all = [ask, boy].map(p => p.g).concat(LAP, tea, dish); const only = (...m) => { all.forEach(g => g.visible = m.includes(g)); knob.visible = !m.includes(LAP); }; // behind his head the knob looks like an earring
+const ask = aunty(L), boy = rohan(L), LAP = laptop(L), all = [ask, boy].map(p => p.g).concat(LAP, tea, dish, books); const skin = []; boy.g.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); skin.push([m.material.color, m.material.color.clone()]); } }); const lit = k => skin.forEach(([c, own]) => c.copy(own).multiplyScalar(k)); const only = (...m) => { all.forEach(g => g.visible = m.includes(g)); knob.visible = !m.includes(LAP); }; // behind his head the knob looks like an earring
 const asking = (t, a, k) => { ask.pose({ sit: 1, at: [-.27, .06, -.42], yaw: .1, look: [mix(.05, .55, k), .1], brow: .5, talk: a, mood: a ? undefined : 'smile', shut: wink(t), head: [0, .4 * k, .05 * wave(t * 1.6)], l: [.12, .95, .3], r: [-.12, .95, .3] }); place(tea, [-.4, .565, .42]); place(dish, [-.05, .54, .4]); };
 function guest(t) { // she asks, we smile and lie, and behind her the door is not closed
-  only(ask.g, boy.g, tea, dish); leaf.rotation.y = -1.0; const drop = on(t, 9.0, 11.2), sip = on(t, 2.6, 3.1) * (1 - on(t, 5.7, 6.2));
-  asking(t, said(t, [0, .54], [.74, 1.96]), 0); boy.pose({ at: [.62, 0, -2.2], yaw: -.22, look: [mix(-.5, 0, drop), mix(.05, -.95, drop)], brow: 1, mood: 'sad', shut: wink(t, 1) || (t > 12.6 && t < 13.1), head: [.3 * drop, .1 * (1 - drop), .05 * drop], l: [.07, .92, .28], r: [-.07, .92, .28] });
+  only(ask.g, boy.g, tea, dish); const open = on(t, 9.0, 10.1); door(open); lit(mix(.12, 1, open)); const drop = on(t, 10.3, 11.3), sip = on(t, 2.6, 3.1) * (1 - on(t, 5.7, 6.2));
+  asking(t, said(t, [0, .54], [.74, 1.96]), 0); boy.pose({ at: [.66, 0, -2.72], yaw: -.16, look: [mix(-.5, 0, drop), mix(.05, -.95, drop)], brow: 1, mood: 'sad', shut: wink(t, 1) || (t > 12.6 && t < 13.1), head: [.3 * drop, .1 * (1 - drop), .05 * drop], l: [.07, .92, .28], r: [-.07, .92, .28] });
   const away = on(t, 6.1, 6.9); hold(PARENT, { l: [.17, -.4 - .3 * away, 0], r: [mix(-.1, -.07, sip), mix(-.33, -.27, sip) - .5 * away, .02], thumb: [.05, .05, .05] }); CUP.visible = true; CUP.position.set(mix(-.04, -.01, sip), mix(-.25, -.19, sip) - .5 * away, .03);
 }
 function answer(t) { // the same visit, the same question. The door is open and he comes out himself
-  only(ask.g, boy.g, tea, dish); leaf.rotation.y = -1.5; const walk = on(t, 52.2, 54.2), go = walk * (1 - walk) * 4, talk = said(t, [54.75, 57.5]);
-  asking(t, said(t, [53.3, 54.4]), on(t, 54.3, 54.8)); boy.pose({ at: [mix(.72, .4, walk), .012 * go * Math.abs(wave(t * 7)), mix(-2.4, -.95, walk)], yaw: -.2, step: .4 * go * wave(t * 7), look: [mix(0, -.45, on(t, 53.6, 54)), .05], brow: .6, mood: talk ? undefined : 'smile', talk, shut: wink(t, 1), head: [0, -.25 * on(t, 53.6, 54), .04 * wave(t * 2.2)], l: mix3([.29, .74, .08], [.3, 1.12, .32], on(t, 54.6, 55)), r: [-.29, .74, .08] });
+  only(ask.g, boy.g, tea, dish); door(1); lit(1); const walk = on(t, 52.2, 54.2), go = walk * (1 - walk) * 4, talk = said(t, [54.75, 56.3]);
+  asking(t, said(t, [53.3, 54.4]) || (t > q(55.6) && t < q(56.9) ? .5 : 0), on(t, 54.3, 54.8)); boy.pose({ at: [mix(.72, .4, walk), .012 * go * Math.abs(wave(t * 7)), mix(-2.4, -.95, walk)], yaw: -.2, step: .4 * go * wave(t * 7), look: [mix(0, -.45, on(t, 53.6, 54)), .05], brow: .6, mood: talk ? undefined : 'smile', talk, shut: wink(t, 1), head: [0, -.25 * on(t, 53.6, 54), .04 * wave(t * 2.2)], l: mix3([.29, .74, .08], [.3, 1.12, .32], on(t, 54.6, 55)), r: [-.29, .74, .08] });
   hold(PARENT, { l: [.17, -.4, 0], r: [-.1, -.33, .02], thumb: [.05, .05, .05] }); CUP.visible = true; CUP.position.set(-.04, -.25, .03);
 }
 function together(t) { // the demo class, side by side
-  only(boy.g, LAP); leaf.rotation.y = -1.5; LAP.show(0); place(LAP, [-.12, .54, .36], [0, .12, 0]); LAP.scale.setScalar(1.35);
+  only(boy.g, LAP, books); door(1); lit(1); LAP.show(0); place(books, [-.12, .525, .28], [0, .12, 0]); place(LAP, [-.12, .67, .28], [0, .12, 0]); LAP.scale.setScalar(1.35);
   const turn = on(t, 49.9, 50.4); boy.pose({ sit: 1, at: [.36, .04, -.42], yaw: -.4, look: [mix(-.5, .5, turn), mix(-.55, .2, turn)], brow: .5, mood: 'smile', shut: wink(t), head: [mix(.12, 0, turn), .35 * turn, 0], l: [.12, .95, .36], r: [-.16, .92, .38] });
   hold(PARENT, { l: [.2, -.42, 0], r: [-.2, -.42, 0] });
 }
@@ -64,16 +66,26 @@ cyl(B, .07, .08, .02, '#3a4048', [.56, .665, -.1]); limb(B, [.56, .67, -.1], [.5
 const kid = rohan(B), PC = laptop(B); PC.position.set(0, .665, .12); PC.rotation.y = Math.PI;
 function trying(t) { hold(null); me.visible = false; const k = .012 * wave(t * 19), up = on(t, 14.0, 14.4); kid.pose({ sit: 1, at: [0, 0, -.5], look: [mix(0, .5, up), mix(-.75, .5, up)], brow: 1, mood: 'sad', shut: wink(t), head: [.18 * (1 - up), .2 * up, 0], l: [.12, .98 + k, .4], r: [-.12, .98 - k, .4] }); }
 function works(t) { hold(null); me.visible = false; const k = .014 * wave(t * 21), up = Math.max(0, wave(t * .9 + 1)); kid.pose({ sit: 1, at: [0, 0, -.5], look: [.15 * wave(t), mix(-.6, .15, up)], brow: .55, mood: 'smile', shut: wink(t), head: [.1 * (1 - up), .08 * wave(t * .8), 0], l: [.12, .98 + k, .4], r: [-.12, .98 - k, .4] }); }
-const paper = n => t => { const s = n ? on(t, 25.85, 26.3) : on(t, 15.55, 16); kid.g.visible = PC.visible = false; hold(SON, { l: [.18, mix(-.65, -.25, s), .03], r: [-.18, mix(-.65, -.25, s), .03], thumb: [.05, .05, .05] }); const m = CVS[n]; place(m, [0, mix(-.5, -.03, s), .02], [-.06, 0, .015 * wave(t * 1.7)]); me.visible = true; };
-const his = f => t => { PC.visible = true; f(t); };
+const paper = n => t => { const s = n ? on(t, 25.85, 26.3) : on(t, 15.55, 16); kid.g.visible = PC.visible = WORK.visible = false; hold(SON, { l: [.18, mix(-.65, -.25, s), .03], r: [-.18, mix(-.65, -.25, s), .03], thumb: [.05, .05, .05] }); const m = CVS[n]; place(m, [0, mix(-.5, -.03, s), .02], [-.06, 0, .015 * wave(t * 1.7)]); me.visible = true; };
+const card = draw => paint(860, 550, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 860, 550); draw(c); c.textAlign = 'left'; c.fillStyle = '#ffc527'; c.fillRect(690, 18, 152, 48); c.fillStyle = '#141414'; c.font = font(32); c.fillText('SAMPLE', 703, 53); });
+const candle = (c, x, y, s, col) => { c.fillStyle = col; c.fillRect(x - 40 * s, y, 80 * s, 100 * s); c.fillStyle = '#ffc527'; c.beginPath(); c.ellipse(x, y - 30 * s, 13 * s, 26 * s, 0, 0, 7); c.fill(); c.fillStyle = '#141414'; c.fillRect(x - 2 * s, y - 10 * s, 4 * s, 12 * s); };
+const WORK = laptop(B), SCREENS = [
+  card(c => { c.fillStyle = '#141414'; c.font = font(58); c.fillText('Meri Candle Shop', 34, 76); ['#e8a0b0', '#9cc7a8', '#a9b8e8'].forEach((k, i) => { const x = 34 + i * 270; c.fillStyle = '#f4efe4'; c.fillRect(x, 120, 252, 280); candle(c, x + 126, 218, 1.3, k); }); c.fillStyle = '#25a244'; c.fillRect(34, 430, 792, 92); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = font(54); c.fillText('Order karein', 430, 494); }),
+  card(c => { c.fillStyle = '#141414'; c.font = font(58); c.fillText('Mera pehla ad', 34, 76); c.fillStyle = '#ffe9b0'; c.fillRect(34, 116, 350, 400); candle(c, 209, 280, 1.9, '#e8a0b0'); c.fillStyle = '#141414'; c.font = font(54); c.fillText('Ghar pe bani', 420, 190); c.fillText('candles', 420, 256); c.font = font(38, 700); c.fillStyle = '#666'; c.fillText('Google + Instagram', 420, 330); c.fillStyle = '#25a244'; c.beginPath(); c.roundRect(420, 400, 260, 96, 48); c.fill(); c.fillStyle = '#fff'; c.font = font(54); c.fillText('LIVE', 454, 467); c.beginPath(); c.arc(632, 448, 36, 0, 7); c.fill(); }),
+  card(c => { c.fillStyle = '#141414'; c.font = font(58); c.fillText('AI ne likha:', 34, 76); [['"Best candles!!!"', 0], ['"Ghar pe bani candles"', 1]].forEach(([s, ok], i) => { c.fillStyle = ok ? '#dff3e3' : '#f3f1ec'; c.fillRect(34, 116 + i * 140, 792, 116); c.fillStyle = ok ? '#157a31' : '#8a8a8a'; c.font = font(52); c.fillText(s, 60, 192 + i * 140); if (ok) c.fillText('✓', 750, 192 + i * 140); else c.fillRect(56, 172, 470, 7); }); c.fillStyle = '#141414'; c.font = font(54); c.fillText('Maine chuna, maine badla', 34, 486); }),
+].map(m => quad(WORK.children[2], .43, .275, m, [0, .16, .0095])); WORK.show(-1); WORK.position.set(0, .66, .12); WORK.scale.setScalar(1.05);
+const cuts = [20.55, 23.1, 24.6]; // online business, uske ads, AI ke saath
+function screen(t) { kid.g.visible = PC.visible = false; WORK.visible = true; const n = cuts.filter(x => t >= q(x)).length - 1; SCREENS.forEach((s, i) => s.visible = i === n); const k = .012 * wave(t * 19); hold(SON, { l: [.15, -.27 + k, .06], r: [-.15, -.27 - k, .06], thumb: [.05, .05, .05] }); me.visible = true; }
+const his = f => t => { PC.visible = true; WORK.visible = false; f(t); };
 
 const eyes = (...k) => gaze(x => x > 100 ? x - 100 : q(x), k);
 film({ rooms: [L, B], subs: [], end: END, shots: [
-  [0, L, guest, eyes([0, .02, 1.36, 1.75, .08, 1.2, -.5, 60], [2.4, .02, 1.36, 1.7, .04, 1.22, -.5, 58], [5.7, .02, 1.36, 1.65, .08, 1.24, -.5, 56], [7.0, .1, 1.38, 1.4, .62, 1.38, -1.9, 50], [8.8, .16, 1.38, 1.2, .62, 1.4, -1.9, 46], [11.4, .36, 1.4, .25, .62, 1.42, -2.2, 42], [12.3, .38, 1.4, .1, .62, 1.42, -2.2, 41]), 0, HOME],
+  [0, L, guest, eyes([0, .02, 1.36, 1.75, .08, 1.2, -.5, 60], [2.4, .02, 1.36, 1.7, .04, 1.22, -.5, 58], [5.7, .02, 1.36, 1.65, .08, 1.24, -.5, 56], [7.0, .1, 1.38, 1.4, .62, 1.38, -1.9, 50], [8.8, .1, 1.38, 1.1, .6, 1.3, -1.9, 46], [11.4, .52, 1.4, -.1, .66, 1.42, -2.7, 42], [12.3, .55, 1.4, -.25, .66, 1.42, -2.7, 41]), 0, HOME],
   [q(12.4), B, his(trying), eyes([12.4, .05, 1.42, 1.75, 0, 1.22, -.4, 52], [13.9, .05, 1.42, 1.6, 0, 1.24, -.4, 50], [14.5, .3, 1.45, 1.3, .8, 1.88, -1.6, 42], [15.7, .32, 1.45, 1.2, .8, 1.92, -1.6, 40]), 0, NIGHT],
   [q(15.6), B, paper(0), eyes([15.6, 0, 1.4, 1.2, 0, 1.2, -.6, 52], [18, 0, 1.4, 1.2, 0, 1.22, -.6, 50]), 0, NIGHT],
   [q(17.9), B, his(works), eyes([17.9, -.35, 1.4, 1.7, 0, 1.18, -.4, 54], [25.9, .25, 1.42, 1.6, 0, 1.22, -.4, 52]), 0, MORNING],
+  [q(20.55), B, screen, eyes([20.55, 0, 1.32, 1.02, 0, .83, -.1, 50], [25.9, 0, 1.32, 1.02, 0, .83, -.1, 48.6]), 0, MORNING],
   [q(25.8), B, paper(1), eyes([25.8, 0, 1.4, 1.2, 0, 1.2, -.6, 52], [28.2, 0, 1.4, 1.2, 0, 1.22, -.6, 50]), 0, MORNING],
   [q(46.5), L, together, eyes([46.5, -.12, 1.5, 2.0, .06, 1.1, -.2, 58], [51.7, -.05, 1.48, 1.9, .1, 1.12, -.2, 56]), 0, MORNING],
-  [q(51.6), L, answer, eyes([51.6, .02, 1.36, 1.75, .08, 1.24, -.5, 60], [54.4, .02, 1.36, 1.72, .1, 1.26, -.5, 58], [58, .02, 1.36, 1.68, .14, 1.28, -.6, 54]), 0, MORNING],
+  [q(51.6), L, answer, eyes([51.6, .02, 1.36, 1.75, .08, 1.24, -.5, 60], [54.4, .02, 1.36, 1.75, .1, 1.33, -.5, 60], [58.4, .02, 1.36, 1.72, .12, 1.34, -.6, 58]), 0, MORNING],
 ] });
