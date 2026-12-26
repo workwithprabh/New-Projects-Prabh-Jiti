@@ -8,27 +8,27 @@ Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max 
 ## Goal and dates
 
 - Goal: bookings for the ₹299 demo class. First number to watch: forms filled. Real number: demos paid.
-- Meta: 28 Dec to 6 Jan, 10 days, ₹1,000 a day.
+- Meta: 30 Dec to 8 Jan, 10 days, ₹1,000 a day. If it is not ready by 29 Dec, aim for the 16 Jan demo instead.
 - PMax: 10 days, ₹1,000 a day, from the day its conversion tracking works. Not before.
 - First demo class: **Sat 9 Jan 2027** (user, 26 Dec; there is no 2 Jan class). The calendar and the sheet follow it (`Messages`, "First demo class").
   **The website does not yet:** `nextDemo()` in its three pages still shows Sat 2 Jan. Fix it before any ad runs. The website also says the
   batch starts Sat 9 Jan, the same day. **Ask the user:** new batch date?
-- Proposed, waiting for the user's yes: run 30 Dec to 8 Jan instead, and only Feed, Reels, Stories and Explore on Facebook and Instagram.
-- `career` interests: Meta has replaced Naukri.com (now "Career and job listings", 6815667873117) and Canva (now 6015636111201). Swap both in the draft
-  before publishing.
 
 ## Who, where, which ad
 
-| | Career (75%) | Parents (25%) |
+| | Career (60%) | Parents (40%) |
 |---|---|---|
 | Who | 20 to 35, all genders: students, freshers, people stuck in another job | 40 to 60, all genders, with a child aged 18 to 26 |
-| Meta suggestions | Digital marketing, Social media marketing, Online advertising, Job hunting, Naukri.com, Career development, Canva | Parents with adult children (18 to 26), Higher education |
+| Meta suggestions | Digital marketing, Social media marketing, Online advertising, Job hunting, Career and job listings, Career development, Canva | Parents with adult children (18 to 26), Higher education |
 | Ads | `student-ad` (student v7), `hiring-ad` (hiring v4), `working-ad` (Send v2) | `parents-ad` (parents v2) |
 | Page | `/` for student and hiring, `/professionals/` for working | `/parents/` |
-| Per day on Meta | ₹750 | ₹250 |
+| Meta spending hint (added to the row above) | Prefers high-value goods in India, or uses an iPhone/iPad | Same |
+| Per day on Meta | ₹600 | ₹400 |
 
-**Places, both channels:** people living in Delhi, Gurugram, Noida, Ghaziabad, Faridabad, Jaipur, Chandigarh, Lucknow, Kanpur, Indore, Dehradun.
-Why: the ads are in Hinglish, the class is online, and the hiring partners recruit in Delhi NCR. Round 2: Hyderabad (they recruit there too), Mumbai, Pune.
+**Places, both channels:** Delhi, Gurugram, Noida, Greater Noida, Ghaziabad, Faridabad, Hyderabad (hiring partners recruit there), and Chandigarh, Mohali,
+Panchkula, Jaipur, Dehradun (near enough to move to NCR). The user wants people who can pay ₹35,000, and no Bihar.
+Dropped 26 Dec: Lucknow, Kanpur, Indore (only 3 to 4% iPhone users at 20 to 35, and further away). Later, with more budget: Mumbai, Pune, Bengaluru.
+Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in every ad's text and headline, to keep out people who can't pay.
 
 **Language:** no language filter on Meta (many Hindi speakers use the app in English). Hindi and English on Google.
 
@@ -36,7 +36,8 @@ Why: the ads are in Hinglish, the class is online, and the hiring partners recru
 
 - Ad account "Jiti Ai Academy", pixel "Jiti AI Academy Website". The old Be Carrot pixel is full of test purchases; do not use it.
 - One campaign, `demo-dec26`, goal Leads on the website, optimised for the pixel's `Lead` event (form filled). Move to `Purchase` when it has enough.
-- Two ad sets, `career` and `parents`. Interests are suggestions, not a fence. Automatic placements.
+- Two ad sets, `career` and `parents`. Interests are suggestions, not a fence (Advantage+ audience on). Placements: Feed, Reels and Stories on
+  Facebook and Instagram, plus Instagram Explore home.
 - shortcut: Meta wants about 50 results a week per ad set to finish learning. ₹10,000 will not give that, so expect uneven days.
   That is why there are two ad sets, not six.
 - Ad names must be exactly the names in the table: the leads sheet matches on them.
@@ -110,8 +111,10 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
 - [x] Yes to this plan, then Claude puts the campaign in as a draft (26 Dec)
 - [x] Meta's AI label: user said skip (26 Dec). The declaration is left blank, not set to "no AI", because the voices are AI
-- [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 28 Dec, move the end date too
+- [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 30 Dec, move the end date too
 - [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
 - [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
+- [ ] One real ₹299 booking, then a refund: on 26 Dec the pixel had only ever received page views, no Lead or Purchase
+- [ ] 6 to 9 posts on Instagram first: the page had 1 post and 1 follower on 26 Dec
 - [x] Meet link in the `Messages` tab (26 Dec): a weekly Saturday 12 to 1 event in Jiti's Google Calendar, same link every week. The link is not kept here
 - [ ] One real ₹299 test payment from a phone, then refund it
