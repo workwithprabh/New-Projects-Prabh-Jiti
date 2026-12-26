@@ -86,6 +86,10 @@ eyes, showed Amit, Neha or a wall. Every technical check had passed. So, before 
 - **If the voice says something is switched on, it switches on in the picture** (mic turns green, then the camera).
 - **No blink and no smile in a shock**, also not on the people around. Who says the key line is shown with their own face.
 - **A paper people must read** stays at least 1.5 s; bring it in while the line before ends, or keep it in the next picture.
+- **Nothing that matters below y 1540.** Instagram's name and caption can cover it. The loose button in "Ek Shirt" hung at y 1700 and was missed until the second check (26 Dec 2026).
+- **A long talk between two people shows what they talk about.** After about 8 s of two faces, cut to the memory, the person who is missing, or the object. Someone seen in a memory does not move their lips to another person's voice.
+- **The story's object has one colour everywhere**, in hands, on a hanger and when worn: share one material.
+- **"He looks at his watch / phone / paper" needs that thing in close-up**, with a real time or word on it.
 - **Rate the editing from numbers** (shot lengths, seconds on the same kind of picture), not from the feeling of having finished.
 
 ## Honesty
