@@ -47,12 +47,13 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 
 - **User, 26 Dec: "Art nahi ad."** No clever ideas or story hooks in image ads. Say it straight: Digital Marketing + AI Course, job assistance,
   company logos, the course fee large, "Register for demo".
-  Statics also say "Taught live by Jiti. She runs marketing for" with brand logos (user, 26 Dec), kept apart from the hiring partners.
-- Four ads, made 26 Dec (statics are version 2), **waiting for the user's yes, not in the Meta draft**: `career-static`, `career-carousel` (ad set `career`),
-  `parents-static`, `parents-carousel` (ad set `parents`). Files and `make.js` are in `images/`: statics 4:5 and 9:16, carousels 5 square cards.
-- With these there are up to 8 ads. Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
-- After the yes: add them to the draft, and add their names to the sheet's `Ad results` tab.
-- Confirm before they run: the six hiring partners are current and fine with their logos in a paid ad.
+- **User, 26 Dec, on a static with both sets of logos: "very cluttered".** A static holds five things only: course name, job assistance, one row of
+  logos, the fee, the button. White background, one gold block, no stripes. Timings, instalments and small print go in the ad text.
+- **Now: finish the static first, carousels after** (user, 26 Dec). `images/career-static-4x5.png` is the pick, with the brands Jiti runs marketing for;
+  `option-b` shows hiring partners instead. Waiting for a yes. Then: 9:16, the parents version, and the carousels again in the same clean look.
+- Files come from `images/make.js`. Nothing is in the Meta draft yet. After the yes: add the ads to the draft and their names to the sheet's `Ad results` tab.
+- Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
+- Confirm before they run: every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
 
 ## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
 
