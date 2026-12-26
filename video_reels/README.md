@@ -161,7 +161,17 @@ film has its own folder (`do-tiffin/`, `recorded-call/`: `world.js` places and p
 - **Paper-cut** (`paper.html`, `paper/`, `do-tiffin-paper/shed.js`): cut paper lit from behind. Several times slower to render.
   The paper engine is from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT), a library of 99 film styles made in code.
 
-## 8. Next steps
+## 8. Academy ads (`academy_ai_hiring/`)
+
+- **AI-hiring ad v4** (26 Dec 2026, waiting for the user's yes): name is now "Jiti AI Academy" on screen and in the voice (write it as जिती for ElevenLabs;
+  "Jiti's" in Latin letters is misread), seven brand logos, "86% of 160+ in 2 months", demo day and time on the last screen. Scene `scene_v4.html`, sound `mix_v4.py`.
+- Voice: Mayank, flow `RTlCAEnvA0wRrpVduiO3`, generation `q2lWWSfQkjGONZPEA2px`, played 8% faster. The scene keeps the old take's times; `AN` in the scene maps the new voice to them.
+- Render: `node render.js academy_ai_hiring/scene_v4.html silent.mp4 45.8 30`, then in the folder `python3 mix_v4.py`, then join the two with ffmpeg.
+- Effects and music are read from `academy_students/` (`sfx/`, `music_v2.mp3`). Older versions and the student ad are on branch `claude/funny-faraday-yb62rh`.
+- The student ad's v7 files are **not** in the repo: they show a student's name and photo, and this repo is public. The user was sent them as student-ad-v7-source.zip.
+- Brand logos: use them in a live ad only with the brand's written permission (COURSE-PLAN.md).
+
+## 9. Next steps
 
 1. Choose the voice (Mayank / Ankit / Raunak).
 2. First real client reel (15–20 s), e.g. "What a Creta really costs you per day", with figures the client confirms.

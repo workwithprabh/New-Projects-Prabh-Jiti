@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#141414;
+  background:#EFE8DC radial-gradient(ellipse at 50% 45%,#F7F2EA 0,#EFE8DC 55%,#E2D8C8 100%)}
+#grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(10px)}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%}
+.sc{position:absolute;inset:0;display:none}
+#kick{position:absolute;top:190px;width:100%;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:62px;color:#3d342c}
+#banW{position:absolute;top:270px;width:100%;text-align:center}
+#ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
+  padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
+.card{background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(20,20,40,.25)}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
+.gold{color:#FFC527}
+#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+  font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#cap span{padding:0 10px;border-radius:10px}
+#cap span.on{background:#FFC527;color:#14151f}
+.stamp{position:absolute;border:10px solid #D7261E;color:#D7261E;font-family:'Anton',sans-serif;font-size:96px;line-height:1;padding:18px 34px;border-radius:18px;transform:rotate(-14deg);background:rgba(255,255,255,.94);text-align:center}
+.tile{border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;color:#fff;position:relative;overflow:hidden}
+.row{display:flex;align-items:center;gap:24px;padding:26px 0;border-top:3px solid #eee;font-weight:800;font-size:50px}
+.ok,.no{margin-left:auto;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff;flex:none}
+.ok{background:#25A244}.no{background:#D7261E}
+.sk{width:300px;height:190px;white-space:nowrap;border-radius:34px;background:#fff;box-shadow:0 16px 36px rgba(20,20,40,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:38px;color:#14151f}
+.mo{width:300px;height:190px;border-radius:34px;background:#fff;box-shadow:0 16px 36px rgba(20,20,40,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:Anton,sans-serif;font-size:64px;color:#14151f}
+.sk img{width:90px;height:90px}
+.pl{width:336px;height:180px;border-radius:28px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:29px;color:#333}
+.pl img{max-height:96px;max-width:270px}
+.pl.t{flex-direction:column;gap:6px;font-size:30px}.pl.t img{max-height:70px}
+.btn{background:#FFC527;color:#14151f;font-weight:800;border-radius:80px;text-align:center}
+.conf{position:absolute;width:18px;height:28px;border-radius:4px}
+.bl{width:236px;height:150px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center}
+.bl img{width:176px;height:92px;object-fit:contain}
+#brand{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#14151f;color:#fff;border-radius:60px;padding:9px 30px 9px 9px;font-weight:800;font-size:38px;white-space:nowrap}
+#brand img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #FFC527}
+</style></head><body>
+<div id="bl1" class="blob"></div><div id="bl2" class="blob"></div><div id="dots"></div><div id="grain"></div>
+<div id="brand"><img src="assets/jiti-face.webp">Jiti <span class="gold">AI Academy</span></div>
+<div id="kick"></div><div id="banW"><span id="ban"></span></div>
+
+<!-- S1 hook: 75% of leaders, then an application without AI gets NOT HIRED -->
+<div class="sc" id="s1"><div class="mid">
+  <div id="big75" style="position:absolute;top:0;display:flex;align-items:center;gap:34px">
+    <div id="n75" style="font-family:Anton,sans-serif;font-size:230px;line-height:1;color:#14151f">75%</div>
+    <div style="font-weight:800;font-size:54px;line-height:1.35">of India's<br> <span style="background:#14151f;color:#FFC527;border-radius:14px;padding:2px 18px">business leaders</span></div></div>
+  <div class="card" id="cv" style="position:absolute;top:246px;width:880px;padding:32px 50px 10px">
+    <div style="display:flex;align-items:center;gap:28px;padding-bottom:26px">
+      <div style="width:130px;height:130px;border-radius:50%;background:#4F6BED;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px">YOU</div>
+      <div><div style="font-weight:800;font-size:56px">Job application</div><div style="font-weight:700;font-size:38px;color:#777;margin-top:4px">Marketing executive</div></div></div>
+    <div class="row">Degree<div class="ok" id="ok1">✓</div></div>
+    <div class="row">Communication<div class="ok" id="ok2">✓</div></div>
+    <div class="row" id="airow">AI skills<div class="no" id="aino">✗</div></div>
+    <div class="stamp" id="nh" style="right:170px;top:210px;font-size:130px">NOT HIRED</div></div>
+</div></div>
+
+<!-- S2 source -->
+<div class="sc" id="s2"><div class="mid">
+  <div class="panel" id="src" style="width:920px;padding:56px 60px">
+    <div style="font-weight:800;font-size:40px;color:#cfcfcf;letter-spacing:4px">REPORT</div>
+    <div style="font-weight:800;font-size:72px;margin-top:10px"><span id="ms">Microsoft</span> &amp; <span id="lk">LinkedIn</span></div>
+    <div style="font-weight:700;font-size:44px;color:#FFC527;margin-top:10px">Work Trend Index 2024 · India</div>
+    <div id="qt" style="margin-top:40px;background:#fff;color:#14151f;border-radius:30px;padding:36px 40px;font-weight:800;font-size:52px;line-height:1.25">
+      <span style="font-family:Anton,sans-serif;font-size:96px;color:#B8322A">75%</span> leaders wouldn't hire someone without AI skills</div>
+    <div style="font-weight:600;font-size:32px;color:#aaa;margin-top:26px">news.microsoft.com · 16 May 2024</div></div>
+</div></div>
+
+<!-- S3 80%: the scale tips from experience to AI skills -->
+<div class="sc" id="s3"><div class="mid">
+  <div id="n80" style="position:absolute;top:0;font-family:Anton,sans-serif;font-size:200px;line-height:1;color:#14151f">80%</div>
+  <div id="beam" style="position:absolute;left:150px;top:420px;width:780px;height:22px;border-radius:11px;background:#14151f"></div>
+  <div style="position:absolute;left:514px;top:420px;width:52px;height:360px;background:#14151f;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+  <div id="panL" style="position:absolute;width:340px;height:170px;border-radius:30px;background:#7a7066;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:46px">Experience<span style="font-size:34px;opacity:.85">kam? chalega</span></div>
+  <div id="panR" style="position:absolute;width:340px;height:170px;border-radius:30px;background:#FFC527;color:#14151f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:46px;box-shadow:0 18px 40px rgba(232,164,0,.45)">AI skills<span style="font-size:34px">must</span></div>
+</div></div>
+
+<!-- S4 fresher = advantage -->
+<div class="sc" id="s4"><div class="mid" style="flex-direction:column;gap:40px">
+  <div class="card" id="fr" style="width:860px;padding:44px 50px;display:flex;align-items:center;gap:36px">
+    <div style="width:170px;height:170px;border-radius:50%;background:#7A5AF8;display:flex;align-items:center;justify-content:center"><svg width="110" height="90" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="#fff"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="#fff"/></svg></div>
+    <div><div style="font-weight:800;font-size:64px">Fresher</div><div style="font-weight:700;font-size:42px;color:#777;margin-top:6px">Experience: 0 years</div></div></div>
+  <div id="plus" style="font-family:Anton,sans-serif;font-size:110px;line-height:1;color:#14151f">+ AI</div>
+  <div class="btn" id="adv" style="font-size:72px;padding:30px 70px;display:flex;align-items:center;gap:24px;box-shadow:0 18px 40px rgba(232,164,0,.45)">
+    <svg width="80" height="80" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" fill="none" stroke="#14151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" fill="none" stroke="#14151f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ADVANTAGE</div>
+</div></div>
+
+<!-- S5 the academy: AI + digital marketing, skill tiles on their words -->
+<div class="sc" id="s5"><div class="mid">
+  <div class="panel" id="acad" style="position:absolute;width:960px;padding:40px 50px;display:flex;align-items:center;gap:34px">
+    <img src="assets/jiti-face.webp" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #FFC527;flex:none">
+    <div><div style="font-weight:800;font-size:64px">Jiti AI Academy</div>
+      <div style="display:flex;gap:16px;margin-top:14px"><span id="m3" style="background:#FFC527;color:#14151f;border-radius:16px;padding:6px 20px;font-weight:800;font-size:38px;white-space:nowrap">3 months</span>
+        <span id="dm" style="background:#B8322A;border-radius:16px;padding:6px 20px;font-weight:800;font-size:38px;white-space:nowrap">AI + Digital marketing</span></div></div></div>
+  <div id="plan" style="position:absolute;top:250px;width:1000px;display:flex;flex-direction:column;align-items:center;gap:36px">
+    <div style="display:flex;gap:24px">
+      <div class="mo" id="mo1">Month 1</div><div class="mo" id="mo2">Month 2</div>
+      <div class="mo" id="mo3" style="background:#FFC527">Month 3<span style="font-size:34px;color:#14151f">Job ready ✓</span></div></div>
+    <div style="display:flex;align-items:center;gap:22px">
+      <div id="bai" style="width:210px;height:210px;border-radius:50%;background:#14151f;color:#FFC527;display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:110px;box-shadow:0 18px 40px rgba(0,0,0,.25)">AI</div>
+      <div id="bpl" style="font-family:Anton,sans-serif;font-size:110px;color:#14151f">+</div>
+      <div id="bdm" style="background:#B8322A;color:#fff;border-radius:40px;padding:30px 44px;font-weight:800;font-size:62px;line-height:1.05;text-align:center;box-shadow:0 18px 40px rgba(184,50,42,.35)">Digital<br>Marketing</div></div>
+  </div>
+  <div id="skills" style="position:absolute;top:240px;width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px"></div>
+</div></div>
+
+<!-- S6 Jiti -->
+<div class="sc" id="s6"><div class="mid">
+  <div id="jcard" style="position:relative;width:560px;height:700px;border-radius:44px;overflow:visible">
+    <div id="jring" style="position:absolute;inset:-14px;border-radius:56px;background:conic-gradient(#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)"></div>
+    <img src="assets/jiti.webp" style="position:absolute;inset:0;width:560px;height:700px;object-fit:cover;border-radius:44px">
+    <div style="position:absolute;left:24px;right:24px;bottom:24px;background:rgba(20,21,31,.88);border-radius:28px;padding:22px 28px;color:#fff">
+      <div style="font-weight:800;font-size:44px">Jiti <span class="gold">· Founder</span></div>
+      <div style="font-weight:600;font-size:34px;color:#ddd;margin-top:6px;white-space:nowrap">IIM Visakhapatnam · 7+ yrs</div></div></div>
+  <div class="chip" id="g1" style="left:20px;top:100px;background:#14151f;color:#FFC527"><svg width="44" height="36" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg>IIM ALUMNA</div>
+  <div id="blab" style="position:absolute;top:432px;width:100%;text-align:center;font-weight:800;font-size:38px;letter-spacing:4px;color:#14151f">JITI HAS WORKED WITH</div>
+  <div id="blg" style="position:absolute;top:500px;left:44px;width:992px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px"></div>
+  <div class="chip" id="gT" style="left:500px;top:284px;font-size:36px;line-height:1.25;padding:14px 32px;border-radius:32px;color:#fff;background:#16182A"><span>Trained teams at<br><span class="gold">IRCTC · HCLTech</span></span></div>
+  <div class="chip" id="g3" style="left:16px;top:540px"><span style="width:26px;height:26px;border-radius:7px;background:#4F6BED"></span>AI AUTOMATION</div>
+</div></div>
+
+<!-- S7 weekend live, 10 seats -->
+<div class="sc" id="s7"><div class="mid">
+  <div class="panel" id="meet" style="width:960px;height:780px;background:#202124;padding:28px;position:relative">
+    <div style="display:flex;align-items:center;gap:16px;font-weight:700;font-size:34px;color:#e8eaed"><img src="assets/tools/google-meet.svg" style="width:56px">Live class · Sat &amp; Sun
+      <span id="rec" style="margin-left:auto;background:#E53935;color:#fff;border-radius:20px;padding:6px 18px;font-size:26px">● LIVE</span></div>
+    <div id="grid" style="margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1.6fr 1fr 1fr;gap:16px;height:640px"></div>
+    <div id="ten" style="position:absolute;right:-30px;top:-60px;width:260px;height:260px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:120px;line-height:.9;box-shadow:0 20px 40px rgba(0,0,0,.3)">10<span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:32px">SEATS ONLY</span></div>
+  </div></div></div>
+
+<!-- S8 job assistance: hiring partners in the middle, then 86% -->
+<div class="sc" id="s8"><div class="mid" style="flex-direction:column;gap:34px">
+  <div id="phd" style="font-weight:800;font-size:54px;letter-spacing:6px;color:#14151f">OUR HIRING PARTNERS</div>
+  <div id="plogos" style="display:grid;grid-template-columns:repeat(3,336px);gap:18px"></div>
+  <div class="panel" id="p86" style="width:1044px;padding:34px 44px;display:flex;align-items:center;gap:36px">
+    <div id="pct" style="font-family:Anton,sans-serif;font-size:150px;line-height:1;color:#FFC527;width:300px">0%</div>
+    <div style="flex:1"><div style="font-weight:800;font-size:46px">placed</div><div style="font-weight:700;font-size:36px;color:#cfcfcf;margin-top:4px">of 160+ students, in 2 months</div>
+      <div style="margin-top:20px;height:26px;border-radius:13px;background:#33354a"><div id="bar" style="height:26px;border-radius:13px;background:linear-gradient(90deg,#FFC527,#E8478B);width:0"></div></div></div></div>
+  <div id="conf" style="position:absolute;inset:0;overflow:hidden"></div>
+</div></div>
+
+<!-- S9 CTA -->
+<div class="sc" id="s9"><div class="mid" style="flex-direction:column;gap:26px">
+  <div id="c299" style="font-family:Anton,sans-serif;font-size:300px;line-height:.95;color:#14151f">₹299</div>
+  <div id="cdm" style="font-family:Anton,sans-serif;font-size:110px;line-height:1;color:#B8322A">DEMO CLASS</div>
+  <div id="cseat" style="background:#14151f;color:#FFC527;border-radius:40px;padding:18px 40px;font-weight:800;font-size:46px;white-space:nowrap">Har Saturday · 12 baje · Google Meet</div>
+  <div id="cadj" style="font-weight:800;font-size:40px;color:#14151f">Course join kiya? ₹299 fees mein adjust</div>
+  <div id="ctap" style="display:flex;align-items:center;gap:22px;font-weight:800;font-size:56px;color:#14151f;margin-top:14px">Neeche button pe tap karo
+    <svg id="arr" width="84" height="96" viewBox="0 0 24 27"><path d="M12 2v22M3 15l9 9 9-9" fill="none" stroke="#B8322A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<div id="foot" style="position:absolute;top:1555px;width:100%;display:flex;justify-content:center;align-items:center;gap:22px"></div>
+<div id="cap"></div>
+<script>
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(e,t0,u)=>{e=typeof e=='string'?$(e):e;e.style.opacity=cl((u-t0)/.15);e.style.transform=`scale(${.5+.5*back((u-t0)/.4)})`;};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// All timings are in seconds of voice_mayank_v3.mp3 (see cues.md); the ad plays it 8% faster, so u = t * 1.08.
+const SP=1.08;
+// The scenes keep the old take's times; AN maps new-voice seconds to old-take seconds (mix.py reads it too).
+const AN=[[0,0],[0.72,0.64],[4.48,4.4],[6.32,6.36],[7.68,7.86],[7.84,8],[8.64,8.56],[10.32,10.16],[10.56,10.48],[12.32,12.32],[14.2,14.2],[14.52,14.56],[15.787,15.73],[17.84,17.68],[18.96,18.96],[20.52,20.61],[21.96,22],[22.88,22.8],[24.293,24.34],[24.72,24.64],[25.32,25.2],[26.08,25.88],[26.88,26.56],[27.84,27.52],[28.8,28.4],[29.96,29.41],[31.147,30.56],[32.76,32.16],[34.56,34],[36.2,35.52],[37.84,37.08],[38.88,38.08],[39.973,39.12],[41.84,41.08],[44.52,42.68],[45.64,43.96],[47.2,45.84],[48.96,47.64],[99,97.68]];
+const warp=v=>{let i=1;while(v>AN[i][0])i++;const [a,b]=AN[i-1],[c,d]=AN[i];return b+(v-a)*(d-b)/(c-a);};
+const SC=[['s1',-1,7.85,'#E8478B','#7A5AF8'],['s2',7.85,10.14,'#4F6BED','#0A66C2'],['s3',10.14,15.72,'#FFC527','#E8478B'],['s4',15.72,18.94,'#7A5AF8','#FFC527'],
+ ['s5',18.94,29.4,'#4F6BED','#25A244'],['s6',29.4,35.5,'#FFC527','#E8478B'],['s7',35.5,38.04,'#25A244','#4F6BED'],['s8',38.04,42.66,'#FFC527','#E8478B'],['s9',42.66,99,'#E8478B','#FFC527']];
+// title block changes: [start, kicker, banner]
+const TT=[[-1,'India ke business leaders ka seedha rule','AI NAHI? TOH HIRE NAHI'],[7.86,'ye report kehti hai','MICROSOFT + LINKEDIN'],
+ [10.16,'aur 80% leaders kehte hain','EXPERIENCE KAM? CHALEGA'],[14.2,'bas','AI AANA CHAHIYE'],[15.73,'toh agar tum fresher ho','YAHI TUMHARA ADVANTAGE'],
+ [18.96,'3 mahine mein','JITI AI ACADEMY'],[22.0,'seekho','AI + DIGITAL MARKETING'],[27.52,'sab kuch','CHATGPT + CLAUDE KE SAATH'],
+ [29.41,'sikhayengi','JITI · IIM ALUMNA'],[32.16,'aaj','7 BRANDS · AI AUTOMATION'],[35.52,'har','WEEKEND LIVE CLASSES'],[36.76,'har batch mein','SIRF 10 SEATS'],
+ [38.08,'saath mein','JOB ASSISTANCE'],[41.08,'160+ students mein se','86% PLACED IN 2 MONTHS'],[42.68,'peeche mat raho','₹299 DEMO CLASS']];
+// captions: seconds of the new voice take
+const W=[["India",0.08],["ke",0.4],["75%",0.72],["business",1.84],["leaders",2.16],["ka",2.52],["seedha",2.8],["rule",3.12],["hai —",3.36],["agar",3.9],["aapko",4.08],["AI",4.48],["nahi",4.8],["aata,",5.04],["toh",5.653],["hum",5.8],["aapko",6],["hire",6.32],["nahi",6.64],["karenge.",6.88],["Ye",7.68],["Microsoft",7.84],["aur",8.48],["LinkedIn",8.64],["ki",8.987],["report",9.2],["kehti",9.4],["hai.",9.72],["Aur",10.32],["80%",10.56],["leaders",11.28],["kehte",11.48],["hain —",11.76],["experience",12.32],["kam",12.88],["ho",13.12],["toh",13.36],["chalega,",13.52],["bas",14.2],["AI",14.52],["aana",14.8],["chahiye.",15.04],["Toh",15.787],["agar",15.88],["tum",16.08],["fresher",16.32],["ho,",16.72],["yahi",17.2],["tumhara",17.48],["advantage",17.84],["hai.",18.28],["Jiti",18.96],["AI",19.36],["Academy",19.6],["mein,",20.08],["teen",20.52],["mahine",20.72],["mein,",21.04],["seekho",21.48],["AI",21.96],["ke",22.24],["saath",22.4],["digital",22.88],["marketing —",23.12],["content,",24.293],["reels,",24.72],["PPT,",25.32],["Google",26.08],["Sheets",26.4],["aur",26.76],["automation,",26.88],["ChatGPT",27.84],["aur",28.6],["Claude",28.8],["ke",29.12],["saath.",29.28],["Sikhayengi",29.96],["Jiti —",30.48],["IIM",31.147],["alumna,",31.6],["jo",32.28],["aaj",32.44],["7",32.76],["brands",33.04],["ki",33.413],["marketing",33.76],["aur",34.04],["AI",34.28],["automation",34.56],["sambhalti",35],["hain.",35.48],["Weekend",36.2],["live",36.6],["classes,",36.8],["sirf",37.48],["10",37.84],["seats,",38.08],["aur",38.68],["job",38.88],["assistance —",39.12],["160+",39.973],["students",41.04],["mein",41.4],["se",41.56],["86%,",41.84],["2",43.16],["mahine",43.28],["mein",43.627],["placed.",43.76],["Peeche",44.52],["mat",44.8],["raho.",45],["₹299",45.64],["ki",46.52],["demo",46.76],["class",47],["join",47.2],["karo,",47.48],["aur",47.96],["khud",48.16],["dekho.",48.36]];
+const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.—]$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+// repeated elements
+const dl=[];for(let i=0;i<34;i++){const e=document.createElement('div');e.className='dot';$('dots').appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:8+rnd()*22,p:rnd()*6,c:['#FFC527','#E8478B','#7A5AF8','#4F6BED'][i%4]});}
+const DOC='<svg width="90" height="90" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="#7A5AF8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+const SK=[['Content',DOC,24.34],['Reels','canva',24.64],['PPT','slides',25.2],['Google Sheets','sheets',25.88],['Automation','zapier',26.56],['ChatGPT','chatgpt',27.52],['Claude','claude',28.4]];
+SK.forEach(([n,ic])=>$('skills').insertAdjacentHTML('beforeend',`<div class="sk">${ic.startsWith('<')?ic:`<img src="assets/tools/${ic}.svg">`}${n}</div>`));
+const sks=[...document.querySelectorAll('.sk')];
+const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'];
+partners.forEach(f=>$('plogos').insertAdjacentHTML('beforeend',`<div class="pl${f.startsWith('tele')?' t':''}"><img src="assets/partners/${f}">${f.startsWith('tele')?'Teleperformance':''}</div>`));
+const pls=[...document.querySelectorAll('.pl')];
+const cols=['#7A5AF8','#4F6BED','#25A244','#E8478B','#E8A400','#0A66C2','#B8322A','#00897B','#8E24AA','#F4511E'];
+const names=['AK','RS','PM','NJ','SV','TK','AG','MB','DR','YS'];
+$('grid').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043;grid-column:span 5"><img src="assets/jiti-face.webp" style="width:140px;height:140px;border-radius:50%;object-fit:cover"><span style="position:absolute;left:18px;bottom:12px;font-size:28px;font-weight:700">Jiti · Teaching</span></div>`);
+names.forEach((n,i)=>$('grid').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043"><div style="width:100px;height:100px;border-radius:50%;background:${cols[i]};display:flex;align-items:center;justify-content:center;font-size:40px">${n}</div></div>`));
+const tiles=[...$('grid').children];
+const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
+// bottom chips per scene: [from, to, chips]
+const FT=[[-1,7.85,['Source: Microsoft & LinkedIn, 2024']],[10.14,15.72,['Fresher bhi chalega','AI skills > experience']],
+ [15.72,18.94,['Any stream welcome','No experience needed']],[18.94,29.4,['Hinglish + English slides','Har class recorded']],
+ [35.5,38.04,['Sat + Sun · Live','Google Meet pe']],[38.04,42.66,['Delhi NCR + Hyderabad','Mock interviews']],[42.66,99,'JITI']];
+['hyundai','mahindra','tata','myntra','zepto','medanta','fortis'].forEach(f=>$('blg').insertAdjacentHTML('beforeend',`<div class="bl"><img src="assets/brands/${f}.svg"></div>`));
+const bls=[...document.querySelectorAll('.bl')];
+window.render=function(t){
+  const v=t*SP,u=warp(v);
+  const sc=SC.find(x=>u>=x[1]&&u<x[2])||SC[SC.length-1];
+  const blob=(id,c,x,y)=>{const [r,g2,b]=hex(c);$(id).style.background=`radial-gradient(circle,rgba(${r},${g2},${b},.30),rgba(${r},${g2},${b},0) 62%)`;$(id).style.left=x+'px';$(id).style.top=y+'px';};
+  blob('bl1',sc[3],-380+120*Math.sin(u*.5),200+80*Math.cos(u*.4));blob('bl2',sc[4],380+100*Math.cos(u*.45),1050+90*Math.sin(u*.35));
+  dl.forEach(d=>{d.e.style.background=d.c;d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*u*5)%1920+1920)%1920+'px';d.e.style.opacity=.25+.35*Math.abs(Math.sin(u*2+d.p))});
+  SC.forEach(([id,a,b])=>{const e=$(id),i=eo((u-a+.12)/.32),o=eo((u-b+.12)/.3),vis=u>=a-.12&&u<b+.2;e.style.display=vis?'block':'none';
+    if(vis){e.style.opacity=Math.min(i,1-o);e.style.transform=`translateX(${(1-i)*260-o*260}px)`;}});
+  let tt=null;TT.forEach(x=>{if(u>=x[0])tt=x});
+  if(tt){$('kick').textContent=tt[1];$('ban').textContent=tt[2];const k=(u-tt[0]);
+    $('banW').style.transform=`scale(${.6+.4*back(k/.35)}) rotate(${-1.5+1.5*(1-eo(k/.35))}deg)`;$('banW').style.opacity=cl(k/.12);$('kick').style.opacity=cl(k/.2);
+    $('ban').style.fontSize='96px';const bw=$('ban').offsetWidth;if(bw>1000)$('ban').style.fontSize=(96*1000/bw)+'px';}
+  // S1: 75% (already on the first frame), then the application with a NOT HIRED stamp
+  $('n75').style.transform=`scale(${1+.1*Math.max(0,1-Math.abs(u-.75)/.25)})`;pop('ok1',.9,u);pop('ok2',1.9,u);
+  const shk=u>6.4&&u<6.75?Math.sin((u-6.4)*90)*14*(1-(u-6.4)/.35):0;$('cv').style.transform=`translateX(${shk}px) translateY(${(1-eo((u+.35)/.6))*60}px)`;
+  $('airow').style.background=u>4.4?'rgba(215,38,30,.08)':'none';$('airow').style.color=u>4.4?'#D7261E':'#141414';pop('aino',4.4,u);
+  $('nh').style.opacity=u>6.36?1:0;$('nh').style.transform=`rotate(-14deg) scale(${2.2-1.2*eo((u-6.36)/.18)})`;
+  // S2 source card, names light up as they are said
+  const sk2=back((u-7.9)/.45);$('src').style.transform=`perspective(1400px) rotateX(${(1-eo((u-7.9)/.45))*20}deg) scale(${.8+.2*sk2})`;
+  $('ms').style.color=u>8?'#FFC527':'#fff';$('lk').style.color=u>8.56?'#FFC527':'#fff';pop('qt',8.9,u);
+  // S3 scale: 80% pops, then the beam tips from experience to AI
+  pop('n80',10.48,u);
+  const ang=4*eo((u-12.9)/.5)+5*eo((u-14.56)/.5);
+  $('beam').style.transform=`rotate(${ang}deg)`;const rad=ang*Math.PI/180,cx=540,cy=431,L=340;
+  [['panL',-1],['panR',1]].forEach(([id,sd],i)=>{const x=cx+sd*L*Math.cos(rad),y=cy+sd*L*Math.sin(rad);$(id).style.left=(x-170)+'px';$(id).style.top=(y-185)+'px';pop(id,10.6+i*.2,u);});
+  $('panR').style.transform+=` scale(${u>14.56?1+.08*Math.sin(cl((u-14.56)/.35)*Math.PI):1})`;
+  // S4 fresher + AI = advantage
+  pop('fr',15.8,u);pop('plus',16.7,u);pop('adv',17.68,u);$('adv').style.transform+=` scale(${u>18?1+.04*Math.sin((u-18)*7):1})`;
+  // S5 academy card, then it moves up and the skill tiles pop on their words
+  const up=eo((u-20.3)/.4),dn=eo((u-23.9)/.4);pop('acad',19.0,u);$('acad').style.transform+=` translateY(${-345*up}px) scale(${1.05-.05*up-.15*dn})`;
+  ['mo1','mo2','mo3'].forEach((id,i)=>pop(id,20.61+i*.17,u));pop('bai',22.0,u);pop('bpl',22.3,u);pop('bdm',22.8,u);$('plan').style.opacity=1-eo((u-23.85)/.35);
+  pop('m3',20.61,u);pop('dm',22.8,u);
+  sks.forEach((e,i)=>{pop(e,SK[i][2]-.05,u);const hi=u>=SK[i][2]&&u<SK[i][2]+.45;e.style.outline=hi?'6px solid #FFC527':'none';});
+  // S6 Jiti
+  const jc=back((u-29.4)/.5);$('jcard').style.transform=`scale(${.7+.3*jc}) rotate(${(1-eo((u-29.4)/.5))*-6}deg)`;$('jring').style.background=`conic-gradient(from ${u*40}deg,#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)`;$('jring').style.filter='blur(2px)';
+  pop('g1',30.56,u);pop('g3',34.0,u);
+  const sp=eo((u-31.95)/.45);$('jcard').style.transform=`translate(${-250*sp}px,${-235*sp}px) `+$('jcard').style.transform+` scale(${1-.44*sp})`;
+  $('g1').style.left=20+480*sp+'px';$('g1').style.top=100-60*sp+'px';$('g3').style.left='500px';$('g3').style.top='166px';
+  pop('gT',32.7,u);pop('blab',32.1,u);bls.forEach((e,i)=>pop(e,32.15+i*.07,u));
+  // S7 meet with 10 seats
+  pop('meet',35.5,u);tiles.forEach((e,i)=>{if(i===0){pop(e,35.5,u);return;}const k=u>37.08;pop(e,35.52+i*.03,u);e.style.outline=k?'5px solid #FFC527':'none';e.style.background=k?'#4a4d52':'#3c4043';});
+  pop('ten',37.08,u);$('ten').style.transform+=` rotate(${-8+Math.sin(u*3)*4}deg)`;$('rec').style.opacity=Math.floor(u*2)%2?1:.4;
+  // S8 partners in the middle, then 86%
+  pop('phd',38.1,u);pls.forEach((e,i)=>pop(e,38.15+i*.12,u));pop('p86',39.1,u);
+  const p=86*(1-Math.pow(1-cl((u-39.3)/1.75),2.2));$('pct').textContent=Math.round(p)+'%';$('bar').style.width=p+'%';
+  $('pct').style.transform=`scale(${u>41.08?1+.1*Math.sin(cl((u-41.08)/.3)*Math.PI):1})`;
+  cf.forEach(c=>{const k=u-41.1;if(k<0||k>2.2){c.e.style.opacity=0;return;}c.e.style.opacity=1-cl((k-1.4)/.6);c.e.style.left=(540+Math.cos(c.a)*c.v*k)+'px';c.e.style.top=(700+Math.sin(c.a)*c.v*k+700*k*k)+'px';c.e.style.transform=`rotate(${c.r*k}deg)`;});
+  // S9 CTA: everything in within 0.7 s, tap on "join"
+  pop('c299',42.75,u);pop('cdm',42.9,u);pop('cseat',43.05,u);pop('cadj',43.2,u);pop('ctap',43.45,u);$('arr').style.transform=`translateY(${14*Math.sin(u*7)}px)`;
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(v>=w[1])wi=i});
+  const grp=G.find(x=>x.includes(wi))||[];
+  $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.4}">${W[i][0]}</span>`).join('');
+  $('cap').style.opacity=grp.length?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((v-ws)/.12)})`;
+  // bottom chips
+  const fw=FT.find(f=>u>=f[0]&&u<f[1]);const key=fw?fw[0]:-9;
+  if($('foot').dataset.k!=key){$('foot').dataset.k=key;const dc=['#7A5AF8','#E8478B','#25A244','#4F6BED'];
+    $('foot').innerHTML=!fw?'':fw[2]==='JITI'?`<div class="fc" style="display:flex;align-items:center;gap:22px;background:#14151f;color:#fff;border-radius:90px;padding:14px 40px 14px 14px;font-weight:800;font-size:44px"><img src="assets/jiti.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:5px solid #FFC527">Jiti se seekho · <span class="gold">Live</span></div>`
+      :fw[2].map((x,i)=>`<div class="fc" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:60px;padding:20px 32px;font-weight:800;font-size:36px;box-shadow:0 10px 24px rgba(0,0,0,.12)"><span style="width:20px;height:20px;border-radius:50%;background:${dc[i]}"></span>${x}</div>`).join('');}
+  if(fw)[...document.querySelectorAll('#foot .fc')].forEach((e,i)=>{if(fw[0]<0){e.style.opacity=1;e.style.transform='none';return;}pop(e,fw[0]+(fw[2]==='JITI'?.6:.35+i*.2),u);});
+};
+render(0);
+</script></body></html>
