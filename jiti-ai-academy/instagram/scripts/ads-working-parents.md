@@ -1,6 +1,6 @@
 # Ad scripts: working people and parents
 
-**Status:** both scripts approved by the user, 26 Dec 2026. "Send" is built (`video_reels/academy_working_pros/`). "Kya kar raha hai?" is built (`video_reels/academy_parents/`) with Devika's voice, the user's pick. Its version 2 was approved by the user on 26 Dec; not posted. "Send" still waits for a yes.
+**Status:** both scripts approved by the user, 26 Dec 2026. "Send" is built (`video_reels/academy_working_pros/`). "Kya kar raha hai?" is built (`video_reels/academy_parents/`) with Devika's voice, the user's pick. Its version 2 was approved by the user on 26 Dec; not posted. "Send" version 2 (cartoon story, same voice) waits for a yes.
 
 Facts are from the live pages (`academy.becarrot.com/professionals/` and `/parents/`), 26 Dec 2026. Both stories are made up; no student is named or shown.
 In the voice text, write the name as जिती and Hindi words in Devanagari.

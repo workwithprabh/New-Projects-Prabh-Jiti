@@ -40,57 +40,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 .bl img{width:176px;height:92px;object-fit:contain}
 #brand{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#14151f;color:#fff;border-radius:60px;padding:9px 30px 9px 9px;font-weight:800;font-size:38px;white-space:nowrap}
 #brand img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #FFC527}
-.phone{position:absolute;left:150px;top:0;width:720px;height:880px;background:#14151f;border-radius:70px;padding:22px;box-shadow:0 30px 70px rgba(20,20,40,.35)}
-.scr{width:100%;height:100%;background:#fff;border-radius:52px;padding:34px 40px;font-weight:700;font-size:38px;color:#14151f;position:relative;overflow:hidden}
-.ln{border-bottom:3px solid #eee;padding:18px 0;white-space:nowrap}.ln b{color:#888;font-weight:700}
-.bt{position:absolute;bottom:34px;height:124px;border-radius:66px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;white-space:nowrap}
-.thumb{overflow:visible;position:absolute;left:0;top:0;width:640px;height:900px;transform-origin:110px 80px}
+@font-face{font-family:Jakarta;font-weight:800;src:url(../story_kit/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Jakarta;font-weight:700;src:url(../story_kit/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2)}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.62) 0,rgba(15,12,10,.35) 330px,rgba(15,12,10,0) 520px)}
+.big{font-family:Anton,sans-serif;line-height:1.1}
 .day{width:132px;height:250px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:38px}
 .day span{font-size:30px;line-height:1.15;text-align:center;color:#777}
-.bill{width:450px;height:150px;border-radius:32px;background:#fff;box-shadow:0 16px 36px rgba(20,20,40,.16);display:flex;align-items:center;gap:24px;padding:0 34px;font-weight:800;font-size:46px}
-.bub{align-self:flex-start;background:#fff;border-radius:36px 36px 36px 8px;padding:22px 34px;font-weight:800;font-size:50px;box-shadow:0 16px 36px rgba(20,20,40,.16);white-space:nowrap}
-.bub small{display:block;font-size:30px;color:#888;font-weight:700}
+.says{position:absolute;left:60px;top:1165px;width:780px;background:#fff;border:8px solid #14151f;border-radius:44px;padding:34px 20px;text-align:center;font-weight:800;font-size:58px;color:#14151f;white-space:nowrap}
+.says:before{content:"";position:absolute;left:350px;top:-40px;width:56px;height:56px;background:#fff;border:8px solid #14151f;border-right:0;border-bottom:0;transform:rotate(45deg)}
 </style></head><body>
 <div id="bl1" class="blob"></div><div id="bl2" class="blob"></div><div id="dots"></div><div id="grain"></div>
+<canvas id="c"></canvas><div id="shade"></div><div id="sub" style="display:none"></div><div id="card" style="display:none"></div>
 <div id="brand"><img src="../academy_ai_hiring/assets/jiti-face.webp">Jiti <span class="gold">AI Academy</span></div>
 <div id="kick"></div><div id="banW"><span id="ban"></span></div>
 
-<!-- S1 hook: the thumb over Send -->
-<div class="sc" id="s1"><div class="mid"><div class="phone" id="ph1"><div class="scr">
-    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:44px;padding-bottom:12px"><span>New email</span><span style="color:#999">✕</span></div>
-    <div class="ln"><b>To:</b> Boss</div><div class="ln"><b>Subject:</b> Resignation letter</div>
-    <div style="padding-top:26px;line-height:1.5;font-weight:600">Dear Sir,<br>2 saal kaam karne ke baad main apni job se resign kar <span style="white-space:nowrap">raha hoon.<span id="cur1" style="display:inline-block;width:5px;height:42px;background:#14151f;vertical-align:-8px;margin-left:6px"></span></span></div>
-    <div class="bt" id="dr1" style="left:34px;width:300px;border:5px solid #14151f">Save draft</div>
-    <div class="bt" id="sn1" style="right:34px;width:260px;background:#D7261E;color:#fff">Send</div>
-    <div class="bt" id="ts1" style="left:34px;right:34px;bottom:190px;background:#25A244;color:#fff;opacity:0">Draft saved ✓</div>
-  </div></div>
-  <svg class="thumb" id="th1" viewBox="0 0 640 900"><g stroke="#14151f" stroke-width="10" stroke-linejoin="round">
-    <path d="M60 150C40 70 80 20 140 22c56 2 86 40 110 92l92 196c30 62 90 96 150 130l700 400-260 720-620-420C250 830 210 700 190 580 172 470 90 270 60 150Z" fill="#C98A5E"/>
-    <path d="M470 700l330-300 700 420-300 800-760-420Z" fill="#4F6BED"/></g>
-    <path d="M84 132c-12-48 14-80 52-80 36 0 58 24 72 62 8 24 0 44-22 54l-52 22c-24 8-42-20-50-58Z" fill="#F3C9AE" stroke="#8a5636" stroke-width="5"/>
-    <path d="M190 330c26-2 56-14 74-32M208 372c26-2 54-12 72-28" fill="none" stroke="#8a5636" stroke-width="7" stroke-linecap="round"/></svg></div></div>
-
-<!-- S2 two years, the same salary, the same line from the boss -->
-<div class="sc" id="s2"><div class="mid" style="flex-direction:column;gap:34px">
-  <div class="card" id="slip" style="width:860px;padding:40px 54px">
-    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:46px;color:#777"><span>Salary slip</span><span id="mon" style="color:#14151f">Month 1</span></div>
-    <div id="amt" style="font-family:Anton,sans-serif;font-size:210px;line-height:1.15;text-align:center">₹15,000</div></div>
-  <div style="display:flex;flex-direction:column;gap:24px;width:860px"><div class="bub" id="b1"><small>Boss · Saal 1</small>"Agle saal dekhte hain."</div><div class="bub" id="b2"><small>Boss · Saal 2</small>"Agle saal dekhte hain."</div></div>
-</div></div>
-
-<!-- S3 no job, but the bills stay -->
-<div class="sc" id="s3"><div class="mid" style="flex-direction:column;gap:40px">
-  <div class="card" id="sal0" style="width:940px;padding:34px 54px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:60px">Salary<span style="font-family:Anton,sans-serif;font-size:170px;line-height:1.1;color:#D7261E">₹0</span></div>
-  <div id="bills" style="display:flex;flex-wrap:wrap;gap:40px;width:940px"></div>
-</div></div>
-
-<!-- S4 the turn: the experience counts -->
+<!-- the story is on the canvas (film.js); these cards lie over it -->
+<div class="sc" id="s1"><div class="stamp" id="rks" style="left:250px;right:auto;top:700px;font-size:230px;opacity:0;background:rgba(255,255,255,.92)">RUKO!</div></div>
+<div class="sc" id="s2"><div class="says" id="b1">"Agle saal dekhte hain."</div></div>
+<div class="sc" id="s2b"><div class="says" id="b2">"Agle saal dekhte hain."</div></div>
+<div class="sc" id="s3"><div class="btn" id="kk" style="position:absolute;left:215px;top:1240px;width:650px;text-align:center;font-weight:800;font-size:64px;border-radius:70px;padding:24px 0;background:#25A244;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35)">Waste nahi hai ✓</div></div>
+<!-- the salary bars, true scale: 10 px = Rs 1,000 -->
 <div class="sc" id="s4"><div class="mid">
-  <div class="card" id="rk" style="position:absolute;top:190px;width:860px;padding:50px 60px 70px;font-weight:700;font-size:48px;line-height:1.6;color:#777"><b style="font-size:60px;color:#14151f">Resignation letter</b><br>Dear Sir,<br>2 saal kaam karne ke baad main apni job se resign kar raha hoon.
-    <div class="stamp" id="rks" style="right:150px;top:150px;font-size:190px">RUKO!</div></div>
-  <div class="card" id="xp" style="position:absolute;top:150px;width:900px;padding:56px 60px;text-align:center">
-    <div style="font-family:Anton,sans-serif;font-size:210px;line-height:1.1">2 SAAL</div><div style="font-weight:800;font-size:64px">ka experience</div>
-    <div class="btn" id="kk" style="font-size:60px;padding:22px 50px;margin-top:36px;display:inline-block;background:#25A244;color:#fff">Waste nahi hai ✓</div></div>
   <div id="cmp" style="position:absolute;inset:0">
     <div id="ba" style="position:absolute;left:130px;bottom:270px;width:340px;background:#9c9186;border-radius:26px 26px 0 0"></div>
     <div id="bb" style="position:absolute;right:130px;bottom:270px;width:340px;background:#FFC527;border-radius:26px 26px 0 0"></div>
@@ -101,58 +72,30 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
     <div id="nt" style="position:absolute;left:50px;right:50px;bottom:30px;text-align:center;font-weight:700;font-size:44px;line-height:1.25">*1–2 saal ka experience. Company, city aur skills par depend karta hai. <b>Vaada nahi.</b></div></div>
   <div class="card" id="gap" style="position:absolute;top:220px;width:900px;padding:20px 60px;font-size:60px"><div class="row" style="border:0;font-size:62px;padding:40px 0">Experience<div class="ok" id="gk">✓</div></div><div class="row" id="gr" style="font-size:62px;padding:40px 0">Digital + AI skills<div class="no" id="gn">✗</div></div></div>
 </div></div>
+<div class="sc" id="s5"><div id="week" style="position:absolute;top:440px;width:100%;display:flex;justify-content:center;gap:14px"></div></div>
+<div class="sc" id="s6"></div><div class="sc" id="s0"></div><div class="sc" id="s7"></div>
 
-<!-- S5 learn beside the job -->
-<div class="sc" id="s5"><div class="mid" style="flex-direction:column;gap:36px">
-  <div id="week" style="display:flex;gap:14px"></div>
-  <div id="wkd" style="background:#14151f;color:#fff;border-radius:60px;padding:16px 38px;font-weight:800;font-size:42px;white-space:nowrap">Weekend pe kaam? <span class="gold">Weekday class milegi</span></div>
-  <div class="panel" id="acad" style="position:absolute;top:436px;width:960px;padding:48px 56px;display:flex;align-items:center;gap:40px">
-    <img src="../academy_ai_hiring/assets/jiti-face.webp" style="width:190px;height:190px;border-radius:50%;object-fit:cover;border:7px solid #FFC527;flex:none">
-    <div style="font-weight:800;font-size:72px;white-space:nowrap">Jiti AI Academy<div style="font-size:44px;color:#FFC527;margin-top:8px">Job ke saath seekho</div></div></div>
-  <div id="skills" style="width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px"></div>
+<!-- who teaches -->
+<div class="sc" id="j1"><div class="mid"><div id="jc" style="position:relative;width:740px;height:860px;border-radius:48px;overflow:hidden;border:10px solid #FFC527;box-shadow:0 30px 70px rgba(20,20,40,.3)"><img src="../academy_ai_hiring/assets/jiti.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%">
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:150px 40px 34px;background:linear-gradient(180deg,rgba(15,15,15,0),rgba(15,15,15,.92));color:#fff"><div class="big" style="font-size:120px">Jiti</div><div style="font-weight:800;font-size:44px">Founder · IIM Visakhapatnam</div></div></div>
+  <div id="iim" class="big" style="position:absolute;right:40px;top:330px;background:#FFC527;color:#14151f;border-radius:24px;padding:12px 34px;font-size:84px;box-shadow:0 16px 36px rgba(0,0,0,.35)">IIM ALUMNA</div>
+  <div id="blab" style="position:absolute;top:510px;background:#fff;border-radius:44px 44px 0 0;padding:26px 0 0;height:400px;left:20px;width:1040px;box-shadow:0 -10px 50px rgba(20,20,40,.3);text-align:center;font-weight:800;font-size:38px;letter-spacing:4px;color:#14151f">JITI HAS WORKED WITH</div>
+  <div id="blg" style="position:absolute;top:592px;left:44px;width:992px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px"></div>
 </div></div>
 
-<!-- S6 Jiti -->
-<div class="sc" id="s6"><div class="mid">
-  <div id="jcard" style="position:relative;width:560px;height:700px;border-radius:44px;overflow:visible">
-    <div id="jring" style="position:absolute;inset:-14px;border-radius:56px;background:conic-gradient(#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)"></div>
-    <img src="../academy_ai_hiring/assets/jiti.webp" style="position:absolute;inset:0;width:560px;height:700px;object-fit:cover;border-radius:44px">
-    <div style="position:absolute;left:24px;right:24px;bottom:24px;background:rgba(20,21,31,.88);border-radius:28px;padding:22px 28px;color:#fff">
-      <div style="font-weight:800;font-size:44px">Jiti <span class="gold">· Founder</span></div>
-      <div style="font-weight:600;font-size:34px;color:#ddd;margin-top:6px;white-space:nowrap">IIM Visakhapatnam · 7+ yrs</div></div></div>
-  <div class="chip" id="g1" style="left:20px;top:100px;background:#14151f;color:#FFC527"><svg width="44" height="36" viewBox="0 0 70 56"><path d="M35 4 2 20l33 16 33-16z" fill="currentColor"/><path d="M14 27v14c0 5 10 10 21 10s21-5 21-10V27L35 37z" fill="currentColor"/></svg>IIM ALUMNA</div>
-  <div id="blab" style="position:absolute;top:432px;width:100%;text-align:center;font-weight:800;font-size:38px;letter-spacing:4px;color:#14151f">JITI HAS WORKED WITH</div>
-  <div id="blg" style="position:absolute;top:500px;left:44px;width:992px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px"></div>
+<div class="sc" id="r2"><div class="mid" style="flex-direction:column;gap:40px">
+  <div class="card" id="g1c" style="width:940px;padding:44px 60px 26px"><div style="display:flex;align-items:center;font-weight:800;font-size:64px;padding-bottom:30px">Job assistance<div class="ok" id="g1n" style="width:110px;height:110px;font-size:66px">✓</div></div>
+    <div class="row as">CV banwana</div><div class="row as">Mock interviews</div><div class="row as">Profile hiring partners tak</div></div>
 </div></div>
+<!-- S8: the 86% line, alone -->
+<div class="sc" id="s8"><div class="mid"><div class="panel" id="p86" style="width:960px;padding:50px 60px 60px;text-align:center">
+  <div id="pct" style="font-family:Anton,sans-serif;font-size:330px;line-height:1.1;color:#FFC527">0%</div>
+  <div style="font-weight:800;font-size:60px;line-height:1.3">of 160+ students<br>placed in 2 months</div>
+  <div id="p100" style="margin-top:38px;display:grid;grid-template-columns:repeat(20,1fr);gap:12px"></div></div>
+  <div id="conf" style="position:absolute;inset:0;overflow:hidden"></div></div></div>
 
-
-<!-- S8 job assistance: hiring partners in the middle, then 86% -->
-<div class="sc" id="s8"><div class="mid" style="flex-direction:column;gap:34px">
-  <div id="phd" style="font-weight:800;font-size:54px;letter-spacing:6px;color:#14151f">OUR HIRING PARTNERS</div>
-  <div id="plogos" style="display:grid;grid-template-columns:repeat(3,336px);gap:18px"></div>
-  <div class="panel" id="p86" style="width:1044px;padding:34px 44px;display:flex;align-items:center;gap:36px">
-    <div id="pct" style="font-family:Anton,sans-serif;font-size:150px;line-height:1;color:#FFC527;width:300px">0%</div>
-    <div style="flex:1"><div style="font-weight:800;font-size:46px">placed</div><div style="font-weight:700;font-size:36px;color:#cfcfcf;margin-top:4px">of 160+ students, in 2 months</div>
-      <div style="margin-top:20px;height:26px;border-radius:13px;background:#33354a"><div id="bar" style="height:26px;border-radius:13px;background:linear-gradient(90deg,#FFC527,#E8478B);width:0"></div></div></div></div>
-  <div id="conf" style="position:absolute;inset:0;overflow:hidden"></div>
-</div></div>
-
-
-<!-- S8b the letter goes to drafts -->
-<div class="sc" id="s8b"><div class="mid"><div class="phone" id="ph2"><div class="scr">
-    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:44px;padding-bottom:12px"><span>New email</span><span style="color:#999">✕</span></div>
-    <div class="ln"><b>To:</b> Boss</div><div class="ln"><b>Subject:</b> Resignation letter</div>
-    <div style="padding-top:26px;line-height:1.5;font-weight:600">Dear Sir,<br>2 saal kaam karne ke baad main apni job se resign kar <span style="white-space:nowrap">raha hoon.<span id="cur2" style="display:inline-block;width:5px;height:42px;background:#14151f;vertical-align:-8px;margin-left:6px"></span></span></div>
-    <div class="bt" id="dr2" style="left:34px;width:300px;border:5px solid #14151f">Save draft</div>
-    <div class="bt" id="sn2" style="right:34px;width:260px;background:#D7261E;color:#fff">Send</div>
-    <div class="bt" id="ts2" style="left:34px;right:34px;bottom:190px;background:#25A244;color:#fff;opacity:0">Draft saved ✓</div>
-  </div></div>
-  <svg class="thumb" id="th2" viewBox="0 0 640 900"><g stroke="#14151f" stroke-width="10" stroke-linejoin="round">
-    <path d="M60 150C40 70 80 20 140 22c56 2 86 40 110 92l92 196c30 62 90 96 150 130l700 400-260 720-620-420C250 830 210 700 190 580 172 470 90 270 60 150Z" fill="#C98A5E"/>
-    <path d="M470 700l330-300 700 420-300 800-760-420Z" fill="#4F6BED"/></g>
-    <path d="M84 132c-12-48 14-80 52-80 36 0 58 24 72 62 8 24 0 44-22 54l-52 22c-24 8-42-20-50-58Z" fill="#F3C9AE" stroke="#8a5636" stroke-width="5"/>
-    <path d="M190 330c26-2 56-14 74-32M208 372c26-2 54-12 72-28" fill="none" stroke="#8a5636" stroke-width="7" stroke-linecap="round"/></svg></div></div>
-
+<!-- the demo, over the story -->
+<div class="sc" id="d1"><div id="dcard" style="position:absolute;left:70px;top:1530px;width:940px;background:#14151f;color:#fff;border-radius:44px;padding:26px 46px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.4)"><div class="big gold" style="font-size:170px">₹299</div><div style="font-weight:800;font-size:44px;line-height:1.35;text-align:right;white-space:nowrap">Live demo class<br><span class="gold">Har Saturday · 12 baje</span><br>Google Meet pe</div></div></div>
 <!-- S9 CTA -->
 <div class="sc" id="s9"><div class="mid" style="flex-direction:column;gap:26px">
   <div id="c299" style="font-family:Anton,sans-serif;font-size:300px;line-height:.95;color:#14151f">₹299</div>
@@ -173,90 +116,69 @@ const eo=x=>1-Math.pow(1-cl(x),3);
 const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const pop=(e,t0,u)=>{e=typeof e=='string'?$(e):e;e.style.opacity=cl((u-t0)/.15);e.style.transform=`scale(${.5+.5*back((u-t0)/.4)})`;};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-// All timings are seconds of voice_mayank.mp3; the ad plays it 8% faster.
+// Times are seconds of voice_mayank.mp3; the ad plays it 8% faster.
 const SP=1.08;
-const SC=[['s1',-1,5.5,'#E8478B','#7A5AF8'],['s2',5.5,12.6,'#7A5AF8','#4F6BED'],['s3',12.6,15.55,'#E8478B','#B8322A'],['s4',15.55,27.2,'#FFC527','#25A244'],
- ['s5',27.2,34.75,'#4F6BED','#25A244'],['s6',34.75,39.7,'#FFC527','#E8478B'],['s8',39.7,45.9,'#FFC527','#E8478B'],['s8b',45.9,47.6,'#25A244','#FFC527'],['s9',47.6,99,'#E8478B','#FFC527']];
-// title block changes: [start, kicker, banner]
-const TT=[[-1,'resignation letter ready hai','2 SAAL. SAME SALARY.'],[5.55,'2 saal ki job','WAHI ₹15,000'],[8.68,'aur har saal','BOSS KI WAHI LINE'],[12.62,'Send dabaya, toh','GHAR KA KHARCHA?'],
- [15.6,'par ruko','JOB CHHODNI HI KYUN?'],[20.36,'digital marketing mein','YAHI EXPERIENCE KAAM AAYEGA'],[25,'kami sirf ek hai','SKILLS KI'],
+// [scene, from, to, two glow colours, 1 = the story film is behind it]
+const SC=[['s0',-1,8.6,'','',1],['s2',8.6,10.5,'','',1],['s2b',10.5,12.6,'','',1],['s1',12.6,17.75,'','',1],['s3',17.75,20.35,'','',1],['s4',20.35,27.15,'#FFC527','#25A244'],['s5',27.15,31.85,'','',1],['s6',31.85,34.75,'','',1],
+ ['j1',34.75,39.7,'#FFC527','#E8478B'],['r2',39.7,41.3,'#4F6BED','#25A244'],['s8',41.3,45.85,'#FFC527','#E8478B'],['s7',45.85,47.6,'','',1],['d1',47.6,50.25,'','',1],['s9',50.25,99,'#E8478B','#FFC527']];
+// title block: [start, kicker, banner]
+const TT=[[-1,'resignation letter ready hai','2 SAAL. SAME SALARY.'],[5.55,'2 saal ki job','WAHI ₹15,000'],[8.65,'aur har saal','BOSS KI WAHI LINE'],[12.62,'Send dabaya, toh','GHAR KA KHARCHA?'],
+ [15.55,'par ruko','JOB CHHODNI HI KYUN?'],[17.75,'aapka','2 SAAL KA EXPERIENCE'],[20.36,'digital marketing mein','YAHI EXPERIENCE KAAM AAYEGA'],[25,'kami sirf ek hai','SKILLS KI'],
  [27.25,'job ke saath seekho','JITI AI ACADEMY'],[30.16,'har','WEEKEND LIVE CLASSES'],[31.9,'seekho','ADS · REPORTS · AUTOMATION'],
- [34.8,'sikhayengi','JITI · IIM ALUMNA'],[37.2,'aaj','7 BRANDS KI MARKETING'],[39.75,'saath mein','JOB ASSISTANCE'],[43.4,'160+ students mein se','86% PLACED IN 2 MONTHS'],
- [45.95,'toh letter ko','DRAFT MEIN REHNE DO'],[47.64,'job chhodne se pehle','₹299 DEMO CLASS']];
+ [34.8,'sikhayengi','JITI · IIM ALUMNA'],[37.2,'aaj','7 BRANDS KI MARKETING'],[39.75,'saath mein','JOB ASSISTANCE'],[41.35,'hamare 160+ students mein se','KITNE PLACED?'],[43.4,'160+ students mein se','86% PLACED IN 2 MONTHS'],
+ [45.85,'toh letter ko','DRAFT MEIN REHNE DO'],[47.64,'job chhodne se pehle','DEMO CLASS JOIN KARO'],[50.25,'aapka pehla kadam','₹299 DEMO CLASS']];
 const W=[["Resignation", 0.16], ["letter", 0.8], ["ready", 1.12], ["hai.", 1.4], ["Bas", 2.12], ["Send", 2.64], ["dabana", 2.92], ["hai.", 3.32], ["Par", 4.04], ["ungli", 4.187], ["ruk", 4.48], ["gayi.", 4.68], ["Do", 5.6], ["saal", 5.92], ["ki", 6.24], ["job.", 6.6], ["Wahi", 7.2], ["pandrah", 7.56], ["hazaar.", 7.92], ["Aur", 8.68], ["har", 8.88], ["saal", 9.12], ["boss", 9.44], ["ki", 9.72], ["wahi", 9.92], ["line:", 10.16], ["\"Agle", 10.907], ["saal", 11.2], ["dekhte", 11.4], ["hain.\"", 11.733], ["Send", 12.68], ["dabaya,", 12.88], ["toh", 13.64], ["ghar", 13.8], ["ka", 14.0], ["kharcha", 14.16], ["kaise", 14.48], ["chalega?", 14.8], ["Par", 15.587], ["ruko.", 15.68], ["Job", 16.44], ["chhodni", 16.64], ["hi", 16.987], ["kyun", 17.12], ["hai?", 17.28], ["Aapka", 17.84], ["do", 18.2], ["saal", 18.4], ["ka", 18.56], ["experience", 19.013], ["waste", 19.28], ["nahi", 19.6], ["hai.", 19.84], ["Itne", 20.36], ["experience", 20.92], ["pe", 21.28], ["digital", 21.52], ["marketing", 21.92], ["mein", 22.347], ["lagbhag", 22.52], ["tees", 23.0], ["se", 23.24], ["pachaas", 23.48], ["hazaar", 23.84], ["milte", 24.16], ["hain.", 24.453], ["Kami", 25.0], ["sirf", 25.24], ["ek", 25.6], ["hai:", 25.8], ["skills", 26.36], ["ki.", 26.64], ["Jiti", 27.28], ["AI", 27.68], ["Academy", 28.0], ["mein", 28.44], ["job", 28.72], ["ke", 28.96], ["saath", 29.2], ["seekho.", 29.48], ["Weekend", 30.16], ["pe", 30.52], ["live", 30.84], ["classes.", 31.04], ["Ads,", 31.96], ["reports", 32.32], ["aur", 32.8], ["automation,", 32.96], ["AI", 33.72], ["ke", 34.0], ["saath.", 34.16], ["Sikhayengi", 34.8], ["Jiti,", 35.32], ["IIM", 35.92], ["alumna,", 36.4], ["jo", 37.04], ["aaj", 37.28], ["saat", 37.6], ["brands", 37.92], ["ki", 38.24], ["marketing", 38.4], ["sambhalti", 38.8], ["hain.", 39.28], ["Saath", 39.76], ["mein", 40.04], ["job", 40.36], ["assistance.", 40.56], ["160", 41.4], ["se", 42.0], ["zyada", 42.176], ["students", 42.48], ["mein", 42.88], ["se", 43.04], ["86%", 43.4], ["do", 44.667], ["mahine", 44.8], ["mein", 45.147], ["placed.", 45.44], ["Toh", 45.96], ["letter", 46.2], ["ko", 46.4], ["draft", 46.56], ["mein", 46.88], ["rehne", 47.0], ["do.", 47.24], ["Pehle", 47.64], ["₹299", 48.04], ["ki", 49.013], ["demo", 49.24], ["class", 49.44], ["join", 49.68], ["karo.", 49.92]];
-const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.?]"?$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.?:]"?$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+G.forEach((x,i)=>{const p=G[i-1];if(x.length===1&&p&&p.length===3&&!/[,.?:]"?$/.test(W[p[2]][0]))x.unshift(p.pop());});
 // repeated elements
 const dl=[];for(let i=0;i<34;i++){const e=document.createElement('div');e.className='dot';$('dots').appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:8+rnd()*22,p:rnd()*6,c:['#FFC527','#E8478B','#7A5AF8','#4F6BED'][i%4]});}
-const T=f=>`<img src="../academy_ai_hiring/assets/tools/${f}.svg" style="width:72px;height:72px">`;
-const SK=[['Ads',['google-ads','meta'],31.96],['Reports',['sheets','google-analytics'],32.32],['Automation',['zapier','pabbly'],32.96],['AI ke saath',['chatgpt','claude','gemini'],33.72]];
-SK.forEach(([n,ic])=>$('skills').insertAdjacentHTML('beforeend',`<div class="sk" style="width:460px;font-size:44px"><div style="display:flex;gap:24px">${ic.map(T).join('')}</div>${n}</div>`));
-const sks=[...document.querySelectorAll('.sk')];
+$('p100').innerHTML='<i style="height:30px;border-radius:50%;aspect-ratio:1"></i>'.repeat(100);const p100=[...$('p100').children];
 ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((d,i)=>$('week').insertAdjacentHTML('beforeend',`<div class="day">${d}<span>${i<5?'Job':'Live<br>class'}</span></div>`));
 const days=[...document.querySelectorAll('.day')];
-const IC={Rent:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',Ration:'<path d="M3 4h3l2 11h10l3-8H7M9 20h.1M17 20h.1" fill="none" stroke="#B8322A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',Bijli:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>','Mobile + net':'<path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v12h8V5z"/>'};
-Object.entries(IC).forEach(([n,p])=>$('bills').insertAdjacentHTML('beforeend',`<div class="bill"><svg width="70" height="70" viewBox="0 0 24 24" fill="#B8322A">${p}</svg>${n}</div>`));
-const bills=[...document.querySelectorAll('.bill')];
-const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'];
-partners.forEach(f=>$('plogos').insertAdjacentHTML('beforeend',`<div class="pl${f.startsWith('tele')?' t':''}"><img src="../academy_ai_hiring/assets/partners/${f}">${f.startsWith('tele')?'Teleperformance':''}</div>`));
-const pls=[...document.querySelectorAll('.pl')];
-const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
-// bottom chips per scene: [from, to, chips]
-const FT=[[5.5,12.6,['2 saal','0 increment']],[15.55,20.3,['Job ke saath seekho']],[27.2,34.75,['Hinglish','Har class recorded']],[39.7,45.9,['CV','Mock interviews']],[47.6,99,'JITI']];
 ['hyundai','mahindra','tata','myntra','zepto','medanta','fortis'].forEach(f=>$('blg').insertAdjacentHTML('beforeend',`<div class="bl"><img src="../academy_ai_hiring/assets/brands/${f}.svg"></div>`));
 const bls=[...document.querySelectorAll('.bl')];
-const thumb=(i,x,y,r=0)=>{$('th'+i).style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;};
-window.render=function(t){
+const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
+const ass=[...document.querySelectorAll('.as')];
+// bottom chips per scene: [from, to, chips]
+const FT=[[5.6,8.6,['2 saal','0 increment']],[28,31.85,['Weekend pe kaam? Weekday class milegi']],[31.9,34.75,['Hinglish','Har class recorded']],[50.25,99,'JITI']];
+// the ad half; film.js draws the story half
+window.ad=function(t){
   const v=t*SP,u=v;
   const sc=SC.find(x=>u>=x[1]&&u<x[2])||SC[SC.length-1];
   const blob=(id,c,x,y)=>{const [r,g2,b]=hex(c);$(id).style.background=`radial-gradient(circle,rgba(${r},${g2},${b},.30),rgba(${r},${g2},${b},0) 62%)`;$(id).style.left=x+'px';$(id).style.top=y+'px';};
-  blob('bl1',sc[3],-380+120*Math.sin(u*.5),200+80*Math.cos(u*.4));blob('bl2',sc[4],380+100*Math.cos(u*.45),1050+90*Math.sin(u*.35));
+  const st=!!sc[5];['c','shade'].forEach(i=>$(i).style.display=st?'block':'none');if(!st){blob('bl1',sc[3],-380+120*Math.sin(u*.5),200+80*Math.cos(u*.4));blob('bl2',sc[4],380+100*Math.cos(u*.45),1050+90*Math.sin(u*.35));}
   dl.forEach(d=>{d.e.style.background=d.c;d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*u*5)%1920+1920)%1920+'px';d.e.style.opacity=.25+.35*Math.abs(Math.sin(u*2+d.p))});
-  SC.forEach(([id,a,b])=>{const e=$(id),i=eo((u-a+.12)/.32),o=eo((u-b+.12)/.3),vis=u>=a-.12&&u<b+.2;e.style.display=vis?'block':'none';
+  SC.forEach(([id,a,b])=>{const e=$(id),i=eo((u-a+.12)/.32),o=eo((u-b+.12)/.3),vis=u>=a-.12&&u<b+.2&&(!sc[5]||sc[0]===id);e.style.display=vis?'block':'none';
     if(vis){e.style.opacity=Math.min(i,1-o);e.style.transform=`translateX(${(1-i)*260-o*260}px)`;}});
   let tt=null;TT.forEach(x=>{if(u>=x[0])tt=x});
   if(tt){$('kick').textContent=tt[1];$('ban').textContent=tt[2];const k=(u-tt[0]);
-    $('banW').style.transform=`scale(${.6+.4*back(k/.35)}) rotate(${-1.5+1.5*(1-eo(k/.35))}deg)`;$('banW').style.opacity=cl(k/.12);$('kick').style.opacity=cl(k/.2);
+    $('banW').style.transform=`scale(${.6+.4*back(k/.35)}) rotate(${-1.5+1.5*(1-eo(k/.35))}deg)`;$('banW').style.opacity=cl(k/.12);$('kick').style.opacity=cl(k/.2);$('kick').style.color=st?'#fff':'#3d342c';$('banW').style.display=tt[2]?'block':'none';
     $('ban').style.fontSize='96px';const bw=$('ban').offsetWidth;if(bw>1000)$('ban').style.fontSize=(96*1000/bw)+'px';}
-  // S1: the thumb hovers, goes down for Send, stops and pulls back
-  const go=eo((u-2.3)/.6),stp=eo((u-4.45)/.25);
-  thumb(1,700+Math.sin(u*2.2)*8-26*go+44*stp,768-50*go+92*stp+Math.sin(u*2.9)*6*(1-stp)+(u>4.5?Math.sin(u*46)*3*cl(1-(u-4.5)/.8):0),-6*go+10*stp);
-  $('sn1').style.transform=`scale(${1-.05*go*(1-stp)+(u<2.3?.03*Math.sin(u*7):0)})`;$('sn1').style.boxShadow=`0 0 0 ${10+8*Math.sin(u*7)}px rgba(215,38,30,.22)`;$('cur1').style.opacity=Math.floor(u*2.5)%2?0:1;
-  // S2: months run, the amount never changes
-  pop('slip',5.5,u);$('mon').textContent='Month '+Math.round(1+23*cl((u-5.9)/2.4));$('amt').style.color=u>7.5?'#D7261E':'#14151f';$('amt').style.transform=`scale(${1+.08*Math.sin(cl((u-7.56)/.35)*Math.PI)})`;
-  pop('b1',9.4,u);pop('b2',10.9,u);
-  // S3
-  pop('sal0',12.7,u);bills.forEach((e,i)=>pop(e,13.6+i*.22,u));
-  // S4: experience card, then the two bars (true scale: 10 px = Rs 1,000), then the missing skill
-  pop('rk',15.55,u);$('rks').style.opacity=u>15.8?1:0;$('rks').style.transform=`rotate(-14deg) scale(${2.2-1.2*eo((u-15.8)/.18)})`;if(u>17.4)$('rk').style.opacity=1-eo((u-17.5)/.2);
-  pop('xp',17.7,u);pop('kk',19.28,u);if(u>20)$('xp').style.opacity=1-eo((u-20.1)/.25);
+  ['s1','s2','s2b','s3','s5'].forEach(i=>$(i).style.transform='none');
+  // over the story
+  $('rks').style.opacity=u>15.8&&u<17.7?1:0;$('rks').style.transform=`rotate(-12deg) scale(${2.2-1.2*eo((u-15.8)/.18)})`;
+  pop('b1',9.2,u);pop('b2',10.85,u);pop('kk',19.28,u);
+  days.forEach((e,i)=>{pop(e,i<5?28.6+i*.08:30.16+(i-5)*.15,u);if(i>4){e.style.background='#FFC527';e.lastChild.style.color='#14151f';}});
   const H=10,ga=eo((u-20.5)/.6),gb=eo((u-22.9)/.5),gc=eo((u-23.45)/.5);$('cmp').style.opacity=eo((u-20.35)/.2)*(1-eo((u-24.8)/.2));
   $('ba').style.height=15*H*ga+'px';$('bb').style.height=30*H*gb+'px';$('bc').style.bottom=270+30*H*gb+'px';$('bc').style.height=20*H*gc+'px';$('bc').style.opacity=gc;
   $('la').style.bottom=290+15*H*ga+'px';$('lb').style.bottom=290+30*H*gb+20*H*gc+'px';$('lb').style.opacity=gb;
   pop('gap',25,u);pop('gk',25.24,u);pop('gn',26.3,u);$('gr').style.color=u>26.3?'#D7261E':'#141414';
-  // S5: the academy card gives its place to the four skills
-  pop('acad',27.3,u);if(u>31.4)$('acad').style.opacity=1-eo((u-31.6)/.25);
-  days.forEach((e,i)=>{pop(e,i<5?28.6+i*.08:30.16+(i-5)*.15,u);if(i>4){e.style.background='#FFC527';e.lastChild.style.color='#14151f';}});
-  pop('wkd',30.9,u);sks.forEach((e,i)=>pop(e,SK[i][2]-.05,u));
   // S6 Jiti
-  const jc=back((u-34.75)/.5),sp=eo((u-37.1)/.45);$('jring').style.background=`conic-gradient(from ${u*40}deg,#FFC527,#E8478B,#7A5AF8,#4F6BED,#FFC527)`;$('jring').style.filter='blur(2px)';
-  $('jcard').style.transform=`translate(${-250*sp}px,${-235*sp}px) scale(${.7+.3*jc}) rotate(${(1-eo((u-34.75)/.5))*-6}deg) scale(${1-.44*sp})`;
-  const g2=u>37.1;pop('g1',g2?37.45:35.92,u);$('g1').style.left=g2?'500px':'20px';$('g1').style.top=g2?'180px':'100px';
-  pop('blab',37.3,u);bls.forEach((e,i)=>pop(e,37.5+i*.08,u));
-  // S8 partners, then 86%
-  pop('phd',39.8,u);pls.forEach((e,i)=>pop(e,40+i*.1,u));pop('p86',41.4,u);
-  const p=86*(1-Math.pow(1-cl((u-41.7)/1.9),2.2));$('pct').textContent=Math.round(p)+'%';$('bar').style.width=p+'%';
-  $('pct').style.transform=`scale(${1+.1*Math.sin(cl((u-43.6)/.3)*Math.PI)})`;
-  cf.forEach(c=>{const k=u-43.6;if(k<0||k>2.2){c.e.style.opacity=0;return;}c.e.style.opacity=1-cl((k-1.4)/.6);c.e.style.left=(540+Math.cos(c.a)*c.v*k)+'px';c.e.style.top=(700+Math.sin(c.a)*c.v*k+700*k*k)+'px';c.e.style.transform=`rotate(${c.r*k}deg)`;});
-  // S8b: the thumb leaves Send and taps Save draft
-  const mv=eo((u-46.02)/.45),tp=Math.sin(cl((u-46.5)/.3)*Math.PI);
-  thumb(2,718-380*mv,790-20*mv-50*tp,4-10*mv);$('dr2').style.background=u>46.62?'#FFC527':'#fff';$('dr2').style.transform=`scale(${1-.07*tp})`;pop('ts2',46.75,u);$('sn2').style.opacity=1-.6*mv;$('cur2').style.opacity=0;
-  // S9 CTA
-  pop('c299',47.7,u);pop('cdm',47.85,u);pop('cseat',48,u);pop('cadj',48.15,u);pop('ctap',48.4,u);$('arr').style.transform=`translateY(${14*Math.sin(u*7)}px)`;
+  pop('jc',34.75,u);$('jc').firstChild.style.transform=`scale(${1.02+.07*cl((u-34.75)/5)})`;pop('iim',35.92,u);
+  const br=eo((u-37.1)/.4);['blab','blg'].forEach(i=>{$(i).style.opacity=br;$(i).style.transform=`translateY(${(1-br)*300}px)`;});bls.forEach((e,i)=>pop(e,37.4+i*.08,u));
+  pop('g1c',39.75,u);pop('g1n',40.36,u);ass.forEach((e,i)=>pop(e,39.95+i*.2,u));
+  // S8
+  pop('p86',41.35,u);
+  const p=86*(1-Math.pow(1-cl((u-41.4)/2.1),1.6));$('pct').textContent=Math.round(p)+'%';p100.forEach((d,i)=>d.style.background=i<Math.round(p)?'#FFC527':'#33354a');
+  $('pct').style.transform=`scale(${1+.1*Math.sin(cl((u-43.5)/.3)*Math.PI)})`;
+  cf.forEach(c=>{const k=u-43.5;if(k<0||k>2.2){c.e.style.opacity=0;return;}c.e.style.opacity=1-cl((k-1.4)/.6);c.e.style.left=(540+Math.cos(c.a)*c.v*k)+'px';c.e.style.top=(700+Math.sin(c.a)*c.v*k+700*k*k)+'px';c.e.style.transform=`rotate(${c.r*k}deg)`;});
+  pop('dcard',48.0,u);
+  ['c299','cdm','cseat','cadj','ctap'].forEach((e,i)=>pop(e,50.3+i*.1,u));$('arr').style.transform=`translateY(${14*Math.sin(u*7)}px)`;
   // captions
   let wi=-1;W.forEach((w,i)=>{if(v>=w[1])wi=i});
   const grp=G.find(x=>x.includes(wi))||[];
   $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.4}">${W[i][0]}</span>`).join('');
-  $('cap').style.opacity=grp.length?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((v-ws)/.12)})`;
+  $('cap').style.opacity=grp.length&&u<50.25?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((v-ws)/.12)})`;
   // bottom chips
   const fw=FT.find(f=>u>=f[0]&&u<f[1]);const key=fw?fw[0]:-9;
   if($('foot').dataset.k!=key){$('foot').dataset.k=key;const dc=['#7A5AF8','#E8478B','#25A244','#4F6BED'];
@@ -264,5 +186,9 @@ window.render=function(t){
       :fw[2].map((x,i)=>`<div class="fc" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:60px;padding:20px 32px;font-weight:800;font-size:36px;box-shadow:0 10px 24px rgba(0,0,0,.12)"><span style="width:20px;height:20px;border-radius:50%;background:${dc[i]}"></span>${x}</div>`).join('');}
   if(fw)[...document.querySelectorAll('#foot .fc')].forEach((e,i)=>{if(fw[0]<0){e.style.opacity=1;e.style.transform='none';return;}pop(e,fw[0]+(fw[2]==='JITI'?.6:.35+i*.2),u);});
 };
-render(0);
+</script>
+<script type="importmap">{"imports":{"three":"../story_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+await import('./film.js');const story=window.render;
+window.render=t=>{ad(t);if($('c').style.display==='block')story(t*SP);};
 </script></body></html>
