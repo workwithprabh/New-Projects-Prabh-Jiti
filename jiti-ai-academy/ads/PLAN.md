@@ -10,8 +10,12 @@ Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max 
 - Goal: bookings for the ₹299 demo class. First number to watch: forms filled. Real number: demos paid.
 - Meta: 28 Dec to 6 Jan, 10 days, ₹1,000 a day.
 - PMax: 10 days, ₹1,000 a day, from the day its conversion tracking works. Not before.
-- Demos inside this period: Sat 2 Jan and Sat 9 Jan. The website says the next batch starts Sat 9 Jan, so only the 2 Jan demo can
-  fill it. **Check with Jiti:** what do people from the 9 Jan demo join?
+- First demo class: **Sat 9 Jan 2027** (user, 26 Dec; there is no 2 Jan class). The calendar and the sheet follow it (`Messages`, "First demo class").
+  **The website does not yet:** `nextDemo()` in its three pages still shows Sat 2 Jan. Fix it before any ad runs. The website also says the
+  batch starts Sat 9 Jan, the same day. **Ask the user:** new batch date?
+- Proposed, waiting for the user's yes: run 30 Dec to 8 Jan instead, and only Feed, Reels, Stories and Explore on Facebook and Instagram.
+- `career` interests: Meta has replaced Naukri.com (now "Career and job listings", 6815667873117) and Canva (now 6015636111201). Swap both in the draft
+  before publishing.
 
 ## Who, where, which ad
 
