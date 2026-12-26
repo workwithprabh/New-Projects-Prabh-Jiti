@@ -5,7 +5,7 @@ import { jiti, office } from '../do-tiffin/world.js';
 import { font, text, card, face } from '../recorded-call/world.js';
 export const BLUE = '#4a78b5', SKIN = '#c98e62';
 const TEAL = '#2f8a86', RED = '#b3261e', INK = '#141414', CREAM = '#fffdf6', GREEN = '#23935a', HK = '#2a1c1e', id = { id: HAIR };
-const KF = { skin: SKIN, hair: HK, top: BLUE, old: false, girl: true };
+const KF = { skin: SKIN, hair: HK, top: BLUE, old: false };
 
 /* ---------- the machine: one shape, one white, in the ear, in a hand and on the table. Its origin is the round part ---------- */
 const MW = toon('#ffffff', { emissive: '#577f9c' });
@@ -49,7 +49,7 @@ export const TELLY = paint(900, 560, (c, w, h, { now = 0 } = {}) => { // a comed
   card(c, 150, 26, 600, 104, 'rgba(15,15,15,.88)', 24); text(c, 'Volume', 180, 98, 60, '#fff', 'left', 700); for (let i = 0; i < 8; i++) { c.fillStyle = i ? '#5a5f6b' : '#7ee08f'; c.fillRect(430 + i * 30, 56, 20, 46); } text(c, '1', 700, 100, 66, '#7ee08f', 'center');
 });
 const mic = (c, x, y, s, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, s, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x - s * .2, y - s * .58, s * .4, s * .72, s * .2); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = s * .1; c.lineCap = 'round'; c.beginPath(); c.arc(x, y - s * .06, s * .38, .1, Math.PI - .1); c.stroke(); c.beginPath(); c.moveTo(x, y + s * .33); c.lineTo(x, y + s * .56); c.stroke(); };
-const tile = (c, f, x, y, w, h, name, o) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 24); c.clip(); c.fillStyle = f === KF ? '#cfd9c6' : '#b9a48f'; c.fillRect(x, y, w, h); face(c, x + w / 2, y + h * .5, h * .33, { ...f, ...o }); c.fillStyle = 'rgba(15,15,15,.8)'; c.font = font(44); c.fillRect(x, y + h - 62, c.measureText(name).width + 36, 62); text(c, name, x + 18, y + h - 16, 44, '#fff'); c.restore(); };
+const tile = (c, f, x, y, w, h, name, o) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 24); c.clip(); c.fillStyle = f === KF ? '#cfd9c6' : '#b9a48f'; c.fillRect(x, y, w, h); if (f === KF) { c.save(); c.translate(x + w / 2, y + h * .5); c.scale(h * .0033, h * .0033); c.fillStyle = HK; c.beginPath(); c.moveTo(-24, -84); c.quadraticCurveTo(-10, -126, 34, -118); c.quadraticCurveTo(96, -100, 112, 26); c.quadraticCurveTo(100, 44, 84, 26); c.quadraticCurveTo(70, -60, 30, -80); c.fill(); c.restore(); } face(c, x + w / 2, y + h * .5, h * .33, { ...f, ...o }); /* her high ponytail */ c.fillStyle = 'rgba(15,15,15,.8)'; c.font = font(44); c.fillRect(x, y + h - 62, c.measureText(name).width + 36, 62); text(c, name, x + 18, y + h - 16, 44, '#fff'); c.restore(); };
 const bubble = (c, y, h, k, color, name, lines, size = 66, x = 50, w = 900) => { if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k * 1.5); c.translate(0, 40 * (1 - k)); card(c, x, y, w, h, color, 34); text(c, name, x + 38, y + 62, 44, TEAL); lines.forEach((l, i) => text(c, l, x + 38, y + 138 + i * (size + 16), size)); c.restore(); };
 const FARAH = { skin: '#d9a57c', hair: '#3a2420', top: '#c77f8c', old: false, girl: true }, AMAN = { skin: '#a87048', hair: '#1d1a1c', top: '#e6ddc8', old: false };
 const Q = ['Apne baare mein bataiye.', 'Aapne kya kaam kiya hai?'], A = [['Main Kavya hoon. Maine silai wali', 'aunty ke liye ad banaye.'], ['Unke order badhe. Main har hafte', 'dekhti hoon, kaunsa ad chala.']];
