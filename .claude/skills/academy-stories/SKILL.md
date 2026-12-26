@@ -15,6 +15,8 @@ First read `jiti-ai-academy/instagram/PLAN.md` (facts and rules). For hook patte
 - **Asked for, same day:** interesting stories that hook, human psychology, good framing. Long reels are fine.
 - **Approved before, for another brand:** a calm narrator telling one person's trouble step by step, one repeated excuse, one absurd line, then the lesson.
 
+- **Approved, 26 Dec 2026, "Approve both scripts":** the ad stories "Send" (working people) and "Kya kar raha hai?" (parents), about 50 seconds each. One person's real worry, one object, then the course.
+
 Add every new verdict here in the user's own words. It beats everything below.
 
 ## Why people stay, and why they send

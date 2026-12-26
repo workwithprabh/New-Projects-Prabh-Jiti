@@ -1,6 +1,6 @@
 # Ad scripts: working people and parents
 
-**Status:** written 26 Dec 2026, waiting for the user's yes. No voice made yet.
+**Status:** both scripts approved by the user, 26 Dec 2026. "Send" is built (`video_reels/academy_working_pros/`). The parents ad waits for the user to pick a voice: Rohit `SmpN7GDUWZlw5JBHA73U`, Devika `MaJjkQJkKTqVB1XVQopL` or Aarohi `rqIg3iVrlZOAkxCMdelQ`.
 
 Facts are from the live pages (`academy.becarrot.com/professionals/` and `/parents/`), 26 Dec 2026. Both stories are made up; no student is named or shown.
 In the voice text, write the name as जिती and Hindi words in Devanagari.
