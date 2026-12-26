@@ -22,10 +22,11 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Sunday 27 Dec | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
 | Monday 28 Dec | Achaar | CV | Two reels after Do Tiffin |
 | Tuesday 29 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
+| Wednesday 30 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
 
 - To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.
-- After 29 December new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 29 December; the "Dadi" film (`posts/dadi/`) is made and waits for the user's yes, for 30 December.
+- After 30 December new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 29 December; the "Dadi" film (`posts/dadi/`) is approved for 30 December. Nothing is ready for 31 December.
 - Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
 - With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
 - DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.
