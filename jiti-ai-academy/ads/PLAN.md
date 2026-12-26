@@ -43,6 +43,16 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - Ad names must be exactly the names in the table: the leads sheet matches on them.
 - URL parameters: `utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
 
+## Image ads (to compare with the videos)
+
+- **User, 26 Dec: "Art nahi ad."** No clever ideas or story hooks in image ads. Say it straight: Digital Marketing + AI Course, job assistance,
+  company logos, the course fee large, "Register for demo".
+- Four ads, version 1 made 26 Dec, **waiting for the user's yes, not in the Meta draft**: `career-static`, `career-carousel` (ad set `career`),
+  `parents-static`, `parents-carousel` (ad set `parents`). Files and `make.js` are in `images/`: statics 4:5 and 9:16, carousels 5 square cards.
+- With these there are up to 8 ads. Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
+- After the yes: add them to the draft, and add their names to the sheet's `Ad results` tab.
+- Confirm before they run: the six hiring partners are current and fine with their logos in a paid ad.
+
 ## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
 
 - One campaign, `pmax-demo-dec26`. Conversion goal: form filled first, ₹299 paid counted as well. Location setting: people **in** the places, not "interested in".
