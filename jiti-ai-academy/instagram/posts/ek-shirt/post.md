@@ -1,6 +1,6 @@
-# Ek Shirt, Do Dost: waiting for the user's yes on the film
+# Ek Shirt, Do Dost: approved
 
-**Status:** script approved 25 Dec 2026, both voices approved 26 Dec 2026. Film `film.mp4`, 2 min 14 s, made 26 Dec 2026. **Not approved for posting yet.**
+**Status:** script approved 25 Dec 2026, both voices approved 26 Dec 2026. Film `film.mp4`, 2 min 14 s, made 26 Dec 2026. Five changes made after the check; the new film approved by the user the same day ("Approve Ek Shirt"): goes out Tuesday 29 Dec 2026, 8 pm India time.
 
 - DM keyword: **SHIRT**
 - Reel name for tracking: `ek-shirt`
