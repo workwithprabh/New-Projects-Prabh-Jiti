@@ -25,11 +25,11 @@ export const dadi = g => { // silver bun, round glasses, maroon sari with a crea
   const kids = p.head.children, W = kids.filter(m => Math.abs(m.geometry?.parameters.radius - .062 * 1.28) < 1e-6), P = kids.filter(m => Math.abs(m.geometry?.parameters.radius - .022 * (.4 + .6 * 1.28)) < 1e-6);
   p.wink = on => { if (on) { W[1].scale.set(.8, .06, .7); P[1].visible = false; } }; return p; // the eye beside the machine, the one the camera sees
 };
-const kidsBrow = p => p.head.children.filter(m => m.geometry?.parameters.depth === .03).forEach(b => b.scale.set(.75, .4, .8));
+const kidsBrow = p => p.head.children.filter(m => m.geometry?.parameters.depth === .03).forEach(b => { b.scale.set(.75, .4, .8); b.geometry.translate(0, -.03, 0); b.position.z = .132; b.rotation.y = Math.sign(b.position.x) * .6; }); // laid on the forehead, so they do not float from the side
 export const kavya = g => { // blue kurta, a high ponytail with a coral band
   const p = put(g, { skin: SKIN, top: BLUE, legs: '#e4dac6', hair: HK, shoe: '#5d4634' }); add(p.g, new THREE.CylinderGeometry(.18, .27, .4, 24), BLUE, [0, .8, 0], { scale: [1, 1, .82] });
   for (const s of [-1, 1]) { ball(p.head, .1, HK, [s * .075, .2, .03], { ...id, scale: [1.05, .62, .8] }); ball(p.head, .015, '#e2b84a', [s * .178, -.075, .04]); } ball(p.head, .055, '#e07a5f', [0, .29, -.13]); ball(p.head, .1, HK, [.05, .35, -.18], { ...id, scale: [1.1, .8, 1] }); limb(p.head, [.12, .33, -.2], [.22, .06, -.2], .06, HK).userData.id = HAIR;
-  kidsBrow(p); return p;
+  kidsBrow(p); const far = p.head.children.find(m => m.geometry?.parameters.depth === .03 && m.position.x < 0); p.side = on => { far.visible = !on; }; return p; // side: from her left only one eyebrow is seen
 };
 export const sign = name => { let wide = 0; const tex = paint(620, 190, c => { c.fillStyle = INK; let n = 100; c.font = font(n); while (c.measureText(name).width > 530) c.font = font(--n); const w = Math.max(250, c.measureText(name).width + 80); wide = w / 620; c.beginPath(); c.roundRect(310 - w / 2, 12, w, 150, 38); c.fill(); text(c, name, 310, 87 + n * .36, n, '#fff', 'center'); }); tex.wide = wide; return tex; };
 export const RINGS = paint(300, 300, c => { c.lineCap = 'round'; for (const [col, w] of [[INK, 26], ['#ffdf7a', 13]]) for (const r of [90, 160, 230]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(20, 150, r, -.55, .55); c.stroke(); } });
