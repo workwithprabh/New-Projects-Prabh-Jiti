@@ -1,6 +1,8 @@
 # Jiti AI Academy: first ads plan
 
-Written 26 Dec 2026. **Waiting for the user's yes. Nothing is live, and nothing goes live without a yes.**
+Written 26 Dec 2026. **Nothing is live, and nothing goes live without a yes.**
+Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads Manager: 2 ad sets, 4 ads, no errors from Meta, total spend cap ₹10,000,
+Meta's automatic creative changes all off. Not published. PMax is not started.
 Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
 
 ## Goal and dates
@@ -102,8 +104,10 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 ## Before going live
 
 - [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
-- [ ] Yes to this plan, then Claude puts the campaign in as a draft
+- [x] Yes to this plan, then Claude puts the campaign in as a draft (26 Dec)
+- [ ] User looks at the four ads in Ads Manager, decides on Meta's AI label (the voices are AI; it can't be added to a made creative with our tools, so
+      a yes means new creatives before publishing), and says yes to publishing. If that is after 28 Dec, move the end date too
 - [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
 - [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
-- [ ] Meet link in the `Messages` tab
+- [x] Meet link in the `Messages` tab (26 Dec): a weekly Saturday 12 to 1 event in Jiti's Google Calendar, same link every week. The link is not kept here
 - [ ] One real ₹299 test payment from a phone, then refund it
