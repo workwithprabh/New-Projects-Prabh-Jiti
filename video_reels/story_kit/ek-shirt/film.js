@@ -5,7 +5,7 @@ import { THREE, add, clamp, ramp, flat, box, ball, cyl, limb } from '../kit.js';
 import { film, cam, V, lay, P2, me, mine, gaze, mix, mix3, wave, quad, put, HOME, OFFICE, MORNING, DAY, NIGHT } from '../look.js';
 import { boss, office, laptop, phone } from '../do-tiffin/world.js';
 import { waiting } from '../achaar/world.js';
-import { nikhil, sameer, bhaiya, label, shirt, iron, room, stall, stairs, train, wrist, SCR, T, DIAL, HOLES, NOTE1, NOTE2, COPY, WORK, COUNT, SPARK, SKIN, TEE, WHITE } from './world.js';
+import { nikhil, sameer, bhaiya, label, shirt, iron, room, stall, stairs, train, wrist, SCR, T, DIAL, HOLES, NOTE1, NOTE2, COPY, WORK, COUNT, SPARK, SKIN, TEE, CLOTH } from './world.js';
 const v = x => x + .3, END = 133.8, DARK = [.8, 1.08, .92, '#a9bcff', 1.1, 1.1], DUSK = [.95, 1.08, .82, '#ffb46a', 1.5, .85], LATE = [.92, 1.06, .9, '#ffc078', 1.5, 1.0];
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.3 < .13;
@@ -18,7 +18,7 @@ const lie = (p, x, back, o = {}) => { p.pose(back ? { ...o } : { l: [.1, 1.0, .2
 
 /* ---------- hands and papers in front of the eyes ---------- */
 const dress = o => { const n = me.children.length, h = mine(o); return [h, me.children.slice(n)]; };
-const ARMS = { tee: dress({ skin: SKIN.N, sleeve: TEE.N, cuff: '#256e6b' }), N: dress({ skin: SKIN.N, sleeve: WHITE, cuff: '#f1efe8' }), S: dress({ skin: SKIN.S, sleeve: WHITE, cuff: '#f1efe8' }) };
+const ARMS = { tee: dress({ skin: SKIN.N, sleeve: TEE.N, cuff: '#256e6b' }), N: dress({ skin: SKIN.N, sleeve: CLOTH, cuff: CLOTH }), S: dress({ skin: SKIN.S, sleeve: CLOTH, cuff: CLOTH }) };
 const TALL = box(me, [.5, .775, .02], '#16181f', [0, 0, 0]), ONE = box(me, [.4, .4, .004], flat('#fffdf6'), [0, 0, 0]), TWO = box(me, [.4, .305, .004], flat('#fffdf6'), [0, 0, 0]), props = [TALL, ONE, TWO]; quad(TALL, .468, .749, SCR, [0, 0, .012]); quad(ONE, .4, .4, NOTE1, [0, 0, .003]); quad(TWO, .4, .305, NOTE2, [0, 0, .003]);
 const use = (who, show, o) => { props.forEach(p => p.visible = p === show); for (const k in ARMS) ARMS[k][1].forEach(m => m.visible = k === who); ARMS[who][0](o); };
 const holds = t => { const k = .96, e = .235 * k; TALL.scale.setScalar(k); place(TALL, [0, -.02 + .006 * wave(t * 1.4), 0], [-.03, 0, .006 * wave(t * 1.1)]); return { l: [e, -.2, .02], r: [-e, -.2, .02], thumb: [.05, .03, .04] }; };
