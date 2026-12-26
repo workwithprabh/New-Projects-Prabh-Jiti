@@ -17,6 +17,7 @@ First read `jiti-ai-academy/instagram/PLAN.md` (facts and rules). For hook patte
 
 - **Approved, 26 Dec 2026, "Approve both scripts":** the ad stories "Send" (working people) and "Kya kar raha hai?" (parents), about 50 seconds each. One person's real worry, one object, then the course.
 - **Approved, 26 Dec 2026, "Approve version 2"** (parents ad "Kya kar raha hai?"): v1 showed the secret in the first second and never gave the son's answer. v2 hid him behind the door, let him answer at the end, showed his work and a large photo of the teacher.
+- **Approved, 26 Dec 2026, "I think this is good":** ad "Send" v2 for working people (cartoon story plus a large Jiti).
 
 Add every new verdict here in the user's own words. It beats everything below.
 

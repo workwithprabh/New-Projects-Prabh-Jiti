@@ -1,0 +1,109 @@
+# Jiti AI Academy: first ads plan
+
+Written 26 Dec 2026. **Waiting for the user's yes. Nothing is live, and nothing goes live without a yes.**
+Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
+
+## Goal and dates
+
+- Goal: bookings for the ₹299 demo class. First number to watch: forms filled. Real number: demos paid.
+- Meta: 28 Dec to 6 Jan, 10 days, ₹1,000 a day.
+- PMax: 10 days, ₹1,000 a day, from the day its conversion tracking works. Not before.
+- Demos inside this period: Sat 2 Jan and Sat 9 Jan. The website says the next batch starts Sat 9 Jan, so only the 2 Jan demo can
+  fill it. **Check with Jiti:** what do people from the 9 Jan demo join?
+
+## Who, where, which ad
+
+| | Career (75%) | Parents (25%) |
+|---|---|---|
+| Who | 20 to 35, all genders: students, freshers, people stuck in another job | 40 to 60, all genders, with a child aged 18 to 26 |
+| Meta suggestions | Digital marketing, Social media marketing, Online advertising, Job hunting, Naukri.com, Career development, Canva | Parents with adult children (18 to 26), Higher education |
+| Ads | `student-ad` (student v7), `hiring-ad` (hiring v4), `working-ad` (Send v2) | `parents-ad` (parents v2) |
+| Page | `/` for student and hiring, `/professionals/` for working | `/parents/` |
+| Per day on Meta | ₹750 | ₹250 |
+
+**Places, both channels:** people living in Delhi, Gurugram, Noida, Ghaziabad, Faridabad, Jaipur, Chandigarh, Lucknow, Kanpur, Indore, Dehradun.
+Why: the ads are in Hinglish, the class is online, and the hiring partners recruit in Delhi NCR. Round 2: Hyderabad (they recruit there too), Mumbai, Pune.
+
+**Language:** no language filter on Meta (many Hindi speakers use the app in English). Hindi and English on Google.
+
+## Meta set-up
+
+- Ad account "Jiti Ai Academy", pixel "Jiti AI Academy Website". The old Be Carrot pixel is full of test purchases; do not use it.
+- One campaign, `demo-dec26`, goal Leads on the website, optimised for the pixel's `Lead` event (form filled). Move to `Purchase` when it has enough.
+- Two ad sets, `career` and `parents`. Interests are suggestions, not a fence. Automatic placements.
+- shortcut: Meta wants about 50 results a week per ad set to finish learning. ₹10,000 will not give that, so expect uneven days.
+  That is why there are two ad sets, not six.
+- Ad names must be exactly the names in the table: the leads sheet matches on them.
+- URL parameters: `utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
+
+## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
+
+- One campaign, `pmax-demo-dec26`. Conversion goal: form filled first, ₹299 paid counted as well. Location setting: people **in** the places, not "interested in".
+- Turn off final URL expansion, so nobody lands on the policy pages.
+- Two asset groups:
+
+| Asset group | Final URL | Audience signal |
+|---|---|---|
+| `google-students` | `https://academy.becarrot.com/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-dec26&utm_content=google-students` | 18 to 34; the search themes below |
+| `google-working` | `https://academy.becarrot.com/professionals/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-dec26&utm_content=google-working` | 25 to 44; the search themes below |
+
+- Search themes: digital marketing course, digital marketing course online, digital marketing course with placement, AI marketing course, performance marketing
+  course, Meta ads course, Google Ads course, social media marketing course, weekend digital marketing course, career change to digital marketing.
+- Videos: student v7 and Send v2 (on YouTube, unlisted is enough). Images still to make: wide, square and logo.
+- **Honest risk:** Google asks for about 15 conversions in 30 days before PMax is steady, and a new account has none. Read the leads at ₹3,000.
+  If they are poor, move the rest to a normal Search campaign on the same words.
+
+Headlines (30 characters or fewer):
+
+- ₹299 Live Demo Class
+- Digital Marketing + AI Course
+- Live Weekend Classes
+- Only 10 Students a Batch
+- Learn Marketing in Hinglish
+- 3 Months, Live on Google Meet
+- Learn Meta and Google Ads
+- Jiti AI Academy
+
+Long headlines (90 or fewer):
+
+- Learn digital marketing with AI in live weekend classes. Start with a ₹299 demo class.
+- 3-month live course in Hinglish, 10 students a batch, with mock interviews and CV help.
+
+Descriptions (90 or fewer; the first is 60 or fewer):
+
+- Live demo with Jiti on Google Meet, Saturday 12 noon.
+- The ₹299 comes off your fee if you join the 3-month course. Book your place now.
+- Taught by Jiteshwari Jain: 7+ years in digital marketing, IIM Visakhapatnam alumna.
+- Job assistance: CV help, mock interviews and LinkedIn. No false promises.
+
+## Rules while it runs
+
+Costs below come from agency blogs (₹200 to ₹450 for one education form in India). They are a guess until we have our own numbers.
+
+| When | Do |
+|---|---|
+| First 3 days | Change nothing, unless a page, form or payment is broken |
+| An ad has spent ₹900 with no form | Stop that ad |
+| Many forms, no payments | Do not raise the budget. Call five people and ask why |
+| A form costs under ₹450 and people pay ₹299 | Raise that ad set by 20%, once every 3 days |
+| ₹10,000 is used | Stop. Decide the next budget from cost per **paid demo** and per enrolment. One ₹35,000 enrolment pays for both budgets |
+
+Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `WhatsApp to send`, call everyone who paid.
+
+## Leads sheet and WhatsApp
+
+- Sheet: "Academy Leads" (link is not kept here because this repo is public).
+- **Never move or insert anything in Registrations columns A to P**: the website writes there. Q to X are ours.
+- `WhatsApp to send` fills itself with who is due which message. `Messages` holds the texts, the Meet link and the batch date.
+- Stage 1, now: tap the link, send from the phone, type today's date in the column it names.
+- Stage 2, automatic: the official WhatsApp API sends from the same tab and writes the date. Needs: which number, a paid tool or Meta's own API, and Meta's yes
+  to the message texts. The website already says people agree to these messages and can reply STOP.
+
+## Before going live
+
+- [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
+- [ ] Yes to this plan, then Claude puts the campaign in as a draft
+- [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
+- [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
+- [ ] Meet link in the `Messages` tab
+- [ ] One real ₹299 test payment from a phone, then refund it
