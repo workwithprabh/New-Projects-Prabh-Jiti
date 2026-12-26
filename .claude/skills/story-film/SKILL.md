@@ -108,3 +108,4 @@ The film had passed every technical check and was rated 9 too early. Before givi
 - **Captions off the mouth in close-ups:** the mouth sits above y 1100.
 - **Nobody hides the person behind them** when that person is the point of the shot.
 - **Measure each spoken line.** A line 10 dB under the next one is lost on a phone; raise it in `sound.py`, no new recording needed.
+- **After joining a patch, compare every big jump between frames with the planned cuts** in `SHOTS`. A patch that ended five frames before its cut flashed the old camera angle.

@@ -33,7 +33,7 @@ function ear(t, a) { // the first picture and the last one: her ear, the machine
   D.pose({ at: [-.21, 0, -.38], yaw: -.34, sit: 1, look: a ? [.7, .1] : [-.1, .05], brow: a ? .7 : .1, mood: a === 2 ? 'smile' : undefined, talk: a ? said(t, 130, 130.95) : 0, shut: !a && wink(t, 1) && t > 1, head: [0, a ? .12 : 0, a ? 0 : .03 * wave(t * .9)], ...LAP });
 }
 function hook(t) { // three times, straight into the ear
-  scene0({ show: [D, K] }); K.side(true); ear(t, 0); const p = (t * 1.12 + .35) % 1, n = [4.09, 4.45, 4.85].filter(x => t > v(x)).length, loud = 1 - p; K.pose({ at: [.4, 0, -.4], yaw: -1.0, sit: 1, lean: .1 + .04 * loud, look: [-.35, .0], brow: .25, talk: .55 + .45 * loud, shut: false, head: [-.05 * loud, 0, 0], r: CUP, l: LAP.l });
+  scene0({ show: [D, K] }); K.side(true); ear(t, 0); const p = (t * 1.12 + .35) % 1, n = [4.09, 4.45, 4.85].filter(x => t > v(x)).length, loud = p > .85 ? ramp(p, .85, 1) : 1 - ramp(p, 0, .85); K.pose({ at: [.4, 0, -.4], yaw: -1.0, sit: 1, lean: .1 + .04 * loud, look: [-.35, .0], brow: .25, talk: .55 + .45 * loud, shut: false, head: [-.05 * loud, 0, 0], r: CUP, l: LAP.l });
   R1(p, [.045, 1.235, -.04], Math.PI, .24); { const w = ramp(t, .2, 1.9); tagD(1, -.23, mix(1.66, 1.76, w), -.25); tagK(1, mix(.2, .27, w), mix(1.72, 1.84, w), -.25); } COUNT.forEach((c, i) => c(i < n ? 1 : 0, -.22 + i * .22, 2.02, -.22 + i * .012)); const m = on(t, .5, .75) * (1 - on(t, 3.75, 3.95)); tagM(m, .02, 1.5, .05); ARROW.visible = m > .5; ARROW.position.set(.0, 1.47, .03);
 }
 function works(t) { // the weekend class, on her phone
