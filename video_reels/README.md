@@ -172,6 +172,9 @@ film has its own folder (`do-tiffin/`, `recorded-call/`: `world.js` places and p
 - **Working-people ad "Send" v1** (26 Dec 2026, waiting for the user's yes): `academy_working_pros/`, links to `/professionals/`. Script: `jiti-ai-academy/instagram/scripts/ads-working-parents.md`.
   Voice: Mayank, same flow, generation `tvL9QMqgckqFMhDEuR6a`. All times in the scene and mix are seconds of `voice_mayank.mp3` (no `AN` map). Logos and photos come from `academy_ai_hiring/assets/`.
   Render: `node render.js academy_working_pros/scene.html silent.mp4 48.8 30`, then in the folder `python3 mix.py`, then join. It replaces the old v1 on branch `claude/fervent-archimedes-uvsbr5`.
+- **Parents ad "Kya kar raha hai?" v1** (26 Dec 2026, waiting for the user's yes): `academy_parents/`, links to `/parents/`. Half cartoon story through the parent's eyes (`film.js`, uses `story_kit/`; run `npm ci` there first), half cards (`scene.html`).
+  Voice: Devika `MaJjkQJkKTqVB1XVQopL` (picked by the user), same flow, generation `YrsFYiFZ8l5GsHlHNjaM`, played 6% faster, one second of silence added after "sun raha tha". ElevenLabs gave no word times for this take; the caption times come from faster-whisper.
+  Render: `cd academy_parents`, `node ../story_kit/render.js scene.html silent.mp4 58.3 30 4`, `python3 mix.py`, then join.
 - Brand logos (Hyundai, Mahindra, Tata, Myntra, Zepto, Medanta, Fortis): the user said on 26 Dec 2026 that written permission is there. Any other brand needs its own.
 - Still to confirm before the ads run: the six hiring partners, student consent, records for the 86%, and that all seven brands are current (the voice says "aaj").
 

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#141414;
+  background:#EFE8DC radial-gradient(ellipse at 50% 45%,#F7F2EA 0,#EFE8DC 55%,#E2D8C8 100%)}
+#grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.blob{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(10px)}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%}
+.sc{position:absolute;inset:0;display:none}
+#kick{position:absolute;top:190px;width:100%;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:62px;color:#3d342c}
+#banW{position:absolute;top:270px;width:100%;text-align:center}
+#ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
+  padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
+.card{background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(20,20,40,.25)}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
+.gold{color:#FFC527}
+#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+  font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#cap span{padding:0 10px;border-radius:10px}
+#cap span.on{background:#FFC527;color:#14151f}
+.stamp{position:absolute;border:10px solid #D7261E;color:#D7261E;font-family:'Anton',sans-serif;font-size:96px;line-height:1;padding:18px 34px;border-radius:18px;transform:rotate(-14deg);background:rgba(255,255,255,.94);text-align:center}
+.tile{border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;color:#fff;position:relative;overflow:hidden}
+.row{display:flex;align-items:center;gap:24px;padding:26px 0;border-top:3px solid #eee;font-weight:800;font-size:50px}
+.ok,.no{margin-left:auto;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff;flex:none}
+.ok{background:#25A244}.no{background:#D7261E}
+.sk{width:300px;height:190px;white-space:nowrap;border-radius:34px;background:#fff;box-shadow:0 16px 36px rgba(20,20,40,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:38px;color:#14151f}
+.mo{width:300px;height:190px;border-radius:34px;background:#fff;box-shadow:0 16px 36px rgba(20,20,40,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:Anton,sans-serif;font-size:64px;color:#14151f}
+.sk img{width:90px;height:90px}
+.pl{width:336px;height:180px;border-radius:28px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:29px;color:#333}
+.pl img{max-height:96px;max-width:270px}
+.pl.t{flex-direction:column;gap:6px;font-size:30px}.pl.t img{max-height:70px}
+.btn{background:#FFC527;color:#14151f;font-weight:800;border-radius:80px;text-align:center}
+.conf{position:absolute;width:18px;height:28px;border-radius:4px}
+.bl{width:236px;height:150px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center}
+.bl img{width:176px;height:92px;object-fit:contain}
+#brand{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#14151f;color:#fff;border-radius:60px;padding:9px 30px 9px 9px;font-weight:800;font-size:38px;white-space:nowrap}
+#brand img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #FFC527}
+@font-face{font-family:Jakarta;font-weight:800;src:url(../story_kit/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Jakarta;font-weight:700;src:url(../story_kit/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2)}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.62) 0,rgba(15,12,10,.35) 330px,rgba(15,12,10,0) 520px)}
+.big{font-family:Anton,sans-serif;line-height:1.1}
+</style></head><body>
+<div id="bl1" class="blob"></div><div id="bl2" class="blob"></div><div id="dots"></div><div id="grain"></div>
+<canvas id="c"></canvas><div id="shade"></div><div id="sub" style="display:none"></div><div id="card" style="display:none"></div>
+<div id="brand"><img src="../academy_ai_hiring/assets/jiti-face.webp">Jiti <span class="gold">AI Academy</span></div>
+<div id="kick"></div><div id="banW"><span id="ban"></span></div>
+
+<!-- the story is on the canvas (film.js); these cards lie over it -->
+<div class="sc" id="s1"></div>
+<div class="sc" id="s5"><div style="position:absolute;top:1120px;width:100%;display:flex;justify-content:center;gap:22px">
+  <div class="sk ov" style="width:320px;height:220px"><img src="../academy_ai_hiring/assets/tools/google-ads.svg" style="display:none"><svg width="96" height="96" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z" fill="#B8322A"/><path d="M5 14v7h14v-7" fill="none" stroke="#14151f" stroke-width="2.4"/><rect x="9.5" y="15.5" width="5" height="5.5" fill="#FFC527"/></svg>Online business</div>
+  <div class="sk ov" style="width:320px;height:220px"><div style="display:flex;gap:20px"><img src="../academy_ai_hiring/assets/tools/google-ads.svg"><img src="../academy_ai_hiring/assets/tools/meta.svg"></div>Khud ke ads</div>
+  <div class="sk ov" style="width:320px;height:220px"><div style="display:flex;gap:16px"><img src="../academy_ai_hiring/assets/tools/chatgpt.svg" style="width:76px"><img src="../academy_ai_hiring/assets/tools/claude.svg" style="width:76px"><img src="../academy_ai_hiring/assets/tools/gemini.svg" style="width:76px"></div>AI ke saath</div></div></div>
+<div class="sc" id="s6"></div>
+
+<!-- S7 weekend live, 10 seats -->
+<div class="sc" id="s7"><div class="mid">
+  <div class="panel" id="meet" style="width:960px;height:780px;background:#202124;padding:28px;position:relative">
+    <div style="display:flex;align-items:center;gap:16px;font-weight:700;font-size:34px;color:#e8eaed"><img src="../academy_ai_hiring/assets/tools/google-meet.svg" style="width:56px">Live class · Jiti ke saath
+      <span id="rec" style="margin-left:auto;background:#E53935;color:#fff;border-radius:20px;padding:6px 18px;font-size:26px">● LIVE</span></div>
+    <div id="grid" style="margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1.6fr 1fr 1fr;gap:16px;height:640px"></div>
+    <div id="ten" style="position:absolute;right:-30px;top:-60px;width:260px;height:260px;border-radius:50%;background:#FFC527;color:#14151f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:120px;line-height:.9;box-shadow:0 20px 40px rgba(0,0,0,.3)">10<span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:32px">SEATS ONLY</span></div>
+  </div></div></div>
+
+
+<!-- refund, then the honest line about jobs -->
+<div class="sc" id="r1"><div class="mid" style="flex-direction:column;gap:46px">
+  <div id="wk" style="display:flex;gap:14px"></div>
+  <div class="card" id="rf" style="width:940px;padding:56px 60px;text-align:center"><div style="font-weight:800;font-size:60px">Pasand nahi aaya?</div><div class="big" style="font-size:190px;color:#25A244">FULL REFUND</div><div style="font-weight:800;font-size:46px;color:#555">Course ke pehle hafte mein</div></div>
+</div></div>
+<div class="sc" id="r2"><div class="mid" style="flex-direction:column;gap:40px">
+  <div class="card" id="g0" style="width:940px;padding:36px 60px;display:flex;align-items:center;font-weight:800;font-size:64px">Job guarantee<div class="no" id="g0n" style="width:110px;height:110px;font-size:66px">✗</div></div>
+  <div class="card" id="g1c" style="width:940px;padding:44px 60px 26px"><div style="display:flex;align-items:center;font-weight:800;font-size:64px;padding-bottom:30px">Job assistance<div class="ok" id="g1n" style="width:110px;height:110px;font-size:66px">✓</div></div>
+    <div class="row as">CV banwana</div><div class="row as">Mock interviews</div><div class="row as">Profile hiring partners tak</div></div>
+</div></div>
+<!-- S8 job assistance: hiring partners in the middle, then 86% -->
+<div class="sc" id="s8"><div class="mid" style="flex-direction:column;gap:34px">
+  <div id="phd" style="font-weight:800;font-size:54px;letter-spacing:6px;color:#14151f">OUR HIRING PARTNERS</div>
+  <div id="plogos" style="display:grid;grid-template-columns:repeat(3,336px);gap:18px"></div>
+  <div class="panel" id="p86" style="width:1044px;padding:34px 44px;display:flex;align-items:center;gap:36px">
+    <div id="pct" style="font-family:Anton,sans-serif;font-size:150px;line-height:1;color:#FFC527;width:300px">0%</div>
+    <div style="flex:1"><div style="font-weight:800;font-size:46px">placed</div><div style="font-weight:700;font-size:36px;color:#cfcfcf;margin-top:4px">of 160+ students, in 2 months</div>
+      <div style="margin-top:20px;height:26px;border-radius:13px;background:#33354a"><div id="bar" style="height:26px;border-radius:13px;background:linear-gradient(90deg,#FFC527,#E8478B);width:0"></div></div></div></div>
+  <div id="conf" style="position:absolute;inset:0;overflow:hidden"></div>
+</div></div>
+
+
+<!-- the demo, over the story -->
+<div class="sc" id="d1"><div id="dcard" style="position:absolute;left:70px;top:1530px;width:940px;background:#14151f;color:#fff;border-radius:44px;padding:26px 46px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.4)"><div class="big gold" style="font-size:170px">₹299</div><div style="font-weight:800;font-size:44px;line-height:1.35;text-align:right;white-space:nowrap">Live demo class<br><span class="gold">Har Saturday · 12 baje</span><br>Google Meet pe</div></div></div>
+<div class="sc" id="a1"></div>
+
+<!-- S9 CTA -->
+<div class="sc" id="s9"><div class="mid" style="flex-direction:column;gap:26px">
+  <div id="c299" style="font-family:Anton,sans-serif;font-size:300px;line-height:.95;color:#14151f">₹299</div>
+  <div id="cdm" style="font-family:Anton,sans-serif;font-size:110px;line-height:1;color:#B8322A">DEMO CLASS</div>
+  <div id="cseat" style="background:#14151f;color:#FFC527;border-radius:40px;padding:18px 40px;font-weight:800;font-size:46px;white-space:nowrap">Har Saturday · 12 baje · Google Meet</div>
+  <div id="cadj" style="font-weight:800;font-size:40px;color:#14151f">Course join kiya? ₹299 fees mein adjust</div>
+  <div id="ctap" style="display:flex;align-items:center;gap:22px;font-weight:800;font-size:56px;color:#14151f;margin-top:14px">Neeche button pe tap karo
+    <svg id="arr" width="84" height="96" viewBox="0 0 24 27"><path d="M12 2v22M3 15l9 9 9-9" fill="none" stroke="#B8322A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+
+<div id="foot" style="position:absolute;top:1555px;width:100%;display:flex;justify-content:center;align-items:center;gap:22px"></div>
+<div id="cap"></div>
+<script>
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(e,t0,u)=>{e=typeof e=='string'?$(e):e;e.style.opacity=cl((u-t0)/.15);e.style.transform=`scale(${.5+.5*back((u-t0)/.4)})`;};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// Times are seconds of voice_devika.mp3; q() adds the second of silence after "sun raha tha"; the ad plays it 6% faster.
+const SP=1.06,q=window.q=x=>x+(x>12.2?1:0);
+// [scene, from, to, two glow colours, 1 = the story film is behind it]
+const SC=[['s1',-1,17.9,'','',1],['s5',17.9,25.85,'','',1],['s6',25.85,27.95,'','',1],['s7',27.95,34,'#25A244','#4F6BED'],['r1',34,37.45,'#25A244','#FFC527'],['r2',37.45,41.4,'#4F6BED','#25A244'],['s8',41.4,46.6,'#FFC527','#E8478B'],['d1',46.6,51.65,'','',1],['a1',51.65,56.75,'','',1],['s9',56.75,99,'#E8478B','#FFC527']].map(x=>[x[0],q(x[1]),q(x[2]),...x.slice(3)]);
+// title block: [start, kicker, banner]; an empty banner leaves the picture alone
+const TT=[[-1,'aapne kaha: "Interview chal rahe hain"','SACH KUCH AUR THA'],[5.83,'asli baat','2 MAHINE. ZERO CALL.'],[9.0,'',''],[12.43,'woh','AALSI NAHI HAI'],[15.67,'bas','DIKHANE KO KAAM NAHI'],
+ [17.97,'Jiti AI Academy mein','3 MAHINE MEIN'],[20.94,'khud ka','ONLINE BUSINESS'],[23.15,'aur uske','ADS, AI KE SAATH'],[25.87,'phir','CV + MOCK INTERVIEWS'],
+ [28.1,'har class','LIVE, JITI KE SAATH'],[31.99,'ek batch mein','SIRF 10 STUDENTS'],[34.1,'pehle hafte mein pasand na aaye','POORI FEES WAPAS'],[37.58,'job ki guarantee?','HUM NAHI DETE'],[39.74,'hum dete hain','JOB ASSISTANCE'],[43.72,'160+ students mein se','86% PLACED IN 2 MONTHS'],
+ [46.73,'saath baithiye','₹299 DEMO CLASS'],[49.88,'apne sawaal','KHUD POOCHHIYE'],[51.7,'agli baar koi poochhe','JAWAB WOH KHUD DE'],[56.75,'aapka pehla kadam','₹299 DEMO CLASS']].map(x=>[q(x[0]),x[1],x[2]]);
+// captions: already with the added second
+const W=[["\"Beta", 0.02], ["aajkal", 0.74], ["kya", 1.1], ["kar", 1.34], ["raha", 1.54], ["hai?\"", 1.76], ["Aapne", 2.47], ["muskura", 2.82], ["ke", 3.3], ["kaha:", 3.5], ["\"Interview", 4.21], ["chal", 4.64], ["rahe", 4.88], ["hain.\"", 5.12], ["Par", 5.83], ["do", 6.0], ["mahine", 6.26], ["se", 6.72], ["ek", 7.0], ["bhi", 7.38], ["call", 7.6], ["nahi", 7.86], ["aaya", 8.1], ["tha.", 8.4], ["Aur", 9.02], ["darwaze", 9.2], ["ke", 9.66], ["peeche", 9.82], ["khada,", 10.16], ["woh", 10.76], ["sab", 10.92], ["sun", 11.22], ["raha", 11.44], ["tha.", 11.72], ["Woh", 13.43], ["aalsi", 13.7], ["nahi", 14.3], ["hai.", 14.62], ["Uske", 15.22], ["paas", 15.48], ["degree", 15.68], ["hai.", 16.2], ["Bas", 16.67], ["dikhane", 17.27], ["ko", 17.6], ["kaam", 17.86], ["nahi", 18.1], ["hai.", 18.42], ["Jiti", 18.97], ["AI", 19.34], ["Academy", 19.64], ["mein,", 20.14], ["teen", 20.8], ["mahine", 21.0], ["mein,", 21.42], ["woh", 21.66], ["khud", 21.94], ["ka", 22.28], ["online", 22.5], ["business", 22.92], ["banata", 23.26], ["hai,", 23.76], ["uske", 24.15], ["ads", 24.44], ["chalata", 24.82], ["hai,", 25.34], ["AI", 25.74], ["ke", 25.98], ["saath.", 26.24], ["Phir", 26.87], ["CV", 27.08], ["aur", 27.5], ["mock", 27.98], ["interviews.", 28.26], ["Har", 29.14], ["class", 29.4], ["live,", 29.76], ["Jiti", 30.51], ["ke", 30.84], ["saath:", 31.06], ["IIM", 31.6], ["alumna.", 32.06], ["Batch", 32.99], ["mein", 33.32], ["sirf", 33.64], ["das", 33.96], ["students.", 34.24], ["Pehle", 35.1], ["hafte", 35.38], ["mein", 35.72], ["pasand", 35.86], ["na", 36.24], ["aaye,", 36.5], ["toh", 36.95], ["poori", 37.1], ["fees", 37.48], ["wapas.", 37.76], ["Job", 38.58], ["ki", 38.92], ["guarantee", 39.1], ["hum", 39.58], ["nahi", 39.9], ["dete.", 40.14], ["Job", 40.74], ["assistance", 41.1], ["dete", 41.74], ["hain.", 42.08], ["160", 42.52], ["se", 43.1], ["zyada", 43.44], ["students", 43.78], ["mein", 44.26], ["se", 44.5], ["86%", 44.72], ["do", 46.02], ["mahine", 46.38], ["mein", 46.8], ["placed.", 47.0], ["₹299", 47.73], ["ki", 48.84], ["demo", 49.04], ["class", 49.36], ["mein", 49.64], ["saath", 49.88], ["baithiye.", 50.18], ["Apne", 50.88], ["sawaal", 51.18], ["khud", 51.6], ["poochhiye.", 51.98], ["Taaki", 52.7], ["agli", 53.0], ["baar", 53.34], ["koi", 53.66], ["poochhe,", 53.9], ["\"kya", 54.4], ["kar", 54.84], ["raha", 55.0], ["hai?\"", 55.2], ["toh", 55.73], ["jawab", 55.9], ["woh", 56.48], ["khud", 56.66], ["de.", 57.02]];
+const G=[];let g=[];W.forEach((w,i)=>{g.push(i);if(g.length===3||/[,.?:]"?$/.test(w[0])){G.push(g);g=[];}});if(g.length)G.push(g);
+// repeated elements
+const dl=[];for(let i=0;i<34;i++){const e=document.createElement('div');e.className='dot';$('dots').appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:8+rnd()*22,p:rnd()*6,c:['#FFC527','#E8478B','#7A5AF8','#4F6BED'][i%4]});}
+const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'];
+partners.forEach(f=>$('plogos').insertAdjacentHTML('beforeend',`<div class="pl${f.startsWith('tele')?' t':''}"><img src="../academy_ai_hiring/assets/partners/${f}">${f.startsWith('tele')?'Teleperformance':''}</div>`));
+const pls=[...document.querySelectorAll('.pl')];
+const cols=['#7A5AF8','#4F6BED','#25A244','#E8478B','#E8A400','#0A66C2','#B8322A','#00897B','#8E24AA','#F4511E'];
+const names=['AK','RS','PM','NJ','SV','TK','AG','MB','DR','YS'];
+$('grid').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043;grid-column:span 5"><img src="../academy_ai_hiring/assets/jiti-face.webp" style="width:140px;height:140px;border-radius:50%;object-fit:cover"><span style="position:absolute;left:18px;bottom:12px;font-size:28px;font-weight:700">Jiti · Teaching</span></div>`);
+names.forEach((n,i)=>$('grid').insertAdjacentHTML('beforeend',`<div class="tile" style="background:#3c4043"><div style="width:100px;height:100px;border-radius:50%;background:${cols[i]};display:flex;align-items:center;justify-content:center;font-size:40px">${n}</div></div>`));
+const tiles=[...$('grid').children];
+const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
+const ovs=[...document.querySelectorAll('.ov')],ass=[...document.querySelectorAll('.as')];
+for(let i=1;i<8;i++)$('wk').insertAdjacentHTML('beforeend',`<div class="wd" style="width:122px;height:150px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:30px;color:#777">Day<span style="font-size:56px;color:#14151f">${i}</span></div>`);
+const wds=[...document.querySelectorAll('.wd')];
+// bottom chips per scene: [from, to, chips]
+const FT=[[17.9,25.85,['Any stream','Zero se shuru']],[27.95,34,['IIM alumna','Sat + Sun','Recording bhi']],[37.45,46.6,['Delhi NCR + Hyderabad']],[56.75,99,'JITI']].map(x=>[q(x[0]),q(x[1]),x[2]]);
+// the ad half; film.js draws the story half
+window.ad=function(t){
+  const v=t*SP,u=v;
+  const sc=SC.find(x=>u>=x[1]&&u<x[2])||SC[SC.length-1];
+  const blob=(id,c,x,y)=>{const [r,g2,b]=hex(c);$(id).style.background=`radial-gradient(circle,rgba(${r},${g2},${b},.30),rgba(${r},${g2},${b},0) 62%)`;$(id).style.left=x+'px';$(id).style.top=y+'px';};
+  const st=!!sc[5];['c','shade'].forEach(i=>$(i).style.display=st?'block':'none');if(!st){blob('bl1',sc[3],-380+120*Math.sin(u*.5),200+80*Math.cos(u*.4));blob('bl2',sc[4],380+100*Math.cos(u*.45),1050+90*Math.sin(u*.35));}
+  dl.forEach(d=>{d.e.style.background=d.c;d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*u*5)%1920+1920)%1920+'px';d.e.style.opacity=.25+.35*Math.abs(Math.sin(u*2+d.p))});
+  SC.forEach(([id,a,b])=>{const e=$(id),i=eo((u-a+.12)/.32),o=eo((u-b+.12)/.3),vis=u>=a-.12&&u<b+.2&&(!sc[5]||sc[0]===id);e.style.display=vis?'block':'none';
+    if(vis){e.style.opacity=Math.min(i,1-o);e.style.transform=`translateX(${(1-i)*260-o*260}px)`;}});
+  let tt=null;TT.forEach(x=>{if(u>=x[0])tt=x});
+  if(tt){$('kick').textContent=tt[1];$('ban').textContent=tt[2];const k=(u-tt[0]);
+    $('banW').style.transform=`scale(${.6+.4*back(k/.35)}) rotate(${-1.5+1.5*(1-eo(k/.35))}deg)`;$('banW').style.opacity=cl(k/.12);$('kick').style.opacity=cl(k/.2);$('kick').style.color=st?'#fff':'#3d342c';$('banW').style.display=tt[2]?'block':'none';
+    $('ban').style.fontSize='96px';const bw=$('ban').offsetWidth;if(bw>1000)$('ban').style.fontSize=(96*1000/bw)+'px';}
+  $('s1').style.transform='none';
+  // over the story: three things he makes, on their words
+  [21.5,23.44,24.74].forEach((x,i)=>pop(ovs[i],q(x),u));
+  // S7 the class
+  pop('meet',q(28),u);tiles.forEach((e,i)=>{const k=i&&u>q(32.64);pop(e,q(28)+i*.03,u);e.style.outline=k?'5px solid #FFC527':'none';});
+  pop('ten',q(32.96),u);$('ten').style.transform+=` rotate(${-8+Math.sin(u*3)*4}deg)`;$('rec').style.opacity=Math.floor(u*2)%2?1:.4;
+  // refund, then guarantee against assistance
+  wds.forEach((e,i)=>pop(e,q(34.1)+i*.09,u));pop('rf',q(35.5),u);
+  pop('g0',q(37.6),u);pop('g0n',q(38.8),u);pop('g1c',q(39.7),u);pop('g1n',q(40.1),u);ass.forEach((e,i)=>pop(e,q(40.2)+i*.22,u));
+  // S8 partners, then 86%
+  pop('phd',q(41.5),u);pls.forEach((e,i)=>pop(e,q(41.6)+i*.1,u));pop('p86',q(42.6),u);
+  const p=86*(1-Math.pow(1-cl((u-q(42.8))/1.1),2.2));$('pct').textContent=Math.round(p)+'%';$('bar').style.width=p+'%';
+  $('pct').style.transform=`scale(${1+.1*Math.sin(cl((u-q(43.9))/.3)*Math.PI)})`;
+  cf.forEach(c=>{const k=u-q(43.9);if(k<0||k>2.2){c.e.style.opacity=0;return;}c.e.style.opacity=1-cl((k-1.4)/.6);c.e.style.left=(540+Math.cos(c.a)*c.v*k)+'px';c.e.style.top=(700+Math.sin(c.a)*c.v*k+700*k*k)+'px';c.e.style.transform=`rotate(${c.r*k}deg)`;});
+  pop('dcard',q(46.8),u);
+  ['c299','cdm','cseat','cadj','ctap'].forEach((e,i)=>pop(e,q(56.8)+i*.12,u));$('arr').style.transform=`translateY(${14*Math.sin(u*7)}px)`;
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(v>=w[1])wi=i});
+  const grp=G.find(x=>x.includes(wi))||[];
+  $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.4}">${W[i][0]}</span>`).join('');
+  $('cap').style.opacity=grp.length&&u<q(56.75)?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((v-ws)/.12)})`;
+  // bottom chips
+  const fw=FT.find(f=>u>=f[0]&&u<f[1]);const key=fw?fw[0]:-9;
+  if($('foot').dataset.k!=key){$('foot').dataset.k=key;const dc=['#7A5AF8','#E8478B','#25A244','#4F6BED'];
+    $('foot').innerHTML=!fw?'':fw[2]==='JITI'?`<div class="fc" style="display:flex;align-items:center;gap:22px;background:#14151f;color:#fff;border-radius:90px;padding:14px 40px 14px 14px;font-weight:800;font-size:44px"><img src="../academy_ai_hiring/assets/jiti.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:5px solid #FFC527">Jiti se seekho · <span class="gold">Live</span></div>`
+      :fw[2].map((x,i)=>`<div class="fc" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:60px;padding:20px 32px;font-weight:800;font-size:36px;box-shadow:0 10px 24px rgba(0,0,0,.12)"><span style="width:20px;height:20px;border-radius:50%;background:${dc[i]}"></span>${x}</div>`).join('');}
+  if(fw)[...document.querySelectorAll('#foot .fc')].forEach((e,i)=>{if(fw[0]<0){e.style.opacity=1;e.style.transform='none';return;}pop(e,fw[0]+(fw[2]==='JITI'?.6:.35+i*.2),u);});
+};
+</script>
+<script type="importmap">{"imports":{"three":"../story_kit/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+await import('./film.js');const story=window.render;
+window.render=t=>{ad(t);if($('c').style.display==='block')story(t*SP);};
+</script></body></html>
