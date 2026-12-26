@@ -18,7 +18,7 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Day | Reel | DM keyword | Why here |
 |---|---|---|---|
 | Friday 25 Dec, **posted** | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | TIFFIN | Strongest story, for freshers; opens the page |
-| Saturday 26 Dec | Gate Number Do | GATE | For people with a job |
+| Saturday 26 Dec, **posted** | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | GATE | For people with a job |
 | Sunday 27 Dec | Recorded Call | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
 | Monday 28 Dec | Achaar | CV | Two reels after Do Tiffin |
 | Tuesday 29 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
@@ -114,4 +114,7 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 
 | Posted | Reel | Show | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
 |---|---|---|---|---|---|---|---|---|---|
-| 25 Dec 2026, evening | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | Ghar wale | | | | | | | |
+| 25 Dec 2026, evening | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | Ghar wale | 24 | 2,347 | 1,770 | 53 s of 139 s | 1 | 1 | |
+| 26 Dec 2026, 8 pm | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | | | | | | | | |
+
+Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
