@@ -105,8 +105,8 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 
 - [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
 - [x] Yes to this plan, then Claude puts the campaign in as a draft (26 Dec)
-- [ ] User looks at the four ads in Ads Manager, decides on Meta's AI label (the voices are AI; it can't be added to a made creative with our tools, so
-      a yes means new creatives before publishing), and says yes to publishing. If that is after 28 Dec, move the end date too
+- [x] Meta's AI label: user said skip (26 Dec). The declaration is left blank, not set to "no AI", because the voices are AI
+- [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 28 Dec, move the end date too
 - [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
 - [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
 - [x] Meet link in the `Messages` tab (26 Dec): a weekly Saturday 12 to 1 event in Jiti's Google Calendar, same link every week. The link is not kept here
