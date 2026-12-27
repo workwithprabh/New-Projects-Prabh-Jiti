@@ -176,6 +176,13 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - Before publishing: Hyundai, Tata Motors and Fortis are current clients and fine with paid ads; check the logo rules of Claude and ChatGPT;
   Jiti confirms the three topics fit in 2 classes.
 - Proposed, waiting for a yes: video "Mujhe sirf...", age 18 to 50, ₹5,000 over 10 days on Meta after the demo ads end.
+- **Next step in Meta (27 Dec: the connector was not reachable in this session, so nothing was changed there).** 1. Check if `demo-dec26` is a draft or live. 2. Draft: swap the
+  three offer images, both sizes. Live: ask the user first, a swap sends the ads back for review. 3. Build the campaign below, unpublished.
+- Draft to build (proposed): campaign `custom-jan27`, goal Leads on the website, one ad set, ages 18 to 50, same places as above, ads `custom-skills` and `custom-topics`
+  (9:16 in Stories and Reels, 1:1 elsewhere), Meta's automatic creative changes off, same URL parameters, page `https://academy.becarrot.com/custom/`.
+  - Text: "Want to learn one skill, not a full course? Choose the AI and digital marketing skills you want, and Jiti plans your course around them. Live, one-to-one, on Google
+    Meet. She teaches both ChatGPT and Claude. From ₹6,000 for 2 classes of one hour each. Your fee depends on the skills you choose. You see it on WhatsApp before you pay."
+  - Headline "Choose your AI + marketing skills". Description "Live, one-to-one, from ₹6,000".
 - The custom form fires the same `Lead` event as the demo form (`content_name` "Custom course"). Separate them in Ads Manager before either campaign is judged.
 - Ask Jiti: how many one-to-one hours a week?
 
