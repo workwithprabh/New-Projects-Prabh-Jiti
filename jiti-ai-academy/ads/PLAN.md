@@ -114,43 +114,62 @@ Not made: the two parents statics.
 
 ## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
 
-- One campaign, `pmax-demo-dec26`. Conversion goal: form filled first, ₹299 paid counted as well. Location setting: people **in** the places, not "interested in".
-- Turn off final URL expansion, so nobody lands on the policy pages.
+Plan revised 27 Dec, **waiting for the user's yes**. Nothing is built.
+
+- **Advice given:** a new account has no conversions for PMax to learn from, so start with Search on the same words and add PMax after about 15 forms.
+  The user asked for PMax; Search first is their decision. The conversion set-up, words and dates are the same either way.
+- One campaign, `pmax-demo-jan27`, ₹1,000 a day for 10 days, ₹10,000 in all. Proposed 4 to 13 Jan (covers the demo on 9 Jan and the push for 16 Jan).
+  Google can spend up to twice the daily amount on one day, so set the end date.
+- Main goal: form filled. Also recorded: ₹299 paid (with its value). WhatsApp taps are only watched, never a goal. Bidding: maximise conversions, no target cost at first.
+- People **in** the places, not "interested in". Same places as Meta. Hindi and English.
+- Off: final URL expansion, automatically created text, automatic video and image changes. Use campaign negative keywords (below).
 - Two asset groups:
 
 | Asset group | Final URL | Audience signal |
 |---|---|---|
-| `google-students` | `https://academy.becarrot.com/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-dec26&utm_content=google-students` | 18 to 34; the search themes below |
-| `google-working` | `https://academy.becarrot.com/professionals/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-dec26&utm_content=google-working` | 25 to 44; the search themes below |
+| `google-students` | `https://academy.becarrot.com/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-jan27&utm_content=google-students` | 18 to 34; the search themes below |
+| `google-working` | `https://academy.becarrot.com/professionals/?utm_source=google&utm_medium=pmax&utm_campaign=pmax-demo-jan27&utm_content=google-working` | 25 to 44; the search themes below |
 
 - Search themes: digital marketing course, digital marketing course online, digital marketing course with placement, AI marketing course, performance marketing
   course, Meta ads course, Google Ads course, social media marketing course, weekend digital marketing course, career change to digital marketing.
-- Videos: student v7 and Send v2 (on YouTube, unlisted is enough). Images still to make: wide, square and logo.
-- **Honest risk:** Google asks for about 15 conversions in 30 days before PMax is steady, and a new account has none. Read the leads at ₹3,000.
-  If they are poor, move the rest to a normal Search campaign on the same words.
+- Negative keywords: free, pdf, youtube, udemy, coursera, google digital garage, answers, quiz, internship, vacancy, salary, agency, services, login.
+- Images needed (Google Ads Help, 27 Dec): wide 1200x628 and square 1200x1200 are required, 4:5 960x1200 recommended, square logo 1200x1200 required. JPG or PNG, 5 MB at most.
+  We have squares; wide, 4:5 and logo are still to make. Same static rules as Meta.
+- Videos on YouTube (unlisted is enough): student v7 and Send v2. Vertical only today; Google can auto-make videos when a shape is missing, so keep that off or make square and wide cuts.
+- Stop point: read the leads at ₹3,000. No real people by then: stop and move the rest to Search.
 
-Headlines (30 characters or fewer):
+Headlines (30 characters or fewer, 15 is the most allowed):
 
-- ₹299 Live Demo Class
 - Digital Marketing + AI Course
+- AI + Digital Marketing Course
+- ₹299 Live Demo Class
+- Course Fee ₹35,000
+- 3 Payments of ₹11,667
+- With Job Assistance
+- Mock Interviews and CV Help
 - Live Weekend Classes
 - Only 10 Students a Batch
-- Learn Marketing in Hinglish
-- 3 Months, Live on Google Meet
 - Learn Meta and Google Ads
-- Jiti AI Academy
+- Learn ChatGPT and Claude
+- Taught in Hinglish
+- 3-Month Live Online Course
+- For Students and Job Changers
+- Learn from an IIM Alumna
 
 Long headlines (90 or fewer):
 
 - Learn digital marketing with AI in live weekend classes. Start with a ₹299 demo class.
-- 3-month live course in Hinglish, 10 students a batch, with mock interviews and CV help.
+- 3-month live course in Hinglish. 10 students a batch, mock interviews and CV help.
+- Digital Marketing + AI Course with job assistance. ₹35,000, or 3 payments of ₹11,667.
+- Meet your teacher before you pay the full fee. Join a live demo class for ₹299.
 
 Descriptions (90 or fewer; the first is 60 or fewer):
 
-- Live demo with Jiti on Google Meet, Saturday 12 noon.
+- Live demo class with Jiti on Google Meet, Saturday 12 noon.
 - The ₹299 comes off your fee if you join the 3-month course. Book your place now.
 - Taught by Jiteshwari Jain: 7+ years in digital marketing, IIM Visakhapatnam alumna.
-- Job assistance: CV help, mock interviews and LinkedIn. No false promises.
+- Job assistance: CV help, mock interviews and LinkedIn. Course fee ₹35,000.
+- Run Meta and Google ads, and use AI for daily marketing work. Live classes, 10 students.
 
 ## Rules while it runs
 

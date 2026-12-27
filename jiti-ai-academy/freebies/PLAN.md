@@ -1,6 +1,7 @@
 # Bonuses with the 3-month course
 
 **LIVE since 27 Dec 2026** (user's yes) on the main, parents and professionals pages, just above the fees. Not on the custom course page.
+**On hold (user, 27 Dec): make them once we have more on the course curriculum.**
 **None is made yet, and everyone who pays is promised all five.** The next batch starts 9 Jan 2027: Ask Jiti AI is needed first, from Jiti's class notes.
 
 | Bonus | Ready? | Give it by (proposed) |
