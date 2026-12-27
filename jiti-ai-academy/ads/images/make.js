@@ -22,20 +22,25 @@ const small = 'Job assistance, not a job guarantee. Each company decides who it 
 
 // Order = the viewer's questions: what is it, will I get a job, can I trust them, how much, what now.
 // Gold stops the scroll, white holds the proof, black is the action. Keep it to these (user, 26 Dec 2026: not cluttered).
-const COLOURS = { // background, text on it, block behind "with Job Assistance" and its text, button, its text, ₹299
-  gold: ['#FFC527', '#0F0F0F', '#0F0F0F', '#fff', '#0F0F0F', '#fff', '#FFC527'],
-  blue: ['#1437D8', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
-  black: ['#0F0F0F', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
-  green: ['#064E3B', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
-  red: ['#C8102E', '#fff', '#fff', '#C8102E', '#0F0F0F', '#fff', '#FFC527'],
-  purple: ['#4B1FB8', '#fff', '#FFC527', '#0F0F0F', '#FFC527', '#0F0F0F', '#0F0F0F'],
-};
-const poster = (h, c) => ({ w: 1080, h, html: `<div class="poster ${h > 1500 ? 'tall' : ''}" style="${['bg','ink','tag','tagink','btn','btnink','em'].map((k, i) => `--${k}:${COLOURS[c][i]}`).join(';')}">
+const poster = h => ({ w: 1080, h, html: `<div class="poster ${h > 1500 ? 'tall' : ''}">
     <p class="name">Jiti AI Academy</p><h1>Digital Marketing<br>+&nbsp;AI Course</h1><p class="with">with Job Assistance</p>
     <div class="proof"><h3>Our hiring partners</h3>${HIRING}
       <div class="jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
     <div class="fee"><div><p>3-month course fee</p><strong>${FEE}</strong></div><div class="btn">Register for<br><em>₹299 demo</em></div></div>
   </div>` });
+const tall = h => h > 1500 ? 'tall' : '';
+// Common questions, never presented as a real student's chat. No WhatsApp logo.
+const chat = h => ({ w: 1080, h, html: `<div class="poster chat ${tall(h)}">
+    <div class="head"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h1>Digital Marketing<br>+&nbsp;AI Course</h1><p class="sub">with Job Assistance</p></div></div>
+    <div class="talk"><p class="q">Course ki fees?</p><p class="a"><b>₹35,000.</b> Ya 3 monthly payments.</p>
+      <p class="q">Experience nahi hai. Chalega?</p><p class="a"><b>Haan.</b> Zero se shuru karte hain.</p>
+      <p class="q">Job milegi?</p><p class="a"><b>Guarantee nahi.</b> Par CV, mock interviews, aur hiring partners tak aapki profile.</p></div>
+    <div class="btn">Register for <em>₹299 demo</em></div></div>` });
+const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
+    <p class="name">Digital Marketing + AI Course<br>with Job Assistance</p>
+    <div><p class="was">₹35,000 ka course.</p><p class="now">Pehle<br><em>₹299</em><br>mein demo dekho.</p></div>
+    <div class="foot"><div class="btn">Register for demo</div><p>Join karo, toh ₹299<br>fees mein adjust.</p></div></div>` });
+const both = (name, make) => ({ [`${name}-1x1`]: make(1080), [`${name}-9x16`]: make(1920) });
 const card = (cls, html) => ({ w: 1080, h: 1080, html: `<div class="card ${cls}">${html}</div>` });
 const offer = who => card('dark offer', `<div class="top"><div class="txt"><p class="name">Jiti AI Academy</p>${who ? `<p class="who">${who}</p>` : ''}
     <h1>Digital<br>Marketing<br><u>+&nbsp;AI</u> Course</h1></div><div class="photo" style="background-image:url(${uri('jiti.webp')})"></div></div>
@@ -45,7 +50,7 @@ const fee = card('gold', `<p class="lab">Course fee</p><strong class="big">${FEE
     <p class="line">Full refund in the first week if the course isn't right.</p>${cta}<p class="when">Saturday, 12 noon, live on Google Meet.<br>The ₹299 comes off the fee if you join.</p>`);
 
 const ads = {
-  ...Object.fromEntries(Object.keys(COLOURS).flatMap(c => [[`career-static-1x1-${c}`, poster(1080, c)], [`career-static-9x16-${c}`, poster(1920, c)]])),
+  ...both('career-offer', poster), ...both('career-chat', chat), ...both('career-299', words),
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
@@ -59,13 +64,19 @@ const ads = {
 
 const css = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",sans-serif;color:#0F0F0F;-webkit-font-smoothing:antialiased}
 u,em,i{text-decoration:none;font-style:normal}h1,h2,h3,b,strong{font-weight:800;letter-spacing:-.02em}
-.poster{height:100vh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:44px 60px 46px}.poster .name{font-size:29px}.poster h1{font-size:102px;margin-top:-4px;line-height:1;white-space:nowrap}
-.with{align-self:flex-start;background:var(--tag);color:var(--tagink);font-size:54px;font-weight:800;letter-spacing:-.03em;padding:7px 24px 14px;white-space:nowrap}
-.proof{background:#fff;color:#0F0F0F;border-radius:26px;padding:28px 40px 28px}.poster .btn{background:var(--btn);color:var(--btnink)}.poster .btn em{color:var(--em)}
+.poster{height:100vh;background:#FFC527;color:#0F0F0F;display:flex;flex-direction:column;justify-content:space-between;padding:44px 60px 46px}.poster .name{font-size:29px}.poster h1{font-size:102px;margin-top:-4px;line-height:1;white-space:nowrap}
+.with{align-self:flex-start;background:#0F0F0F;color:#fff;font-size:54px;font-weight:800;letter-spacing:-.03em;padding:7px 24px 14px;white-space:nowrap}
+.proof{background:#fff;color:#0F0F0F;border-radius:26px;padding:28px 40px 28px}.poster .btn{background:#0F0F0F;color:#fff}.poster .btn em{color:#FFC527}
 .proof h3{font-size:34px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
 .jiti{display:flex;align-items:center;gap:32px;border-top:2px solid #E4E4E4;margin-top:22px;padding-top:22px}.jiti>div:last-child{flex:1}.jiti .row{margin-top:16px}
 .face{flex:none;width:138px;height:138px;border-radius:50%;border:5px solid #FFC527;background-size:320px;background-position:-102px -85px}
 .poster.tall{padding:236px 64px 300px}.tall .name{font-size:34px}.poster.tall h1{font-size:114px}.tall .with{font-size:64px;padding:12px 28px 20px}.tall .proof{padding:44px 44px 42px}.tall .row{margin-top:32px}.tall .jiti{margin-top:40px;padding-top:36px}.tall .face{width:172px;height:172px;background-size:400px;background-position:-128px -106px}.poster.tall .fee strong{font-size:138px}
+.chat{background:#F1EBDD}.chat .head{display:flex;align-items:center;gap:30px}.chat h1{font-size:58px;margin-top:0}.sub{font-size:36px;font-weight:700;margin-top:8px}.talk{display:flex;flex-direction:column;gap:18px}.talk p{font-size:39px;font-weight:600;line-height:1.28;padding:17px 30px 20px;border-radius:30px;max-width:850px}
+.q{align-self:flex-start;background:#fff;border-bottom-left-radius:6px!important}.a{align-self:flex-end;background:#FFC527;border-bottom-right-radius:6px!important}.a b{letter-spacing:0}.chat .btn{font-size:48px;text-align:center;padding:26px;border-radius:18px}
+.chat.tall h1{font-size:74px}.tall .sub{font-size:46px}.chat.tall .talk{gap:24px}.chat.tall .talk p{font-size:45px;padding:24px 34px 28px}.chat.tall .btn{font-size:56px;padding:34px}
+.words{background:#0F0F0F;color:#fff}.poster.words .name{font-size:38px;line-height:1.3}.was{font-size:72px;font-weight:700;letter-spacing:-.03em;color:#C9C9C9}.now{white-space:nowrap;font-size:112px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:26px}.now em{display:inline-block;color:#FFC527;font-size:300px;line-height:.92;letter-spacing:-.06em;margin-left:-10px}
+.words .btn{background:#FFC527;color:#0F0F0F;font-size:46px;padding:28px 40px 32px}.foot{display:flex;justify-content:space-between;align-items:center;font-size:31px;font-weight:600;line-height:1.35}
+.words.tall .name{font-size:46px}.words.tall .was{font-size:88px}.words.tall .now{font-size:111px}.words.tall .now em{font-size:384px}
 .top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
 h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}

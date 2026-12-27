@@ -49,8 +49,7 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
   company logos, the course fee large, "Register for demo".
 - **User, 26 Dec:** a static with stripes and two full sets of logos was "very cluttered". The next one (large photo, one set of logos) got: show the
   hiring partners in the same post too, keep Jiti's photo small in a circle or frame, use colours that matter, think about human psychology.
-- **Static layout approved, 26 Dec.** Sizes: **1:1 and 9:16 only** (user). Six colours to choose from: `images/career-static-<size>-<colour>.png`;
-  Claude's pick is gold against blue, at most two colours running. It answers the viewer's questions in order: what is it, will I get a job (hiring
+- **Static layout approved, 26 Dec.** Sizes: **1:1 and 9:16 only** (user). It answers the viewer's questions in order: what is it, will I get a job (hiring
   partners straight under "Job Assistance"), can I trust them (Jiti in a circle, three brands), how much, what now. Gold stops the scroll, white
   holds the proof, black marks job assistance and the button (on the other colours, gold does that job).
 - Evidence behind it: in 1,363 print ads, a larger picture did not raise attention to the ad, more text area did (Pieters and Wedel, 2004). No study
@@ -59,13 +58,16 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - **Correction, 27 Dec:** gold against blue is not a real test. Meta treats ads that look alike as versions of one creative, so test different ideas,
   one colour each. The offer static runs in gold only.
 
-### Statics plan from the research (27 Dec, waiting for the user's yes; nothing made)
+### Statics plan from the research (27 Dec)
+
+Made: `career-offer` (layout approved), `career-chat` and `career-299` (waiting for the user's yes), each in 1:1 and 9:16 in `images/`.
+Not made: the two parents statics.
 
 | Ad | Idea | Words on it | Why |
 |---|---|---|---|
 | `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
-| `career-chat` | Chat with three straight answers | Fees? ₹35,000, ya 3 monthly payments. / Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. CV, mock interviews, aur hiring partners ko aapki profile. | Education: chat style 11.28%, highest spend ratio (3.0) |
-| `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein dekho." | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
+| `career-chat` | Chat with three straight answers | Fees? ₹35,000, ya 3 monthly payments. / Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. Par CV, mock interviews, aur hiring partners tak aapki profile. | Education: chat style 11.28%, highest spend ratio (3.0) |
+| `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
 | `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
 | `parents-letter` | Short letter signed by Jiti | No job guarantee; live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
 
