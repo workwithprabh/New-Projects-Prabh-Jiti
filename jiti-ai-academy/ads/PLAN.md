@@ -11,8 +11,7 @@ Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max 
 - Meta: 30 Dec to 8 Jan, 10 days, ₹1,000 a day. If it is not ready by 29 Dec, aim for the 16 Jan demo instead.
 - PMax: 10 days, ₹1,000 a day, from the day its conversion tracking works. Not before.
 - First demo class: **Sat 9 Jan 2027** (user, 26 Dec; there is no 2 Jan class). The calendar and the sheet follow it (`Messages`, "First demo class").
-  **The website does not yet:** `nextDemo()` in its three pages still shows Sat 2 Jan. Fix it before any ad runs. The website also says the
-  batch starts Sat 9 Jan, the same day. **Ask the user:** new batch date?
+  The website shows 9 Jan too (fixed and live 27 Dec). It still says the batch starts Sat 9 Jan, the same day. **Ask the user:** new batch date?
 
 ## Who, where, which ad
 
