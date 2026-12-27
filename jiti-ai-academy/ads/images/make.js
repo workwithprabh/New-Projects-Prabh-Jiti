@@ -25,10 +25,11 @@ const small = 'Job assistance, not a job guarantee. Each company decides who it 
 const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
 const WHEN = '3 months, live weekend classes';
 const FEEROW = `<div class="fee"><div><strong>${FEE}</strong><p>course fee, or ₹11,667 × 3 months</p></div>${BUTTON}</div>`;
-const poster = h => ({ w: 1080, h, html: `<div class="poster ${h > 1500 ? 'tall' : ''}">
-    <p class="name">Jiti AI Academy</p><h1>Digital Marketing<br>+&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>3 months<br>Live weekend classes</p></div>
+// Lime and lavender for the young audience, gold for parents (user, 27 Dec 2026).
+const poster = (colour, parents) => h => ({ w: 1080, h, html: `<div class="poster ${colour} ${h > 1500 ? 'tall' : ''}">
+    <div class="names"><p class="name">Jiti AI Academy</p>${parents ? '<p class="name">For your son or daughter</p>' : ''}</div><h1>Digital Marketing<br>+&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>3 months<br>Live weekend classes</p></div>
     <div class="proofs"><div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
-      <div class="proof jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
+      <div class="proof jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>${parents ? 'Their' : 'Your'} teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
     ${FEEROW}
   </div>` });
 const tall = h => h > 1500 ? 'tall' : '';
@@ -55,7 +56,7 @@ const fee = card('gold', `<p class="lab">Course fee</p><strong class="big">${FEE
     <p class="line">Full refund in the first week if the course isn't right.</p>${cta}<p class="when">Saturday, 12 noon, live on Google Meet.<br>The ₹299 comes off the fee if you join.</p>`);
 
 const ads = {
-  ...both('career-offer', poster), ...both('career-chat', chat), ...both('career-299', words),
+  ...both('career-offer-lime', poster('lime')), ...both('career-offer-lavender', poster('lavender')), ...both('parents-offer', poster('', true)), ...both('career-chat', chat), ...both('career-299', words),
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
@@ -89,6 +90,8 @@ div.a{text-wrap:balance;width:880px;padding:22px 26px 26px 30px}.logobox{backgro
 .tall .proofs{gap:26px}.tall .proofs .proof{padding:34px 40px 36px}.tall .proofs .proof .row{margin-top:26px}.poster.tall .proofs .jiti{padding-top:28px;padding-bottom:28px}
 .poster:not(.words) .fee strong{font-size:116px}.poster.tall:not(.words) .fee strong{font-size:130px}.poster .fee .btn{padding:22px 36px 27px}.words .foot p{font-size:36px}.words.tall .foot p{font-size:38px}
 .poster:not(.words) .line2{display:flex;gap:28px;margin-top:0}.poster:not(.words) .line2 p:last-child{font-size:34px;line-height:1.25;font-weight:700;margin:0}.poster.tall:not(.words) .line2 p:last-child{font-size:35px}.poster.tall:not(.words):not(.chat) .with{font-size:55px;padding:12px 24px 19px}.poster:not(.words) .fee p{font-size:32px;margin-top:4px}.poster.tall:not(.words) .fee p{font-size:33px}
+.names{display:flex;justify-content:space-between}.poster.lime{background:#C8F23A}.lime .btn em{color:#C8F23A}.lime .face{border-color:#C8F23A}
+.poster.lavender{background:#CDBBFF;color:#1D0F47}.lavender .with,.poster.lavender .btn{background:#1D0F47}.lavender .btn em{color:#CDBBFF}.lavender .face{border-color:#CDBBFF}
 .top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
 h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}
