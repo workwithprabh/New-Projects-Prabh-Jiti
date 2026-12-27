@@ -56,7 +56,24 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - Evidence behind it: in 1,363 print ads, a larger picture did not raise attention to the ad, more text area did (Pieters and Wedel, 2004). No study
   found that one colour always wins; contrast is what we rely on. None of it is tested on our audience: our own cost per paid demo decides.
 - Timings, instalments and "not a job guarantee, each company decides who it hires" go in the ad text, always.
-- **Next, once the colours are picked:** delete the unused colours, make the parents version, and the carousels again in this look.
+- **Correction, 27 Dec:** gold against blue is not a real test. Meta treats ads that look alike as versions of one creative, so test different ideas,
+  one colour each. The offer static runs in gold only.
+
+### Statics plan from the research (27 Dec, waiting for the user's yes; nothing made)
+
+| Ad | Idea | Words on it | Why |
+|---|---|---|---|
+| `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
+| `career-chat` | Chat with three straight answers | Fees? ₹35,000, ya 3 monthly payments. / Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. CV, mock interviews, aur hiring partners ko aapki profile. | Education: chat style 11.28%, highest spend ratio (3.0) |
+| `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein dekho." | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
+| `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
+| `parents-letter` | Short letter signed by Jiti | No job guarantee; live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
+
+- The chat is a list of common questions, never shown as a real student's chat. No WhatsApp logo. Jiti approves the letter's words before it is made.
+- Carousels wait for round 2: lowest hit rate of 15 asset types (4.45%), though from only 15 winners.
+- Source: Motion Creative Benchmarks 2026, 578,750 Meta ads, Sep 2025 to Jan 2026. "Hit" means the ad got 10 times the account's usual spend, not that it
+  sold more. It covers the big sale season, and nothing in it is about Indian course ads. Our cost per paid demo decides.
+
 - Files come from `images/make.js`. Nothing is in the Meta draft yet. After the yes: add the ads to the draft and their names to the sheet's `Ad results` tab.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
