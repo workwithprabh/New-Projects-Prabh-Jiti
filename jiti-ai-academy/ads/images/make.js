@@ -37,7 +37,7 @@ const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
 const chat = h => ({ w: 1080, h, html: `<div class="poster chat ${tall(h)}">
     <div class="head">${FACE}<div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div></div>
     <div class="talk"><p class="q">Experience nahi hai. Chalega?</p><p class="a"><b>Haan.</b> Zero se shuru karte hain.</p>
-      <p class="q">Job milegi?</p><div class="a"><p><b>Guarantee nahi.</b> Par aapki profile in hiring partners tak jaati hai:</p><div class="logobox">${HIRING}</div></div></div>
+      <p class="q">Job dhoondhne mein help milegi?</p><div class="a"><p><b>Haan.</b> Aapki profile in hiring partners tak jaati hai:</p><div class="logobox">${HIRING}</div></div></div>
     <div class="fee"><div><p>3-month course fee</p><strong>${FEE}</strong></div>${BUTTON}</div></div>` });
 const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
     <div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div>
@@ -77,7 +77,7 @@ u,em,i{text-decoration:none;font-style:normal}h1,h2,h3,b,strong{font-weight:800;
 .poster.tall{padding:236px 64px 300px}.tall .name{font-size:34px}.poster.tall h1{font-size:114px}.tall .with{font-size:64px;padding:12px 28px 20px}.tall .proof{padding:44px 44px 42px}.tall .row{margin-top:32px}.tall .jiti{margin-top:40px;padding-top:36px}.tall .face{width:172px;height:172px;background-size:400px;background-position:-128px -106px}.poster.tall .fee strong{font-size:138px}
 .chat{background:#F1EBDD}.chat .head{display:flex;align-items:center;gap:28px}.poster.chat h1,.poster.words h1{font-size:58px;margin-top:6px}.chat .with{display:inline-block;font-size:38px;padding:5px 18px 10px;margin-top:14px}
 .talk{display:flex;flex-direction:column;gap:18px}.talk>*{font-size:39px;font-weight:600;line-height:1.28;padding:17px 30px 20px;border-radius:30px}.q{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}.a{align-self:flex-end;background:#FFC527;border-bottom-right-radius:6px}.a b{letter-spacing:0}
-div.a{width:880px;padding:22px 26px 26px 30px}.logobox{background:#fff;border-radius:18px;padding:18px 28px;margin-top:18px}.logobox .row{margin-top:0}
+div.a{text-wrap:balance;width:880px;padding:22px 26px 26px 30px}.logobox{background:#fff;border-radius:18px;padding:18px 28px;margin-top:18px}.logobox .row{margin-top:0}
 .poster.chat.tall h1{font-size:58px}.chat.tall .with{font-size:46px;margin-top:18px}.chat.tall .talk{gap:26px}.chat.tall .talk>*{font-size:45px;padding:24px 34px 28px}.chat.tall div.a{width:920px}.chat.tall .logobox{padding:26px 26px;margin-top:24px}
 .words{background:#0F0F0F;color:#fff}.poster.words h1{font-size:67px}.words .with{display:inline-block;background:#FFC527;color:#0F0F0F;font-size:42px;padding:6px 20px 11px;margin-top:16px}
 .was{font-size:74px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#D0D0D0}.now{font-size:100px;font-weight:800;letter-spacing:-.045em;line-height:1.02;white-space:nowrap}.now em{color:#FFC527;font-size:212px;line-height:.95;letter-spacing:-.06em}

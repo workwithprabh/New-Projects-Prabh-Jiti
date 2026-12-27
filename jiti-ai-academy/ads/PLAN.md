@@ -63,6 +63,8 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹35,000, large.
 5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small.
 - Jiti's round photo and the brands she runs marketing for: full on the offer static, one short line on the others.
+- **Never write "guarantee nahi" or similar on a static** (user, 27 Dec). Ask about help with the job search, never "Job milegi?" with a "haan". The "not a
+  job guarantee" line stays in the ad text. This also applies to the parents' letter.
 - Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, class days, 10 students, first-week
   refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
 
@@ -74,10 +76,10 @@ Not made: the two parents statics.
 | Ad | Idea | Words on it | Why |
 |---|---|---|---|
 | `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
-| `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. Par aapki profile in hiring partners tak jaati hai (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
+| `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job dhoondhne mein help milegi? Haan. Aapki profile in hiring partners tak jaati hai (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
 | `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
 | `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
-| `parents-letter` | Short letter signed by Jiti | No job guarantee; live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
+| `parents-letter` | Short letter signed by Jiti | Live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
 
 - The chat is a list of common questions, never shown as a real student's chat. No WhatsApp logo. Jiti approves the letter's words before it is made.
 - Carousels wait for round 2: lowest hit rate of 15 asset types (4.45%), though from only 15 winners.
