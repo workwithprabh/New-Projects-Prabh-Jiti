@@ -166,7 +166,11 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - **User, 27 Dec:** sell the choice, not one skill such as Meta Ads. Say clearly it is AI and digital marketing only. For students too, not only professionals.
 - Message, same as the page (approved and live 27 Dec): "Choose the AI and digital marketing skills you want. Pay only for those." Button: Customise my course.
 - From ₹6,000 for 2 one-hour classes, live, one-to-one with Jiti. No hiring partner logos and no job assistance: this course does not include it.
-- Made 27 Dec, waiting for the user's yes: `custom-skills` (tick list, black) and `custom-topics` ("My course" page, gold), 1:1 and 9:16, from `images/make.js`.
+- Images `custom-skills` (tick list, black) and `custom-topics` ("My course" page, gold), 1:1 and 9:16, from `images/make.js`. User's additions, 27 Dec: the brands
+  Jiti works with, more spacing, and Claude, ChatGPT and Canva logos (Jiti teaches all three; gold image only, black has enough on it).
+- The example on an image must fit the price beside it: "From ₹6,000" goes with one simple skill, not three big ones.
+- Before publishing: Hyundai, Tata Motors and Fortis are current clients and fine with paid ads; check the logo rules of Claude, ChatGPT and Canva;
+  Jiti confirms the three topics fit in 2 classes.
 - Proposed, waiting for a yes: video "Mujhe sirf...", age 18 to 50, ₹5,000 over 10 days on Meta after the demo ads end.
 - The custom form fires the same `Lead` event as the demo form (`content_name` "Custom course"). Separate them in Ads Manager before either campaign is judged.
 - Ask Jiti: how many one-to-one hours a week?
