@@ -58,9 +58,17 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - **Correction, 27 Dec:** gold against blue is not a real test. Meta treats ads that look alike as versions of one creative, so test different ideas,
   one colour each. The offer static runs in gold only.
 
+### What every static must have (user, 27 Dec: "we are missing the hiring partner logos"; list proposed, waiting for a yes)
+
+1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹35,000, large.
+5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small.
+- Jiti's round photo and the brands she runs marketing for: full on the offer static, one short line on the others.
+- Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, class days, 10 students, first-week
+  refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
+
 ### Statics plan from the research (27 Dec)
 
-Made: `career-offer` (layout approved), `career-chat` and `career-299` (waiting for the user's yes), each in 1:1 and 9:16 in `images/`.
+Made: `career-offer` (layout approved), `career-chat` and `career-299` (**to be redone with the hiring partner logos**), each in 1:1 and 9:16 in `images/`.
 Not made: the two parents statics.
 
 | Ad | Idea | Words on it | Why |
