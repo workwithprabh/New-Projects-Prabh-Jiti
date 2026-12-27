@@ -1,7 +1,7 @@
 # Jiti AI Academy: first ads plan
 
 Written 26 Dec 2026. **Nothing is live, and nothing goes live without a yes.**
-Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads Manager: 2 ad sets, 4 ads, no errors from Meta, total spend cap ₹10,000,
+Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads Manager: 2 ad sets, 4 video ads and (27 Dec) 3 image ads, no errors from Meta, total spend cap ₹10,000,
 Meta's automatic creative changes all off. Not published. PMax is not started.
 Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
 
@@ -20,8 +20,8 @@ Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max 
 |---|---|---|
 | Who | 20 to 35, all genders: students, freshers, people stuck in another job | 40 to 60, all genders, with a child aged 18 to 26 |
 | Meta suggestions | Digital marketing, Social media marketing, Online advertising, Job hunting, Career and job listings, Career development, Canva | Parents with adult children (18 to 26), Higher education |
-| Ads | `student-ad` (student v7), `hiring-ad` (hiring v4), `working-ad` (Send v2) | `parents-ad` (parents v2) |
-| Page | `/` for student and hiring, `/professionals/` for working | `/parents/` |
+| Ads | `student-ad` (student v7), `hiring-ad` (hiring v4), `working-ad` (Send v2), images `career-offer-lime`, `career-offer-lavender` | `parents-ad` (parents v2), image `parents-offer` |
+| Page | `/` for student, hiring and the images, `/professionals/` for working | `/parents/` |
 | Meta spending hint (added to the row above) | Prefers high-value goods in India, or uses an iPhone/iPad | Same |
 | Per day on Meta | ₹600 | ₹400 |
 
@@ -94,7 +94,8 @@ Not made: the two parents statics.
 - Source: Motion Creative Benchmarks 2026, 578,750 Meta ads, Sep 2025 to Jan 2026. "Hit" means the ad got 10 times the account's usual spend, not that it
   sold more. It covers the big sale season, and nothing in it is about Indian course ads. Our cost per paid demo decides.
 
-- Files come from `images/make.js`. Nothing is in the Meta draft yet. After the yes: add the ads to the draft and their names to the sheet's `Ad results` tab.
+- Files come from `images/make.js`. The three offer images are in the Meta draft and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
+- Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
 
