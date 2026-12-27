@@ -161,6 +161,15 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - Stage 2, automatic: the official WhatsApp API sends from the same tab and writes the date. Needs: which number, a paid tool or Meta's own API, and Meta's yes
   to the message texts. The website already says people agree to these messages and can reply STOP.
 
+## Custom course ads (page `/custom/`; nothing made yet, 27 Dec)
+
+- **User, 27 Dec:** sell the choice, not one skill such as Meta Ads. Say clearly it is AI and digital marketing only. For students too, not only professionals.
+- Message, same as the page (approved and live 27 Dec): "Choose the AI and digital marketing skills you want. Pay only for those." Button: Customise my course.
+- From ₹6,000 for 2 one-hour classes, live, one-to-one with Jiti. No hiring partner logos and no job assistance: this course does not include it.
+- Proposed, waiting for a yes: 2 images (skills tick list; "My course" page), video "Mujhe sirf...", age 18 to 50, ₹5,000 over 10 days on Meta after the demo ads end.
+- The custom form fires the same `Lead` event as the demo form (`content_name` "Custom course"). Separate them in Ads Manager before either campaign is judged.
+- Ask Jiti: how many one-to-one hours a week?
+
 ## Before going live
 
 - [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
