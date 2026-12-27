@@ -6,14 +6,15 @@ professionals pages, just above the fees. Not live until the user says yes. Not 
 | Bonus | Ready? | Give it by (proposed) |
 |---|---|---|
 | Ask Jiti AI (answers from Jiti's class notes) | No | Month 1 |
-| 50 Canva templates | No | Month 1 |
+| 50 Canva templates for Meta and Google ads | No | Month 1 |
 | 100 AI prompts for marketing | No | Month 2 |
-| 40 marketing psychology cards | No | Month 2 |
+| 40 reasons people buy (marketing psychology cards) | No | Month 2 |
 | 15 brand case studies: India, Japan, America | No | End of course |
 
 - Pictures: `node make.js <folder>` (needs the website repo next to this one for Jiti's photo).
 - Page style the user wanted: product-style covers, names with numbers, one plain line each. Rejected before: plain covers with vague names ("very general"),
   and boss / client / interviewer situations.
+- User, 27 Dec: name the brands, say what the templates are for, frame psychology better. The page now names Amul, Zomato, Fevicol, KitKat Japan, Muji, Nike, Apple, Airbnb: these eight must be in the 15.
 - No "worth ₹X": never sold. The page says "step by step during the course", with no exact dates.
 - Suggested stories: Amul, Fevicol, Nirma, Chik shampoo, Zomato; KitKat, KFC at Christmas, Muji, Don Quijote, Nintendo Wii; Nike, Apple, Airbnb, Dropbox, Dollar Shave Club.
   Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources disagree on the year (late 1990s to 2002).
