@@ -46,6 +46,16 @@ const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
     <div><p class="was">₹35,000 ka course.</p><p class="now">Pehle <em>₹299</em><br>mein demo dekho.</p></div>
     <div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
     <div class="foot">${FACE}<p>Join karo, toh ₹299<br>fees mein adjust.</p>${BUTTON}</div></div>` });
+// Custom course (page /custom/): sells the choice, AI and digital marketing only. No hiring partners, no job assistance (27 Dec 2026).
+// Tall: headline, list and price end above the bottom 35%, where Reels puts its caption and buttons. Only the teacher strip sits lower.
+const TEACHER = `<div class="teach">${FACE}<p><b>Live, one-to-one with Jiti</b>For students, professionals, freelancers<br>and business owners</p></div>`;
+const FROM = `<div class="fee"><div><strong><small>From</small>₹6,000</strong><p>for 2 live classes, one hour each</p></div><div class="btn">Customise<br><em>my course</em></div></div>`;
+const custom = (cls, title, middle) => h => ({ w: 1080, h, html: `<div class="custom ${cls} ${tall(h)}"><p class="name">Jiti AI Academy</p><h1>${title}</h1>${middle}${h > 1500 ? FROM + TEACHER : TEACHER + FROM}</div>` });
+const TICKED = ['Video editing', 'Reports and analytics'];
+const menu = custom('menu', 'Choose the <u>AI and digital marketing</u> skills you want. Pay&nbsp;only for those.', `<div class="sheet"><h3>AI + Digital Marketing skills</h3><div class="skills">${
+  ['Office work with AI', 'Posts and captions', 'Meta Ads', 'Google Ads', 'Video editing', 'Landing pages', 'SEO', 'Reports and analytics', 'WhatsApp automation', 'Connect AI to your tools']
+    .map(x => `<span class="${TICKED.includes(x) ? 'on' : ''}"><i>${TICKED.includes(x) ? '<svg viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : ''}</i>${x}</span>`).join('')}</div></div>`);
+const mine = custom('mine', 'Your own AI&nbsp;+&nbsp;Digital Marketing course. You&nbsp;choose the topics.', `<div class="paper"><h3>My course</h3><ol><li>1. Edit reels</li><li>2. Run Google Ads</li><li>3. Make reports with AI</li></ol></div>`);
 const both = (name, make) => ({ [`${name}-1x1`]: make(1080), [`${name}-9x16`]: make(1920) });
 const card = (cls, html) => ({ w: 1080, h: 1080, html: `<div class="card ${cls}">${html}</div>` });
 const offer = who => card('dark offer', `<div class="top"><div class="txt"><p class="name">Jiti AI Academy</p>${who ? `<p class="who">${who}</p>` : ''}
@@ -56,7 +66,7 @@ const fee = card('gold', `<p class="lab">Course fee</p><strong class="big">${FEE
     <p class="line">Full refund in the first week if the course isn't right.</p>${cta}<p class="when">Saturday, 12 noon, live on Google Meet.<br>The ₹299 comes off the fee if you join.</p>`);
 
 const ads = {
-  ...both('career-offer-lime', poster('lime')), ...both('career-offer-lavender', poster('lavender')), ...both('parents-offer', poster('', true)), ...both('career-chat', chat), ...both('career-299', words),
+  ...both('career-offer-lime', poster('lime')), ...both('career-offer-lavender', poster('lavender')), ...both('parents-offer', poster('', true)), ...both('career-chat', chat), ...both('career-299', words), ...both('custom-skills', menu), ...both('custom-topics', mine),
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
@@ -106,19 +116,25 @@ h3{font-size:34px}
 h2{font-size:84px;line-height:1.05;letter-spacing:-.035em}ul{list-style:none;margin-top:50px;flex:1;display:flex;flex-direction:column;justify-content:space-between}li{display:flex;justify-content:space-between;align-items:center;font-size:44px;line-height:1.2;border-top:3px solid #ddd;padding-top:28px;padding-bottom:20px}.dark li{border-color:#3a3a3a}li b{font-weight:700}li i{display:flex;gap:16px}li i img{background:#fff;border-radius:12px;padding:9px;width:62px;object-fit:contain}
 .light .small{margin-top:auto;font-size:26px;padding-top:24px}.light>.logos{grid-template-columns:repeat(2,1fr);row-gap:80px;margin:84px 0 76px}.note{font-size:40px;font-weight:600;line-height:1.35}
 .gold{justify-content:space-between}.lab{font-size:52px;font-weight:700}.big{font-size:226px;line-height:.95;letter-spacing:-.06em;margin-left:-8px}.or{font-size:56px;font-weight:800;letter-spacing:-.02em}.line{font-size:38px;font-weight:600;border-top:3px solid #0F0F0F;padding-top:34px;margin-top:20px}.gold .btn{font-size:62px;padding:36px;text-align:center;border-radius:18px}.gold .when{font-size:33px;font-weight:600;line-height:1.4}
-.teacher{padding:0;display:grid;grid-template-columns:450px 1fr;grid-template-rows:1fr auto}.teacher .photo{width:auto}.teacher .t{padding:70px 50px 40px}.teacher h2{font-size:72px}.teacher p{font-size:36px;font-weight:600;line-height:1.5;margin-top:36px}.run{grid-column:1/3;background:#fff;color:#0F0F0F;padding:40px 60px 34px}.run .logos{row-gap:36px;margin-top:34px}`;
+.teacher{padding:0;display:grid;grid-template-columns:450px 1fr;grid-template-rows:1fr auto}.teacher .photo{width:auto}.teacher .t{padding:70px 50px 40px}.teacher h2{font-size:72px}.teacher p{font-size:36px;font-weight:600;line-height:1.5;margin-top:36px}.run{grid-column:1/3;background:#fff;color:#0F0F0F;padding:40px 60px 34px}.run .logos{row-gap:36px;margin-top:34px}
+.custom{height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:44px 60px 48px}.custom.tall{padding:240px 64px 480px}.custom .name{font-size:29px}.custom h1{font-size:73px;line-height:1.04;margin:0;letter-spacing:-.04em}.custom.tall h1{font-size:80px}
+.menu{background:#0F0F0F;color:#fff}.mine{background:#FFC527}.tall .sheet{padding:30px 34px 36px}.tall .skills{gap:18px 20px;margin-top:22px}
+.sheet{background:#fff;color:#0F0F0F;border-radius:26px;padding:20px 34px 24px}.sheet h3{font-size:34px}.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:14px}.skills span{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.skills i{flex:none;width:38px;height:38px;border:3px solid #9A9A9A;border-radius:9px}.skills .on{font-weight:800}.skills .on i{background:#FFC527;border-color:#FFC527}.skills svg{display:block;width:32px;height:32px}
+.paper{background:repeating-linear-gradient(#fff 0 78px,#C9D8EA 78px 81px);border-radius:8px;padding:0 50px 0 56px;margin:0 14px;transform:rotate(-1.6deg);box-shadow:0 14px 34px rgba(80,55,0,.28);border-left:0}.paper h3{font-size:40px;line-height:81px}.paper ol{list-style:none}.paper li,.dark .paper li{display:block;border:0;padding:0;font:700 60px/81px Kalam,cursive;color:#1B3F9C}
+.teach{display:flex;align-items:center;gap:24px}.teach .face{width:104px;height:104px;background-size:242px;background-position:-77px -64px}.mine .face{border-color:#fff}.teach p{font-size:28px;line-height:1.3;font-weight:600}.teach b{display:block;font-size:38px;line-height:1.2}
+.custom .fee p{font-size:30px}.custom .fee strong{font-size:108px;line-height:1.2;margin-top:-14px}.custom .fee small{font-size:36px;letter-spacing:-.01em;margin-right:16px}.menu .fee strong{color:#FFC527}.custom .fee .btn{font-size:44px;padding:26px 44px 32px}.menu .btn{background:#FFC527;color:#0F0F0F}.menu .btn em{color:#0F0F0F}`;
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
   for (const [name, a] of Object.entries(ads).filter(([n]) => n.startsWith(process.argv[2] || ''))) { // node make.js career-offer: only those
     await p.setViewportSize({ width: a.w, height: a.h });
-    await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><style>${css}</style>${a.html}`, { waitUntil: 'networkidle' });
+    await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><style>${css}</style>${a.html}`, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
     // Fails instead of saving a picture with text cut off or the wrong font.
     const bad = await p.evaluate(() => [document.fonts.check('800 40px "Plus Jakarta Sans"') && document.fonts.size > 0 ? '' : 'font missing',
       document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth ? 'too big for the page' : '',
-      ...[...document.querySelectorAll('.top .txt,.poster,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className),
-      ...[...document.querySelectorAll('.poster *')].filter(e => e.getBoundingClientRect().right > innerWidth - 44).map(e => 'past the margin: ' + (e.className || e.tagName))].filter(Boolean));
+      ...[...document.querySelectorAll('.top .txt,.poster,.custom,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className),
+      ...[...document.querySelectorAll('.poster *,.custom *')].filter(e => e.getBoundingClientRect().right > innerWidth - 44).map(e => 'past the margin: ' + (e.className || e.tagName))].filter(Boolean));
     if (bad.length) { console.error(name, bad); process.exitCode = 1; }
     await p.screenshot({ path: path.join(__dirname, name + '.png') });
   }
