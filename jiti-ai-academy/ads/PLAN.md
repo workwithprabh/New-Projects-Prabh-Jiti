@@ -224,6 +224,7 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - [x] Meta's AI label: user said skip (26 Dec). The declaration is left blank, not set to "no AI", because the voices are AI
 - [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 30 Dec, move the end date too
 - [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
+- [ ] Google Ads tag: ready on website branch `academy-google-tag` (27 Dec, all four pages and the privacy page), not live. Still needed: conversion labels for form filled and ₹299 paid, billing, verification
 - [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
 - [ ] One real ₹299 booking, then a refund: on 26 Dec the pixel had only ever received page views, no Lead or Purchase
 - [ ] 6 to 9 posts on Instagram first: the page had 1 post and 1 follower on 26 Dec
