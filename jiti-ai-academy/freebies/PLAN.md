@@ -9,7 +9,11 @@ Design made 27 Dec 2026 on the website branch `academy-freebies`. Not live: wait
 | After month 2 | My AI Marketing Team | 5 helpers for ChatGPT and Claude: ad writer, reel script writer, competitor researcher, report maker, interview coach |
 | After month 3 | How Big Brands Grew | 15 stories, five each from India, Japan and America (user, 27 Dec: Japan alone doesn't make much sense) |
 
-- Covers: `node make.js <folder>`. Page section sits above the fees on the main page.
+- **User, 27 Dec:** the first version (three covers and what each gift is) was "very general". A normal visitor must see what they get from it.
+- Version 2, waiting for the user's yes: each kit opens with a line the student will hear (boss, client, interviewer), shows a real sample, then says what the kit is.
+  Page names: "40 cards on why people buy", "5 AI helpers that write the first draft", "15 brand stories for your interview". Say "part of your fee", not "free gifts".
+- The café ad lines on the page are an example written by us. Replace them with the real helper's output once it is built.
+- Covers for later use (PDFs, posts): `node make.js <folder>`. Not on the page now. The section sits above the fees on the main page.
 - No "worth ₹X" claim: they were never sold. No brand logos on the covers.
 - Suggested stories: Amul, Fevicol, Nirma, Chik shampoo, Zomato; KitKat, KFC at Christmas, Muji, Don Quijote, Nintendo Wii; Nike, Apple, Airbnb, Dropbox, Dollar Shave Club.
   Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources agree on the story but not on the year (late 1990s to 2002).
