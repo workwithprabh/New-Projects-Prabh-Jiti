@@ -58,7 +58,7 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - **Correction, 27 Dec:** gold against blue is not a real test. Meta treats ads that look alike as versions of one creative, so test different ideas,
   one colour each. The offer static runs in gold only.
 
-### What every static must have (user, 27 Dec: "we are missing the hiring partner logos"; list proposed, waiting for a yes)
+### What every static must have (user, 27 Dec: "we are missing the hiring partner logos"; "List is complete")
 
 1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹35,000, large.
 5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small.
@@ -68,13 +68,13 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 
 ### Statics plan from the research (27 Dec)
 
-Made: `career-offer` (layout approved), `career-chat` and `career-299` (**to be redone with the hiring partner logos**), each in 1:1 and 9:16 in `images/`.
+Made: `career-offer` (layout approved), `career-chat` and `career-299` (redone 27 Dec with all six elements, waiting for the user's yes), each in 1:1 and 9:16 in `images/`.
 Not made: the two parents statics.
 
 | Ad | Idea | Words on it | Why |
 |---|---|---|---|
 | `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
-| `career-chat` | Chat with three straight answers | Fees? ₹35,000, ya 3 monthly payments. / Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. Par CV, mock interviews, aur hiring partners tak aapki profile. | Education: chat style 11.28%, highest spend ratio (3.0) |
+| `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job milegi? Guarantee nahi. Par aapki profile in hiring partners tak jaati hai (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
 | `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
 | `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
 | `parents-letter` | Short letter signed by Jiti | No job guarantee; live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
