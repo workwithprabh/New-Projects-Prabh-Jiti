@@ -97,6 +97,17 @@ Not made: the two parents statics.
   sold more. It covers the big sale season, and nothing in it is about Indian course ads. Our cost per paid demo decides.
 
 - Files come from `images/make.js`. The three offer images are in the Meta draft (new versions) and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
+- **First line of the ad text (new copy in all nine drafts, 27 Dec, user approved):** it must say what the ad sells on its own, because the rest is behind "more".
+  Meta's previews: Instagram feed cuts at about 57 to 65 characters, Reels at about 25 to 40, Facebook feed shows 3 lines plus the headline, image Stories show no text,
+  the description shows nowhere. Aim for 57 characters or fewer and check in Meta's preview, a count alone missed two. First lines now:
+  - `career-offer-lime`, `career-offer-lavender`: "Learn digital marketing + AI. Then get help finding a job."
+  - `parents-offer`: "Get your child job-ready in 3 months: digital marketing + AI."
+  - `student-ad`: "Digital marketing + AI karke seekho, job assistance ke saath."
+  - `hiring-ad`: "Fresher? Digital marketing + AI seekho, job assistance ke saath."
+  - `working-ad`: "Job ke saath digital marketing + AI seekho, weekends par."
+  - `parents-ad`: "Bachche ko job-ready banaiye: digital marketing + AI."
+  - All four videos end with "Job assistance milegi, guarantee nahi. Hire karna company ka faisla hai."
+- **Open:** in Instagram Reels, Meta's headline card covers the captions in all four videos, and the source line in `hiring-ad`. Fix: move them higher and export again, no new voice.
 - Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
@@ -164,7 +175,7 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - Stage 2, automatic: the official WhatsApp API sends from the same tab and writes the date. Needs: which number, a paid tool or Meta's own API, and Meta's yes
   to the message texts. The website already says people agree to these messages and can reply STOP.
 
-## Custom course ads (page `/custom/`; not in Meta yet)
+## Custom course ads (page `/custom/`; draft in Meta, not published)
 
 - **User, 27 Dec:** sell the choice, not one skill such as Meta Ads. Say clearly it is AI and digital marketing only. For students too, not only professionals.
 - Message, same as the page (approved and live 27 Dec): "Choose the AI and digital marketing skills you want. Pay only for those." Button: Customise my course.
@@ -177,12 +188,13 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
   Jiti confirms the three topics fit in 2 classes.
 - Proposed, waiting for a yes: video "Mujhe sirf...", age 18 to 50, ₹5,000 over 10 days on Meta after the demo ads end.
 - **`custom-jan27` is a draft in Meta (27 Dec), not published, no errors.** ₹500 a day on the campaign, spend cap ₹5,000, 9 Jan 6:00 to the end of 18 Jan, one ad set `custom`,
-  no interests, button "Learn more". Budget, dates and ad text still need the user's yes.
+  no interests, button "Learn more". Budget and dates still need the user's yes; ad text is approved (27 Dec).
 - What is in it: campaign `custom-jan27`, goal Leads on the website, one ad set, ages 18 to 50, same places as above, ads `custom-skills` and `custom-topics`
   (9:16 in Stories and Reels, 1:1 elsewhere), Meta's automatic creative changes off, same URL parameters, page `https://academy.becarrot.com/custom/`.
-  - Text: "Want to learn one skill, not a full course? Choose the AI and digital marketing skills you want, and Jiti plans your course around them. Live, one-to-one, on Google
-    Meet. She teaches both ChatGPT and Claude. From ₹6,000 for 2 classes of one hour each. Your fee depends on the skills you choose. You see it on WhatsApp before you pay."
-  - Headline "Choose your AI + marketing skills". Description "Live, one-to-one, from ₹6,000".
+  - Text: "Pay only for the AI + digital marketing skills you want to learn. Want one skill, not a full course? Tell Jiti what you want to learn, and she plans your
+    classes around it. Live, one-to-one, on Google Meet. She teaches both ChatGPT and Claude. From ₹6,000 for 2 classes of one hour each. Your fee depends on the skills
+    you choose. You see it on WhatsApp before you pay."
+  - Headline "One-to-one classes from ₹6,000". Description "Live, one-to-one, from ₹6,000".
 - The custom form fires the same `Lead` event as the demo form (`content_name` "Custom course"). Separate them in Ads Manager before either campaign is judged.
 - Ask Jiti: how many one-to-one hours a week?
 
