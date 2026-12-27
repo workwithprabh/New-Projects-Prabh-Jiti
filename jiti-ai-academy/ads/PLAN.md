@@ -66,6 +66,9 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 - Jiti's round photo on all. The brands Jiti runs marketing for: offer static only, in their own white box, so nobody thinks those brands hire our students.
 - **Never write "guarantee nahi" or similar on a static** (user, 27 Dec). Ask about help with the job search, never "Job milegi?" with a "haan". The "not a
   job guarantee" line stays in the ad text. This also applies to the parents' letter.
+- **User, 27 Dec, overrides the above and the words in the table below:** statics in simple English, no "demo dekho". No "adjusted in your fee" line on the image
+  (it stays in the ad text). Fee as "₹35,000 course fee", with the 3 monthly payments (₹11,667 x 3) as a small second line (proposed, waiting for a yes).
+  The class line moves up beside "with Job Assistance". No carousel work for now. Videos stay in Hinglish; ad text says classes are in Hinglish (proposed).
 - Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, 10 students, first-week
   refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
 
