@@ -1,7 +1,7 @@
 # Bonuses with the 3-month course
 
-**Current version (3), 27 Dec 2026:** user asked for these five on the landing page. Built on the website branch `academy-freebies`, for the main, parents and
-professionals pages, just above the fees. Not live until the user says yes. Not on the custom course page.
+**LIVE since 27 Dec 2026** (user's yes) on the main, parents and professionals pages, just above the fees. Not on the custom course page.
+**None is made yet, and everyone who pays is promised all five.** The next batch starts 9 Jan 2027: Ask Jiti AI is needed first, from Jiti's class notes.
 
 | Bonus | Ready? | Give it by (proposed) |
 |---|---|---|
@@ -15,6 +15,8 @@ professionals pages, just above the fees. Not live until the user says yes. Not 
 - Page style the user wanted: product-style covers, names with numbers, one plain line each. Rejected before: plain covers with vague names ("very general"),
   and boss / client / interviewer situations.
 - User, 27 Dec: name the brands, frame psychology better. The page now names Amul, Zomato, Fevicol, KitKat Japan, Muji, Nike, Apple, Airbnb: these eight must be in the 15.
+- The page says: prompts are for Meta ads, Google ads, reels and reports; the job kit has 50 *marketing* interview questions with answers.
+- Market check, 27 Dec: Digital Campus offers a near-identical interview kit (100 questions) and 500+ prompts. We compete on being specific, not on numbers.
 - No "worth ₹X": never sold. The page says "step by step during the course", with no exact dates.
 - Suggested stories: Amul, Fevicol, Nirma, Chik shampoo, Zomato; KitKat, KFC at Christmas, Muji, Don Quijote, Nintendo Wii; Nike, Apple, Airbnb, Dropbox, Dollar Shave Club.
   Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources disagree on the year (late 1990s to 2002).
