@@ -2,7 +2,7 @@
 
 Written 26 Dec 2026. **Nothing is live, and nothing goes live without a yes.**
 Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads Manager: 2 ad sets, 4 video ads and (27 Dec) 3 image ads, no errors from Meta, total spend cap ₹10,000,
-Meta's automatic creative changes all off. Not published. PMax is not started.
+Meta's automatic creative changes all off. Not published (checked in Meta 27 Dec: nothing has ever been published in this ad account). PMax is not started.
 Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
 
 ## Goal and dates
@@ -73,8 +73,8 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
   The chat and 299 pictures are on hold with the old Hinglish words: do not use them.
   Videos stay in Hinglish; ad text says classes are in Hinglish (proposed).
 - **Offer statics redone, final (user, 27 Dec):** Claude and ChatGPT as logo + name under the headline, "3 months, live on weekends / Only 10 students a batch"
-  beside job assistance, more space, and in 9:16 the price and button moved up, clear of Reels' caption and buttons. **The Meta draft still has the old images: swap all three
-  (`career-offer-lime`, `career-offer-lavender`, `parents-offer`), both sizes, before publishing.** The user says they are already published; check in Ads Manager.
+  beside job assistance, more space, and in 9:16 the price and button moved up, clear of Reels' caption and buttons. The Meta draft has
+  the new images in both sizes since 27 Dec, with text, links and settings unchanged.
 - Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: first-week
   refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
 
@@ -96,7 +96,7 @@ Not made: the two parents statics.
 - Source: Motion Creative Benchmarks 2026, 578,750 Meta ads, Sep 2025 to Jan 2026. "Hit" means the ad got 10 times the account's usual spend, not that it
   sold more. It covers the big sale season, and nothing in it is about Indian course ads. Our cost per paid demo decides.
 
-- Files come from `images/make.js`. The three offer images (old versions) are in the Meta draft and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
+- Files come from `images/make.js`. The three offer images are in the Meta draft (new versions) and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
 - Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
@@ -176,9 +176,9 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - Before publishing: Hyundai, Tata Motors and Fortis are current clients and fine with paid ads; check the logo rules of Claude and ChatGPT;
   Jiti confirms the three topics fit in 2 classes.
 - Proposed, waiting for a yes: video "Mujhe sirf...", age 18 to 50, ₹5,000 over 10 days on Meta after the demo ads end.
-- **Next step in Meta (27 Dec: the connector was not reachable in this session, so nothing was changed there).** 1. Check if `demo-dec26` is a draft or live. 2. Draft: swap the
-  three offer images, both sizes. Live: ask the user first, a swap sends the ads back for review. 3. Build the campaign below, unpublished.
-- Draft to build (proposed): campaign `custom-jan27`, goal Leads on the website, one ad set, ages 18 to 50, same places as above, ads `custom-skills` and `custom-topics`
+- **`custom-jan27` is a draft in Meta (27 Dec), not published, no errors.** ₹500 a day on the campaign, spend cap ₹5,000, 9 Jan 6:00 to the end of 18 Jan, one ad set `custom`,
+  no interests, button "Learn more". Budget, dates and ad text still need the user's yes.
+- What is in it: campaign `custom-jan27`, goal Leads on the website, one ad set, ages 18 to 50, same places as above, ads `custom-skills` and `custom-topics`
   (9:16 in Stories and Reels, 1:1 elsewhere), Meta's automatic creative changes off, same URL parameters, page `https://academy.becarrot.com/custom/`.
   - Text: "Want to learn one skill, not a full course? Choose the AI and digital marketing skills you want, and Jiti plans your course around them. Live, one-to-one, on Google
     Meet. She teaches both ChatGPT and Claude. From ₹6,000 for 2 classes of one hour each. Your fee depends on the skills you choose. You see it on WhatsApp before you pay."
@@ -188,7 +188,7 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 
 ## Before going live
 
-- [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager)
+- [ ] Payment method on the "Jiti Ai Academy" ad account (user, in Ads Manager). Meta still shows none on 27 Dec
 - [x] Yes to this plan, then Claude puts the campaign in as a draft (26 Dec)
 - [x] Meta's AI label: user said skip (26 Dec). The declaration is left blank, not set to "no AI", because the voices are AI
 - [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 30 Dec, move the end date too
