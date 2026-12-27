@@ -2,7 +2,7 @@
 
 Written 26 Dec 2026. **Nothing is live, and nothing goes live without a yes.**
 Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads Manager: 2 ad sets, 4 video ads and (27 Dec) 3 image ads, no errors from Meta, total spend cap ₹10,000,
-Meta's automatic creative changes all off. Not published (checked in Meta 27 Dec: nothing has ever been published in this ad account). PMax is not started.
+Meta's automatic creative changes all off. Not published (checked in Meta 27 Dec: nothing has ever been published in this ad account). PMax is not started; see "Google Ads: where we are".
 Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
 
 ## Goal and dates
@@ -112,7 +112,21 @@ Not made: the two parents statics.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
 
-## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
+## Google Ads: where we are (27 Dec 2026)
+
+- Account made by the user. Its number is not kept here (public repo): ask the user.
+- Tag live on all four pages (website PRs 121 bonuses, 122 tag): Tag Manager loads the Google Ads tag, live address only. It counts **visits only**. Privacy page updated.
+- **No Google ads before both conversions work.** The user creates them in Goals > Conversions with the manual code option, then sends the codes:
+  `Form filled` (submit lead form, no value, count One) and `₹299 paid` (purchase, different values, count One). Claude adds them to `track()` on the pages,
+  tests, and shows the user before going live. The custom form also fires `Lead`: keep it out of the demo conversion.
+- Access: the Claude environment has a Google Ads API login saved. It works, but has no permission on the academy account yet (checked 27 Dec).
+  Fix: the user adds that login's email in Admin > Access and security, with Standard access, and accepts the invite.
+  Backup: a separate login through Google Cloud (Google Ads API, Explorer access, service account). No developer token or manager account needed since Sept 2026.
+  Google's own MCP can't create campaigns. Paid connectors such as Adspirer can.
+- Once it opens: only touch the academy account, build everything **paused**, show the user, and go live only with their yes.
+- Still open: Search first (Claude's advice) or PMax; billing; advertiser verification.
+
+## PMax set-up (to build once we have access, or by hand)
 
 Plan revised 27 Dec, **waiting for the user's yes**. Nothing is built.
 
@@ -225,8 +239,7 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - [ ] User looks at the four ads in Ads Manager and says yes to publishing. If that is after 30 Dec, move the end date too
 - [ ] Student in the student ad has agreed to be in an ad; the "86% of 160+ students" records exist
 - [x] Google Ads tag live on all four pages, privacy page updated (27 Dec). It counts visits only
-- [ ] Google Ads, still needed: conversion labels for form filled and ₹299 paid, billing, verification
-- [ ] Google Ads account and conversion ID; the tag goes on the four pages, and the privacy page must mention Google Ads
+- [ ] Google Ads, still needed: access for the saved login, conversion codes for form filled and ₹299 paid, billing, verification, Search or PMax
 - [ ] One real ₹299 booking, then a refund: on 26 Dec the pixel had only ever received page views, no Lead or Purchase
 - [ ] 6 to 9 posts on Instagram first: the page had 1 post and 1 follower on 26 Dec
 - [x] Meet link in the `Messages` tab (26 Dec): a weekly Saturday 12 to 1 event in Jiti's Google Calendar, same link every week. The link is not kept here
