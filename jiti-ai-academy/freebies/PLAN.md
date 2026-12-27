@@ -19,3 +19,10 @@ Design made 27 Dec 2026 on the website branch `academy-freebies`. Not live: wait
   Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources agree on the story but not on the year (late 1990s to 2002).
 - None of the gifts is written yet. The demo cards and the KitKat story must exist before the section goes live.
 - Custom course: only the cards or one AI helper that fits the skill, no interview coach (that course has no job help).
+
+## What other course pages do (13 bonus sections opened, 27 Dec 2026)
+
+- **User rejected version 2 too** (boss / client / interviewer situations). They want it shown the way real course pages show freebies. Do not build version 3 before they agree the list.
+- Common pattern: one heading, 3 to 6 items, book-style cover, a name that starts with a number, one plain line, placed beside the price, given for attending or finishing.
+- 10 of 13 put a money value on them; several don't add up. We don't: our gifts were never sold.
+- Most common gifts: prompts, templates, ad examples, a 30 or 90 day plan. Psychology cards and brand stories were in none of the 13.
