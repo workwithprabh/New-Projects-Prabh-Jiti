@@ -26,3 +26,12 @@ Design made 27 Dec 2026 on the website branch `academy-freebies`. Not live: wait
 - Common pattern: one heading, 3 to 6 items, book-style cover, a name that starts with a number, one plain line, placed beside the price, given for attending or finishing.
 - 10 of 13 put a money value on them; several don't add up. We don't: our gifts were never sold.
 - Most common gifts: prompts, templates, ad examples, a 30 or 90 day plan. Psychology cards and brand stories were in none of the 13.
+
+## Ask Jiti AI (proposed 27 Dec 2026, not approved or built)
+
+- ChatGPT custom GPTs were retired on 11 Dec 2026, and Claude projects can't be shared outside one organisation. Don't plan any freebie on either.
+- First version: Gemini Notebook (was NotebookLM). Answers from the uploaded class material and shows which source it used. Students need a Google account.
+  Invite students by email, not "anyone with the link". Chat view hides the sources but doesn't lock them, so upload nothing private.
+- Class recordings can hold students' names and voices: upload cleaned notes, not raw recordings.
+- Always say it is an AI helper, never that Jiti is replying.
+- Later, if students use it: our own page on the academy site with Jiti's branding and a login. That has a cost per question.
