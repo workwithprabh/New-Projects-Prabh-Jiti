@@ -1,28 +1,26 @@
-# Free gifts with the 3-month course
+# Bonuses with the 3-month course
 
-Design made 27 Dec 2026 on the website branch `academy-freebies`. Not live: waiting for the user's yes.
+**Current version (3), 27 Dec 2026:** user asked for these five on the landing page. Built on the website branch `academy-freebies`, for the main, parents and
+professionals pages, just above the fees. Not live until the user says yes. Not on the custom course page.
 
-| When | Gift | What it is |
+| Bonus | Ready? | Give it by (proposed) |
 |---|---|---|
-| ₹299 demo | A taste | 5 cards and the KitKat Japan story |
-| After month 1 | Why People Buy | 40 marketing psychology cards, each with an Indian example and an ad line |
-| After month 2 | My AI Marketing Team | 5 helpers for ChatGPT and Claude: ad writer, reel script writer, competitor researcher, report maker, interview coach |
-| After month 3 | How Big Brands Grew | 15 stories, five each from India, Japan and America (user, 27 Dec: Japan alone doesn't make much sense) |
+| Ask Jiti AI (answers from Jiti's class notes) | No | Month 1 |
+| 50 Canva templates | No | Month 1 |
+| 100 AI prompts for marketing | No | Month 2 |
+| 40 marketing psychology cards | No | Month 2 |
+| 15 brand case studies: India, Japan, America | No | End of course |
 
-- **User, 27 Dec:** the first version (three covers and what each gift is) was "very general". A normal visitor must see what they get from it.
-- Version 2, waiting for the user's yes: each kit opens with a line the student will hear (boss, client, interviewer), shows a real sample, then says what the kit is.
-  Page names: "40 cards on why people buy", "5 AI helpers that write the first draft", "15 brand stories for your interview". Say "part of your fee", not "free gifts".
-- The café ad lines on the page are an example written by us. Replace them with the real helper's output once it is built.
-- Covers for later use (PDFs, posts): `node make.js <folder>`. Not on the page now. The section sits above the fees on the main page.
-- No "worth ₹X" claim: they were never sold. No brand logos on the covers.
+- Pictures: `node make.js <folder>` (needs the website repo next to this one for Jiti's photo).
+- Page style the user wanted: product-style covers, names with numbers, one plain line each. Rejected before: plain covers with vague names ("very general"),
+  and boss / client / interviewer situations.
+- No "worth ₹X": never sold. The page says "step by step during the course", with no exact dates.
 - Suggested stories: Amul, Fevicol, Nirma, Chik shampoo, Zomato; KitKat, KFC at Christmas, Muji, Don Quijote, Nintendo Wii; Nike, Apple, Airbnb, Dropbox, Dollar Shave Club.
-  Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources agree on the story but not on the year (late 1990s to 2002).
-- None of the gifts is written yet. The demo cards and the KitKat story must exist before the section goes live.
-- Custom course: only the cards or one AI helper that fits the skill, no interview coach (that course has no job help).
+  Check each against reliable sources before writing. KitKat: "kitto katsu", roughly "you will surely win"; sources disagree on the year (late 1990s to 2002).
 
 ## What other course pages do (13 bonus sections opened, 27 Dec 2026)
 
-- **User rejected version 2 too** (boss / client / interviewer situations). They want it shown the way real course pages show freebies. Do not build version 3 before they agree the list.
+- **User rejected version 2 too** (boss / client / interviewer situations). They want it shown the way real course pages show freebies. 
 - Common pattern: one heading, 3 to 6 items, book-style cover, a name that starts with a number, one plain line, placed beside the price, given for attending or finishing.
 - 10 of 13 put a money value on them; several don't add up. We don't: our gifts were never sold.
 - Most common gifts: prompts, templates, ad examples, a 30 or 90 day plan. Psychology cards and brand stories were in none of the 13.
