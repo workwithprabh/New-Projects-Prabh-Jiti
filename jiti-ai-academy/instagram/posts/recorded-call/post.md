@@ -4,7 +4,7 @@
 
 **25 Dec, evening:** the women in the film now speak with women's voices (`audio/cast.py`).
 
-**Status:** new version with no offer card approved 25 Dec 2026 ("Approve Priya's video"): `film.mp4`, 2 min 6 s. Film with Priya's new voice, cover and text approved by the user on 25 Dec ("Approve Recorded Call"): goes out Sunday 27 Dec 2026, 8 pm India time.
+**Status:** new version with no offer card approved 25 Dec 2026 ("Approve Priya's video"): `film.mp4`, 2 min 6 s. Film with Priya's new voice, cover and text approved by the user on 25 Dec ("Approve Recorded Call"): posted Sunday 27 Dec 2026, 8:02 pm India time: https://www.instagram.com/reel/DhdJhAbKyui/
 Do not post it next to "Do Tiffin": both end with a parent who knew.
 
 - DM keyword: **WEEKEND**
