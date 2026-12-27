@@ -72,7 +72,10 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
   Lime and lavender are the same design, so Meta may count them as one creative: do not read the result as a test of two ideas.
   The chat and 299 pictures are on hold with the old Hinglish words: do not use them.
   Videos stay in Hinglish; ad text says classes are in Hinglish (proposed).
-- Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, 10 students, first-week
+- **Offer statics redone, final (user, 27 Dec):** Claude and ChatGPT as logo + name under the headline, "3 months, live on weekends / Only 10 students a batch"
+  beside job assistance, more space, and in 9:16 the price and button moved up, clear of Reels' caption and buttons. **The Meta draft still has the old images: swap all three
+  (`career-offer-lime`, `career-offer-lavender`, `parents-offer`), both sizes, before publishing.** The user says they are already published; check in Ads Manager.
+- Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: first-week
   refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
 
 ### Statics plan from the research (27 Dec)
@@ -93,10 +96,10 @@ Not made: the two parents statics.
 - Source: Motion Creative Benchmarks 2026, 578,750 Meta ads, Sep 2025 to Jan 2026. "Hit" means the ad got 10 times the account's usual spend, not that it
   sold more. It covers the big sale season, and nothing in it is about Indian course ads. Our cost per paid demo decides.
 
-- Files come from `images/make.js`. The three offer images are in the Meta draft and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
+- Files come from `images/make.js`. The three offer images (old versions) are in the Meta draft and the sheet's `Ad results` tab (27 Dec): 9:16 in Stories and Reels, 1:1 everywhere else.
 - Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
-- Confirm before they run: every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
+- Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
 
 ## PMax set-up (built in Google Ads by hand; no Google Ads tool is connected here)
 
@@ -167,7 +170,8 @@ Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `Wha
 - Message, same as the page (approved and live 27 Dec): "Choose the AI and digital marketing skills you want. Pay only for those." Button: Customise my course.
 - From ₹6,000 for 2 one-hour classes, live, one-to-one with Jiti. No hiring partner logos and no job assistance: this course does not include it.
 - Images `custom-skills` (tick list, black) and `custom-topics` ("My course" page, gold), 1:1 and 9:16, from `images/make.js`. User's additions, 27 Dec: the brands
-  Jiti works with; Claude and ChatGPT as logo + name under the headline (Jiti teaches both); no Canva logo; smaller text with more space around it.
+  Jiti works with; Claude and ChatGPT as logo + name under the headline (Jiti teaches both); no Canva logo; smaller text with more space around it;
+  "for 2 live, one-to-one classes, 1 hour each" under the price. Final (user, 27 Dec).
 - The example on an image must fit the price beside it: "From ₹6,000" goes with one simple skill, not three big ones.
 - Before publishing: Hyundai, Tata Motors and Fortis are current clients and fine with paid ads; check the logo rules of Claude and ChatGPT;
   Jiti confirms the three topics fit in 2 classes.

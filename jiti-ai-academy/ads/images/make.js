@@ -26,12 +26,17 @@ const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
 const WHEN = '3 months, live weekend classes';
 const FEEROW = `<div class="fee"><div><strong>${FEE}</strong><p>course fee, or ₹11,667 × 3 months</p></div>${BUTTON}</div>`;
 // Lime and lavender for the young audience, gold for parents (user, 27 Dec 2026).
-const poster = (colour, parents) => h => ({ w: 1080, h, html: `<div class="poster ${colour} ${h > 1500 ? 'tall' : ''}">
-    <div class="names"><p class="name">Jiti AI Academy</p>${parents ? '<p class="name">For your son or daughter</p>' : ''}</div><h1>Digital Marketing<br>+&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>3 months<br>Live weekend classes</p></div>
-    <div class="proofs"><div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
-      <div class="proof jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>${parents ? 'Their' : 'Your'} teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
-    ${FEEROW}
-  </div>` });
+const AI = `<div class="ai"><b>${tools('claude')}Claude</b><b>${tools('chatgpt')}ChatGPT</b></div>`;
+// Tall: everything a buyer needs ends above the bottom 35%, where Reels puts its caption and buttons. Only the teacher strip sits lower.
+const poster = (colour, parents) => h => {
+  const teacher = `<div class="teach"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>${parents ? 'Their' : 'Your'} teacher Jiti runs marketing for</h3>${BRANDROW}</div></div>`;
+  return { w: 1080, h, html: `<div class="custom offer3 ${colour} ${tall(h)}">
+    <div class="names"><p class="name">Jiti AI Academy</p>${parents ? '<p class="name">For your son or daughter</p>' : ''}</div>
+    <div><h1>Digital Marketing<br>+&nbsp;AI Course</h1>${AI}</div>
+    <div class="line2"><p class="with">with Job Assistance</p><p>3 months, live on weekends<br>Only 10 students a batch</p></div>
+    <div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
+    ${h > 1500 ? FEEROW + teacher : teacher + FEEROW}</div>` };
+};
 const tall = h => h > 1500 ? 'tall' : '';
 // Every static carries: course, job assistance, hiring partner logos, fee, button, academy name (user's list, 27 Dec 2026).
 const FACE = `<div class="face" style="background-image:url(${uri('jiti.webp')})"></div>`;
@@ -49,9 +54,9 @@ const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
 // Custom course (page /custom/): sells the choice, AI and digital marketing only. No hiring partners, no job assistance (27 Dec 2026).
 // The ticked skill and the three topics must fit the ₹6,000 level (2 classes) in becarrot-website/academy/README.md.
 // Tall: headline, list and price end above the bottom 35%, where Reels puts its caption and buttons. Only the teacher strip sits lower.
-const TEACHER = `<div class="teach">${FACE}<div><h3>Live, one-to-one with Jiti. She runs marketing for</h3>${BRANDROW}</div></div>`;
-const FROM = `<div class="fee"><div><strong><small>From</small>₹6,000</strong><p>for 2 live classes, one hour each</p></div><div class="btn">Customise<br><em>my course</em></div></div>`;
-const custom = (cls, title, middle) => h => ({ w: 1080, h, html: `<div class="custom ${cls} ${tall(h)}"><div class="names"><p class="name">Jiti AI Academy</p><p class="for">For students, professionals,<br>freelancers and business owners</p></div><div><h1>${title}</h1><div class="ai"><b>${tools('claude')}Claude</b><b>${tools('chatgpt')}ChatGPT</b></div></div>${middle}${h > 1500 ? FROM + TEACHER : TEACHER + FROM}</div>` });
+const TEACHER = `<div class="teach">${FACE}<div><h3>Learn from Jiti. She runs marketing for</h3>${BRANDROW}</div></div>`;
+const FROM = `<div class="fee"><div><strong><small>From</small>₹6,000</strong><p>for 2 live, one-to-one classes, 1 hour each</p></div><div class="btn">Customise<br><em>my course</em></div></div>`;
+const custom = (cls, title, middle) => h => ({ w: 1080, h, html: `<div class="custom ${cls} ${tall(h)}"><div class="names"><p class="name">Jiti AI Academy</p><p class="for">For students, professionals,<br>freelancers and business owners</p></div><div><h1>${title}</h1>${AI}</div>${middle}${h > 1500 ? FROM + TEACHER : TEACHER + FROM}</div>` });
 const TICKED = ['Posts and captions'];
 const menu = custom('menu', 'Choose the <u>AI and digital marketing</u> skills you want. Pay&nbsp;only for those.', `<div class="sheet"><h3>AI + Digital Marketing skills</h3><div class="skills">${
   ['Office work with AI', 'Posts and captions', 'Meta Ads', 'Google Ads', 'Video editing', 'Landing pages', 'SEO', 'Reports and analytics', 'WhatsApp automation', 'Connect AI to your tools']
@@ -134,7 +139,11 @@ h2{font-size:84px;line-height:1.05;letter-spacing:-.035em}ul{list-style:none;mar
 .custom:not(.tall) .paper{background:repeating-linear-gradient(#fff 0 55px,#C9D8EA 55px 58px)}.custom:not(.tall) .paper h3{font-size:31px;line-height:58px}.custom:not(.tall) .paper li{font-size:43px;line-height:58px}
 .custom.tall .paper{background:repeating-linear-gradient(#fff 0 67px,#C9D8EA 67px 70px)}.custom.tall .paper h3{font-size:36px;line-height:70px}.custom.tall .paper li{font-size:52px;line-height:70px}
 .custom:not(.tall) .teach{padding-top:13px;padding-bottom:13px}.custom .teach .face{width:80px;height:80px;background-size:186px;background-position:-59px -49px}.custom .teach h3{font-size:27px}
-.custom .fee strong{font-size:88px}.custom .fee small{font-size:33px}.custom .fee p{font-size:27px;margin-top:10px}.custom .fee .btn{font-size:36px;padding:17px 36px 22px}`;
+.custom .fee strong{font-size:88px}.custom .fee small{font-size:33px}.custom .fee p{font-size:27px;margin-top:10px}.custom .fee .btn{font-size:36px;padding:17px 36px 22px}
+.offer3{background:#FFC527;color:#0F0F0F}.offer3.lime{background:#C8F23A}.offer3.lavender{background:#CDBBFF;color:#1D0F47}.custom.offer3:not(.tall) h1{font-size:84px;line-height:1}.custom.offer3.tall h1{font-size:96px;line-height:1}
+.offer3 .line2,.offer3.tall .line2{display:flex;align-items:center;gap:26px;margin:0}.offer3 .with{font-size:44px;padding:6px 20px 12px}.offer3 .line2 p:last-child,.offer3.tall .line2 p:last-child{font-size:29px;line-height:1.25;font-weight:700;margin:0}.offer3.tall .with{font-size:47px}
+.offer3 .proof{padding:18px 34px 18px}.offer3 .proof h3{font-size:27px}.offer3 .proof .row{margin-top:8px}.offer3 .proof .row img{zoom:.9}.offer3 .names,.offer3.tall .names{margin:0}
+.offer3 .fee em{color:#FFC527}.offer3.lime .fee em{color:#C8F23A}.offer3.lavender .fee em{color:#CDBBFF}.offer3 .btn{background:#0F0F0F;color:#fff}.offer3.lavender .btn{background:#1D0F47}.offer3.lime .teach .face{border-color:#C8F23A}.offer3.lavender .teach .face{border-color:#CDBBFF}.offer3:not(.tall) .ai{margin-top:28px}`;
 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
