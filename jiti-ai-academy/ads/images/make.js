@@ -22,28 +22,29 @@ const small = 'Job assistance, not a job guarantee. Each company decides who it 
 
 // Order = the viewer's questions: what is it, will I get a job, can I trust them, how much, what now.
 // Gold stops the scroll, white holds the proof, black is the action. Keep it to these (user, 26 Dec 2026: not cluttered).
+const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
+const WHEN = '3 months, live weekend classes';
+const FEEROW = `<div class="fee"><div><p>${WHEN}</p><strong>${FEE}</strong></div><div class="cta">${BUTTON}<p>₹299 fees mein adjust</p></div></div>`;
 const poster = h => ({ w: 1080, h, html: `<div class="poster ${h > 1500 ? 'tall' : ''}">
     <p class="name">Jiti AI Academy</p><h1>Digital Marketing<br>+&nbsp;AI Course</h1><p class="with">with Job Assistance</p>
-    <div class="proof"><h3>Our hiring partners</h3>${HIRING}
-      <div class="jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
-    <div class="fee"><div><p>3-month course fee</p><strong>${FEE}</strong></div><div class="btn">Register for<br><em>₹299 demo</em></div></div>
+    <div class="proofs"><div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
+      <div class="proof jiti"><div class="face" style="background-image:url(${uri('jiti.webp')})"></div><div><h3>Your teacher Jiti runs marketing for</h3>${BRANDROW}</div></div></div>
+    ${FEEROW}
   </div>` });
 const tall = h => h > 1500 ? 'tall' : '';
 // Every static carries: course, job assistance, hiring partner logos, fee, button, academy name (user's list, 27 Dec 2026).
 const FACE = `<div class="face" style="background-image:url(${uri('jiti.webp')})"></div>`;
-const RUNS = 'who runs marketing for Hyundai, Tata Motors and Fortis';
-const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
 // Common questions, never presented as a real student's chat. No WhatsApp logo.
 const chat = h => ({ w: 1080, h, html: `<div class="poster chat ${tall(h)}">
     <div class="head">${FACE}<div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div></div>
     <div class="talk"><p class="q">Experience nahi hai. Chalega?</p><p class="a"><b>Haan.</b> Zero se shuru karte hain.</p>
       <p class="q">Job dhoondhne mein help milegi?</p><div class="a"><p><b>Haan.</b> Aapki profile in hiring partners tak jaati hai:</p><div class="logobox">${HIRING}</div></div></div>
-    <div class="fee"><div><p>3-month course fee</p><strong>${FEE}</strong></div>${BUTTON}</div></div>` });
+    ${FEEROW}</div>` });
 const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
-    <div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div>
+    <div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>${WHEN}</p></div></div>
     <div><p class="was">₹35,000 ka course.</p><p class="now">Pehle <em>₹299</em><br>mein demo dekho.</p></div>
     <div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
-    <div class="foot">${FACE}<p>Taught live by Jiti,<br>${RUNS}</p>${BUTTON}</div></div>` });
+    <div class="foot">${FACE}<p>Join karo, toh ₹299<br>fees mein adjust.</p>${BUTTON}</div></div>` });
 const both = (name, make) => ({ [`${name}-1x1`]: make(1080), [`${name}-9x16`]: make(1920) });
 const card = (cls, html) => ({ w: 1080, h: 1080, html: `<div class="card ${cls}">${html}</div>` });
 const offer = who => card('dark offer', `<div class="top"><div class="txt"><p class="name">Jiti AI Academy</p>${who ? `<p class="who">${who}</p>` : ''}
@@ -82,7 +83,11 @@ div.a{text-wrap:balance;width:880px;padding:22px 26px 26px 30px}.logobox{backgro
 .words{background:#0F0F0F;color:#fff}.poster.words h1{font-size:67px}.words .with{display:inline-block;background:#FFC527;color:#0F0F0F;font-size:42px;padding:6px 20px 11px;margin-top:16px}
 .was{font-size:74px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#D0D0D0}.now{font-size:100px;font-weight:800;letter-spacing:-.045em;line-height:1.02;white-space:nowrap}.now em{color:#FFC527;font-size:212px;line-height:.95;letter-spacing:-.06em}
 .words .proof{padding:22px 34px 24px}.words .proof h3{font-size:30px}.words .proof .row{margin-top:14px}.foot{display:flex;align-items:center;gap:24px}.foot .face{width:118px;height:118px;background-size:274px;background-position:-87px -73px}.foot p{flex:1;font-size:29px;font-weight:600;line-height:1.32}.poster.words .btn{background:#FFC527;color:#0F0F0F;font-size:40px;line-height:1.2;text-align:center;padding:22px 34px 26px}.poster.words .btn em{color:#0F0F0F}
-.words.tall .name{font-size:36px}.poster.words.tall h1{font-size:67px}.words.tall .with{font-size:54px;margin-top:24px}.words.tall .was{font-size:88px}.words.tall .now{font-size:112px}.words.tall .now em{font-size:262px}.words.tall .proof{padding:36px 40px 38px}.words.tall .proof h3{font-size:36px}.words.tall .proof .row{margin-top:26px}.words.tall .foot p{font-size:31px}.words.tall .foot .face{width:138px;height:138px;background-size:320px;background-position:-102px -85px}
+.words.tall .name{font-size:36px}.poster.words.tall h1{font-size:67px}.words.tall .with{font-size:54px;margin-top:24px}.words.tall .was{font-size:88px}.words.tall .now{font-size:112px}.words.tall .now em{font-size:262px}.words.tall .proof{padding:36px 40px 38px}.words.tall .proof h3{font-size:36px}.words.tall .proof .row{margin-top:26px}.words.tall .foot p{font-size:31px}.words.tall .foot .face{width:138px;height:138px;background-size:320px;background-position:-102px -85px}.cta{text-align:center}.cta p{margin-top:12px;font-size:29px}.line2{display:flex;align-items:center;gap:24px;margin-top:16px;white-space:nowrap}.line2 p:last-child{font-size:33px;font-weight:600}.words .line2 .with{margin-top:0}.tall .line2{display:block}.tall .line2 p:last-child{font-size:42px;margin-top:22px}.cta .btn{display:block}
+.chat:not(.tall) .talk{gap:14px}.chat:not(.tall) .talk>*{font-size:37px;padding-top:12px;padding-bottom:15px}.chat:not(.tall) div.a{padding-top:16px;padding-bottom:20px}.chat:not(.tall) .logobox{padding:12px 28px;margin-top:14px}
+.proofs{display:flex;flex-direction:column;gap:16px}.proofs .proof{padding:20px 34px 22px}.proofs .proof .row{margin-top:14px}.poster .proofs .jiti{margin-top:0;padding-top:16px;padding-bottom:16px;border:0}.proofs .face{width:120px;height:120px;background-size:279px;background-position:-89px -74px}
+.tall .proofs{gap:26px}.tall .proofs .proof{padding:34px 40px 36px}.tall .proofs .proof .row{margin-top:26px}.poster.tall .proofs .jiti{padding-top:28px;padding-bottom:28px}
+.poster:not(.words) .fee strong{font-size:116px}.poster.tall:not(.words) .fee strong{font-size:130px}.poster .fee .btn{padding:22px 36px 27px}.words .foot p{font-size:36px}.words.tall .foot p{font-size:38px}
 .top{display:flex;flex:1;min-height:0}.txt{flex:1;padding:40px 0 20px 60px}.name{font-size:34px;font-weight:700}.who{display:inline-block;margin-top:10px;font-size:32px;font-weight:700;color:#FFC527}
 h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{color:#FFC527}
 .photo{width:430px;background-size:cover;background-position:46% 18%}
@@ -108,7 +113,8 @@ h2{font-size:84px;line-height:1.05;letter-spacing:-.035em}ul{list-style:none;mar
     // Fails instead of saving a picture with text cut off or the wrong font.
     const bad = await p.evaluate(() => [document.fonts.check('800 40px "Plus Jakarta Sans"') && document.fonts.size > 0 ? '' : 'font missing',
       document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth ? 'too big for the page' : '',
-      ...[...document.querySelectorAll('.top .txt,.poster,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className)].filter(Boolean));
+      ...[...document.querySelectorAll('.top .txt,.poster,.t,.card,.btn')].filter(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2).map(e => 'cut off: ' + e.className),
+      ...[...document.querySelectorAll('.poster *')].filter(e => e.getBoundingClientRect().right > innerWidth - 44).map(e => 'past the margin: ' + (e.className || e.tagName))].filter(Boolean));
     if (bad.length) { console.error(name, bad); process.exitCode = 1; }
     await p.screenshot({ path: path.join(__dirname, name + '.png') });
   }

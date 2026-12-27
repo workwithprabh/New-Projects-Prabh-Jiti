@@ -61,11 +61,12 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 ### What every static must have (user, 27 Dec: "we are missing the hiring partner logos"; "List is complete")
 
 1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹35,000, large.
-5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small.
-- Jiti's round photo and the brands she runs marketing for: full on the offer static, one short line on the others.
+5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small. Added 27 Dec: 7. "3 months, live weekend classes". 8. "₹299 fees mein adjust" by the button
+(only true if they join, so the ad text must say "if you join").
+- Jiti's round photo on all. The brands Jiti runs marketing for: offer static only, in their own white box, so nobody thinks those brands hire our students.
 - **Never write "guarantee nahi" or similar on a static** (user, 27 Dec). Ask about help with the job search, never "Job milegi?" with a "haan". The "not a
   job guarantee" line stays in the ad text. This also applies to the parents' letter.
-- Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, class days, 10 students, first-week
+- Only the middle of the picture changes from ad to ad, with one idea in it. In the ad text, not on the picture: 3 payments, 10 students, first-week
   refund, "not a job guarantee". Not used until confirmed: the 86% line, salary, any date.
 
 ### Statics plan from the research (27 Dec)
