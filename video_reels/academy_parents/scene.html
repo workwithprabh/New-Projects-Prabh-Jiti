@@ -14,12 +14,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 #banW{position:absolute;top:270px;width:100%;text-align:center}
 #ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
   padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
-.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;transform:scale(.91);transform-origin:top;display:flex;align-items:center;justify-content:center}
 .panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
 .card{background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(20,20,40,.25)}
 .chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
 .gold{color:#FFC527}
-#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+/* Instagram Reels lays its headline box and button over everything below y=1400: captions and cards end above it */
+#cap{position:absolute;top:1290px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
   font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #cap span{padding:0 10px;border-radius:10px}
 #cap span.on{background:#FFC527;color:#14151f}
@@ -89,7 +90,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 
 <!-- the demo, over the story -->
 <div class="sc" id="d1"><div id="dcard" style="position:absolute;left:70px;top:1530px;width:940px;background:#14151f;color:#fff;border-radius:44px;padding:26px 46px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.4)"><div class="big gold" style="font-size:170px">₹299</div><div style="font-weight:800;font-size:44px;line-height:1.35;text-align:right;white-space:nowrap">Live demo class<br><span class="gold">Har Saturday · 12 baje</span><br>Google Meet pe</div></div></div>
-<div class="sc" id="a1"><div id="says" style="position:absolute;left:40px;top:1075px;width:690px;background:#fff;border:8px solid #14151f;border-radius:44px;padding:30px 38px;font-weight:800;font-size:56px;line-height:1.25;color:#14151f;transform-origin:85% 0">Apna online business chala raha hoon, Aunty!<svg width="90" height="150" viewBox="0 0 90 80" preserveAspectRatio="none" style="position:absolute;right:50px;top:-143px"><path d="M4 80 L80 4 L70 80" fill="#fff" stroke="#14151f" stroke-width="8" stroke-linejoin="round"/></svg></div></div>
+<div class="sc" id="a1"><div id="says" style="position:absolute;left:40px;top:975px;width:690px;background:#fff;border:8px solid #14151f;border-radius:44px;padding:30px 38px;font-weight:800;font-size:56px;line-height:1.25;color:#14151f;transform-origin:85% 0">Apna online business chala raha hoon, Aunty!<svg width="90" height="150" viewBox="0 0 90 80" preserveAspectRatio="none" style="position:absolute;right:50px;top:-143px"><path d="M4 80 L80 4 L70 80" fill="#fff" stroke="#14151f" stroke-width="8" stroke-linejoin="round"/></svg></div></div>
 
 <!-- S9 CTA -->
 <div class="sc" id="s9"><div class="mid" style="flex-direction:column;gap:26px">
@@ -158,7 +159,7 @@ window.ad=function(t){
   pop('ten',q(32.96),u);$('ten').style.transform+=` rotate(${-8+Math.sin(u*3)*4}deg)`;$('rec').style.opacity=Math.floor(u*2)%2?1:.4;
   // refund, then guarantee against assistance
   wds.forEach((e,i)=>pop(e,q(34.1)+i*.09,u));pop('rf',q(35.5),u);
-  pop('g0',q(37.6),u);pop('g0n',q(38.8),u);pop('g1c',q(39.7),u);pop('g1n',q(40.1),u);ass.forEach((e,i)=>pop(e,q(40.2)+i*.22,u));
+  pop('g0',q(37.6),u);pop('g0n',q(38.8),u);pop('g1c',q(39.7),u);pop('g1n',q(40.1),u);ass.forEach(e=>pop(e,q(39.7),u));
   // S8
   pop('p86',q(41.5),u);
   const p=86*(1-Math.pow(1-cl((u-q(41.6))/2.2),1.6));$('pct').textContent=Math.round(p)+'%';p100.forEach((d,i)=>d.style.background=i<Math.round(p)?'#FFC527':'#33354a');

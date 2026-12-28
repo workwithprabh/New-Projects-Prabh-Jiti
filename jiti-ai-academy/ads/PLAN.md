@@ -107,7 +107,10 @@ Not made: the two parents statics.
   - `working-ad`: "Job ke saath digital marketing + AI seekho, weekends par."
   - `parents-ad`: "Bachche ko job-ready banaiye: digital marketing + AI."
   - All four videos end with "Job assistance milegi, guarantee nahi. Hire karna company ka faisla hai."
-- **Open:** in Instagram Reels, Meta's headline card covers the captions in all four videos, and the source line in `hiring-ad`. Fix: move them higher and export again, no new voice.
+- **Reels cover (28 Dec):** Instagram Reels lays Meta's headline card over everything below y=1400 of the 1920 frame. `hiring-ad`, `working-ad` and `parents-ad`
+  are exported again with captions and cards above it (same voices), five partner logos (Teleperformance out until the user confirms it) and the job assistance list on screen from the start.
+  Waiting for the user's yes before they replace the videos in the Meta draft. The small labels at the bottom and the ₹299 strip are still covered in Reels.
+  **Open:** `student-ad` still has low captions, "Placement Assistance" and the Teleperformance logo; its source is not in this repo.
 - Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.

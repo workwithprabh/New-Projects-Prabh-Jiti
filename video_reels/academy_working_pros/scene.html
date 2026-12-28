@@ -14,12 +14,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 #banW{position:absolute;top:270px;width:100%;text-align:center}
 #ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
   padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
-.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;transform:scale(.91);transform-origin:top;display:flex;align-items:center;justify-content:center}
 .panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
 .card{background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(20,20,40,.25)}
 .chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
 .gold{color:#FFC527}
-#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+/* Instagram Reels lays its headline box and button over everything below y=1400: captions and cards end above it */
+#cap{position:absolute;top:1290px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
   font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #cap span{padding:0 10px;border-radius:10px}
 #cap span.on{background:#FFC527;color:#14151f}
@@ -47,7 +48,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 .big{font-family:Anton,sans-serif;line-height:1.1}
 .day{width:132px;height:250px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:800;font-size:38px}
 .day span{font-size:30px;line-height:1.15;text-align:center;color:#777}
-.says{position:absolute;left:60px;top:1165px;width:780px;background:#fff;border:8px solid #14151f;border-radius:44px;padding:34px 20px;text-align:center;font-weight:800;font-size:58px;color:#14151f;white-space:nowrap}
+.says{position:absolute;left:60px;top:1115px;width:780px;background:#fff;border:8px solid #14151f;border-radius:44px;padding:34px 20px;text-align:center;font-weight:800;font-size:58px;color:#14151f;white-space:nowrap}
 .says:before{content:"";position:absolute;left:350px;top:-40px;width:56px;height:56px;background:#fff;border:8px solid #14151f;border-right:0;border-bottom:0;transform:rotate(45deg)}
 </style></head><body>
 <div id="bl1" class="blob"></div><div id="bl2" class="blob"></div><div id="dots"></div><div id="grain"></div>
@@ -59,7 +60,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 <div class="sc" id="s1"><div class="stamp" id="rks" style="left:250px;right:auto;top:700px;font-size:230px;opacity:0;background:rgba(255,255,255,.92)">RUKO!</div></div>
 <div class="sc" id="s2"><div class="says" id="b1">"Agle saal dekhte hain."</div></div>
 <div class="sc" id="s2b"><div class="says" id="b2">"Agle saal dekhte hain."</div></div>
-<div class="sc" id="s3"><div class="btn" id="kk" style="position:absolute;left:215px;top:1240px;width:650px;text-align:center;font-weight:800;font-size:64px;border-radius:70px;padding:24px 0;background:#25A244;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35)">Waste nahi hai ✓</div></div>
+<div class="sc" id="s3"><div class="btn" id="kk" style="position:absolute;left:215px;top:1130px;width:650px;text-align:center;font-weight:800;font-size:64px;border-radius:70px;padding:24px 0;background:#25A244;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35)">Waste nahi hai ✓</div></div>
 <!-- the salary bars, true scale: 10 px = Rs 1,000 -->
 <div class="sc" id="s4"><div class="mid">
   <div id="cmp" style="position:absolute;inset:0">
@@ -166,7 +167,7 @@ window.ad=function(t){
   // S6 Jiti
   pop('jc',34.75,u);$('jc').firstChild.style.transform=`scale(${1.02+.07*cl((u-34.75)/5)})`;pop('iim',35.92,u);
   const br=eo((u-37.1)/.4);['blab','blg'].forEach(i=>{$(i).style.opacity=br;$(i).style.transform=`translateY(${(1-br)*300}px)`;});bls.forEach((e,i)=>pop(e,37.4+i*.08,u));
-  pop('g1c',39.75,u);pop('g1n',40.36,u);ass.forEach((e,i)=>pop(e,39.95+i*.2,u));
+  pop('g1c',39.75,u);pop('g1n',40.36,u);ass.forEach(e=>pop(e,39.75,u));
   // S8
   pop('p86',41.35,u);
   const p=86*(1-Math.pow(1-cl((u-41.4)/2.1),1.6));$('pct').textContent=Math.round(p)+'%';p100.forEach((d,i)=>d.style.background=i<Math.round(p)?'#FFC527':'#33354a');
@@ -178,6 +179,8 @@ window.ad=function(t){
   let wi=-1;W.forEach((w,i)=>{if(v>=w[1])wi=i});
   const grp=G.find(x=>x.includes(wi))||[];
   $('cap').innerHTML=grp.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.4}">${W[i][0]}</span>`).join('');
+  // clear of the Send and Save draft buttons on the phone, and of the tool names on the laptop
+  $('cap').style.top=(u<5.5||u>15.5&&u<17.75?1100:u>45.85&&u<47.64?985:u>31.85&&u<34.75?560:1290)+'px';
   $('cap').style.opacity=grp.length&&u<50.25?1:0;const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`translateX(-50%) scale(${.94+.06*eo((v-ws)/.12)})`;
   // bottom chips
   const fw=FT.find(f=>u>=f[0]&&u<f[1]);const key=fw?fw[0]:-9;

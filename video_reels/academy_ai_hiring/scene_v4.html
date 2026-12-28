@@ -14,12 +14,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 #banW{position:absolute;top:270px;width:100%;text-align:center}
 #ban{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1.08;letter-spacing:1px;color:#fff;background:#B8322A;
   padding:8px 38px 4px;border-radius:12px;box-shadow:0 9px 0 #7d1f19,0 22px 40px rgba(90,20,10,.25);text-transform:uppercase;white-space:nowrap}
-.mid{position:absolute;left:0;right:0;top:470px;height:880px;display:flex;align-items:center;justify-content:center}
+.mid{position:absolute;left:0;right:0;top:470px;height:880px;transform:scale(.91);transform-origin:top;display:flex;align-items:center;justify-content:center}
 .panel{background:#16182A;border-radius:44px;box-shadow:0 30px 70px rgba(20,20,40,.35),inset 0 0 0 2px rgba(255,255,255,.06);color:#fff}
 .card{background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(20,20,40,.25)}
 .chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(0,0,0,.18);white-space:nowrap}
 .gold{color:#FFC527}
-#cap{position:absolute;top:1395px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
+/* Instagram Reels lays its headline box and button over everything below y=1400: captions and cards end above it */
+#cap{position:absolute;top:1290px;left:50%;transform:translateX(-50%);display:flex;gap:10px;background:#14151f;border-radius:20px;padding:14px 24px;
   font-weight:800;font-size:54px;color:#fff;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #cap span{padding:0 10px;border-radius:10px}
 #cap span.on{background:#FFC527;color:#14151f}
@@ -33,7 +34,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 .sk img{width:90px;height:90px}
 .pl{width:336px;height:180px;border-radius:28px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:29px;color:#333}
 .pl img{max-height:96px;max-width:270px}
-.pl.t{flex-direction:column;gap:6px;font-size:30px}.pl.t img{max-height:70px}
 .btn{background:#FFC527;color:#14151f;font-weight:800;border-radius:80px;text-align:center}
 .conf{position:absolute;width:18px;height:28px;border-radius:4px}
 .bl{width:236px;height:150px;border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(20,20,40,.14);display:flex;align-items:center;justify-content:center}
@@ -136,7 +136,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta S
 <!-- S8 job assistance: hiring partners in the middle, then 86% -->
 <div class="sc" id="s8"><div class="mid" style="flex-direction:column;gap:34px">
   <div id="phd" style="font-weight:800;font-size:54px;letter-spacing:6px;color:#14151f">OUR HIRING PARTNERS</div>
-  <div id="plogos" style="display:grid;grid-template-columns:repeat(3,336px);gap:18px"></div>
+  <div id="plogos" style="display:flex;flex-wrap:wrap;justify-content:center;width:1044px;gap:18px"></div>
   <div class="panel" id="p86" style="width:1044px;padding:34px 44px;display:flex;align-items:center;gap:36px">
     <div id="pct" style="font-family:Anton,sans-serif;font-size:150px;line-height:1;color:#FFC527;width:300px">0%</div>
     <div style="flex:1"><div style="font-weight:800;font-size:46px">placed</div><div style="font-weight:700;font-size:36px;color:#cfcfcf;margin-top:4px">of 160+ students, in 2 months</div>
@@ -172,7 +172,7 @@ const warp=v=>{let i=1;while(v>AN[i][0])i++;const [a,b]=AN[i-1],[c,d]=AN[i];retu
 const SC=[['s1',-1,7.85,'#E8478B','#7A5AF8'],['s2',7.85,10.14,'#4F6BED','#0A66C2'],['s3',10.14,15.72,'#FFC527','#E8478B'],['s4',15.72,18.94,'#7A5AF8','#FFC527'],
  ['s5',18.94,29.4,'#4F6BED','#25A244'],['s6',29.4,35.5,'#FFC527','#E8478B'],['s7',35.5,38.04,'#25A244','#4F6BED'],['s8',38.04,42.66,'#FFC527','#E8478B'],['s9',42.66,99,'#E8478B','#FFC527']];
 // title block changes: [start, kicker, banner]
-const TT=[[-1,'India ke business leaders ka seedha rule','AI NAHI? TOH HIRE NAHI'],[7.86,'ye report kehti hai','MICROSOFT + LINKEDIN'],
+const TT=[[-1,'Microsoft + LinkedIn report, 2024','AI NAHI? TOH HIRE NAHI'],[7.86,'ye report kehti hai','MICROSOFT + LINKEDIN'],
  [10.16,'aur 80% leaders kehte hain','EXPERIENCE KAM? CHALEGA'],[14.2,'bas','AI AANA CHAHIYE'],[15.73,'toh agar tum fresher ho','YAHI TUMHARA ADVANTAGE'],
  [18.96,'3 mahine mein','JITI AI ACADEMY'],[22.0,'seekho','AI + DIGITAL MARKETING'],[27.52,'sab kuch','CHATGPT + CLAUDE KE SAATH'],
  [29.41,'sikhayengi','JITI · IIM ALUMNA'],[32.16,'aaj','7 BRANDS · AI AUTOMATION'],[35.52,'har','WEEKEND LIVE CLASSES'],[36.76,'har batch mein','SIRF 10 SEATS'],
@@ -186,8 +186,8 @@ const DOC='<svg width="90" height="90" viewBox="0 0 24 24"><rect x="4" y="2" wid
 const SK=[['Content',DOC,24.34],['Reels','canva',24.64],['PPT','slides',25.2],['Google Sheets','sheets',25.88],['Automation','zapier',26.56],['ChatGPT','chatgpt',27.52],['Claude','claude',28.4]];
 SK.forEach(([n,ic])=>$('skills').insertAdjacentHTML('beforeend',`<div class="sk">${ic.startsWith('<')?ic:`<img src="assets/tools/${ic}.svg">`}${n}</div>`));
 const sks=[...document.querySelectorAll('.sk')];
-const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg','teleperformance.svg'];
-partners.forEach(f=>$('plogos').insertAdjacentHTML('beforeend',`<div class="pl${f.startsWith('tele')?' t':''}"><img src="assets/partners/${f}">${f.startsWith('tele')?'Teleperformance':''}</div>`));
+const partners=['cognizant.svg','accenture.svg','genpact.png','wns.png','concentrix.svg'];
+partners.forEach(f=>$('plogos').insertAdjacentHTML('beforeend',`<div class="pl"><img src="assets/partners/${f}"></div>`));
 const pls=[...document.querySelectorAll('.pl')];
 const cols=['#7A5AF8','#4F6BED','#25A244','#E8478B','#E8A400','#0A66C2','#B8322A','#00897B','#8E24AA','#F4511E'];
 const names=['AK','RS','PM','NJ','SV','TK','AG','MB','DR','YS'];
@@ -196,7 +196,7 @@ names.forEach((n,i)=>$('grid').insertAdjacentHTML('beforeend',`<div class="tile"
 const tiles=[...$('grid').children];
 const cf=[];for(let i=0;i<70;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FFC527','#E8478B','#7A5AF8','#4F6BED','#25A244'][i%5];$('conf').appendChild(e);cf.push({e,a:rnd()*Math.PI*2,v:500+rnd()*700,r:rnd()*720});}
 // bottom chips per scene: [from, to, chips]
-const FT=[[-1,7.85,['Source: Microsoft & LinkedIn, 2024']],[10.14,15.72,['Fresher bhi chalega','AI skills > experience']],
+const FT=[[10.14,15.72,['Fresher bhi chalega','AI skills > experience']],
  [15.72,18.94,['Any stream welcome','No experience needed']],[18.94,29.4,['Hinglish + English slides','Har class recorded']],
  [35.5,38.04,['Sat + Sun · Live','Google Meet pe']],[38.04,42.66,['Delhi NCR + Hyderabad','Mock interviews']],[42.66,99,'JITI']];
 ['hyundai','mahindra','tata','myntra','zepto','medanta','fortis'].forEach(f=>$('blg').insertAdjacentHTML('beforeend',`<div class="bl"><img src="assets/brands/${f}.svg"></div>`));
