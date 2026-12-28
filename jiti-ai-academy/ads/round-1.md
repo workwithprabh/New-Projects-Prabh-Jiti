@@ -11,7 +11,7 @@
 - One ad changes **one** belief. Everything else stays on the page.
 - A small story with something at stake in the first 3 seconds, a silence, and an answer nobody expects.
 - The course is the reason the story turns, never a list.
-- **One line for the whole campaign: "___ baad mein. Pehle demo."** It asks for a small step, not for ₹35,000.
+- **One line for the whole campaign: "___ baad mein. Pehle demo."** It asks for a small step, not for ₹40,000.
 
 **The promise (user, 25 Dec 2026):** "We are not committing that we will land them a job, but we are committing that we will help till interview to land the interview." In ads: **"Naukri ka vaada nahi. Interview tak saath."** We share the profile with companies when an opening fits. Never say "interview guaranteed" or give a number of interviews.
 

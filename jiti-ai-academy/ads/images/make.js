@@ -5,7 +5,8 @@ const uri = f => `data:${{svg:'image/svg+xml',png:'image/png',webp:'image/webp'}
 const img = (f, h) => `<img src="${uri(f)}" style="height:${h}px">`;
 
 // Facts come from the live academy pages. Change them there first.
-const FEE = '₹35,000', PART = '₹11,667 x 3 months';
+// ₹40,000 is the plan with job assistance: every course static says "with Job Assistance", so never put the ₹30,000 plan here.
+const FEE = '₹40,000', PART = '3 payments of about ₹13,333';
 const PARTNERS = k => `<div class="logos">${[
   img('partners/accenture.svg', 50*k), img('partners/cognizant.svg', 46*k), img('partners/genpact.png', 68*k),
   img('partners/concentrix.svg', 38*k), img('partners/wns.png', 66*k), `<b style="font-size:${31*k}px">Teleperformance</b>`,
@@ -24,7 +25,7 @@ const small = 'Job assistance, not a job guarantee. Each company decides who it 
 // Gold stops the scroll, white holds the proof, black is the action. Keep it to these (user, 26 Dec 2026: not cluttered).
 const BUTTON = '<div class="btn">Register for<br><em>₹299 demo</em></div>';
 const WHEN = '3 months, live weekend classes';
-const FEEROW = `<div class="fee"><div><strong>${FEE}</strong><p>course fee, or ₹11,667 × 3 months</p></div>${BUTTON}</div>`;
+const FEEROW = `<div class="fee"><div><strong>${FEE}</strong><p>course fee, or 3 payments of about ₹13,333</p></div>${BUTTON}</div>`;
 // Lime and lavender for the young audience, gold for parents (user, 27 Dec 2026).
 const AI = `<div class="ai"><b>${tools('claude')}Claude</b><b>${tools('chatgpt')}ChatGPT</b></div>`;
 // Tall: everything a buyer needs ends above the bottom 35%, where Reels puts its caption and buttons. Only the teacher strip sits lower.
@@ -48,7 +49,7 @@ const chat = h => ({ w: 1080, h, html: `<div class="poster chat ${tall(h)}">
     ${FEEROW}</div>` });
 const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
     <div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>${WHEN}</p></div></div>
-    <div><p class="was">₹35,000 ka course.</p><p class="now">Pehle <em>₹299</em><br>mein demo dekho.</p></div>
+    <div><p class="was">₹40,000 ka course.</p><p class="now">Pehle <em>₹299</em><br>mein demo dekho.</p></div>
     <div class="proof"><h3>Our hiring partners</h3>${HIRING}</div>
     <div class="foot">${FACE}<p>Join karo, toh ₹299<br>fees mein adjust.</p>${BUTTON}</div></div>` });
 // Custom course (page /custom/): sells the choice, AI and digital marketing only. No hiring partners, no job assistance (27 Dec 2026).
@@ -115,7 +116,7 @@ h1{font-size:90px;line-height:1.02;margin-top:20px;letter-spacing:-.035em}h1 u{c
 h3{font-size:34px}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);row-gap:20px;column-gap:56px;align-items:center;margin:18px 0 14px}.logos span{display:flex;align-items:center}.logos img{max-width:100%;object-fit:contain}.logos b{font-weight:800}
 .small{font-size:22px;font-weight:500;color:#4A4A4A}
-.fee{display:flex;justify-content:space-between;align-items:center}.fee p{font-size:32px;font-weight:700}.fee strong{display:block;font-size:124px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
+.fee{display:flex;justify-content:space-between;align-items:center}.fee p{font-size:32px;font-weight:700;text-wrap:balance}.fee strong{display:block;font-size:124px;line-height:1.02;letter-spacing:-.055em}.fee .btn{font-size:42px;line-height:1.25;text-align:center;padding:30px 40px 34px}
 .btn{background:#0F0F0F;color:#fff;font-size:36px;font-weight:800;padding:26px 34px;border-radius:14px;white-space:nowrap;display:inline-block}.btn em{color:#FFC527}
 .card{width:1080px;height:1080px;padding:80px 76px;display:flex;flex-direction:column}.dark{background:#0F0F0F;color:#fff}.light{background:#fff}.gold{background:#FFC527}
 .offer{padding:0}.offer .txt{padding-left:60px}.offer .txt h1{font-size:104px;margin-top:44px}.offer .photo{width:415px}.feeline{display:flex;justify-content:space-between;align-items:center;padding:34px 60px 44px;font-size:36px;font-weight:700;line-height:1.3}.feeline .r{text-align:right;color:#FFC527;font-size:30px;line-height:1.1}.feeline strong{display:block;font-size:92px;letter-spacing:-.045em;line-height:1.05}

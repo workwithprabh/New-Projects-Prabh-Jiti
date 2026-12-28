@@ -25,9 +25,9 @@ Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max 
 | Per day on Meta | ₹600 | ₹400 |
 
 **Places, both channels:** Delhi, Gurugram, Noida, Greater Noida, Ghaziabad, Faridabad, Hyderabad (hiring partners recruit there), and Chandigarh, Mohali,
-Panchkula, Jaipur, Dehradun (near enough to move to NCR). The user wants people who can pay ₹35,000, and no Bihar.
+Panchkula, Jaipur, Dehradun (near enough to move to NCR). The user wants people who can pay ₹40,000, and no Bihar.
 Dropped 26 Dec: Lucknow, Kanpur, Indore (only 3 to 4% iPhone users at 20 to 35, and further away). Later, with more budget: Mumbai, Pune, Bengaluru.
-Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in every ad's text and headline, to keep out people who can't pay.
+Meta has no income targeting in India. The price (₹40,000 or 3 payments) is in every ad's text and headline, to keep out people who can't pay.
 
 **Language:** no language filter on Meta (many Hindi speakers use the app in English). Hindi and English on Google.
 
@@ -59,14 +59,14 @@ Meta has no income targeting in India. The price (₹35,000 or 3 payments) is in
 
 ### What every static must have (user, 27 Dec: "we are missing the hiring partner logos"; "List is complete")
 
-1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹35,000, large.
+1. Course name: Digital Marketing + AI Course. 2. "with Job Assistance". 3. Hiring partners, one row of 4 logos on white. 4. Course fee ₹40,000, large (the plan with job assistance, never ₹30,000 here).
 5. Button: Register for ₹299 demo. 6. Jiti AI Academy, small. Added 27 Dec: 7. "3 months, live weekend classes". 8. "₹299 fees mein adjust" by the button
 (only true if they join, so the ad text must say "if you join").
 - Jiti's round photo on all. The brands Jiti runs marketing for: offer static only, in their own white box, so nobody thinks those brands hire our students.
 - **Never write "guarantee nahi" or similar on a static** (user, 27 Dec). Ask about help with the job search, never "Job milegi?" with a "haan". The "not a
   job guarantee" line stays in the ad text. This also applies to the parents' letter.
 - **User, 27 Dec, overrides the above and the words in the table below:** statics in simple English, no "demo dekho". No "adjusted in your fee" line on the image
-  (it stays in the ad text). Fee as "₹35,000 course fee", with the 3 monthly payments (₹11,667 x 3) as a small second line (proposed, waiting for a yes).
+  (it stays in the ad text). Fee as "₹40,000", with "course fee, or 3 payments of about ₹13,333" as a small second line (user, 28 Dec).
   The class line moves up beside "with Job Assistance". No carousel work for now. The offer static is final (user, 27 Dec) in three
   colours: `career-offer-lime` and `career-offer-lavender` for the young (20 to 35), `parents-offer` in gold for parents (40 to 60, "For your son or daughter").
   Lime and lavender are the same design, so Meta may count them as one creative: do not read the result as a test of two ideas.
@@ -87,7 +87,7 @@ Not made: the two parents statics.
 |---|---|---|---|
 | `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
 | `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job dhoondhne mein help milegi? Haan. In hiring partners ke saath interview schedule karte hain (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
-| `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
+| `career-299` | Words only | "₹40,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
 | `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
 | `parents-letter` | Short letter signed by Jiti | Live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
 
@@ -118,8 +118,8 @@ Not made: the two parents statics.
 - The job plan adds CV, mock interviews, job-ready kit, interview scheduling with hiring partners (user, 28 Dec: this, not "profile shared"; logos shown) and the WhatsApp job community. The other 4 bonuses are in both.
 - Each page talks only to its own reader: students, parents, professionals. No "working people" or "business owners" on the students page.
 - Website branch `academy-two-plans`; needs the user's yes. Order: 1. add the new amounts to the leads sheet's Apps Script (README, `PAID`) and its Status dropdown,
-  2. put the pages live, 3. change ₹35,000 in every ad text and image here and in the Meta drafts, before any ad is published.
-- Everything else in this file that says ₹35,000 is the old price. Nobody was ever told ₹35,000 (user, 28 Dec), so no one keeps it.
+  2. put the pages live, 3. publish ads only after both. Ad images and the text of all seven demo drafts say ₹40,000 since 28 Dec, and the text adds "₹30,000 without job assistance".
+- The old price, ₹35,000, was never told to anybody (user, 28 Dec), so no one keeps it.
 - Confirmed by the user, 28 Dec: ₹49,999 is the regular fee; the hiring partners are fine with their logos; toppers get the fee back on both plans.
 - "Interview scheduling with our hiring partners" everywhere, never "profile shared" (user, 28 Dec). Still old: the voices of `teen-phone.mp4` and `seedhi-baat.mp4` (ads on hold) say the profile is sent, so they need new lines before use.
 
@@ -168,8 +168,8 @@ Headlines (30 characters or fewer, 15 is the most allowed):
 - Digital Marketing + AI Course
 - AI + Digital Marketing Course
 - ₹299 Live Demo Class
-- Course Fee ₹35,000
-- 3 Payments of ₹11,667
+- Course Fee ₹40,000
+- Pay in 3 Monthly Payments
 - With Job Assistance
 - Mock Interviews and CV Help
 - Live Weekend Classes
@@ -185,7 +185,7 @@ Long headlines (90 or fewer):
 
 - Learn digital marketing with AI in live weekend classes. Start with a ₹299 demo class.
 - 3-month live course in Hinglish. 10 students a batch, mock interviews and CV help.
-- Digital Marketing + AI Course with job assistance. ₹35,000, or 3 payments of ₹11,667.
+- Digital Marketing + AI Course with job assistance. ₹40,000, or 3 monthly payments.
 - Meet your teacher before you pay the full fee. Join a live demo class for ₹299.
 
 Descriptions (90 or fewer; the first is 60 or fewer):
@@ -193,7 +193,7 @@ Descriptions (90 or fewer; the first is 60 or fewer):
 - Live demo class with Jiti on Google Meet, Saturday 12 noon.
 - The ₹299 comes off your fee if you join the 3-month course. Book your place now.
 - Taught by Jiteshwari Jain: 7+ years in digital marketing, IIM Visakhapatnam alumna.
-- Job assistance: CV help, mock interviews and LinkedIn. Course fee ₹35,000.
+- Job assistance: CV help, mock interviews and LinkedIn. Course fee ₹40,000.
 - Run Meta and Google ads, and use AI for daily marketing work. Live classes, 10 students.
 
 ## Rules while it runs
@@ -206,7 +206,7 @@ Costs below come from agency blogs (₹200 to ₹450 for one education form in I
 | An ad has spent ₹900 with no form | Stop that ad |
 | Many forms, no payments | Do not raise the budget. Call five people and ask why |
 | A form costs under ₹450 and people pay ₹299 | Raise that ad set by 20%, once every 3 days |
-| ₹10,000 is used | Stop. Decide the next budget from cost per **paid demo** and per enrolment. One ₹35,000 enrolment pays for both budgets |
+| ₹10,000 is used | Stop. Decide the next budget from cost per **paid demo** and per enrolment. One enrolment on either plan pays for both budgets |
 
 Every morning: enter yesterday's spend in the sheet's `Ad spend` tab, clear `WhatsApp to send`, call everyone who paid.
 

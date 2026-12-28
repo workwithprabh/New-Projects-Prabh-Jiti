@@ -36,7 +36,7 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 
 - 3 months of live weekend classes, in Hinglish, recorded, with job assistance. 10 students a batch.
 - The live pages (read 25 Dec 2026) say the next batch starts Saturday, 9 January 2027. Ad scripts: `../ads/round-1.md`.
-- ₹35,000 at once, or 3 monthly payments (₹11,667, ₹11,667, ₹11,666). Full refund in the first week.
+- ₹40,000 with job assistance (₹13,334, ₹13,333, ₹13,333) or ₹30,000 without it (₹10,000 x 3); not live on the website yet (28 Dec). Full refund in the first week.
 - Demo: ₹299, every Saturday, 12 noon, Google Meet. It comes off the fee if they join. Refunded if they cancel 24 hours
   before, not if they attend and are not picked.
 - Jiti picks the 10 students. They must be comfortable in English.

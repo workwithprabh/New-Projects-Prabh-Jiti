@@ -47,7 +47,7 @@ Can't attend? Tell us 24 hours before and we'll move you to another demo or refu
 ```
 
 ### 2. 3-month AI + digital marketing course
-Image `whatsapp-catalogue-2-course.png` · Price ₹35,000 · Link https://academy.becarrot.com/?src=whatsapp · Code COURSE
+Image `whatsapp-catalogue-2-course.png` · Price ₹40,000 · Link https://academy.becarrot.com/?src=whatsapp · Code COURSE
 
 ```
 Live online classes every Saturday and Sunday for 3 months, taught by Jiti. Only 10 students a batch.
@@ -55,10 +55,10 @@ Live online classes every Saturday and Sunday for 3 months, taught by Jiti. Only
 • Digital marketing basics, with Meta and Google Ads
 • AI in digital marketing
 • Your own business, marketed and reviewed by Jiti
-• CV, mock interviews and job assistance
+• CV, mock interviews and interview scheduling with our hiring partners
 • Certificate of completion
 
-Pay at once, or in 3 monthly payments (₹11,667, ₹11,667, ₹11,666). Full refund in the first week if it isn't right for you.
+₹40,000 with job assistance, ₹30,000 without it. Pay at once, or in 3 monthly payments. Full refund in the first week if it isn't right for you.
 
 Start with the ₹299 demo. Jiti picks the 10 students after it. We give job assistance, not a job guarantee.
 ```
@@ -113,8 +113,9 @@ Book here: https://academy.becarrot.com/?src=whatsapp#register
 Our 3-month course has live classes every Saturday and Sunday, with only 10 students a batch.
 
 Next batch: Saturday, 9 January 2027
-Fee: ₹35,000 at once, or 3 monthly payments
-You also get CV help, mock interviews and job assistance.
+Course + Job Assistance: ₹40,000. You also get CV help, mock interviews and interview scheduling with our hiring partners.
+Course only: ₹30,000
+Pay at once, or in 3 monthly payments.
 
 Details: https://academy.becarrot.com/?src=whatsapp
 
