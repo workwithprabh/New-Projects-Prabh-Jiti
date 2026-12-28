@@ -16,7 +16,7 @@ Checked on the live site at phone size: all 3 pages, form, ad details saved with
 3. One real booking: fill the form and pay ₹299, then check the sheet row, the Meta events and the refund. Meta has only ever received `PageView`,
    and both campaigns optimise for `Lead`, so a real `Lead` must arrive first. Also ask Razorpay if a single ₹40,000 payment is within the account's limit.
 4. New batch date: pages say 9 Jan, the same day as the first demo. Suggested 16 Jan.
-5. Teleperformance **is** a hiring partner (user, 28 Dec). Website branch `academy-teleperformance` adds it to every partner list on the 3 pages; needs the user's yes to go live.
+5. Teleperformance **is** a hiring partner (user, 28 Dec). It is in every partner list on the 3 pages, live since 28 Dec.
    The ads stay as they are: the partners they show are all correct.
 6. `student-ad`: leave out of the launch until its wording, logo and captions are fixed and the student agrees. The other ads can run without it.
 7. The student list behind "86% of 160+ placed", which is on all 3 pages.
