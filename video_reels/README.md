@@ -161,7 +161,26 @@ film has its own folder (`do-tiffin/`, `recorded-call/`: `world.js` places and p
 - **Paper-cut** (`paper.html`, `paper/`, `do-tiffin-paper/shed.js`): cut paper lit from behind. Several times slower to render.
   The paper engine is from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT), a library of 99 film styles made in code.
 
-## 8. Next steps
+## 8. Academy ads (`academy_ai_hiring/`)
+
+- **AI-hiring ad v4** (26 Dec 2026, waiting for the user's yes): name is now "Jiti AI Academy" on screen and in the voice (write it as जिती for ElevenLabs;
+  "Jiti's" in Latin letters is misread), seven brand logos, "86% of 160+ in 2 months", demo day and time on the last screen. Scene `scene_v4.html`, sound `mix_v4.py`.
+- Voice: Mayank, flow `RTlCAEnvA0wRrpVduiO3`, generation `q2lWWSfQkjGONZPEA2px`, played 8% faster. The scene keeps the old take's times; `AN` in the scene maps the new voice to them.
+- Render: `node render.js academy_ai_hiring/scene_v4.html silent.mp4 45.8 30`, then in the folder `python3 mix_v4.py`, then join the two with ffmpeg.
+- Effects and music are read from `academy_students/` (`sfx/`, `music_v2.mp3`). Older versions and the student ad are on branch `claude/funny-faraday-yb62rh`.
+- The student ad's v7 files are **not** in the repo: they show a student's name and photo, and this repo is public. The user was sent them as student-ad-v7-source.zip.
+- **Working-people ad "Send" v2** (approved by the user 26 Dec 2026, not posted): `academy_working_pros/`, links to `/professionals/`. Script: `jiti-ai-academy/instagram/scripts/ads-working-parents.md`.
+  Voice: Mayank, same flow, generation `tvL9QMqgckqFMhDEuR6a`. All times in the scene and mix are seconds of `voice_mayank.mp3` (no `AN` map). Logos and photos come from `academy_ai_hiring/assets/`.
+  v2: the story part is a cartoon through his eyes (`film.js`, uses `story_kit/`; run `npm ci` there first): phone, boss, bills, then him. No hiring logos beside the 86%.
+  Render: `cd academy_working_pros`, `node ../story_kit/render.js scene.html silent.mp4 49.6 30 4`, `python3 mix.py`, then join. It replaces the old v1 on branch `claude/fervent-archimedes-uvsbr5`.
+- **Parents ad "Kya kar raha hai?" v2** (26 Dec 2026, approved by the user, not posted): `academy_parents/`, links to `/parents/`. Half cartoon story through the parent's eyes (`film.js`, uses `story_kit/`; run `npm ci` there first), half cards (`scene.html`).
+  Voice: Devika `MaJjkQJkKTqVB1XVQopL` (picked by the user), same flow, generation `YrsFYiFZ8l5GsHlHNjaM`, played 6% faster, one second of silence added after "sun raha tha". ElevenLabs gave no word times for this take; the caption times come from faster-whisper.
+  Render: `cd academy_parents`, `node ../story_kit/render.js scene.html silent.mp4 59.6 30 4`, `python3 mix.py`, then join.
+  v2 (the user said yes to all five): the door hides the son until his line, his answer in a bubble, no hiring logos beside the 86%, his work on a screen marked SAMPLE, a large photo of Jiti.
+- Brand logos (Hyundai, Mahindra, Tata, Myntra, Zepto, Medanta, Fortis): the user said on 26 Dec 2026 that written permission is there. Any other brand needs its own.
+- Still to confirm before the ads run: the six hiring partners, student consent, records for the 86%, and that all seven brands are current (the voice says "aaj").
+
+## 9. Next steps
 
 1. Choose the voice (Mayank / Ankit / Raunak).
 2. First real client reel (15–20 s), e.g. "What a Creta really costs you per day", with figures the client confirms.
