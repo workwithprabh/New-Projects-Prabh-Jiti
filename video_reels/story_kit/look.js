@@ -1,7 +1,7 @@
 // The film look for narrated stories: one scene, people who can sit and hold things, shots, colour, soft shadows, subtitles.
 import { track, vnoise } from './paper/lib.js';
 import { THREE, HAIR, clamp, ease, ramp, toon, flat, add, box, ball, cyl, limb, paint, person, stage } from './kit.js';
-await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load('700 20px Jakarta')]); // signs are painted once, so the font must be there
+await Promise.all([document.fonts.load('800 20px Jakarta'), document.fonts.load('700 20px Jakarta'), document.fonts.load('700 20px Kalam')]); // signs are painted once, so the font must be there
 export const V = (...a) => new THREE.Vector3(...a), P2 = Math.PI / 2, wave = Math.sin;
 export const R = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); }; // same "random" on every render
 export const mix = (a, b, k) => a + (b - a) * k, mix3 = (a, b, k) => a.map((x, i) => mix(x, b[i], k));
@@ -13,7 +13,7 @@ export const group = p => { const g = new THREE.Group(); p.add(g); return g; };
 export const quad = (p, w, h, tex, pos, o) => add(p, new THREE.PlaneGeometry(w, h), flat('#fff', { map: tex, transparent: true }), pos, { noInk: true, ...o });
 
 /* ---------- people: hands and knees are placed again on every frame. Hand places are measured from the person ---------- */
-const UP = V(0, 1, 0), lay = (m, a, b) => { const d = b.clone().sub(a); m.position.copy(a).addScaledVector(d, .5); m.scale.y = d.length(); m.quaternion.setFromUnitVectors(UP, d.normalize()); };
+const UP = V(0, 1, 0); export const lay = (m, a, b) => { const d = b.clone().sub(a); m.position.copy(a).addScaledVector(d, .5); m.scale.y = d.length(); m.quaternion.setFromUnitVectors(UP, d.normalize()); };
 export const put = (parent, o) => {
   const p = person(parent, { arms: [], openFace: true, eyes: 1.28, ...o }), mouth = p.head.children.at(-1), hairTop = p.head.children[3], T = toon(o.top), L = toon(o.legs);
   p.g.children.slice(0, 4).forEach(m => p.g.remove(m)); // the kit's straight legs
@@ -44,11 +44,12 @@ export const put = (parent, o) => {
 /* ---------- through his eyes: two arms fixed to the camera. Places are measured from a point in front of the eyes ---------- */
 // where the hero looks. keys: [time, from x,y,z, look x,y,z, lens]; at() turns key times into film time; the head is never quite still; walk(t) 0..1 adds steps
 export const gaze = (at, keys, walk = () => 0, pace = 5.6) => { const path = track(keys.map(([t, ...c]) => [at(t), c])); return t => { const c = path(t), w = walk(t), n = (a, f) => vnoise(t * f + a) - .5; c[0] += .012 * w * wave(t * pace); c[1] += .022 * w * Math.abs(wave(t * pace)) + .008 * n(3, 1.1); c[3] += .035 * n(9, .9); c[4] += .03 * n(20, .8) + .012 * w * wave(t * pace * 2); return c; }; };
+export const dive = (from, x, y, a, b) => t => { const c = from(t), k = clamp((t - a) / (b - a)), aim = ease(clamp(k / .45)), z = ease(clamp((k - .12) / .88)); return [mix(c[0], x, aim), mix(c[1], y, aim), mix(c[2], .62, z), mix(c[3], x, aim), mix(c[4], y, aim), mix(c[5], .19, aim), c[6] * (3.2 / c[6]) ** z]; }; // into a pupil at x, y: first aim, then zoom until all is black
 export const me = group(cam);
 export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands somewhere; things he holds are children of `me`
   const arms = [['l', 1], ['r', -1]].map(([k, s]) => { const id = { id: s > 0 ? .71 : .77 }; return [k, s, cyl(me, .056, .06, 1, sleeve, [0, 0, 0]), cyl(me, .06, .06, 1, cuff, [0, 0, 0]), ball(me, .053, skin, [0, 0, 0], id), cyl(me, .017, .017, 1, skin, [0, 0, 0], id), ball(me, .017, skin, [0, 0, 0], id)]; });
-  return ({ l = [.105, -.345, .03], r = [-.105, -.345, .03], at = [0, 0, 0], roll = 0, thumb = [.06, .034, .056] }) => {
-    me.visible = true; me.position.set(at[0], .03 + at[1], at[2] - .5 / Math.tan(cam.fov * Math.PI / 360)); me.rotation.z = roll; // same size on screen for every lens
+  return ({ l = [.105, -.345, .03], r = [-.105, -.345, .03], at = [0, 0, 0], roll = 0, thumb = [.06, .034, .056], near = 1 }) => { // near < 1: same picture, but closer to the eyes, so nothing in the room gets in front of it
+    me.visible = true; me.position.set(at[0], .03 + at[1], at[2] - .5 / Math.tan(cam.fov * Math.PI / 360)).multiplyScalar(near); me.scale.setScalar(near); me.rotation.z = roll; // same size on screen for every lens
     for (const [k, s, arm, cf, hand, th, tip] of arms) { const h = V(...(k === 'l' ? l : r)), from = V(s * .42, -.68, .3), d = from.clone().sub(h).normalize(), a = h.clone().addScaledVector(d, .06), b = h.clone().addScaledVector(d, .1), t0 = h.clone().add(V(-s * .02, .02, .035)), t1 = h.clone().add(V(-s * thumb[0], thumb[1], thumb[2])); lay(arm, b, from); lay(cf, a, b); hand.position.copy(h); lay(th, t0, t1); tip.position.copy(t1); }
   };
 }
@@ -56,8 +57,8 @@ export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands
 /* ---------- colour: saturation, contrast, brightness, then light: sun colour, sun, sky ---------- */
 export const DAY = [1.05, 1.04, 1, '#fff0d6', 2, 1.75], DULL = [.78, 1.05, .97, '#fff0d6', 1.9, 1.7], HOME = [1, 1.04, 1.02, '#ffd9a6', 1.6, 1.7], NIGHT = [.88, 1.06, .96, '#ffc078', 1.6, 1.1], RAIN = [.76, 1.06, .97, '#cfe0ff', 1.2, 1.45], OFFICE = [.72, 1.04, 1.04, '#e8f0ff', 1.5, 1.7], MORNING = [1.12, 1.03, 1.03, '#ffe2ae', 2.2, 1.7];
 
-// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]   card: [from, to]
-export function film({ shots, subs, rooms, end, card = [0, 0], lens = .16 }) {
+// shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]
+export function film({ shots, subs, rooms, end, lens = .16 }) {
   const st = stage($('c'), 1080, 1920), tint = new THREE.Color();
   st.renderer.shadowMap.enabled = true; st.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   sun.castShadow = true; sun.position.set(2.6, 4.4, 4.2); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0012; sun.shadow.normalBias = .02; Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 14 });
@@ -67,9 +68,8 @@ export function film({ shots, subs, rooms, end, card = [0, 0], lens = .16 }) {
     const c = a.call ? a(t) : mix3(a, z, ease(k)), h = .006; cam.position.set(c[0] + h * wave(t * 1.9), c[1] + h * wave(t * 2.7 + 1), c[2]); cam.lookAt(c[3], c[4], c[5]); cam.fov = c[6]; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     rooms.forEach(r => r.visible = r === room); me.visible = false; act(t, k); // after the camera, so that hands can reach from it
     const w = ramp(k, .3, .75), g = n => mix(g0[n], g1[n], w); sun.color.set(g0[3]).lerp(tint.set(g1[3]), w); sun.intensity = g(4); hemi.intensity = g(5);
-    st.uniforms.vig.value = .42; st.uniforms.lens.value = lens; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
+    st.uniforms.vig.value = .42; st.uniforms.lens.value = lens.call ? lens(t) : lens; $('c').style.filter = `saturate(${g(0)}) contrast(${g(1)}) brightness(${g(2)})`;
     st.draw(scene, cam);
     $('sub').innerHTML = subs.find(s => t >= s[0] && t < s[1])?.[2] || '';
-    const on = t >= card[0] && t < card[1], q = ramp(t, card[0], card[0] + .3); $('card').style.display = on ? 'block' : 'none'; $('card').style.opacity = q; $('card').style.transform = `translateY(${40 * (1 - q)}px)`;
   };
 }

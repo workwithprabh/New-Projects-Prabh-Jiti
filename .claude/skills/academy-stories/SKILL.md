@@ -1,6 +1,6 @@
 ---
 name: academy-stories
-description: How to find, write, frame and judge story reels for Jiti's AI Academy. Load before writing, rewriting or reviewing any academy script or reel, together with storytelling-hooks for hook patterns.
+description: How to find, write, frame and judge story reels for Jiti AI Academy. Load before writing, rewriting or reviewing any academy script or reel, together with storytelling-hooks for hook patterns.
 ---
 
 # Academy stories
@@ -14,6 +14,9 @@ First read `jiti-ai-academy/instagram/PLAN.md` (facts and rules). For hook patte
   worse, and the end was easy to guess. Claude had rated them 7.5 to 8.5, so **our own rating proves nothing**.
 - **Asked for, same day:** interesting stories that hook, human psychology, good framing. Long reels are fine.
 - **Approved before, for another brand:** a calm narrator telling one person's trouble step by step, one repeated excuse, one absurd line, then the lesson.
+- **Ad scripts v1, 25 Dec 2026:** "topics ... somewhat correct, but scripting part, I think we should think a bit more". They had a good first line and then read the landing page aloud. An ad is also a story: one belief to change, something at stake, a silence, an unexpected answer; facts go on the page. Scripts: `jiti-ai-academy/ads/round-1.md`.
+
+- **Rejected, 25 Dec 2026:** short 45 to 60 second Interview Room scripts. "Why we are doing short scripts now? ... let's just follow the previous rules that we have done for the four social media videos for gate number 2, achar, and then the tiffin, that type of scripts. I liked it." So: full stories of about 1:40 to 2:20, never shortened to post faster.
 
 - **Approved, 26 Dec 2026, "Approve both scripts":** the ad stories "Send" (working people) and "Kya kar raha hai?" (parents), about 50 seconds each. One person's real worry, one object, then the course.
 - **Approved, 26 Dec 2026, "Approve version 2"** (parents ad "Kya kar raha hai?"): v1 showed the secret in the first second and never gave the son's answer. v2 hid him behind the door, let him answer at the end, showed his work and a large photo of the teacher.
@@ -57,8 +60,11 @@ and its last frame matches its first. Use the idea, not its look. In our stories
 4. **The worst moment, about 60%.** The one person who must not know, or the one place they must not be. Then silence, 1 to 1.5 s.
 5. **The turn.** It must explain an earlier scene. If the first half still means the same, it is not a turn.
 6. **Relief**, small and a little funny.
-7. **Course link, one or two lines**, growing out of the story's own problem.
-8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the course link starts, so people stay.
+7. **The course is part of the story, never an ad break** (user, 24 Dec 2026: "the course info is coming very abruptly"). Plant it early without a name, let it help at the worst moment, name it once when a character asks: they learned AI and digital marketing at Jiti AI Academy. No demo class, price or offer card in the film; those go in the caption and the DM reply.
+   **Name it with what it teaches** (user, 25 Dec 2026): "Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai." Not "AI aur digital marketing" as a bare label.
+   **Show Jiti's photo** when the academy is named or teaching (user, 25 Dec 2026): `story_kit/jiti.jpg`, as a real object in the scene (taped on a note, the teacher's tile in class). Crop only, never redraw or animate the face, and give Jiti no invented lines.
+   **Job assistance can also be part of the story** (user, 24 Dec 2026: "in the future reels as we are pushing job placement assistance also so we can plan like that also"). Use the real help from the landing pages as scenes: a mock interview, building the CV, LinkedIn, the profile shared with hiring partners, the WhatsApp job community. Say "job assistance", never a promised job. The commitment, in the user's words (25 Dec 2026): "we will help till interview to land the interview", so "Naukri ka vaada nahi. Interview tak saath."
+8. **The last picture is an object from the first five seconds**, now meaning something else. It comes **after** the academy is named, so people stay.
 
 ## Framing
 
@@ -80,7 +86,7 @@ No written brand vision was found, so this comes from the live academy pages. A 
 - **Honest:** no job shown as the result of the course; it can stop at a good interview.
 - **For our people:** freshers, people stuck in non-digital jobs, parents. Never look down on them.
 - **Pictures are drawn in code only** (user, 23 Dec): no ElevenLabs image or video models. The user chose "through his eyes" (style A) for the academy. The reference is a cartoon seen through the hero's eyes: hands in the frame, big round eyes, black outlines, one unbroken shot, messages on a phone, a choice at the end. The side-on toy look was turned down.
-- **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object and the demo card.
+- **Look:** black `#0F0F0F`, gold `#FFC527`, cream `#FFF8E6`, Plus Jakarta Sans. Gold only for the story's object.
 
 **Lesson:** "Do Tiffin" v2 was a good story with no AI, and the boy never got near an interview.
 
@@ -99,5 +105,6 @@ Any blank answer: not ready. Read each line alone, aloud: would someone at home 
 ## Honesty
 
 - The story is made up: never call it a real student. The character does not "get a job because of the course".
+  The user asked for stories that end with a job (25 Dec 2026). Then: no real company, a small first post, the narrator does not credit the course, and the caption says it is made up and that no job is guaranteed. A real company needs a real student and their written yes.
 - No scams, deaths, suicide or shaming jobless people. Parents are frightened, not villains.
 - Facts about jobs, loans or law are checked before the script is shown.

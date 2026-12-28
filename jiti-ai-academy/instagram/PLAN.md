@@ -1,22 +1,49 @@
-# Jiti's AI Academy: Instagram plan
+# Jiti AI Academy: Instagram plan
+
+**Name (user, 25 Dec 2026):** "Jiti AI Academy", no longer "Jiti's AI Academy". Jiti's real photo is shown in a film when the academy is named or teaching. The landing pages have the new name too (seen 25 Dec 2026).
 
 Goal: bookings for the ₹299 demo class. Jiti leads topics and scripts. Claude plans, writes, makes and posts.
 
 **This repo is public (user's choice, 23 Dec 2026).** Plans, scripts and reel results go here. Never put here: student
 names, photos or salaries, leads, DMs, client numbers, tokens.
 
-**Status (23 Dec 2026):** the five shows are locked. Round 1 scripts were rejected. "Do Tiffin"
-(`scripts/round-2-stories.md`) has an approved script and an approved voice (`audio/do-tiffin-voice-with-pauses.mp3`). Pictures are made in `video_reels/story_kit/do-tiffin/`; the user asked for another style, **drawn only in code** (no ElevenLabs image or video models). Two 14-second tests are in `looks/`; the user chose **A, through his eyes** (23 Dec). The full film was **approved 23 Dec**; film, cover, caption, pinned comment and DM reply are in `posts/do-tiffin/`. Not posted yet. "Recorded Call": script and voice approved 24 Dec, film made the same day and waiting for a yes (`posts/recorded-call/`). ElevenLabs is connected. Still waiting for the Instagram handle, posting access and the next batch date.
+**Status (25 Dec 2026):** the account is **@jitiaiacademy**, linked to the Facebook page "Jiti Ai Academy". "Do Tiffin" went out first, 25 Dec 2026. The other three films are in `posts/`; see "First posts" below.
+Posting works with `post_reel.py` and the academy's key, saved as a network secret of this environment (never in chat or here). The connected Meta tool is only for ads.
+The ad account has no payment method and is marked read-only, so ads cannot run yet.
+
+## First posts (user, 25 Dec 2026: "Let's start posting from today, and then we can post daily")
+
+One a day, 8 pm India time. Two a day is fine with the user, but would use up all four films in two days.
+
+| Day | Reel | DM keyword | Why here |
+|---|---|---|---|
+| Friday 25 Dec, **posted** | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | TIFFIN | Strongest story, for freshers; opens the page |
+| Saturday 26 Dec, **posted** | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | GATE | For people with a job |
+| Sunday 27 Dec, **posted** | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
+| Monday 28 Dec | Achaar | CV | Two reels after Do Tiffin |
+| Tuesday 29 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
+| Wednesday 30 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
+
+- To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
+- 8 pm is a guess, there is no data yet. Change it after the first results.
+- After 30 December new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 29 December; the "Dadi" film (`posts/dadi/`) is approved for 30 December. Nothing is ready for 31 December.
+- Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
+- With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
+- DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.
+- Fill in the results table after 24 and 72 hours.
 
 ## Facts
 
 - 3 months of live weekend classes, in Hinglish, recorded, with job assistance. 10 students a batch.
+- The live pages (read 25 Dec 2026) say the next batch starts Saturday, 9 January 2027. Ad scripts: `../ads/round-1.md`.
 - ₹35,000 at once, or 3 monthly payments (₹11,667, ₹11,667, ₹11,666). Full refund in the first week.
 - Demo: ₹299, every Saturday, 12 noon, Google Meet. It comes off the fee if they join. Refunded if they cancel 24 hours
   before, not if they attend and are not picked.
 - Jiti picks the 10 students. They must be comfortable in English.
 - Jiteshwari Jain: IIM Visakhapatnam alumna, 7+ years in digital marketing, has trained teams at IRCTC and HCLTech.
 - "86% of 160+ students placed in 2 months": always the full line.
+- Job assistance, as the landing pages say it (read 24 Dec 2026): mock interviews, CV building, LinkedIn help, profile shared with hiring partners (Delhi NCR and Hyderabad, mostly ad support roles) when they have openings, and a WhatsApp job community. The pages also say "we can't promise a job".
+- **Our commitment (user, 25 Dec 2026):** no promise of a job, but we help them until they land an interview: CV, practice, and their profile shared with companies. Say "Naukri ka vaada nahi. Interview tak saath." Never "interview guaranteed".
 - Check the batch date with Jiti before using it. The academy pages in `becarrot-website/academy/` win over this file.
 
 ## Links
@@ -87,3 +114,10 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 
 | Posted | Reel | Show | Hours | Views | Reached | Avg watch | Shares | Saves | Demo bookings |
 |---|---|---|---|---|---|---|---|---|---|
+| 25 Dec 2026, evening | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | Ghar wale | 24 | 2,347 | 1,770 | 53 s of 139 s | 1 | 1 | |
+| 26 Dec 2026, 8 pm | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | | 24 | 1,658 | 1,240 | 34 s of 113 s | 0 | 3 | |
+| 27 Dec 2026, 8 pm | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | | | | | | | | |
+
+Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
+
+Gate Number Do after 24 hours, also: 26 likes, 0 comments, skip rate 23.3%, 2 followers on the page. Views of both reels almost stop after the first day (Do Tiffin: 2,347 at 24 hours, 2,359 at 48).

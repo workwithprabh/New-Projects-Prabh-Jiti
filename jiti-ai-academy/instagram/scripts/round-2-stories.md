@@ -35,9 +35,24 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
   `../audio/do-tiffin-voice-with-pauses.mp3` (2:10) is the one to use: silence added at 58.6 s (+0.9), 60.0 (+0.9), 112.0 (+0.4) and 123.9 (+1.0) of the take.
 - **Weak:** hiding a lost job has been used in films; our own parts are the rent, the tiffin and Mummy. Needs a park, a home, rain and an interview room, so the most picture work.
 
+### Do Tiffin, new ending (script approved 24 Dec 2026: "yes this is sounding good we can move ahead"; voice and film approved the same day; `posts/do-tiffin/film.mp4`)
+
+User: "lets try to fix the previous 2 videos only for now"; "lets work on rohans video once and lets try to change the ending part". Same rule as story 3: no demo class, price or offer card; the academy is part of the story.
+**Idea:** a slip of paper in the tiffin. It brings Rohan to the academy, and at the end the same handwriting shows it was Mummy.
+
+| Old scene | What changes | Narrator | Picture |
+|---|---|---|---|
+| 11 | "Toh Rohan ne digital marketing seekhni shuru ki" goes; these lines come | Phir ek din, Rohan ke tiffin se ek parchi nikli. "Jiti AI Academy. AI aur digital marketing." Rohan ko laga, Papa ne rakhi hai. Usne wahin se seekhna shuru kiya. | The slip under the roti, handwritten. He looks at Papa; Papa is eating. Then the live class |
+| 14 | Whole offer part goes (9.5 s) | *(none)* | From the CV going down straight to that evening at home |
+| 15 | New lines after "Do chammach ke saath" | Andar phir ek parchi thi. "Aaj saath mein khaana." Wahi likhawat. | The lid opens, a second slip. Both slips side by side, same handwriting |
+| 16 | Same line, one more picture | *(1 s)* Unhe pehle din se sab pata tha. | Mummy's hand puts the first slip into the tiffin; then her tears; then the bench with two people |
+
+- "Rohan ko laga" is now wrong three times: the tears, the man on the bench, the slip.
+- **Voice:** `../audio/do-tiffin-voice-v2.mp3` (2:15): the approved take with the new lines (`do-tiffin-new-lines.mp3`, 292 credits; `-2.mp3`, 147 credits, has the name written "Jeeti's") joined in by `join-do-tiffin.py`, which prints where each part starts.
+
 ## 2. Recorded Call, v2 (working people, BPO) · weekend classes
 
-**Script and voice approved 24 Dec. Film made, waiting for a yes** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
+**Script, voice and film approved 24 Dec 2026** (post text: `../posts/recorded-call/post.md`). v1 had no deadline and no AI, and her own work problem got no answer. Seen through Priya's eyes.
 
 | # | Step | Narrator | Picture (what Priya sees) |
 |---|---|---|---|
@@ -64,24 +79,55 @@ v2 added the deadline (the rent), the wrong guess before Papa and the new questi
 - Checked for v1: news reports say recovery calls are allowed from 8 am to 7 pm, so this is a day-time call. RBI rules for banks: recovery calls must be recorded. Not settled: whether a caller may use another name at work.
 - **Weak:** the end again shows a parent who knew, like Do Tiffin. The badge and the ad line make it different, but do not post the two back to back.
 
-## 3. Untaalees Fail (students) · Interview Room
+### Recorded Call, without the offer (script and voice approved 24 Dec 2026, film 25 Dec; `posts/recorded-call/film.mp4`)
 
-| # | Narrator | Picture |
-|---|---|---|
-| 1 | Chalees log interview dene aaye. Sawaal sirf ek tha. Untaalees fail ho gaye. | First frame: an empty room, a laptop, a slip of paper, a cup of tea. A long queue outside |
-| 2 | Kamre mein ek laptop tha. AI khula hua. Aur ek parchi. "Ramesh ki dukaan ko aaj das naye customer chahiye. Time, tees minute." | Close: the slip |
-| 3 | Pehle ne AI se pachaas page ka plan banwaya. HR ne poochha, "Ramesh bechta kya hai?" Woh chup. | Papers pile up. Someone puts tea on the table |
-| 4 | Doosre ne naya logo bana diya. "Ramesh bechta kya hai?" Woh bhi chup. | Again the tea; he does not look up |
-| 5 | Teesre ne Ramesh ke liye gaana bana diya. HR ne poochha hi nahi. | HR just drinks the tea |
-| 6 | Phir aayi Sana. Usne laptop khola hi nahi. Pehle chai pi. | She is the first one to look up at the tea man |
-| 7 | "Bhaiya, chai toh kamaal hai. Dukaan kahan hai?" "Neeche, madam. Gate ke peeche. Kisi ko dikhti hi nahi." "Aapka naam?" | Music stops |
-| 8 | *(1.5 s of silence)* "Ramesh." | Quick repeat of every scene: he was in all of them |
-| 9 | Ab Sana ne laptop khola. Ramesh se poochhkar, AI se do line likhwayi. "Gate ke peeche, Ramesh ki chai. Aaj biscuit free." Aur reception se building ke group mein bhijwa di. | Phones light up, floor by floor |
-| 10 | Das minute baad HR ne khidki se neeche dekha. Line lagi thi. | A queue at the tea stall |
-| 11 | HR ne kaha, "AI sabke paas tha. Sawaal sirf isne poochha." | The other candidates look at their cups |
-| 12 | AI se kaam karwana hai, toh pehle customer ko samjho. Dono seekho, Jiti's AI Academy mein. Demo class, two ninety-nine rupees. | ₹299 demo card |
-| 13 | Agle din phir interview the. Wahi kamra, wahi parchi. Bas chai nahi aayi. Ramesh ke paas time nahi tha. | An empty cup. Downstairs, Ramesh and a long queue. End card |
+Same rule as Do Tiffin: no demo class, price or offer card; the academy is part of the story, and job assistance too.
+**Idea:** the class asks for her name. Her fingers type POOJA by themselves; she deletes it and types PRIYA. The academy is the first place where she uses her own name again.
 
-- **Fair play:** Ramesh is in every shot, so a careful viewer can catch it. **Gets worse:** plan, logo, song. **New meaning:** the tea in every
-  scene. **Object:** the cup. **Who sends it:** a friend to a friend with an interview.
-- **Weak:** clever-interview stories are a known type, and it touches the heart less than the other two.
+| Old scene | What changes | Narrator | Picture |
+|---|---|---|---|
+| 9 | "Toh weekend pe usne digital marketing seekhni shuru ki" goes; these lines come | Toh weekend pe usne ek live class join ki. "Jiti AI Academy. AI aur digital marketing." Screen ne naam poochha. Ungliyon ne apne aap likh diya, Pooja. Usne mitaya. Aur likha, Priya. | A join screen with the academy's name and one empty box. POOJA types itself; a stop; deleted letter by letter; PRIYA. Then the class, her tile says Priya |
+| 12 | Whole offer part goes (9.8 s) | *(none)* | |
+| 13 | A practice interview comes before the real one (job assistance) | Academy ke practice interview mein sawaal aaya, "Yeh line kahan se aayi?" Priya chup. Phir asli interview mein bhi wahi sawaal aaya. Is baar Priya boli, "Ek recorded call se." | A video call on the laptop, the question, her hands go still. The trainer writes one line in the chat: "Jo sach hai, wahi bolo." (picture only) Then the real room, the same question, and she turns the phone around |
+| 14 | No change | | The badge turning to PRIYA at the end now has a first half |
+
+- All other lines keep the approved voice. Name re-recorded as "Jeeti AI Academy" for both films (132 credits, 25 Dec; replaced the same day by `intro-line.mp3`). 
+- **Voice:** `../audio/recorded-call-voice-v2.mp3` (2:01), joined by `join-recorded-call.py` from the old take and `recorded-call-new-lines.mp3` (306 credits; word times in `recorded-call-new-words.json`). It is levelled to -16 LUFS, the old one was not: check the voice gain in the film's `sound.py`.
+- We still do not say if she got the job. Practice interviews are on the landing pages ("mock interviews").
+
+### How the academy is introduced, both films (25 Dec 2026; voice `intro-line.mp3`, 155 credits)
+
+User: "Rather than writing this, let's just say that Jiti AI Academy, jahan par digital marketing AI ke saath sikhayi jaati hai, something like that. Or ... implementation sikhaya jaata hai real world mein." It replaces "Jiti AI Academy. AI aur digital marketing."
+
+- **Priya:** Toh weekend pe usne ek live class join ki. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai.
+- **Rohan:** Phir ek din, Rohan ke tiffin se ek parchi nikli. Jiti AI Academy, jahan digital marketing AI ke saath sikhayi jaati hai. Handwritten on the slip: "Digital marketing, AI ke saath".
+- User: "For now, we can ignore real projects pe".
+
+## 3. Untaalees Fail, v3 (students) · Interview Room
+
+**Waiting for the user's yes on the script (24 Dec 2026). No voice made.** Feedback on v2: "the course info is coming very abruptly, we have to plan it better also lets not say the demo class etc from this, just say that they learned AI and digital marketing from Jiti's Ai Academy". So there is no offer card: the course is planted on the CV, helps at the worst moment, and is named when HR asks. Seen through Sana's eyes. About 280 words.
+
+| # | Step | Narrator | Picture (what Sana sees) |
+|---|---|---|---|
+| 1 | Stakes, **Question A: what was the question?** | Untaalees log fail ho chuke the. Sawaal sirf ek tha. | From outside: Sana on a chair, token 40 in one hand, a paper cup of tea next to her. The camera goes into her eye |
+| 2 | Stakes: who. **The course is planted, without a name** | Ab Sana ki baari thi. Chalees number. CV mein experience ki jagah khaali thi. Neeche bas ek course likha tha. | Her CV: "Experience:" and an empty box. Her thumb covers the name of the course. Someone holds out tea; she waves it away without looking up |
+| 3 | Tighter | Pehle ne AI se pachaas page ka plan banwaya. HR ne ek hi baat poochhi. Woh chup. | Through the glass: papers pile up. A tray of tea goes past |
+| 4 | Tighter | Doosri ne naya logo bana diya. Phir wahi baat. Woh bhi chup. | Same angle, a big logo. The tray again |
+| 5 | Laugh | Teesre ne gaana bana diya. HR ne poochha hi nahi. | HR drinks tea, eyes shut |
+| 6 | Clock | Sana andar gayi. HR ne CV dekhi, aur side mein rakh di. Table pe laptop, AI khula hua. Aur ek parchi. "Ramesh ki dukaan ko aaj das naye customer chahiye. Time, tees minute." | The CV is pushed aside. The slip, close. A clock starts: 30:00 |
+| 7 | She fails too. Answer A, **Question B: who is Ramesh?** | Sana ne bhi AI se plan banwaya. Phir HR ne wahi baat poochhi. "Ramesh bechta kya hai?" | A neat plan fills the screen. HR leans in |
+| 8 | Worst moment. **The course helps** | Sana bhi chup. Baees minute bache the. Phir class ki ek baat yaad aayi. "AI se pehle, customer." | The clock, 22:00. Her notebook, one line underlined. She shuts the laptop |
+| 9 | The turn | Kisi ne table pe chai rakhi. Sana ne pehli baar upar dekha. "Bhaiya, yeh Ramesh kaun hai?" *(1.5 s of silence)* "Main." | A hand puts down a cup. For the first time we see his face |
+| 10 | New meaning | Subah se sab uski chai pee rahe the. Naam kisi ne nahi poochha. | Quick repeat of every scene: he was in all of them. In one, Sana waves him away |
+| 11 | AI and real work, **Question C: will ten people come?** | "Dukaan kahan hai?" "Gate ke peeche, madam. Kisi ko dikhti hi nahi." Ab Sana ne AI se do line likhwayi. "Gate ke peeche, Ramesh ki chai. Aaj biscuit free." Aur building ke group mein bhijwa di. | Ramesh nods at "biscuit free". Phones light up, floor by floor |
+| 12 | Tighter, in the place of the old offer card | Paanch minute. Koi nahi aaya. Das minute. Sana ne apni CV utha li. | The empty stall from the window. The clock. Her hand on the CV |
+| 13 | Answer C | Tabhi HR ne khidki se neeche dekha. Line lagi thi. | A long queue at a small tea stall |
+| 14 | **The academy, as an answer in the interview** | HR ne poochha, "Yeh kahan se seekha?" Sana ne CV aage kar di. "Jiti AI Academy. AI aur digital marketing." | Her thumb moves away from the course line and we can read it |
+| 15 | Her own problem answered | HR ne pen uthaya. Experience ki khaali jagah mein likha, "Das customer. Tees minute." | The pen fills the empty box. We do not say if she got the job |
+| 16 | Last laugh | Agle din phir interview the. Wahi kamra, wahi parchi. Bas chai nahi aayi. Ramesh ke paas time nahi tha. | An empty cup where the tea used to be. No offer card |
+
+- **Fair play:** Ramesh's tray is in every scene, and Sana ignores him too, so the viewer is caught with her. **Wrong guess:** that a cleverer AI answer wins.
+- **Object:** the tea cup, first and last picture. **Who sends it:** a friend to a friend with an interview.
+- **Comment question:** "Aapke office ya college ke chai wale bhaiya ka naam kya hai?" **DM keyword:** CHAI. The demo class is only in the caption and the DM reply.
+- **Honest:** Sana is made up, so the caption says "Yeh kahani banayi hui hai". Nobody gets a job in it. "AI se pehle, customer" is our line: Jiti to confirm it is taught in class.
+- **Weak:** clever-interview stories are a known type; it is warmer and funnier than the other two, but will not make people cry.
