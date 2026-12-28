@@ -5,6 +5,22 @@ Status, 26 Dec: the user said "Build Meta draft". `demo-dec26` is a draft in Ads
 Meta's automatic creative changes all off. Not published (checked in Meta 27 Dec: nothing has ever been published in this ad account). PMax is not started; see "Google Ads: where we are".
 Budget from the user: ₹10,000 on Meta and ₹10,000 on Google Performance Max (PMax), to use in 15 days or less.
 
+## Pending before the ads start (funnel QC, 28 Dec)
+
+Checked on the live site at phone size: all 3 pages, form, ad details saved with the lead, prices and the Razorpay window (₹299 on each page, ₹40,000 on the students page). All pass. Ads draft: text, prices, links and dates match, no Meta errors.
+
+**User to do (said "I'll do later", 28 Dec). Remind them before any ad goes live:**
+1. Leads sheet: replace the `const PAID` line in Apps Script with the one in the website's `academy/README.md`, deploy as a *new version* of the same deployment, and add
+   Paid ₹10,000, ₹13,334, ₹30,000 and ₹40,000 to the Status dropdown. Until then course payments stay "New"; ₹299 works.
+2. Meta: add a payment method to the academy ad account (still none on 28 Dec).
+3. One real booking: fill the form and pay ₹299, then check the sheet row, the Meta events and the refund. Meta has only ever received `PageView`,
+   and both campaigns optimise for `Lead`, so a real `Lead` must arrive first. Also ask Razorpay if a single ₹40,000 payment is within the account's limit.
+4. New batch date: pages say 9 Jan, the same day as the first demo. Suggested 16 Jan.
+5. Is Teleperformance a hiring partner? It is in the partner row at the top of the 3 pages (inside "+2 more" on phones) and in `student-ad`, but not in the fee cards or the other videos.
+6. `student-ad`: leave out of the launch until its wording, logo and captions are fixed and the student agrees. The other ads can run without it.
+7. The student list behind "86% of 160+ placed", which is on all 3 pages.
+8. Ads say the demo is "har Saturday", but there is no class on 2 Jan. The pages show 9 Jan. Fine to run; reword if people ask.
+
 ## Goal and dates
 
 - Goal: bookings for the ₹299 demo class. First number to watch: forms filled. Real number: demos paid.
