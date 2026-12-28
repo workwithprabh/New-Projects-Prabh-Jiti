@@ -112,6 +112,15 @@ Not made: the two parents statics.
 - Judge by cost per **paid demo**, then cost per form, not clicks. Meta will not split the money evenly.
 - Confirm before they run: the logo rules of Claude and ChatGPT allow it; every brand is a current client of Jiti's; any hiring partner shown is current and fine with its logo in a paid ad.
 
+## Two course plans (user, 28 Dec 2026): built, NOT live
+
+- Course ₹30,000 (₹10,000 x 3) and Course + Job Assistance ₹40,000 (₹13,334, ₹13,333, ₹13,333; regular fee ₹49,999). Say "Job Assistance", not "Career Support".
+- The job plan adds CV, mock interviews, job-ready kit, profile shared with hiring partners (logos shown) and the WhatsApp job community. The other 4 bonuses are in both.
+- Each page talks only to its own reader: students, parents, professionals. No "working people" or "business owners" on the students page.
+- Website branch `academy-two-plans`; needs the user's yes. Order: 1. add the new amounts to the leads sheet's Apps Script (README, `PAID`) and its Status dropdown,
+  2. put the pages live, 3. change ₹35,000 in every ad text and image here and in the Meta drafts, before any ad is published.
+- Everything else in this file that says ₹35,000 is the old price. Anyone already told ₹35,000 keeps it, with job assistance (proposed, waiting for a yes).
+
 ## Google Ads: where we are (27 Dec 2026)
 
 - Account made by the user. Its number is not kept here (public repo): ask the user.
