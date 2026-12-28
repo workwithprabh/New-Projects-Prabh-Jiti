@@ -86,7 +86,7 @@ Not made: the two parents statics.
 | Ad | Idea | Words on it | Why |
 |---|---|---|---|
 | `career-offer` | Offer banner (made, gold) | As approved | Education: 8.76% hit rate, 1.5 spend ratio |
-| `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job dhoondhne mein help milegi? Haan. Aapki profile in hiring partners tak jaati hai (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
+| `career-chat` | Chat with two straight answers | Experience nahi hai, chalega? Haan, zero se shuru. / Job dhoondhne mein help milegi? Haan. In hiring partners ke saath interview schedule karte hain (4 logos). | Education: chat style 11.28%, highest spend ratio (3.0) |
 | `career-299` | Words only | "₹35,000 ka course. Pehle ₹299 mein demo dekho." ("demo" added so nobody thinks the course costs ₹299) | All industries: text only 11.6%, the best asset type; price comparison hooks 10.89% |
 | `parents-offer` | Offer banner for parents | Same, "For your son or daughter" | Same as the first |
 | `parents-letter` | Short letter signed by Jiti | Live classes, 10 students, CV and mock interviews; sit in the ₹299 demo with your child, then decide | Letters: 9.22% in Education, near the top in most industries |
@@ -119,7 +119,9 @@ Not made: the two parents statics.
 - Each page talks only to its own reader: students, parents, professionals. No "working people" or "business owners" on the students page.
 - Website branch `academy-two-plans`; needs the user's yes. Order: 1. add the new amounts to the leads sheet's Apps Script (README, `PAID`) and its Status dropdown,
   2. put the pages live, 3. change ₹35,000 in every ad text and image here and in the Meta drafts, before any ad is published.
-- Everything else in this file that says ₹35,000 is the old price. Anyone already told ₹35,000 keeps it, with job assistance (proposed, waiting for a yes).
+- Everything else in this file that says ₹35,000 is the old price. Nobody was ever told ₹35,000 (user, 28 Dec), so no one keeps it.
+- Confirmed by the user, 28 Dec: ₹49,999 is the regular fee; the hiring partners are fine with their logos; toppers get the fee back on both plans.
+- "Interview scheduling with our hiring partners" everywhere, never "profile shared" (user, 28 Dec). Still old: the voices of `teen-phone.mp4` and `seedhi-baat.mp4` (ads on hold) say the profile is sent, so they need new lines before use.
 
 ## Google Ads: where we are (27 Dec 2026)
 

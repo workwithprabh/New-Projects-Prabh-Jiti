@@ -44,7 +44,7 @@ const FACE = `<div class="face" style="background-image:url(${uri('jiti.webp')})
 const chat = h => ({ w: 1080, h, html: `<div class="poster chat ${tall(h)}">
     <div class="head">${FACE}<div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><p class="with">with Job Assistance</p></div></div>
     <div class="talk"><p class="q">Experience nahi hai. Chalega?</p><p class="a"><b>Haan.</b> Zero se shuru karte hain.</p>
-      <p class="q">Job dhoondhne mein help milegi?</p><div class="a"><p><b>Haan.</b> Aapki profile in hiring partners tak jaati hai:</p><div class="logobox">${HIRING}</div></div></div>
+      <p class="q">Job dhoondhne mein help milegi?</p><div class="a"><p><b>Haan.</b> In hiring partners ke saath interview schedule karte hain:</p><div class="logobox">${HIRING}</div></div></div>
     ${FEEROW}</div>` });
 const words = h => ({ w: 1080, h, html: `<div class="poster words ${tall(h)}">
     <div><p class="name">Jiti AI Academy</p><h1>Digital Marketing +&nbsp;AI Course</h1><div class="line2"><p class="with">with Job Assistance</p><p>${WHEN}</p></div></div>
@@ -76,11 +76,11 @@ const ads = {
   'career-carousel-1': offer(), 'career-carousel-2': partners,
   'career-carousel-3': card('dark', `<h2>What you will learn</h2>${list([['Meta and Google ads', tools('meta', 'google-ads')], ['WhatsApp and Analytics', tools('whatsapp', 'google-analytics')], ['Reels and creatives', tools('canva')],
     ['AI for daily work', tools('chatgpt', 'claude', 'gemini')], ['Automation, no coding', tools('zapier', 'pabbly')]])}`),
-  'career-carousel-4': card('light', `<h2>Job assistance you get</h2>${list([['CV building'], ['Mock interviews'], ['LinkedIn optimisation'], ['Profile shared with hiring partners'], ['WhatsApp job community']])}<p class="small">${small}</p>`),
+  'career-carousel-4': card('light', `<h2>Job assistance you get</h2>${list([['CV building'], ['Mock interviews'], ['LinkedIn optimisation'], ['Interviews with hiring partners'], ['WhatsApp job community']])}<p class="small">${small}</p>`),
   'career-carousel-5': fee,
   'parents-carousel-1': offer('For your son or daughter'), 'parents-carousel-2': partners,
   'parents-carousel-3': card('dark teacher', `<div class="photo" style="background-image:url(${uri('jiti.webp')})"></div><div class="t"><h2>Taught live by Jiteshwari Jain</h2><p>IIM Visakhapatnam alumna<br>7+ years in digital marketing<br>Trained teams at IRCTC and HCLTech</p></div><div class="run"><h3>She runs marketing for</h3>${BRANDS}</div>`),
-  'parents-carousel-4': card('light', `<h2>What your child gets</h2>${list([['Only 10 students a batch'], ['Live classes on Saturday and Sunday'], ['Every class recorded'], ['CV building and mock interviews'], ['Profile shared with hiring partners']])}<p class="small">${small}</p>`),
+  'parents-carousel-4': card('light', `<h2>What your child gets</h2>${list([['Only 10 students a batch'], ['Live classes on Saturday and Sunday'], ['Every class recorded'], ['CV building and mock interviews'], ['Interviews with hiring partners']])}<p class="small">${small}</p>`),
   'parents-carousel-5': fee,
 };
 

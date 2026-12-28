@@ -136,7 +136,7 @@ Courses start at ₹6,000 for 2 one-to-one classes. I'll send your plan and fee 
 
 `/job`
 ```
-We give job assistance: CV help, mock interviews, and your profile shared with our hiring partners when they have openings. Each company decides who it hires, so we never promise a job.
+We give job assistance: CV help, mock interviews, and interview scheduling with our hiring partners when they have openings that fit you. Each company decides who it hires, so we never promise a job.
 ```
 
 `/refund`
