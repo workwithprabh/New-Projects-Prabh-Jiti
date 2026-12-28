@@ -120,8 +120,8 @@ Not made: the two parents statics.
 - Course ₹30,000 (₹10,000 x 3) and Course + Job Assistance ₹40,000 (₹13,334, ₹13,333, ₹13,333; regular fee ₹49,999). Say "Job Assistance", not "Career Support".
 - The job plan adds CV, mock interviews, job-ready kit, interview scheduling with hiring partners (user, 28 Dec: this, not "profile shared"; logos shown) and the WhatsApp job community. The other 4 bonuses are in both.
 - Each page talks only to its own reader: students, parents, professionals. No "working people" or "business owners" on the students page.
-- Website branch `academy-two-plans`; needs the user's yes. Order: 1. add the new amounts to the leads sheet's Apps Script (README, `PAID`) and its Status dropdown,
-  2. put the pages live, 3. publish ads only after both. Ad images and the text of all seven demo drafts say ₹40,000 since 28 Dec, and the text adds "₹30,000 without job assistance".
+- **Live on the website since 28 Dec** (user approved). Still to do by the user: the new amounts in the leads sheet's Apps Script (README, `PAID`) and its Status dropdown.
+  Until then a course payment shows in Razorpay but its row stays New; ₹299 is not affected. Then publish the ads, only with a yes.
 - The old price, ₹35,000, was never told to anybody (user, 28 Dec), so no one keeps it.
 - Confirmed by the user, 28 Dec: ₹49,999 is the regular fee; the hiring partners are fine with their logos; toppers get the fee back on both plans.
 - "Interview scheduling with our hiring partners" everywhere, never "profile shared" (user, 28 Dec). Still old: the voices of `teen-phone.mp4` and `seedhi-baat.mp4` (ads on hold) say the profile is sent, so they need new lines before use.
