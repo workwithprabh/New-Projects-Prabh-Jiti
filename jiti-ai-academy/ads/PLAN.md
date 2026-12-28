@@ -16,7 +16,8 @@ Checked on the live site at phone size: all 3 pages, form, ad details saved with
 3. One real booking: fill the form and pay ₹299, then check the sheet row, the Meta events and the refund. Meta has only ever received `PageView`,
    and both campaigns optimise for `Lead`, so a real `Lead` must arrive first. Also ask Razorpay if a single ₹40,000 payment is within the account's limit.
 4. New batch date: pages say 9 Jan, the same day as the first demo. Suggested 16 Jan.
-5. Is Teleperformance a hiring partner? It is in the partner row at the top of the 3 pages (inside "+2 more" on phones) and in `student-ad`, but not in the fee cards or the other videos.
+5. Teleperformance **is** a hiring partner (user, 28 Dec). Website branch `academy-teleperformance` adds it to every partner list on the 3 pages; needs the user's yes to go live.
+   The ads stay as they are: the partners they show are all correct.
 6. `student-ad`: leave out of the launch until its wording, logo and captions are fixed and the student agrees. The other ads can run without it.
 7. The student list behind "86% of 160+ placed", which is on all 3 pages.
 8. Ads say the demo is "har Saturday", but there is no class on 2 Jan. The pages show 9 Jan. Fine to run; reword if people ask.
@@ -124,7 +125,7 @@ Not made: the two parents statics.
   - `parents-ad`: "Bachche ko job-ready banaiye: digital marketing + AI."
   - All four videos end with "Job assistance milegi, guarantee nahi. Hire karna company ka faisla hai."
 - **Reels cover (28 Dec):** Instagram Reels lays Meta's headline card over everything below y=1400 of the 1920 frame. `hiring-ad`, `working-ad` and `parents-ad`
-  are exported again with captions and cards above it (same voices), five partner logos (Teleperformance out until the user confirms it) and the job assistance list on screen from the start.
+  are exported again with captions and cards above it (same voices), five partner logos (Teleperformance was left out; the user confirmed it as a partner on 28 Dec) and the job assistance list on screen from the start.
   All three are in the Meta draft (28 Dec, user approved), not published. The small labels at the bottom and the ₹299 strip are still covered in Reels.
   **Open:** `student-ad` still has low captions, "Placement Assistance" and the Teleperformance logo; its source is not in this repo.
 - Always fill the ad's description field (now "With job assistance"). Left empty, Meta fills it with text from the website.
