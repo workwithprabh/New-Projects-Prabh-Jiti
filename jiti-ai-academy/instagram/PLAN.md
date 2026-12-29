@@ -20,7 +20,7 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Friday 25 Dec, **posted** | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | TIFFIN | Strongest story, for freshers; opens the page |
 | Saturday 26 Dec, **posted** | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | GATE | For people with a job |
 | Sunday 27 Dec, **posted** | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
-| Tuesday 29 Dec (missed on Monday: the scheduled task was read a day late) | Achaar | CV | Two reels after Do Tiffin |
+| Tuesday 29 Dec, **posted** (missed on Monday: the scheduled task was read a day late) | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | CV | Two reels after Do Tiffin |
 | Wednesday 30 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
 | Thursday 31 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
 
@@ -116,10 +116,11 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 |---|---|---|---|---|---|---|---|---|---|
 | 25 Dec 2026, evening | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | Ghar wale | 24 | 2,347 | 1,770 | 53 s of 139 s | 1 | 1 | |
 | 26 Dec 2026, 8 pm | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | | 24 | 1,658 | 1,240 | 34 s of 113 s | 0 | 3 | |
-| 27 Dec 2026, 8 pm | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | | 46 | 28,097 | 20,649 | 61 s of 126 s | 17 | 41 | |
+| 27 Dec 2026, 8 pm | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | | 48 | 28,184 | 20,702 | 61 s of 126 s | 17 | 41 | |
+| 29 Dec 2026, 8 pm | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | | | | | | | | |
 
 Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
 
 Gate Number Do after 24 hours, also: 26 likes, 0 comments, skip rate 23.3%, 2 followers on the page. Views of both reels almost stop after the first day (Do Tiffin: 2,347 at 24 hours, 2,359 at 48).
 
-Recorded Call after 46 hours, also: 619 likes, 1 comment, skip rate 16.6%, 7 followers on the page. Best of the three on every number.
+Recorded Call after 48 hours, also: 620 likes, 1 comment, skip rate 16.6%, 8 followers on the page. Best of the three on every number.
