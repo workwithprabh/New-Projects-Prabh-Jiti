@@ -20,13 +20,13 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Friday 25 Dec, **posted** | [Do Tiffin](https://www.instagram.com/reel/DhX_EN-A3eF/) | TIFFIN | Strongest story, for freshers; opens the page |
 | Saturday 26 Dec, **posted** | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | GATE | For people with a job |
 | Sunday 27 Dec, **posted** | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
-| Monday 28 Dec, **not posted**: the scheduled task ran only on 29 Dec, 6:30 pm. New day to be decided by the user | Achaar | CV | Two reels after Do Tiffin |
-| Tuesday 29 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
-| Wednesday 30 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
+| Tuesday 29 Dec (missed on Monday: the scheduled task was read a day late) | Achaar | CV | Two reels after Do Tiffin |
+| Wednesday 30 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
+| Thursday 31 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
 
 - To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.
-- After 30 December new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 29 December; the "Dadi" film (`posts/dadi/`) is approved for 30 December. Nothing is ready for 31 December.
+- After 31 December new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 30 December; the "Dadi" film (`posts/dadi/`) is approved for 31 December. Nothing is ready for 1 January.
 - Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
 - With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
 - DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.
