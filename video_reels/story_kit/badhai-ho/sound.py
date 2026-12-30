@@ -21,7 +21,7 @@ def claps(a, b, vol=.05):  # many hands
 def horn(x, f, d, vol): put(np.clip(3 * tone(f, d, .6, (1, .8, .7, .5)), -1, 1) * np.clip(np.linspace(0, 12, int(d * SR)), 0, 1)[:len(tone(f, d, .6))], x, vol)
 def drum(x, vol=.12): thud(x, vol); put(tone(180, .16, 16, (1, .5)), x + .02, vol * .5)
 
-cloth(.05, .05, .6); cloth(v(1.3), .03, .5)  # the banner in the wind
+cloth(.02, .12, .35); thud(.16, .16); cloth(.42, .06, .4); cloth(.75, .04, .5)  # the banner falls open
 claps(v(2.55), v(5.15)); [drum(v(2.6) + .33 * i, .1) for i in range(8)]
 thud(v(5.2), .08)
 for i in range(2): put(tone(425, .3, 3), v(8.05) + .4 * i, .03)  # it rings
@@ -31,7 +31,7 @@ cloth(v(16.55), .05); put(hiss(.1, 300, 1600, 30), v(17.17), .12); thud(v(17.17)
 for i in range(6): put(hiss(.06, 500, 2200, 40), v(17.7) + .47 * i, .03)
 paper(v(20.95), .06); put(hiss(.7, 1200, 5000, 1.5), v(21.9), .05); [put(tone(520 + 60 * i, .07, 26), v(22.95) + .09 * i, .035) for i in range(5)]; thud(v(23.4), .1)
 put(tone(880, .3, 9), v(24.0), .03); put(tone(1175, .3, 9), v(24.5), .03); put(tone(660, .25, 9), v(29.6), .03)
-[key(v(38.6) + .075 * i, .05) for i in range(6)]; put(tone(1320, .1, 18), v(39.05), .035); [key(x, .02) for x in np.arange(v(40.5), v(43.1), .07)]
+[key(x, .03) for x in np.arange(v(36.6), v(38.4), .15)]; put(tone(1320, .1, 18), v(38.95), .035); [key(x, .02) for x in np.arange(v(40.5), v(43.1), .07)]
 cloth(v(45.45), .04); [put(hiss(.05, 900, 3000, 40), v(45.9) + .26 * i, .03) for i in range(5)]  # he scratches his head
 [step(v(x), .09) for x in (47.75, 48.2, 48.65, 49.1)]; put(tone(140, .1, 20, (1, .5)), v(49.35), .06); [put(tone(210 + 14 * i, .08, 26, (1, .5)), v(49.5) + .24 * i, .06) for i in range(6)]
 [step(v(x), .06) for x in (52.0, 52.45, 52.9)]

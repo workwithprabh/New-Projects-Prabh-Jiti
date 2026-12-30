@@ -39,7 +39,9 @@ const cans = p => CANS.forEach((c, i) => place(c, [p[0] + (i ? .42 : -.42), 0, p
 function crowd(t, clap) { // the whole lane is happy for him
   const j = k => .03 * Math.abs(wave(t * 6 + k)); A.pose({ at: [-.82, j(1), -.05], yaw: .5, look: [.5, 0], brow: .5, mood: 'smile', shut: wink(t, 2), ...(clap ? CLAP(t) : IDLE) }); U.pose({ at: [.82, j(2), -.05], yaw: -.5, look: [-.5, 0], brow: .5, mood: 'smile', shut: wink(t, 1), ...(clap ? CLAP(t + .1) : IDLE) }); M.pose({ at: [1.25, j(3), -1.0], yaw: -.5, look: [-.5, 0], brow: .5, mood: 'smile', ...CLAP(t + .2) }); P1.pose({ at: [-1.2, j(4), -1.0], yaw: .5, look: [.5, 0], brow: .6, mood: 'smile', ...CLAP(t + .15) });
 }
-function hook(t) { const c = t > v(2.6) && t < v(5.3); lane0(t, SAID0, S, ...(c ? [A, U, M, P1] : [])); if (c) { crowd(t, true); throws(t, v(2.55)); } S.pose({ ...FROZEN, look: [c ? .5 * wave(t * 3) : 0, .05], shut: !c && t > 1.4 && wink(t), head: [0, c ? .15 * wave(t * 3) : 0, 0] }); if (t > v(5.3)) S.pose({ ...FROZEN, look: [0, mix(.6, 0, on(t, 5.9, 6.4))], head: [mix(-.18, 0, on(t, 5.9, 6.4)), 0, 0], mood: t > v(7.0) ? 'sad' : undefined }); }
+function hook(t) { // the banner falls open over his head
+  const c = t > v(2.6) && t < v(5.3), drop = t < 1.4 ? Math.exp(-t * 3.4) * Math.cos(t * 10) : 0; lane0(t, SAID0, S, ...(c ? [A, U, M, P1] : [])); L.banner.rotation.x += Math.max(-.12, 1.0 * drop); if (c) { crowd(t, true); throws(t, v(2.55)); } S.pose({ ...FROZEN, look: [c ? .5 * wave(t * 3) : 0, .05], shut: !c && t > 1.4 && wink(t), head: [0, c ? .15 * wave(t * 3) : 0, 0] }); if (t < 1.9) { const up = ramp(t, .1, .3) * (1 - ramp(t, 1.45, 1.75)); S.pose({ ...FROZEN, at: [0, -.05 * Math.exp(-t * 5) * Math.sin(t * 12), .1], look: [0, mix(.05, .75, up)], head: [-.22 * up, 0, 0], shut: false, l: mix3(IDLE.l, [.32, 1.0, .2], up), r: mix3(IDLE.r, [-.32, 1.0, .2], up) }); }
+  if (t > v(5.3)) S.pose({ ...FROZEN, look: [0, mix(.6, 0, on(t, 5.9, 6.4))], head: [mix(-.18, 0, on(t, 5.9, 6.4)), 0, 0], mood: t > v(7.0) ? 'sad' : undefined }); }
 function sweet(t) { // every door has had its laddoo
   lane0(t, SAID0, P1, A, U, M, BOX, ...PILE, ...BALLS); const chew = k => .25 + .25 * wave(t * 9 + k); BALLS.forEach((b, i) => { const p = [A, U, M][i], at = [[-.72, 0, -.05], [.74, 0, -.05], [1.15, 0, -1.1]][i]; p.pose({ at, yaw: [.35, -.35, -.3][i], look: [0, .1], brow: .5, talk: chew(i * 2), shut: wink(t, i), l: IDLE.l, r: [-.12, 1.42, .32] }); place(b, p.near(-.11, 1.49, .36)); });
   P1.pose({ at: [.02, .02 * Math.abs(wave(t * 6)), .2], look: [.3 * wave(t * 2), .1], brow: .7, mood: 'smile', l: [.13, 1.02, .4], r: [-.13, 1.02, .4] }); place(BOX, P1.near(0, .98, .46)); BOX.lid(1); PILE.forEach((b, i) => { place(b, [-.42 + .3 * i, .01, .75 + .1 * (i % 2)], [0, .4 * i, 0]); b.lid(1); b.children.forEach(c => { if (c.geometry?.type === 'SphereGeometry') c.visible = false; }); });
@@ -86,11 +88,11 @@ function passes(t) { // not one word
   lane0(t, SAID1, P2, F); const turn = on(t, 116.75, 117.1), k = on(t, 117.2, 118.5), pat = on(t, 117.3, 117.6) * (1 - on(t, 117.85, 118.15)); P2.specs(t < v(116.9)); P2.on.position.y = .025; const z = mix(.15, 1.4, k); P2.pose({ at: [mix(-.38, -.55, k), 0, z], yaw: mix(Math.PI + .3, .15, turn), step: .3 * wave(t * 7) * (k > 0 && k < 1 ? 1 : 0), look: [mix(0, .4, turn) * (1 - k), -.1], brow: .4, shut: false, l: mix3(IDLE.l, [.42, 1.32, .12], pat), r: IDLE.r }); F.pose({ at: [.4, 0, .45], yaw: -.35, look: [mix(-.6, -.1, on(t, 117.9, 118.2)), mix(0, -.6, on(t, 117.9, 118.2))], brow: 1, mood: 'sad', shut: false, ...IDLE });
 }
 function next(t) { // one more line
-  lane0(t, SAID2, S); const k = on(t, 118.3, 119.4), up = on(t, 119.5, 119.9), glad = t > v(124.35); S.pose({ at: [mix(.9, 0, k), 0, .1], yaw: mix(-1.1, 0, on(t, 119.0, 119.4)), step: .3 * wave(t * 7) * (k < 1 ? 1 : 0), look: glad ? [0, .1] : [0, .1], brow: glad ? .8 : .5, mood: glad ? 'smile' : undefined, shut: glad && t > v(124.9) && t < v(125.05), head: [0, 0, 0], cry: glad ? .3 : 0, ...IDLE }); if (up > .1 && !glad) S.pose({ at: [0, 0, .1], yaw: Math.PI, look: [0, .6], head: [-.3 * up, 0, 0], ...IDLE });
+  lane0(t, SAID2, S); const k = on(t, 118.3, 119.4), up = on(t, 119.5, 119.9), glad = t > v(124.35); S.pose({ at: [mix(.9, 0, k), 0, .1], yaw: mix(-1.1, 0, on(t, 119.0, 119.4)), step: .3 * wave(t * 7) * (k < 1 ? 1 : 0), look: glad ? [0, .1] : [0, .1], brow: glad ? .8 : .5, mood: glad ? 'smile' : undefined, shut: glad && t > v(125.1) && t < v(125.25), head: [0, 0, 0], cry: glad ? .3 : 0, ...IDLE }); if (up > .1 && !glad) S.pose({ at: [0, 0, .1], yaw: Math.PI, look: [0, .6], head: [-.3 * up, 0, 0], ...IDLE });
 }
 function passer(t) { // he does not look up either
   lane0(t, SAID2, S, U); const k = on(t, 125.4, 127.2), shake = on(t, 127.3, 127.6) * (1 - on(t, 129.3, 129.6)), go = on(t, 129.5, 131.5), pt = on(t, 129.0, 129.4) * (1 - on(t, 131.0, 131.4)), end = t > v(131.0), x = mix(mix(1.5, .45, k), -1.6, go), z = mix(.1, .75, on(t, 129.4, 130.1)), walk = (k > 0 && k < 1) || (go > 0 && go < 1); U.pose({ at: [x, 0, z], yaw: mix(mix(-1.4, -.5, on(t, 126.9, 127.3)), -1.5, on(t, 129.4, 129.8)), step: walk ? .32 * wave(t * 7) : 0, look: [go > 0 ? 0 : -.5, 0], brow: .7, mood: said(t, 127.1, 129.5) > .08 ? undefined : 'smile', talk: said(t, 127.1, 129.5), shut: false, l: go > .05 ? [.5, 1.6 + .05 * wave(t * 12), .1] : IDLE.l, r: mix3(IDLE.r, [-.2, 1.3 + .05 * wave(t * 13), .5], shake) });
-  S.pose({ at: [-.25 * (1 - on(t, 130.3, 131.0)), 0, .1], yaw: mix(.4, 0, on(t, 130.3, 131.0)), look: end ? [0, .05] : go > 0 ? [mix(.6, -.8, go), -.05] : [.5, 0], brow: end ? .6 : 1, mood: end ? 'smile' : undefined, talk: .5 * on(t, 129.1, 129.3) * (1 - on(t, 130.2, 130.4)), shut: end && t > v(132.0) && t < v(132.15), head: [0, 0, end ? .06 : 0], l: mix3(IDLE.l, [.3, 1.66, .16], pt), r: IDLE.r });
+  S.pose({ at: [-.25 * (1 - on(t, 130.3, 131.0)), 0, .1], yaw: mix(.4, 0, on(t, 130.3, 131.0)), look: end ? [0, .05] : go > 0 ? [mix(.6, -.8, go), -.05] : [.5, 0], brow: end ? .6 : 1, mood: end || t < v(127.2) ? 'smile' : undefined, talk: .5 * on(t, 129.1, 129.3) * (1 - on(t, 130.2, 130.4)), shut: end && t > v(132.0) && t < v(132.15), head: [0, 0, end ? .06 : 0], l: mix3(IDLE.l, [.3, 1.66, .16], pt), r: IDLE.r });
 }
 
 /* ---------- at home, the road, the print shop ---------- */
@@ -101,7 +103,7 @@ function mouthful(t) { // the truth, and a laddoo
 const RO = road(), PR = papa(RO), CR = phone(RO), BUB = quad(RO, 1.06, .445, SAYS, [0, 0, 0]); CR.scale.setScalar(.62); BUB.renderOrder = 9;
 function hears(t) { SAYS.redraw({ horn: t }); const joy = on(t, 13.75, 14.05), b = on(t, 12.45, 12.75); RO.bus.position.set(mix(4.6, -4.2, clamp((t - v(12.2)) / 2.4)), .02 * Math.abs(wave(t * 14)), -2.7); RO.auto.position.set(mix(-3, 3.4, clamp((t - v(12.6)) / 2.2)), 0, -1.5); PR.pose({ at: [0, .1 + .05 * joy * Math.abs(wave(t * 9)), .2], look: [.1, .1], brow: mix(-.7, 1.1, joy), mood: joy > .5 ? 'smile' : undefined, talk: joy > .5 ? 0 : .15, shut: joy < .3 && t > v(12.6), head: [0, 0, .06], l: [.27, 1.6, .1], r: [-.27, 1.56, .08] }); CR.visible = true; place(CR, PR.near(-.24, 1.6, .06), [0, -1.35, .12]); BUB.visible = b > .02; BUB.scale.setScalar(Math.max(.02, b)); BUB.position.set(0, 2.36, .2); }
 const PS = press(), PQ = papa(PS), PW = boss(PS, '#6b7a5c', '#1d1a1c', { skin: '#a06b42', tie: '#6b7a5c' });
-function prints(t) { write(SAID0); PS.out(mix(.35, 1, clamp((t - v(14.65)) / .5))); PQ.pose({ at: [.5, .03 * Math.abs(wave(t * 9)), .7], yaw: -.3, look: [-.4, .3], brow: 1, mood: 'smile', shut: false, ...CLAP(t) }); PW.g.visible = false; }
+function prints(t) { write(SAID0); PS.out(mix(.35, 1, clamp((t - v(14.65)) / .5))); PQ.pose({ at: [-.62, .03 * Math.abs(wave(t * 9)), .5], yaw: .35, look: [.4, .3], brow: 1, mood: 'smile', shut: false, ...CLAP(t) }); PW.g.visible = false; }
 
 /* ---------- Friday ---------- */
 const O = office(), SIR = boss(O, '#3f4f6f', '#33302f', { glasses: true, tie: '#7c2f3b' }), SO = sonu(O, true), PAD = box(O, [.27, .008, .37], flat('#fffdf6'), [0, .66, .1]), BIRO = limb(O, [0, 0, 0], [0, .14, 0], .008, '#23409a'), CO = phone(O), oAll = [SIR, SO, PAD, BIRO, CO]; O.desk.position.set(0, 0, .05); CO.scale.setScalar(.8);
@@ -122,7 +124,7 @@ function listens(t) { // he looks at the phone, he asks, he stops writing
 
 /* ---------- phone and calendar ---------- */
 function screen(t) { // class, then the AI
-  lane0(t, SAID0); const step = t < v(29.6) ? 0 : t < v(36.6) ? 1 : 2; SCR.redraw({ step, now: t, title: on(t, 24.5, 24.9), what: on(t, 26.7, 27.2), talk: step === 1 ? said(t, 32, 33.8) : 0, q: on(t, 39.05, 39.3), a: clamp((t - v(40.5)) / 2.6), b: on(t, 34.2, 34.7) }); use(TALL); HG(holds(t));
+  lane0(t, SAID0); const step = t < v(29.6) ? 0 : t < v(36.6) ? 1 : 2; SCR.redraw({ step, now: t, title: 1, what: on(t, 26.7, 27.2), talk: step === 1 ? said(t, 32, 33.8) : 0, q: 1, a: clamp((t - v(40.5)) / 2.6), b: on(t, 34.2, 34.7) }); use(TALL); HG(holds(t));
 }
 function calendar(t) { only(hAll); const r = clamp((t - v(21.9)) / .7), n = clamp((t - v(22.9)) / .45), away = on(t, 22.65, 22.9); CAL.redraw({ ring: r, count: n }); use(PLAN, RED_PEN); place(PLAN, [0, 0, 0], [-.04, 0, .006 * wave(t * 1.1)]); const a = -2.4 + 6.5 * r, x = -.25 + (310 + 288 * Math.cos(a)) / 2000, y = .3875 - (902 + 76 * Math.sin(a)) / 2000, h = mix3([x, y, .03], [.12, -.6, .1], Math.max(away, 1 - on(t, 21.5, 21.85))); place(RED_PEN, [h[0] + .017, h[1] - .06, h[2] + .03]); RED_PEN.quaternion.setFromUnitVectors(V(0, 1, 0), V(-.25, .92, -.3).normalize()); HG({ l: [-.4, -.6, 0], r: [h[0] + .035, h[1] - .125, h[2] + .055], thumb: [-.02, .06, .02] }); }
 
@@ -143,7 +145,8 @@ const SHOTS = [
   [v(20.9), H, calendar, WALL, 0, DAY],
   [v(23.95), L, screen, HELD, 0, DAY],
   [v(33.75), L, nothas_, 0, 0, DAY],
-  [v(36.45), L, screen, HELD, 0, EVE],
+  [v(36.45), H, asksAI, g([36.4, -.1, 1.5, 1.7, 0, 1.36, -.4, 50], [39.0, -.06, 1.5, 1.45, 0, 1.38, -.4, 50]), 0, EVE],
+  [v(38.95), L, screen, HELD, 0, EVE],
   [v(44.4), L, nothas, g([44.3, ...WIDE], [47.6, 0, 1.0, 4.0, 0, 1.88, -.6, 53]), 0, EVE],
   [v(47.5), L, climbs, g([47.4, 0, 1.1, 4.5, 0, 1.7, -.6, 53], [49.3, 0, 1.1, 4.4, 0, 1.75, -.6, 53], [51.9, 0, 1.2, 4.0, 0, 2.05, -.6, 53]), 0, NIGHT2],
   [v(51.85), L, morning, g([51.8, ...WIDE], [54.3, ...WIDE2]), 0, MORNING],
@@ -176,14 +179,17 @@ const SHOTS = [
   [v(116.7), L, passes, g([116.6, ...NEAR], [118.3, ...NEAR2]), 0, EVE],
   [v(118.2), L, next, g([118.1, ...WIDE], [120.6, ...NEAR]), 0, MORNING],
   [v(120.6), L, small2, g([120.5, 0, 2.2, 1.7, 0, 2.4, -.6, 50], [121.8, 0, 2.2, 1.6, 0, 2.38, -.6, 50], [122.6, 0, 2.2, 1.55, 0, 2.36, -.6, 50], [124.6, 0, 2.2, 1.48, 0, 2.36, -.6, 50]), 0, MORNING],
-  [v(124.45), L, next, g([124.4, 0, 1.4, 1.6, 0, 1.64, -.4, 49], [125.5, 0, 1.4, 1.5, 0, 1.64, -.4, 49]), 0, MORNING],
-  [v(125.4), L, passer, g([125.3, ...NEAR], [129.4, ...NEAR2], [131.4, ...WIDE], [133.4, 0, 1.0, 4.2, 0, 1.86, -.6, 53]), 0, MORNING],
+  [v(124.45), L, next, g([124.4, 0, 1.4, 1.6, 0, 1.64, -.4, 49], [126, 0, 1.4, 1.45, 0, 1.64, -.4, 49]), 0, MORNING],
+  [v(125.95), L, passer, g([125.3, ...NEAR], [129.4, ...NEAR2], [131.4, ...WIDE], [133.4, 0, 1.0, 4.2, 0, 1.86, -.6, 53]), 0, MORNING],
 ];
 function nothas_(t) { lane0(t, SAID0); }
 function almost2(t) { const k = clamp((t - v(93.5)) / 1.6); almost(v(71.6) + 4.0 * 0 + mix(3.4, 4.0, k)); lane0(t, HOT, P2, S); }
 function small2(t) { lane0(t, SAID2); }
 SHOTS.splice(10, 1, [v(33.75), H, blank, g([33.7, 0, 1.5, 1.5, 0, 1.4, -.4, 50], [36.4, 0, 1.5, 1.2, 0, 1.42, -.4, 48]), 0, HOME]);
 function blank(t) { only(hAll, SH, CH); const low = on(t, 35.0, 35.5); SH.pose({ at: [0, 0, -.4], look: [0, mix(-.4, -.7, low)], brow: 1, mood: low > .4 ? 'sad' : undefined, talk: .4 * on(t, 34.0, 34.2) * (1 - on(t, 34.6, 34.8)), shut: false, head: [.08 + .08 * low, 0, 0], l: [.08, 1.2, .4], r: [-.08, 1.2, .4] }); place(CH, SH.near(0, 1.24, .42), [-.5, 0, 0]); }
+function asksAI(t) { // typing, then waiting for the answer
+  only(hAll, SH, CH); const tap = t < v(38.5) ? wave(t * 21) : 0; SH.pose({ at: [0, 0, -.4], look: [0, -.55], brow: .5, shut: wink(t), head: [.12, 0, 0], l: [.09, 1.14, .4], r: [-.07 + .02 * tap, 1.17 + .025 * tap, .43] }); place(CH, SH.near(.03, 1.18, .4), [-.5, 0, 0]);
+}
 const SUBS = [
   [0, 1.5, 'Poori gali mein,<br><b>Sonu</b> ka'], [1.5, 2.65, '<b>banner</b> laga tha.'], [2.75, 4.0, '"<b>Badhai ho Sonu!</b>'], [4.0, 5.1, '<b>Naukri</b> lag gayi."'], [5.4, 6.8, 'Sonu ki naukri...'], [6.8, 7.9, '<b>lagi nahi thi.</b>'],
   [8.25, 9.4, 'Usne phone pe,'], [9.4, 10.6, 'bas <b>itna</b> kaha tha.'], [10.75, 12.4, '"Papa, <b>interview</b><br>lag gaya."'], [12.8, 13.8, 'Papa ne sirf,'], [13.8, 15.3, '"<b>lag gaya</b>" suna.'], [15.65, 17.4, 'Sonu <b>sach</b> bolne<br>hi wala tha.'], [17.6, 18.7, 'Tab tak Papa,'], [18.7, 20.9, 'poori gali mein<br><b>mithai</b> baant chuke the.'], [21.1, 21.9, 'Aur <b>interview?</b>'], [22.0, 22.8, '<b>Shukravaar</b> ko.'], [22.95, 23.9, '<b>Paanch din</b> baad.'],
