@@ -1,6 +1,6 @@
-# Badhai Ho Sonu: waits for a yes on the film
+# Badhai Ho Sonu: approved
 
-**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 13 s, made 30 Dec 2026, corrected and rendered again the same day after a hard check (lips closed while the storyteller speaks, home behind the phone, two sides of the office). **Not approved for posting yet.** Keep it at least a week after "Do Tiffin" (25 Dec): Friday 1 January 2027 or later.
+**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 13 s, made 30 Dec 2026, corrected and rendered again the same day after a hard check (lips closed while the storyteller speaks, home behind the phone, two sides of the office). **Approved by the user the same day ("Approve Sonu and Dadi"): goes out Friday 1 January 2027, 8 pm India time.**
 
 - DM keyword: **BANNER**
 - Reel name for tracking: `badhai-ho`

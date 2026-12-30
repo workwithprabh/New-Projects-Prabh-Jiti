@@ -1,6 +1,6 @@
 # Dadi Ko Sunai Nahi Deta: approved
 
-**Status:** script approved 25 Dec 2026, all voices approved 26 Dec 2026. Film `film.mp4`, 2 min 13 s, made 26 Dec 2026, corrected the same day after the user's hard check (machine shown and named at the start, several times of day, quiet lines raised). The new film approved by the user the same day ("Approve Dadi for Wed"): goes out Thursday 31 Dec 2026, 8 pm India time (moved by the user, 29 Dec).
+**Status:** script approved 25 Dec 2026, all voices approved 26 Dec 2026. Film `film.mp4`, 2 min 13 s, made 26 Dec 2026, corrected the same day after the user's hard check (machine shown and named at the start, several times of day, quiet lines raised). The new film approved by the user the same day ("Approve Dadi for Wed"): goes out Thursday 31 Dec 2026, 8 pm India time (moved by the user, 29 Dec). Lips corrected on 30 Dec (Kavya no longer seems to speak with the storyteller's voice); that film approved the same day ("Approve Sonu and Dadi").
 
 - DM keyword: **DADI**
 - Reel name for tracking: `dadi`
