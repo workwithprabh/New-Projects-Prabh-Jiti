@@ -7,6 +7,8 @@ from sfx import *
 END = 138.5
 fx, music, rng, voice = start(END, sys.argv[1])
 v = lambda x: x + .3  # same as film.js
+voice = voice.copy()
+for a, b, k in ((19.0, 20.25, 1.55), (79.05, 80.65, 1.3)): voice[int(a * SR):int(b * SR)] *= k  # two lines that were too quiet for a phone
 
 # places: the shop, home at night, home by day. Nothing at all while the token turns, and after she says it
 shop = sum(gate(v(a), v(b)) for a, b in ((-.3, 12.9), (27.2, 37.7), (41.8, 43.3), (46.5, 76.3), (104.5, 108.9), (110.7, 115.5), (136.3, 138.2))); night = gate(v(13), v(20.3)) + gate(v(118.8), v(130)); day = gate(v(76.4), v(85.4)) + gate(v(87.6), v(97.2)) + gate(v(99.6), v(104.4)) + gate(v(109), v(110.6)) + gate(v(115.6), v(118.6)) + gate(v(130.1), v(136.2))

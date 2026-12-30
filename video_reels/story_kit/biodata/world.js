@@ -83,7 +83,7 @@ export const shop = () => {
 };
 export const nook = () => { // the corner nobody looks at
   const g = set(); box(g, [4, 7, .1], WALL, [0, 3.45, -1.2]); box(g, [.1, 7, 4], '#cbbcd6', [-1.05, 3.45, .5]); box(g, [4, .1, 4], FLOOR, [0, -.05, .5]); box(g, [4, .12, .05], '#c3b2cf', [0, .06, -1.13]); limb(g, [-.9, 1.86, -.75], [1.3, 1.86, -.75], .018, '#8b93a0');
-  g.k = Array.from({ length: 5 }, (_, i) => { const m = kurta(g); m.position.set(0, 1.8, -.75); return m; }); g.web = group(g); const W = flat('#ffffff'); for (let i = 0; i < 5; i++) { const a = -i * P2 / 4; limb(g.web, [-.88, 2.3, -1.12], [-.88 + .5 * Math.cos(a), 2.3 + .5 * Math.sin(a), -1.12], .003, W); } for (const r of [.18, .3, .42]) for (let i = 0; i < 4; i++) { const a = -i * P2 / 4, b = -(i + 1) * P2 / 4; limb(g.web, [-.88 + r * Math.cos(a), 2.3 + r * Math.sin(a), -1.12], [-.88 + r * Math.cos(b), 2.3 + r * Math.sin(b), -1.12], .0025, W); } return g;
+  g.k = Array.from({ length: 5 }, (_, i) => { const m = kurta(g); m.position.set(0, 1.8, -.75); return m; }); return g;
 };
 export const counter = () => { // where parcels leave
   const g = set(); box(g, [6, 7, .1], WALL, [0, 3.45, -1.6]); box(g, [6, .1, 7], FLOOR, [0, -.05, 1.5]); for (let r = 0; r < 3; r++) { box(g, [2.7, .05, .34], '#8a6a4f', [0, 1.35 + r * .52, -1.4]); for (let i = 0; i < 6; i++) for (let k = 0; k < 2 + (R(i * 7 + r) > .5); k++) { const f = fold(g, ['#7fa08c', '#c78f6a', '#8a6aa8', '#c9b7a0', '#6f8fb0', '#b7747e'][(i * 5 + r * 2 + k) % 6]); f.position.set(-1.1 + i * .44, 1.4 + r * .52 + k * .055, -1.38); } }
@@ -99,7 +99,7 @@ export const guests = () => { // behind the visitors: a window
   g.table = group(g); box(g.table, [1.1, .04, .42], '#8a5a3c', [0, .4, 0]); for (const x of [-.48, .48]) for (const z of [-.16, .16]) box(g.table, [.045, .38, .045], '#754a31', [x, .19, z]); g.table.position.set(0, 0, .3); return g;
 };
 export const hosts = () => { // behind Komal and Mummy: a clock and a shelf
-  const g = room('#e6c8ac'); couch(g, '#a9705e', '#965f4f', '#bf8772'); cyl(g, .2, .2, .05, '#7a4f35', [-.55, 2.25, -1.42], { rot: [P2, 0, 0] }); cyl(g, .17, .17, .06, '#fffdf6', [-.55, 2.25, -1.42], { rot: [P2, 0, 0] }); limb(g, [-.55, 2.25, -1.38], [-.55, 2.36, -1.38], .008, INK); limb(g, [-.55, 2.25, -1.38], [-.47, 2.27, -1.38], .008, INK);
+  const g = room('#e6c8ac'); couch(g, '#a9705e', '#965f4f', '#bf8772'); cyl(g, .2, .2, .05, '#7a4f35', [-.55, 2.25, -1.42], { rot: [P2, 0, 0] }); cyl(g, .17, .17, .06, '#fffdf6', [-.55, 2.25, -1.42], { rot: [P2, 0, 0] }); g.hands = [[0, .11, .08, .02], [.105, 0, -.07, .035]].map(([a, b, c, d]) => [[a, b], [c, d]].map(([x, y]) => limb(g, [-.55, 2.25, -1.38], [-.55 + x, 2.25 + y, -1.38], .008, INK))); g.night = n => g.hands.forEach((h, i) => h.forEach(m => { m.visible = i === +n; })); // two in the afternoon, quarter past nine at night
   box(g, [.95, .05, .24], '#8a5a3c', [.5, 2.02, -1.33]); [['#5f7f96', .14], ['#7fa08c', .2], ['#b9566a', .16]].forEach(([c, h], i) => cyl(g, .055, .045, h, c, [.2 + i * .22, 2.045 + h / 2, -1.33])); for (let i = 0; i < 5; i++) limb(g, [.86, 2.1, -1.33], [.86 + .12 * Math.sin(i * 1.3), 2.32 + .04 * (i % 2), -1.33 + .06 * Math.cos(i)], .014, '#4f9554'); cyl(g, .05, .04, .1, '#c9673f', [.86, 2.1, -1.33]); return g;
 };
 export const door = () => { // the front door, seen from inside. g.open(0..1)

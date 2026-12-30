@@ -83,12 +83,12 @@ function hangs(t) { // and back on its hook
 /* ---------- the corner ---------- */
 const N = nook(), KN = komal(N), CN = [shopper(N, ...SHOP[0]), shopper(N, ...SHOP[2])], AN = aunty(N), CLN = phone(N), nAll = [KN, ...CN, AN, CLN]; CLN.scale.setScalar(.8);
 const rail = n => N.k.forEach((m, i) => { m.visible = i < n; m.position.set(.0 + (i ? .05 * i : 0), 1.8, -.75 - .05 * i); m.rotation.set(0, 0, 0); m.scale.setScalar(1.1); });
-function corner(t) { only(nAll, KN); rail(5); N.web.visible = true; const k = on(t, 36.4, 36.8), p = on(t, 36.85, 37.2); KN.pose({ at: [mix(.85, .5, k), 0, -.35], yaw: -.55, look: [-.55, mix(0, -.5, p)], brow: mix(.4, 1, p), mood: p > .6 ? 'smile' : undefined, shut: false, l: IDLE.l, r: IDLE.r }); KN.hand('r', reachTo(KN, 'r', mix3(KN.near(-.29, .8, .1), [.17, 1.24, -.66], p))); }
+function corner(t) { only(nAll, KN); rail(5); const k = on(t, 36.4, 36.8), p = on(t, 36.85, 37.2); KN.pose({ at: [mix(.85, .5, k), 0, -.35], yaw: -.55, look: [-.55, mix(0, -.5, p)], brow: mix(.4, 1, p), mood: p > .6 ? 'smile' : undefined, shut: false, l: IDLE.l, r: IDLE.r }); KN.hand('r', reachTo(KN, 'r', mix3(KN.near(-.29, .8, .1), [.17, 1.24, -.66], p))); }
 const reachTo = (q, k, at) => { const h = q.to(at), s = V(k === 'l' ? .25 : -.25, 1.2, 0), d = V(...h).sub(s); return d.length() > .575 ? s.add(d.setLength(.575)).toArray() : h; };
-function snaps(t) { only(nAll, KN, CLN); rail(5); N.web.visible = false; KN.pose({ at: [.5, 0, -.35], yaw: -.55, look: [-.3, -.1], brow: .7, mood: 'smile', shut: false, l: [.12, 1.42, .42] }); KN.hand('r', reachTo(KN, 'r', [.17, 1.24, -.66])); place(CLN, KN.near(.1, 1.54, .46), [0, 2.4, 0]); const f = t > v(42.75) && t < v(42.87); if (f) N.k[0].scale.setScalar(1.12); }
+function snaps(t) { only(nAll, KN, CLN); rail(5); KN.pose({ at: [.5, 0, -.35], yaw: -.55, look: [-.3, -.1], brow: .7, mood: 'smile', shut: false, l: [.12, 1.42, .42] }); KN.hand('r', reachTo(KN, 'r', [.17, 1.24, -.66])); place(CLN, KN.near(.1, 1.54, .46), [0, 2.4, 0]); const f = t > v(42.75) && t < v(42.87); if (f) N.k[0].scale.setScalar(1.12); }
 function sells(t) { // five, three, one
-  const a = t > v(46.95), b = t > v(47.8); only(nAll, ...CN); rail(b ? 1 : a ? 3 : 5); N.web.visible = false; const p = (c, side, t0, stay) => { const k = ramp(t, v(t0 - .5), v(t0)), o = ramp(t, v(t0 + stay), v(t0 + stay + .35)); c.pose({ at: [side * mix(1.2, .46, k - o), 0, -.1], yaw: -side * .7, look: [-side * .5, .1], brow: .9, mood: 'smile', shut: false, step: .2 * wave(t * 9), l: [.2, 1.3, .42], r: [-.2, 1.3, .42] }); return o; }; p(CN[0], -1, 46.95, .3); p(CN[1], 1, 47.8, 9); if (a && !b) { N.k[4].visible = true; place(N.k[4], CN[0].near(0, 1.36, .5), [0, .5, 0]); N.k[4].scale.setScalar(.8); } if (b) { N.k[4].visible = true; place(N.k[4], CN[1].near(0, 1.36, .5), [0, -.5, 0]); N.k[4].scale.setScalar(.8); } }
-function last1(t) { only(nAll, AN); rail(1); N.web.visible = false; const k = on(t, 58.25, 58.65), up = on(t, 58.7, 59.1); AN.pose({ at: [mix(.9, .48, k), 0, -.3], yaw: -.55, look: [-.5, .1], brow: .9, mood: 'smile', shut: false, l: IDLE.l, r: IDLE.r }); const y = 1.8 + .06 * up, z = mix(-.75, -.4, up), x = mix(0, .06, up); N.k[0].position.set(x, y, z); N.k[0].rotation.z = .08 * up; const h = on(t, 58.4, 58.7); AN.hand('r', reachTo(AN, 'r', mix3(AN.near(-.29, .8, .1), [x + .16, y - .12, z + .06], h))); AN.hand('l', reachTo(AN, 'l', mix3(AN.near(.29, .8, .1), [x + .2, y - .5, z + .1], h))); }
+  const a = t > v(46.95), b = t > v(47.8); only(nAll, ...CN); rail(b ? 1 : a ? 3 : 5); const p = (c, side, t0, stay) => { const k = ramp(t, v(t0 - .5), v(t0)), o = ramp(t, v(t0 + stay), v(t0 + stay + .35)); c.pose({ at: [side * mix(1.2, .46, k - o), 0, -.1], yaw: -side * .7, look: [-side * .5, .1], brow: .9, mood: 'smile', shut: false, step: .2 * wave(t * 9), l: [.2, 1.3, .42], r: [-.2, 1.3, .42] }); return o; }; p(CN[0], -1, 46.95, .3); p(CN[1], 1, 47.8, 9); if (a && !b) { N.k[4].visible = true; place(N.k[4], CN[0].near(0, 1.36, .5), [0, .5, 0]); N.k[4].scale.setScalar(.8); } if (b) { N.k[4].visible = true; place(N.k[4], CN[1].near(0, 1.36, .5), [0, -.5, 0]); N.k[4].scale.setScalar(.8); } }
+function last1(t) { only(nAll, AN); rail(1); const k = on(t, 58.25, 58.65), up = on(t, 58.7, 59.1); AN.pose({ at: [mix(.9, .48, k), 0, -.3], yaw: -.55, look: [-.5, .1], brow: .9, mood: 'smile', shut: false, l: IDLE.l, r: IDLE.r }); const y = 1.8 + .06 * up, z = mix(-.75, -.4, up), x = mix(0, .06, up); N.k[0].position.set(x, y, z); N.k[0].rotation.z = .08 * up; const h = on(t, 58.4, 58.7); AN.hand('r', reachTo(AN, 'r', mix3(AN.near(-.29, .8, .1), [x + .16, y - .12, z + .06], h))); AN.hand('l', reachTo(AN, 'l', mix3(AN.near(.29, .8, .1), [x + .2, y - .5, z + .1], h))); }
 
 /* ---------- the counter ---------- */
 const CO = counter(), KC = komal(CO), RC = rider(CO), OW = owner(CO), BOX = [parcel(CO), parcel(CO), parcel(CO)], GL = cyl(CO, .05, .04, .16, '#e8f3f7', [0, 0, 0]), PIPE = limb(CO, [0, 0, 0], [0, .24, 0], .008, '#d2382f'), PH = phone(CO), N14 = ['1', '2', '3', '4'].map(s => pill(CO, s, 1.05)), cAll = [KC, RC, OW, ...BOX, GL, PIPE, PH, ...N14];
@@ -102,7 +102,7 @@ function drinks(t) { // thirsty, but the visor stays down
 function opens(t) { // the same helmet. The visor goes up
   only(cAll, RC); const k = on(t, 107.45, 107.95); RC.lid.visor(k); RC.pose({ at: [0, 0, .3], yaw: 0, look: [t > v(108.3) ? .35 * wave((t - v(108.3)) * 5) : 0, 0], brow: .9, mood: t > v(108.2) ? 'smile' : undefined, shut: t > v(108.05) && t < v(108.17), head: [.03, 0, .06 * wave(t * 1.5)], l: IDLE.l, r: k < 1 ? [-.17, mix(1.56, 1.72, k), .4] : mix3([-.17, 1.72, .4], IDLE.r, on(t, 108.0, 108.4)) }); }
 function shuts(t) { // that is why
-  only(cAll, RC, KC); const k = 1 - on(t, 114.65, 114.9); RC.lid.visor(k); RC.pose({ at: [-.38, 0, .3], yaw: .22, look: [mix(.5, .0, on(t, 114.95, 115.2)), 0], brow: 1.1, talk: .3, shut: false, head: [0, .2, 0], l: IDLE.l, r: k > 0 ? [-.12, mix(1.5, 1.7, k), .42] : mix3([-.12, 1.5, .42], IDLE.r, on(t, 115.0, 115.3)) }); KC.pose({ at: [.5, 0, -.1], yaw: mix(.6, -.45, on(t, 114.75, 115.1)), look: [mix(.4, -.5, on(t, 114.75, 115.0)), 0], brow: .5, mood: 'smile', shut: false, ...IDLE }); }
+  only(cAll, RC, KC); const k = 1 - on(t, 114.65, 114.9); RC.lid.visor(k); RC.pose({ at: [-.38, 0, .3], yaw: .22, look: [mix(.5, .0, on(t, 114.95, 115.2)), 0], brow: 1.1, talk: .3, shut: false, head: [0, .2, 0], l: IDLE.l, r: k > 0 ? [-.12, mix(1.5, 1.7, k), .42] : mix3([-.12, 1.5, .42], IDLE.r, on(t, 115.0, 115.3)) }); KC.pose({ at: [.48, 0, .15], yaw: mix(.6, -.45, on(t, 114.75, 115.1)), look: [mix(.4, -.5, on(t, 114.75, 115.0)), 0], brow: .5, mood: 'smile', shut: false, ...IDLE }); }
 
 /* ---------- home: the visitors' side ---------- */
 const G = guests(), AG = aunty(G, true), BG = ladka(G), MG = mummy(G), KF = komal(G, true), LID = helmet(G), HANKY = box(G, [.13, .13, .008], '#fbf3f5', [0, 0, 0]), TF = token(G), CUPS = [cup(G), cup(G)], TC = [cup(G), cup(G)], SW = sweets(G), gAll = [AG, BG, MG, KF, LID, HANKY, TF, ...CUPS, ...TC, SW]; AG.seat();
@@ -149,7 +149,7 @@ function bye(t) { // nobody has said yes, nobody has said no
 
 /* ---------- shots ---------- */
 const g = (...k) => gaze(v, k), still = (...k) => gaze(v, [[-1, ...k], [END, ...k]]), WALLQ = still(0, 1.7, .4, .3, 1.7, -1.5, 50);
-const WIDE = [0, 1.25, 4.1, 0, 1.72, -.6, 53], WIDE2 = [0, 1.25, 3.85, 0, 1.72, -.6, 53], TWO = [0, 1.4, 2.95, 0, 1.58, -.5, 52], TWO2 = [0, 1.4, 2.8, 0, 1.58, -.5, 52], SOFA = [0, 1.45, 2.35, 0, 1.2, -.6, 52], SOFA2 = [0, 1.45, 2.2, 0, 1.2, -.6, 52], CLOSE = [0, 1.55, 1.6, 0, 1.56, -.3, 49], CLOSE2 = [0, 1.55, 1.4, 0, 1.56, -.3, 49];
+const WIDE = [0, 1.3, 3.5, 0, 1.7, -.6, 53], WIDE2 = [0, 1.3, 3.3, 0, 1.7, -.6, 53], TWO = [0, 1.4, 2.95, 0, 1.58, -.5, 52], TWO2 = [0, 1.4, 2.8, 0, 1.58, -.5, 52], SOFA = [0, 1.45, 2.35, 0, 1.2, -.6, 52], SOFA2 = [0, 1.45, 2.2, 0, 1.2, -.6, 52], CLOSE = [0, 1.55, 1.6, 0, 1.56, -.3, 49], CLOSE2 = [0, 1.55, 1.4, 0, 1.56, -.3, 49];
 const BOARD = [.84, 1.55, .38, .84, 1.45, -1.42, 50];
 const V4 = [MORNING, DAY, EVE, NIGHT];
 const SHOTS = [
@@ -169,7 +169,7 @@ const SHOTS = [
   [v(34.0), S, kaash, g([33.9, 0, 1.45, 2.3, 0, 1.5, -.3, 50], [36.3, 0, 1.5, 1.95, 0, 1.52, -.3, 50]), 0, DAY],
   [v(36.25), N, corner, g([36.2, .15, 1.42, 1.9, .17, 1.33, -.7, 52], [37.8, .13, 1.4, 1.65, .17, 1.27, -.7, 52]), 0, EVE],
   [v(37.75), Q, screen, WALLQ, 0, HOME],
-  [v(41.75), N, snaps, g([41.7, .15, 1.42, 1.75, .2, 1.32, -.7, 52], [43.4, .15, 1.42, 1.6, .22, 1.3, -.7, 52]), 0, DAY],
+  [v(41.75), N, snaps, g([41.7, .17, 1.45, 1.8, .22, 1.42, -.7, 52], [43.4, .17, 1.45, 1.65, .24, 1.42, -.7, 52]), 0, DAY],
   [v(43.3), Q, screen, WALLQ, 0, HOME],
   [v(46.5), N, sells, g([46.4, 0, 1.4, 2.7, .02, 1.36, -.7, 53], [48.5, 0, 1.4, 2.5, .02, 1.36, -.7, 53]), 0, MORNING],
   ...[0, 1, 2, 3].map(i => [v(48.4 + .74 * i), CO, visits, g([48, ...TWO], [52, ...TWO2]), 0, V4[i]]),
@@ -206,7 +206,7 @@ const SHOTS = [
   [v(107.2), CO, opens, g([107.1, 0, 1.58, 2.05, 0, 1.5, .2, 49], [109, 0, 1.58, 1.8, 0, 1.47, .2, 49]), 0, PAST],
   [v(108.95), G, helmetOut, g([108.9, ...SOFA], [110.7, ...SOFA2]), 0, DAY],
   [v(110.65), S, sees, g([110.6, 0, 1.6, 2.3, .05, 1.55, -.3, 50], [114.5, 0, 1.6, 2.15, .05, 1.55, -.3, 50]), 0, PAST],
-  [v(114.35), CO, shuts, g([114.3, .05, 1.45, 2.65, .05, 1.52, 0, 50], [115.7, .05, 1.45, 2.5, .05, 1.52, 0, 50]), 0, PAST],
+  [v(114.35), CO, shuts, g([114.3, .08, 1.45, 3.2, .08, 1.52, 0, 50], [115.7, .08, 1.45, 3.05, .08, 1.52, 0, 50]), 0, PAST],
   [v(115.6), G, chai, g([115.5, ...SOFA], [118.8, 0, 1.45, 2.05, 0, 1.2, -.6, 51]), 0, DAY],
   [v(118.75), Q, writer, WALLQ, 0, NIGHT],
   [v(121.5), Q, whatToWrite, g([121.4, ...SOFA], [123.8, ...SOFA2]), 0, NIGHT],
@@ -230,4 +230,4 @@ const SUBS = [
   [130.2, 131.15, 'Aur <b>rishta?</b>'], [131.25, 133.4, 'Jaate hue, ladke ne<br>poochha tha.'], [133.6, 134.7, '"<b>Phir milenge?</b>"'], [134.95, 136.24, '"<b>Roz toh</b> milte ho."'],
 ].map(([a, b, s]) => [a < .1 ? 0 : v(a), v(b), s]);
 export { SHOTS };
-film({ shots: SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(-1); G.table.visible = true; act(t, k); }, ...x]), subs: SUBS, rooms: [S, N, CO, G, Q, D], end: END, lens: .3 });
+film({ shots: SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(-1); G.table.visible = true; Q.night(t < v(30) || t > v(118)); act(t, k); }, ...x]), subs: SUBS, rooms: [S, N, CO, G, Q, D], end: END, lens: .3 });
