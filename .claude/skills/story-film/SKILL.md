@@ -11,7 +11,7 @@ The brand's own rules, facts and approvals always beat this file. The people, se
 ## Order of work, with a stop at each yes
 
 1. **Script.** The user says yes to the words before any credits are spent. Give an honest score, and say what is weak.
-2. **Voice.** One take. Hindi in Devanagari, English in English. Keep the word times. The user listens and says yes.
+2. **Voice.** One take. Hindi in Devanagari, English in English. Keep the word times. Transcribing a fresh ElevenLabs take was free (30 Dec 2026), but transcribing a joined file we uploaded cost about 330 credits a minute: say the price first, or check it with sound levels instead. The user listens and says yes.
 3. **Pauses.** Add silence only where the voice is already silent (find it with ffmpeg `silencedetect`), after the worst moment and before the last line.
 4. **Shot list.** For each voice line: which place, what the hero sees, which object. Write it in take seconds; `v(x)` turns those into film seconds.
 5. **Stills.** At least one from every shot. Look at all of them and fix. Several rounds are normal.
