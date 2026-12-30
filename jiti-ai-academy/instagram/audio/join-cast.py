@@ -66,7 +66,7 @@ FILMS = {
     'biodata': ({'N': 'biodata-narrator', 'Komal': 'biodata-komal', 'Mummy': 'biodata-mummy', 'Aunty': 'biodata-aunty', 'Ladka': 'biodata-ladka', 'Customer': 'student-customer'}, {'Mummy 4.36': 1.5, 'Ladka 2': .9}, [
         ('N', .11, 3.29, .9, 'Shaadi ke biodata mein, Komal manager thi.'), ('N', 4.62, 7.74, .8, 'Asal mein, woh trial room ke bahar khadi rehti thi.'),
         ('N', 8.38, 10.8, .4, 'Din mein teen sau baar, ek hi sawaal.'), ('Komal', .06, 1.2, .6, '"Kitne kapde?"'), ('N', 11.88, 13.57, .9, 'Aur haath mein, ek token.'),
-        ('N', 14.21, 16.12, .5, 'Jhooth, Mummy ne likha tha.'), ('Mummy', .03, 2.31, .4, '"Agle Itwaar, ladke wale aa rahe hain.'), ('Mummy', 2.71, 3.87, .5, 'Ladka bhi manager hai.'), ('Mummy', 4.36, 5.16, 1.0, 'Kuch mat bolna."'),
+        ('N', 14.21, 16.12, .5, 'Jhooth, Mummy ne likha tha.'), ('Mummy', .03, 2.31, .4, '"Agle Itwaar, ladke wale aa rahe hain.'), ('Mummy', 2.71, 3.87, .5, 'Ladka bhi manager hai.'), ('Mummy', 4.36, 5.45, 1.0, 'Kuch mat bolna."'),
         ('N', 16.68, 22.25, .6, 'Komal Jiti AI Academy mein seekhti thi, jahan digital marketing AI ke saath sikhayi jaati hai.'), ('N', 22.86, 23.47, .5, 'Homework mila.'), ('N', 24.01, 25.54, .8, 'Kisi dukaan ka ad banao.'),
         ('N', 26.13, 27.55, .5, 'Komal ne kisi se nahi poochha.'), ('N', 28.03, 31.18, .5, 'Woh roz sunti thi, log kapde wapas kyun karte hain.'), ('Customer', 3.27, 5.45, .9, '"Kaash, ismein pocket hoti."'),
         ('N', 31.71, 33.64, .45, 'AI ne us kurte ka ad banaya.'), ('N', 34.13, 34.95, .45, 'Photo sundar thi.'), ('N', 35.39, 37.04, .8, 'Bas, pocket gayab thi.'), ('N', 37.49, 40.38, .5, 'Komal ne asli photo lagayi, aur teen shabd likhe.'), ('N', 40.9, 42.12, 1.0, '"Ismein pocket hai."'),
@@ -85,6 +85,10 @@ FILMS = {
 # (share kept of a normal pause, speed): these two takes ran to 2:33 and 2:41; the big silences (1.3 s and more) keep 85%
 TIGHT = {'badhai-ho': (.68, 1.05), 'biodata': (.62, 1.05)}
 
+# pitch (1 = as recorded). Komal's put-on deep voice was only 5% deeper than her own; Papa was higher than his son; the boy's first line was nearly twice his soft one,
+# so nobody could know the voice again under the helmet
+PITCH = {'Komal 2.57': .74, 'Papa 0.11': .8, 'Papa 2.34': .8, 'Papa 4.73': .8, 'Ladka 0.11': .75}
+
 
 def main(film):
     takes, level, lines = FILMS[film]; snd = {}; keep, speed = TIGHT.get(film, (1, 1))
@@ -96,6 +100,9 @@ def main(film):
         if keep < 1:
             gap = max(.22, gap * (.85 if gap >= 1.3 else keep))
         x = snd[who]; i, j = max(0, int((a - .05) * R)), min(len(x), int((b + .12) * R)); y = x[i:j].copy()
+        if f'{who} {a:g}' in PITCH:
+            z = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f"apad=pad_dur=0.3,rubberband=pitch={PITCH[f'{who} {a:g}']}", '-f', 'f32le', '-'], input=y.tobytes(), capture_output=True, check=True).stdout, 'f4')
+            y = z[:len(y)].copy(); assert len(y) == j - i
         if who != 'N':   # every line of the others sits at the narrator's level; shouts and whispers move from there
             y *= min(aim / loud(y) * level.get(f'{who} {a:g}', 1), .95 / np.abs(y).max())
         k = 700; y[:k] *= np.linspace(0, 1, k); y[-k:] *= np.linspace(1, 0, k)
