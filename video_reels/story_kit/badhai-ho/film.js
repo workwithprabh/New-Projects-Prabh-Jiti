@@ -40,23 +40,23 @@ function crowd(t, clap) { // the whole lane is happy for him
   const j = k => .03 * Math.abs(wave(t * 6 + k)); A.pose({ at: [-.82, j(1), -.05], yaw: .5, look: [.5, 0], brow: .5, mood: 'smile', shut: wink(t, 2), ...(clap ? CLAP(t) : IDLE) }); U.pose({ at: [.82, j(2), -.05], yaw: -.5, look: [-.5, 0], brow: .5, mood: 'smile', shut: wink(t, 1), ...(clap ? CLAP(t + .1) : IDLE) }); M.pose({ at: [1.25, j(3), -1.0], yaw: -.5, look: [-.5, 0], brow: .5, mood: 'smile', ...CLAP(t + .2) }); P1.pose({ at: [-1.2, j(4), -1.0], yaw: .5, look: [.5, 0], brow: .6, mood: 'smile', ...CLAP(t + .15) });
 }
 function hook(t) { // the banner falls open over his head
-  const c = t > v(2.6) && t < v(5.3), drop = t < 1.4 ? Math.exp(-t * 3.4) * Math.cos(t * 10) : 0; lane0(t, SAID0, S, ...(c ? [A, U, M, P1] : [])); L.banner.rotation.x += Math.max(-.12, 1.0 * drop); if (c) { crowd(t, true); throws(t, v(2.55)); } S.pose({ ...FROZEN, look: [c ? .5 * wave(t * 3) : 0, .05], shut: !c && t > 1.4 && wink(t), head: [0, c ? .15 * wave(t * 3) : 0, 0] }); if (t < 1.9) { const up = ramp(t, .1, .3) * (1 - ramp(t, 1.45, 1.75)); S.pose({ ...FROZEN, at: [0, -.05 * Math.exp(-t * 5) * Math.sin(t * 12), .1], look: [0, mix(.05, .75, up)], head: [-.22 * up, 0, 0], shut: false, l: mix3(IDLE.l, [.32, 1.0, .2], up), r: mix3(IDLE.r, [-.32, 1.0, .2], up) }); }
-  if (t > v(5.3)) S.pose({ ...FROZEN, look: [0, mix(.6, 0, on(t, 5.9, 6.4))], head: [mix(-.18, 0, on(t, 5.9, 6.4)), 0, 0], mood: t > v(7.0) ? 'sad' : undefined }); }
-function sweet(t) { // every door has had its laddoo
-  lane0(t, SAID0, P1, A, U, M, BOX, ...PILE, ...BALLS); const chew = k => .25 + .25 * wave(t * 9 + k); BALLS.forEach((b, i) => { const p = [A, U, M][i], at = [[-.72, 0, -.05], [.74, 0, -.05], [1.15, 0, -1.1]][i]; p.pose({ at, yaw: [.35, -.35, -.3][i], look: [0, .1], brow: .5, talk: chew(i * 2), shut: wink(t, i), l: IDLE.l, r: [-.12, 1.42, .32] }); place(b, p.near(-.11, 1.49, .36)); });
+  const c = t > v(2.6) && t < v(5.2), drop = t < 1.4 ? Math.exp(-t * 3.4) * Math.cos(t * 10) : 0; lane0(t, SAID0, S, ...(c ? [A, U, M, P1] : [])); L.banner.rotation.x += Math.max(-.12, 1.0 * drop); if (c) { crowd(t, true); throws(t, v(2.55)); } S.pose({ ...FROZEN, look: [c ? .5 * wave(t * 3) : 0, .05], shut: !c && t > 1.4 && wink(t), head: [0, c ? .15 * wave(t * 3) : 0, 0] }); if (t < 1.9) { const up = ramp(t, .1, .3) * (1 - ramp(t, 1.45, 1.75)); S.pose({ ...FROZEN, at: [0, -.05 * Math.exp(-t * 5) * Math.sin(t * 12), .1], look: [0, mix(.05, .75, up)], head: [-.22 * up, 0, 0], shut: false, l: mix3(IDLE.l, [.32, 1.0, .2], up), r: mix3(IDLE.r, [-.32, 1.0, .2], up) }); }
+  if (t >= v(5.2)) S.pose({ ...FROZEN, look: [0, mix(.6, 0, on(t, 5.9, 6.4))], head: [mix(-.18, 0, on(t, 5.9, 6.4)), 0, 0], mood: t > v(7.0) ? 'sad' : undefined }); }
+function sweet(t) { // every door has had its laddoo. Lips stay closed: the storyteller is speaking
+  lane0(t, SAID0, P1, A, U, M, BOX, ...PILE, ...BALLS); BALLS.forEach((b, i) => { const p = [A, U, M][i], at = [[-.72, 0, -.05], [.74, 0, -.05], [1.15, 0, -1.1]][i]; p.pose({ at, yaw: [.35, -.35, -.3][i], look: [0, .1], brow: .5, mood: 'smile', shut: wink(t, i), l: IDLE.l, r: [-.12, 1.42, .32] }); place(b, p.near(-.11, 1.49, .36)); });
   P1.pose({ at: [.02, .02 * Math.abs(wave(t * 6)), .2], look: [.3 * wave(t * 2), .1], brow: .7, mood: 'smile', l: [.13, 1.02, .4], r: [-.13, 1.02, .4] }); place(BOX, P1.near(0, .98, .46)); BOX.lid(1); PILE.forEach((b, i) => { place(b, [-.42 + .3 * i, .01, .75 + .1 * (i % 2)], [0, .4 * i, 0]); b.lid(1); b.children.forEach(c => { if (c.geometry?.type === 'SphereGeometry') c.visible = false; }); });
 }
 function nothas(t) { lane0(t, SAID0, S, CELL); const up = on(t, 45.4, 45.8); S.pose({ at: [0, 0, .1], look: [0, mix(-.8, .1, up)], brow: .8, mood: 'sad', shut: wink(t) && up < .2, head: [mix(.16, 0, up), 0, .08 * up], l: [.1, 1.12, .4], r: up > .1 ? mix3([-.1, 1.12, .4], [-.24, 1.78, .1], up).map((x, i) => x + (i === 0 ? .02 * wave(t * 12) * up : 0)) : [-.1, 1.12, .4] }); place(CELL, S.near(.06, 1.2, .42), [-.5, 0, 0]); CELL.scale.setScalar(.7); }
 function climbs(t) { // up the ladder in the dark. What for?
   lane0(t, SAID0, S, LADDER); L.night(true); const walk = on(t, 47.7, 49.3), up = on(t, 49.4, 50.9), hold = t > v(50.9); if (t < v(49.35)) { const z = mix(1.9, .3, walk), b = Math.abs(wave(t * 7)); S.pose({ at: [mix(.5, .1, walk), .03 * b, z], yaw: Math.PI + .1, step: .35 * wave(t * 7), look: [0, .2], brow: .5, l: [.29, .9, .12], r: [-.3, 1.25, .1] }); const h = S.near(-.3, 1.25, .1); place(LADDER, [h[0] - .1, h[1] - 1.05, h[2]], [-.12, .1, -.12]); }
-  else { place(LADDER, [.0, 0, .12], [-.2, 0, 0]); const y = 1.0 * up, s = wave(t * 9) * (hold ? 0 : 1); S.pose({ at: [0, y, .42 - .2 * y], yaw: Math.PI, step: .3 * s, look: [0, .6], brow: .5, head: [-.35, 0, 0], l: hold ? [.24, 1.45, .3] : [.2, 1.4 + .15 * s, .34], r: hold ? [-.16 + .03 * wave(t * 8), 1.72, .3] : [-.2, 1.4 - .15 * s, .34] }); }
+  else { place(LADDER, [.0, 0, .12], [-.2, 0, 0]); const y = .55 * up, s = wave(t * 9) * (hold ? 0 : 1); S.pose({ at: [0, y, .42 - .2 * y], yaw: Math.PI, step: .3 * s, look: [0, .6], brow: .5, head: [-.35, 0, 0], l: hold ? [.24, 1.45, .3] : [.2, 1.4 + .15 * s, .34], r: hold ? [-.16 + .03 * wave(t * 8), 1.72, .3] : [-.2, 1.4 - .15 * s, .34] }); }
 }
 function morning(t) { lane0(t, SAID1, S); const k = on(t, 51.9, 53.4), look = on(t, 53.2, 53.6); S.pose({ at: [mix(1.0, .55, k), 0, -.1], yaw: mix(-1.1, -.25, on(t, 53.0, 53.5)), step: .3 * wave(t * 7) * (1 - look), look: [mix(-.2, 0, look), .1], brow: .4, mood: look > .5 ? 'sad' : undefined, shut: false, ...IDLE }); }
 const PAIR = [-.42, 0, .1], GUEST = [.42, 0, .1], him = (t, o) => S.pose({ at: PAIR, yaw: .45, look: [.5, 0], brow: .8, shut: wink(t), ...IDLE, ...o });
 function days(t) { // the same place, three mornings running. The line hangs above every head
-  if (t < v(57.95)) { lane0(t, SAID1, S, A, CVP); const k = on(t, 55.3, 55.8), take = on(t, 56.7, 57.0); A.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.5, look: [-.5, 0], brow: .6, talk: k * (.2 + .2 * wave(t * 12)), shut: false, l: IDLE.l, r: mix3([-.1, 1.05, .32], [-.17, 1.36, .47], on(t, 55.9, 56.3)) }); him(t, { mood: take > .5 ? 'sad' : undefined, look: [.5, -.5 * take], l: mix3(IDLE.l, [.2, 1.14, .42], take), r: mix3(IDLE.r, [.02, 1.1, .42], take) }); place(CVP, A.near(-.17, 1.52, .5), [-.1, -.1, .05 * wave(t * 5)]); return; }
-  if (t < v(60.55)) { lane0(t, SAID1, S, U); const k = on(t, 58.6, 59.0), beg = on(t, 59.3, 59.6); U.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.5, look: [-.5, 0], brow: 1, mood: beg > .5 && t > v(60.1) ? 'smile' : undefined, talk: beg * (.25 + .2 * wave(t * 12)), shut: false, l: mix3(IDLE.l, [.1, 1.08, .44], beg), r: mix3(IDLE.r, [-.12, 1.06, .48], beg) }); him(t, { mood: beg > .6 ? 'sad' : undefined, r: mix3(IDLE.r, [-.3, .78, -.02], beg), brow: 1 }); return; }
-  lane0(t, SAID1, S, M, ROLL, ...CANS); const k = on(t, 61.0, 61.4), drop = on(t, 62.6, 63.3); M.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.42, look: [-.5, -.1], brow: .2, talk: k * (.2 + .2 * wave(t * 12)), shut: false, l: IDLE.l, r: [-.17, 1.56, .4] }); CANS.forEach((c, i) => place(c, [M.g.position.x + .1 + .3 * i, 0, i ? -.25 : .55])); const h = mix(.25, 1, drop); ROLL.scale.set(1, h, 1); const w = M.near(-.18, 1.62, .53); place(ROLL, [w[0], w[1] - .345 * h, w[2]], [0, -.1, .02 * wave(t * 4)]); him(t, { look: [.5, mix(0, -.8, drop)], brow: 1.1, shut: false, mood: drop > .6 ? 'sad' : undefined });
+  if (t < v(57.95)) { lane0(t, SAID1, S, A, CVP); const k = on(t, 55.3, 55.8), take = on(t, 56.7, 57.0); A.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.5, look: [-.5, 0], brow: .6, mood: 'smile', shut: wink(t, 2), l: IDLE.l, r: mix3([-.1, 1.05, .32], [-.17, 1.36, .47], on(t, 55.9, 56.3)) }); him(t, { mood: take > .5 ? 'sad' : undefined, look: [.5, -.5 * take], l: mix3(IDLE.l, [.2, 1.14, .42], take), r: mix3(IDLE.r, [.02, 1.1, .42], take) }); place(CVP, A.near(-.17, 1.52, .5), [-.1, -.1, .05 * wave(t * 5)]); return; }
+  if (t < v(60.55)) { lane0(t, SAID1, S, U); const k = on(t, 58.6, 59.0), beg = on(t, 59.3, 59.6); U.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.5, look: [-.5, 0], brow: 1, mood: beg > .5 ? 'smile' : undefined, shut: false, head: [0, 0, .06 * beg * wave(t * 5)], l: mix3(IDLE.l, [.1, 1.08, .44], beg), r: mix3(IDLE.r, [-.12, 1.06, .48], beg) }); him(t, { mood: beg > .6 ? 'sad' : undefined, r: mix3(IDLE.r, [-.3, .78, -.02], beg), brow: 1 }); return; }
+  lane0(t, SAID1, S, M, ROLL, ...CANS); const k = on(t, 61.0, 61.4), drop = on(t, 62.6, 63.3); M.pose({ at: mix3([1.2, 0, .1], GUEST, k), yaw: -.42, look: [-.5, -.1], brow: .2, shut: wink(t, 1), l: IDLE.l, r: [-.17, 1.56, .4] }); CANS.forEach((c, i) => place(c, [M.g.position.x + .1 + .3 * i, 0, i ? -.25 : .55])); const h = mix(.05, 1, drop); ROLL.scale.set(1, h, 1); const w = M.near(-.18, 1.62, .53); place(ROLL, [w[0], w[1] - .345 * h, w[2]], [0, -.1, .02 * wave(t * 4)]); him(t, { look: [.5, mix(0, -.8, drop)], brow: 1.1, shut: false, mood: drop > .6 ? 'sad' : undefined });
 }
 const POSE = { at: [0, 0, .1], look: [0, .05], brow: .6, mood: 'smile', head: [-.08, 0, 0], l: [.36, .98, -.02], r: [-.36, .98, -.02] };
 function snaps(t) { // chest out, for the photo
@@ -92,7 +92,7 @@ function next(t) { // one more line
 }
 function passer(t) { // he does not look up either
   lane0(t, SAID2, S, U); const k = on(t, 125.4, 127.2), shake = on(t, 127.3, 127.6) * (1 - on(t, 129.3, 129.6)), go = on(t, 129.5, 131.5), pt = on(t, 129.0, 129.4) * (1 - on(t, 131.0, 131.4)), end = t > v(131.0), x = mix(mix(1.5, .45, k), -1.6, go), z = mix(.1, .75, on(t, 129.4, 130.1)), walk = (k > 0 && k < 1) || (go > 0 && go < 1); U.pose({ at: [x, 0, z], yaw: mix(mix(-1.4, -.5, on(t, 126.9, 127.3)), -1.5, on(t, 129.4, 129.8)), step: walk ? .32 * wave(t * 7) : 0, look: [go > 0 ? 0 : -.5, 0], brow: .7, mood: said(t, 127.1, 129.5) > .08 ? undefined : 'smile', talk: said(t, 127.1, 129.5), shut: false, l: go > .05 ? [.5, 1.6 + .05 * wave(t * 12), .1] : IDLE.l, r: mix3(IDLE.r, [-.2, 1.3 + .05 * wave(t * 13), .5], shake) });
-  S.pose({ at: [-.25 * (1 - on(t, 130.3, 131.0)), 0, .1], yaw: mix(.4, 0, on(t, 130.3, 131.0)), look: end ? [0, .05] : go > 0 ? [mix(.6, -.8, go), -.05] : [.5, 0], brow: end ? .6 : 1, mood: end || t < v(127.2) ? 'smile' : undefined, talk: .5 * on(t, 129.1, 129.3) * (1 - on(t, 130.2, 130.4)), shut: end && t > v(132.0) && t < v(132.15), head: [0, 0, end ? .06 : 0], l: mix3(IDLE.l, [.3, 1.66, .16], pt), r: IDLE.r });
+  S.pose({ at: [-.25 * (1 - on(t, 130.3, 131.0)), 0, .1], yaw: mix(.4, 0, on(t, 130.3, 131.0)), look: end ? [0, .05] : go > 0 ? [mix(.6, -.8, go), -.05] : [.5, 0], brow: end ? .6 : 1, mood: end || t < v(127.2) ? 'smile' : undefined, talk: .5 * on(t, 129.35, 129.45) * (1 - on(t, 129.75, 129.85)), shut: end && t > v(132.0) && t < v(132.15), head: [0, 0, end ? .06 : 0], l: mix3(IDLE.l, [.3, 1.66, .16], pt), r: IDLE.r });
 }
 
 /* ---------- at home, the road, the print shop ---------- */
@@ -115,7 +115,7 @@ function asks(t) { // the question from the class, for real
   only(oAll, SIR, SO, PAD, BIRO); place(FRI, [0, 1.92, -.6]); FRI.visible = t < v(78.2); ANS.visible = false; SO.pose(across); SIR.pose(seat({ at: [.08, 0, -.5], look: [-.25, 0], brow: .4, talk: said(t, 78.2, 80.3), shut: wink(t, 1), head: [0, -.1, 0] })); biro(SIR, 0);
 }
 function answers(t) { // his face, for every line he says
-  only(oAll, SO, PAD, CO); FRI.visible = ANS.visible = false; const idea = on(t, 80.9, 81.3), get = on(t, 81.7, 82.4), show = t > v(83.9) && t < v(88), b = in_(t, 97, 106); SO.pose(seat({ look: [0, mix(mix(.05, 0, idea), -.6, get * (show || b ? 0 : 1))], brow: mix(1, .5, idea), mood: undefined, talk: said(t, 84.1, 85.5) + said(t, 87.3, 88.2) + said(t, 97.7, 101.2) + said(t, 102.1, 105.9), shut: b && wink(t), head: [.1 * get * (show || b ? 0 : 1), 0, 0], r: show ? [-.1, 1.12, .52] : b ? [-.2, .98, .4] : mix3([-.2, .98, .4], [-.1, 1.12, .42], get) })); CO.visible = get > .4 && !b; if (CO.visible) place(CO, SO.near(-.1, 1.22, show ? .56 : .46), [show ? -.2 : -.5, show ? Math.PI : 0, 0]);
+  only(oAll, SO, PAD, CO); FRI.visible = ANS.visible = false; const idea = on(t, 80.9, 81.3), get = on(t, 81.7, 82.4), show = t > v(83.9) && t < v(88), b = in_(t, 97, 106); SO.pose(seat({ yaw: -.3, look: [0, mix(mix(.05, 0, idea), -.6, get * (show || b ? 0 : 1))], brow: mix(1, .5, idea), mood: undefined, talk: said(t, 84.1, 85.5) + said(t, 87.3, 88.2) + said(t, 97.7, 101.2) + said(t, 102.1, 105.9), shut: b && wink(t), head: [.1 * get * (show || b ? 0 : 1), 0, 0], r: show ? [-.1, 1.12, .52] : b ? [-.2, .98, .4] : mix3([-.2, .98, .4], [-.1, 1.12, .42], get) })); CO.visible = get > .4 && !b; if (CO.visible) place(CO, SO.near(-.1, 1.22, show ? .56 : .46), [show ? -.2 : -.5, (show ? Math.PI : 0) - .3, 0]);
 }
 function listens(t) { // he looks at the phone, he asks, he stops writing
   only(oAll, SIR, SO, PAD, BIRO, ...(t < v(97) ? [CO] : [])); FRI.visible = false; const down = on(t, 105.75, 106.2), end = t > v(106.5); ANS.visible = end; place(ANS, [0, 1.92, -.6]); ANS.visible = end; SO.pose({ ...across, ...(t < v(97) ? { r: [-.12, 1.22, .48] } : {}) }); if (t < v(97)) place(CO, SO.near(-.1, 1.3, .54), [0, Math.PI - .3, 0]);
@@ -124,14 +124,14 @@ function listens(t) { // he looks at the phone, he asks, he stops writing
 
 /* ---------- phone and calendar ---------- */
 function screen(t) { // class, then the AI
-  lane0(t, SAID0); const step = t < v(29.6) ? 0 : t < v(36.6) ? 1 : 2; SCR.redraw({ step, now: t, title: 1, what: on(t, 26.7, 27.2), talk: step === 1 ? said(t, 32, 33.8) : 0, q: 1, a: clamp((t - v(40.5)) / 2.6), b: on(t, 34.2, 34.7) }); use(TALL); HG(holds(t));
+  only(hAll); const step = t < v(29.6) ? 0 : t < v(36.6) ? 1 : 2; SCR.redraw({ step, now: t, title: 1, what: on(t, 26.7, 27.2), talk: step === 1 ? said(t, 32, 33.8) : 0, q: 1, a: clamp((t - v(40.5)) / 2.6), b: on(t, 34.2, 34.7) }); use(TALL); HG(holds(t));
 }
 function calendar(t) { only(hAll); const r = clamp((t - v(21.9)) / .7), n = clamp((t - v(22.9)) / .45), away = on(t, 22.65, 22.9); CAL.redraw({ ring: r, count: n }); use(PLAN, RED_PEN); place(PLAN, [0, 0, 0], [-.04, 0, .006 * wave(t * 1.1)]); const a = -2.4 + 6.5 * r, x = -.25 + (310 + 288 * Math.cos(a)) / 2000, y = .3875 - (902 + 76 * Math.sin(a)) / 2000, h = mix3([x, y, .03], [.12, -.6, .1], Math.max(away, 1 - on(t, 21.5, 21.85))); place(RED_PEN, [h[0] + .017, h[1] - .06, h[2] + .03]); RED_PEN.quaternion.setFromUnitVectors(V(0, 1, 0), V(-.25, .92, -.3).normalize()); HG({ l: [-.4, -.6, 0], r: [h[0] + .035, h[1] - .125, h[2] + .055], thumb: [-.02, .06, .02] }); }
 
 /* ---------- shots ---------- */
 const g = (...k) => gaze(v, k), still = (...k) => gaze(v, [[-1, ...k], [END, ...k]]);
-const WIDE = [0, 1.0, 4.3, 0, 1.86, -.6, 53], WIDE2 = [0, 1.0, 4.05, 0, 1.88, -.6, 53], NEAR = [0, 1.2, 3.3, 0, 1.6, -.6, 53], NEAR2 = [0, 1.2, 3.15, 0, 1.6, -.6, 53], HELD = still(0, 1.05, 4.6, 0, 1.75, -.6, 50), WALL = still(0, 1.7, .4, .3, 1.7, -1.5, 50);
-const IVS = [.12, 1.46, 1.75, .04, 1.2, -.5, 50], KIV = [0, 1.45, 1.45, 0, 1.16, -.5, 50], KIV2 = [0, 1.45, 1.2, 0, 1.18, -.5, 48];
+const WIDE = [0, 1.0, 4.3, 0, 1.86, -.6, 53], WIDE2 = [0, 1.0, 4.05, 0, 1.88, -.6, 53], NEAR = [0, 1.2, 3.3, 0, 1.6, -.6, 53], NEAR2 = [0, 1.2, 3.15, 0, 1.6, -.6, 53], WALL = still(0, 1.7, .4, .3, 1.7, -1.5, 50);
+const IVS = [.12, 1.46, 1.75, .04, 1.2, -.5, 50], KIV = [-.5, 1.45, 1.4, .02, 1.16, -.5, 50], KIV2 = [-.42, 1.45, 1.15, .02, 1.18, -.5, 48];
 const PHOTO = t => { const path = zoom(t); return path; }, zoom = (() => { const K = [[82, 0, 1.0, 4.9, 0, 1.92, -.6, 53], [87.7, 0, 1.0, 4.9, 0, 1.92, -.6, 53], [88.6, 0, 2.42, 1.7, 0, 2.45, -.6, 50], [91.7, 0, 2.4, 1.52, 0, 2.43, -.6, 50], [92.0, .3, 2.36, .75, .32, 2.38, -.6, 48], [93.6, .3, 2.36, .65, .32, 2.38, -.6, 48]]; return t => { const x = t - .3; let i = 0; while (i < K.length - 2 && x >= K[i + 1][0]) i++; const k = clamp((x - K[i][0]) / (K[i + 1][0] - K[i][0])); return mix3(K[i], K[i + 1], k * k * (3 - 2 * k)).slice(1); }; })();
 const SHOTS = [
   [0, L, hook, g([-.3, ...WIDE], [2.5, 0, 1.0, 4.15, 0, 1.87, -.6, 53]), 0, DAY],
@@ -143,10 +143,12 @@ const SHOTS = [
   [v(15.5), H, mouthful, g([15.4, .04, 1.52, 2.1, .02, 1.4, -.4, 52], [17.6, .02, 1.52, 1.9, .01, 1.42, -.4, 52]), 0, HOME],
   [v(17.5), L, sweet, g([17.4, ...WIDE], [20.9, ...WIDE2]), 0, DAY],
   [v(20.9), H, calendar, WALL, 0, DAY],
-  [v(23.95), L, screen, HELD, 0, DAY],
-  [v(33.75), L, nothas_, 0, 0, DAY],
+  [v(23.95), H, screen, WALL, 0, HOME],
+  [v(29.6), H, ready, g([29.5, 0, 1.5, 1.75, 0, 1.38, -.4, 50], [32, 0, 1.5, 1.5, 0, 1.4, -.4, 50]), 0, HOME],
+  [v(31.95), H, screen, WALL, 0, HOME],
+  [v(33.75), H, blank, g([33.7, 0, 1.5, 1.5, 0, 1.4, -.4, 50], [36.4, 0, 1.5, 1.2, 0, 1.42, -.4, 48]), 0, HOME],
   [v(36.45), H, asksAI, g([36.4, -.1, 1.5, 1.7, 0, 1.36, -.4, 50], [39.0, -.06, 1.5, 1.45, 0, 1.38, -.4, 50]), 0, EVE],
-  [v(38.95), L, screen, HELD, 0, EVE],
+  [v(38.95), H, screen, WALL, 0, EVE],
   [v(44.4), L, nothas, g([44.3, ...WIDE], [47.6, 0, 1.0, 4.0, 0, 1.88, -.6, 53]), 0, EVE],
   [v(47.5), L, climbs, g([47.4, 0, 1.1, 4.5, 0, 1.7, -.6, 53], [49.3, 0, 1.1, 4.4, 0, 1.75, -.6, 53], [51.9, 0, 1.2, 4.0, 0, 2.05, -.6, 53]), 0, NIGHT2],
   [v(51.85), L, morning, g([51.8, ...WIDE], [54.3, ...WIDE2]), 0, MORNING],
@@ -163,7 +165,7 @@ const SHOTS = [
   [v(75.95), O, asks, g([75.9, ...IVS], [80.2, .1, 1.46, 1.55, .05, 1.2, -.5, 49]), 0, OFFICE],
   [v(80.15), O, answers, g([80.1, ...KIV], [81.5, ...KIV2], [83, ...KIV2]), 0, OFFICE],
   [v(82.85), L, photo, PHOTO, 0, DAY],
-  [v(84.1), O, answers, g([84, 0, 1.45, 1.6, 0, 1.18, -.4, 50], [85.6, 0, 1.45, 1.5, 0, 1.18, -.4, 50]), 0, OFFICE],
+  [v(84.1), O, answers, g([84, -.52, 1.45, 1.5, .02, 1.18, -.4, 50], [85.6, -.5, 1.45, 1.4, .02, 1.18, -.4, 50]), 0, OFFICE],
   [v(85.55), O, listens, g([85.5, ...IVS], [87.2, .1, 1.46, 1.6, .04, 1.2, -.5, 49]), 0, OFFICE],
   [v(87.15), L, photo, PHOTO, 0, DAY],
   [v(93.5), L, almost2, g([93.4, 0, 1.2, 3.2, 0, 1.6, -.6, 53], [95.2, 0, 1.2, 3.0, 0, 1.62, -.6, 53]), 0, DAY],
@@ -182,11 +184,12 @@ const SHOTS = [
   [v(124.45), L, next, g([124.4, 0, 1.4, 1.6, 0, 1.64, -.4, 49], [126, 0, 1.4, 1.45, 0, 1.64, -.4, 49]), 0, MORNING],
   [v(125.95), L, passer, g([125.3, ...NEAR], [129.4, ...NEAR2], [131.4, ...WIDE], [133.4, 0, 1.0, 4.2, 0, 1.86, -.6, 53]), 0, MORNING],
 ];
-function nothas_(t) { lane0(t, SAID0); }
 function almost2(t) { const k = clamp((t - v(93.5)) / 1.6); almost(v(71.6) + 4.0 * 0 + mix(3.4, 4.0, k)); lane0(t, HOT, P2, S); }
 function small2(t) { lane0(t, SAID2); }
-SHOTS.splice(10, 1, [v(33.75), H, blank, g([33.7, 0, 1.5, 1.5, 0, 1.4, -.4, 50], [36.4, 0, 1.5, 1.2, 0, 1.42, -.4, 48]), 0, HOME]);
-function blank(t) { only(hAll, SH, CH); const low = on(t, 35.0, 35.5); SH.pose({ at: [0, 0, -.4], look: [0, mix(-.4, -.7, low)], brow: 1, mood: low > .4 ? 'sad' : undefined, talk: .4 * on(t, 34.0, 34.2) * (1 - on(t, 34.6, 34.8)), shut: false, head: [.08 + .08 * low, 0, 0], l: [.08, 1.2, .4], r: [-.08, 1.2, .4] }); place(CH, SH.near(0, 1.24, .42), [-.5, 0, 0]); }
+function blank(t) { only(hAll, SH, CH); const low = on(t, 35.0, 35.5); SH.pose({ at: [0, 0, -.4], look: [0, mix(-.4, -.7, low)], brow: 1, mood: low > .4 ? 'sad' : undefined, talk: .4 * on(t, 33.8, 33.9) * (1 - on(t, 34.2, 34.3)), shut: false, head: [.08 + .08 * low, 0, 0], l: [.08, 1.2, .4], r: [-.08, 1.2, .4] }); place(CH, SH.near(0, 1.24, .42), [-.5, 0, 0]); }
+function ready(t) { // his turn: hair, back straight, a deep breath
+  only(hAll, SH, CH); const hair = on(t, 29.75, 30.05) * (1 - on(t, 30.75, 31.05)), up = on(t, 31.0, 31.4); SH.pose({ at: [0, .03 * up, -.4], look: [0, mix(-.35, -.1, up)], brow: mix(.5, .9, up), mood: 'smile', shut: wink(t), head: [mix(.1, -.03, up), 0, .08 * hair], l: [.09, 1.14, .4], r: mix3([-.09, 1.14, .4], [-.2 + .06 * wave(t * 9), 1.78, .12], hair) }); place(CH, SH.near(.05, 1.18, .42), [-.5, 0, 0]);
+}
 function asksAI(t) { // typing, then waiting for the answer
   only(hAll, SH, CH); const tap = t < v(38.5) ? wave(t * 21) : 0; SH.pose({ at: [0, 0, -.4], look: [0, -.55], brow: .5, shut: wink(t), head: [.12, 0, 0], l: [.09, 1.14, .4], r: [-.07 + .02 * tap, 1.17 + .025 * tap, .43] }); place(CH, SH.near(.03, 1.18, .4), [-.5, 0, 0]);
 }

@@ -109,3 +109,13 @@ The film had passed every technical check and was rated 9 too early. Before givi
 - **Nobody hides the person behind them** when that person is the point of the shot.
 - **Measure each spoken line.** A line 10 dB under the next one is lost on a phone; raise it in `sound.py`, no new recording needed.
 - **After joining a patch, compare every big jump between frames with the planned cuts** in `SHOTS`. A patch that ended five frames before its cut flashed the old camera angle.
+
+## From the hard check of "Badhai Ho Sonu" (30 Dec 2026)
+
+The film had passed the two-pictures-a-second check and was rated 9. A second check of the first and last frame of every shot and of every caption still found:
+
+- **Lips moving to the storyteller.** Aunty's mouth moved while the male narrator spoke. Search `film.js` for `talk:`; only `said(...)` lines belong to a speaker, everything else stays closed.
+- **What is behind a phone is a place too.** "Ghar pe" with the street behind the phone is wrong.
+- **An action must reach the spot where its result appears** (he climbed above the place where his line was later written).
+- **Two people in one office need two different backgrounds**, or they seem to sit on the same chair.
+- **"Har Saturday" in a caption is wrong when the next Saturday has no class.** Read the next demo date on the live page before every post.

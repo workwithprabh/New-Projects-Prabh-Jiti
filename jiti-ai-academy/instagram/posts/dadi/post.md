@@ -29,6 +29,6 @@ Aapke ghar mein kaun sab sunta hai, par bolta hai "Kya?" Tag karo 👇
 ## DM reply to DADI
 
 Hi! Yeh raha demo class ka link: https://academy.becarrot.com/?src=instagram&utm_content=dadi
-Saturday, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
+Agli class Saturday, 9 January, 12 baje, Google Meet pe. ₹299, aur join karoge toh fee mein adjust ho jaayega.
 
 If they already have a job: https://academy.becarrot.com/professionals/?src=instagram&utm_content=dadi
