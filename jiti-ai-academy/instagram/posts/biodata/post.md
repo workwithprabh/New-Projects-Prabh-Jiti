@@ -1,6 +1,6 @@
-# Biodata Mein Manager: waiting for approval
+# Biodata Mein Manager: approved
 
-**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 18 s, made 30 Dec 2026. **Not approved yet: do not post.** Suggested day: Saturday 2 January 2027, 8 pm India time.
+**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 18 s, made 30 Dec 2026, corrected the same day after a second check. **Approved by the user the same day ("Approve Komal for Sat"): goes out Saturday 2 January 2027, 8 pm India time.**
 
 - DM keyword: **BIODATA**
 - Reel name for tracking: `biodata`

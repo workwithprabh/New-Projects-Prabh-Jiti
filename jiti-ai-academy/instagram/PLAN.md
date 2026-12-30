@@ -24,10 +24,11 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Wednesday 30 Dec | Ek Shirt, Do Dost | SHIRT | Interview story, for freshers |
 | Thursday 31 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
 | Friday 1 Jan | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
+| Saturday 2 Jan | Biodata Mein Manager | BIODATA | For people with a job outside digital |
 
 - To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.
-- After 1 January new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 30 December; the "Dadi" film (`posts/dadi/`) is approved for 31 December. Two more scripts in `scripts/round-7-stories.md` and their voices are approved (30 Dec 2026). Sonu's film (`posts/badhai-ho/`) is approved for 1 January. Komal's film (`posts/biodata/`) was made on 30 Dec and waits for approval; suggested for Saturday 2 January.
+- After 2 January new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 30 December; the "Dadi" film (`posts/dadi/`) is approved for 31 December. Two more scripts in `scripts/round-7-stories.md` and their voices are approved (30 Dec 2026). Sonu's film (`posts/badhai-ho/`) is approved for 1 January. Komal's film (`posts/biodata/`) is approved for Saturday 2 January. Nothing is ready for 3 January: new scripts come next.
 - Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
 - With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
 - DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.
