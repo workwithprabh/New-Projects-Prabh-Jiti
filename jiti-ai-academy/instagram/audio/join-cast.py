@@ -87,7 +87,8 @@ TIGHT = {'badhai-ho': (.68, 1.05), 'biodata': (.62, 1.05)}
 
 # pitch (1 = as recorded). Komal's put-on deep voice was only 5% deeper than her own; Papa was higher than his son; the boy's first line was nearly twice his soft one,
 # so nobody could know the voice again under the helmet
-PITCH = {'Komal 2.57': .74, 'Papa 0.11': .8, 'Papa 2.34': .8, 'Papa 4.73': .8, 'Ladka 0.11': .75}
+PITCH = {'Komal 2.57': .74, 'Papa 0.11': .8, 'Papa 2.34': .8, 'Papa 4.73': .8, 'Ladka 0.11': .8}  # formant=preserved keeps the person's own mouth sound; without it the lines sounded like slowed tape
+CLEAN = {'Komal 2.57', 'Papa 2.34', 'Papa 4.73'}  # the longer window measured clearer on these, rougher on the two short ones
 
 
 def main(film):
@@ -101,7 +102,7 @@ def main(film):
             gap = max(.22, gap * (.85 if gap >= 1.3 else keep))
         x = snd[who]; i, j = max(0, int((a - .05) * R)), min(len(x), int((b + .12) * R)); y = x[i:j].copy()
         if f'{who} {a:g}' in PITCH:
-            z = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f"apad=pad_dur=0.3,rubberband=pitch={PITCH[f'{who} {a:g}']}", '-f', 'f32le', '-'], input=y.tobytes(), capture_output=True, check=True).stdout, 'f4')
+            z = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f"apad=pad_dur=0.3,rubberband=pitch={PITCH[f'{who} {a:g}']}:formant=preserved" + (':pitchq=quality:window=long' if f'{who} {a:g}' in CLEAN else ''), '-f', 'f32le', '-'], input=y.tobytes(), capture_output=True, check=True).stdout, 'f4')
             y = z[:len(y)].copy(); assert len(y) == j - i
         if who != 'N':   # every line of the others sits at the narrator's level; shouts and whispers move from there
             y *= min(aim / loud(y) * level.get(f'{who} {a:g}', 1), .95 / np.abs(y).max())
