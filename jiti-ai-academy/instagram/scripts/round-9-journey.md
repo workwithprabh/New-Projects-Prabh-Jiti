@@ -1,6 +1,6 @@
 # Round 9: from no job to the interview (31 Dec 2026)
 
-**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." Waiting for the user's yes. No voice made, no credits spent. The two scripts in `round-8-stories.md` wait too.
+**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:22, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); waiting for the user's yes on the voice. "Paanch Sau Ka Note" waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
 **The frame:** no job, the problem gets worse, joins the academy (after about 45 seconds), real work, CV, mock interviews, an interview set up with a hiring partner, a payoff.
 **Where it stops:** at a second round, or before the answer. These people are made up, so the film never says the course got them a job. "Got the job" needs a real student and their written yes.
 **Length:** about 2 minutes each. The academy is named at about 41 and 52 seconds.
@@ -30,7 +30,9 @@ Object: the number 100. First picture: 99 rejections on a wall and one empty nai
 - **What is lost, by when:** his own way in life, in three months (the course is three months too). **Wrong guess we want:** the 100th rejection comes and friends cheer him up.
 - **Seeing it again:** the funny song in scene 2 is the same tune in scene 12.
 - **Who sends it:** a friend to the friend who jokes about rejections. **Pinned comment:** "Aapki ginti kitni hui? Sach likhna 👇" **DM keyword:** SAU. Reel name: `sauvi-rejection`.
-- **Who speaks:** narrator, Kabir, Papa, friend, aunty, interviewer.
+- **Who speaks:** narrator: Viraj, `3AMU7jXQuQa3oRvRqUmb`. Kabir: Bunty - Funny Best Friend, `7b9mYhmnp0y2qSH1FnBL`. Papa: Sanjay, `PboFIQ6kckfADmG3UQYF`. Friend: Shubham, `983MWEFpvTx7pRXpZTVF`. Aunty: Pooja, `Kst5kC1XP2R4S1YqEtCL`. Interviewer: Aaditya, `DQuoFsZ3oda1diTerwpq`.
+- **The song:** the take spoke the two lines on different tunes, so `audio/sing.py` puts both on the first line of "Happy Birthday" (public domain); it fits the cake.
+- **Spare line** in the narrator take at 93.8 to 95.8 s: "Academy mein CV dobara bani", if Jiti does not look at every CV.
 - **Weak:** the ad for a room is close to other "write the true line" scenes of ours. **Our rating: 9/10 on paper.**
 
 ## 2. Paanch Sau Ka Note (freshers, families) · CV, mock interview, interview with a hiring partner

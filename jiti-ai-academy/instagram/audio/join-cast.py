@@ -80,6 +80,21 @@ FILMS = {
         ('N', 95.08, 96.48, .6, 'Ladka bhi manager nahi tha.'), ('N', 96.92, 99.4, .5, 'Usne Komal ko, pehle din hi pehchaan liya tha.'), ('N', 99.84, 101.69, .9, 'Isiliye, helmet nahi utaarta tha.'), ('N', 102.11, 104.32, 1.3, 'Dono Mummy ne, ek saath chai uthayi.'),
         ('N', 104.75, 107.24, .6, 'Us raat Mummy ne khud, "Manager" kaata.'), ('Mummy', 9.93, 10.52, .5, '"Kya likhoon?"'), ('Komal', 13.95, 14.91, .8, '"Jo karti hoon."'), ('N', 108.14, 108.98, .4, 'Mummy ne likha,'), ('N', 109.26, 111.56, .7, '"Trial room mein kaam. Ads bhi banati hai."'), ('N', 112.15, 114.34, 1.1, 'Komal ne wahi line, CV mein daal di.'),
         ('N', 114.91, 115.58, .7, 'Aur rishta?'), ('N', 116.06, 118.2, .5, 'Jaate hue, ladke ne poochha tha.'), ('Ladka', 4.58, 5.48, .9, '"Phir milenge?"'), ('Komal', 15.62, 16.78, 1.8, '"Roz toh milte ho."')]),
+    'sauvi': ({'N': 'sauvi-narrator', 'Kabir': 'sauvi-kabir-sung', 'Papa': 'sauvi-papa', 'Dost': 'sauvi-dost', 'Aunty': 'sauvi-aunty', 'Interviewer': 'sauvi-interviewer'}, {}, [
+        ('N', 0.03, 1.9, .4, 'Kabir ne doston se kaha tha.'), ('Kabir', 0.06, 2.64, .9, '"Sauvi rejection pe, party dunga."'), ('N', 3.52, 5.0, 1.2, 'Ninyaanve ho chuki thi.'),
+        ('N', 5.48, 7.56, .5, 'College khatam hue, chaudah mahine.'), ('N', 8.06, 9.62, .5, 'Naukri, ek bhi nahi.'), ('N', 10.06, 11.76, .5, 'Har email ek jaisa.'), ('N', 12.06, 14.06, .5, 'Kabir use gaane ki tarah gaata tha.'), ('Kabir', 21.14, 24.3, 1.1, '"We regret to inform you..."'),
+        ('N', 14.48, 15.95, .5, 'PG mein chaar dost the.'), ('N', 16.3, 18.3, .7, 'Ek ek karke, teeno ki naukri lagi.'), ('N', 18.72, 19.7, .6, 'Gaana wahi tha.'), ('N', 20.18, 21.92, 1.1, 'Sunne wala, koi nahi.'),
+        ('Papa', 0.06, 2.45, .5, '"Teen mahine ka kharcha aur bhejunga, beta.'), ('Papa', 2.92, 3.6, .4, 'Phir ghar aa ja.'), ('Papa', 3.91, 4.72, 1.2, 'Dukaan pe baith."'),
+        ('N', 22.42, 24.82, 1.8, 'Us raat, Kabir ne gaana nahi gaaya.'), ('N', 26.18, 28.0, .5, 'Usne ninyaanve kaagaz dekhe.'), ('N', 28.46, 30.35, .5, 'Company alag, taareekh alag.'), ('N', 30.72, 32.25, 1.2, 'Bas, ek cheez same thi.'), ('N', 33.52, 34.48, 1.2, 'Uski CV.'),
+        ('N', 35, 40.6, .8, 'Kabir ne Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai.'), ('N', 41.02, 43.44, .9, 'Class mein sawaal aaya, "Ab tak kya banaya hai?"'), ('Kabir', 11.12, 11.74, 1.0, '"Chai."'),
+        ('N', 43.84, 46.5, .5, 'Pehla kaam, PG ke teen khaali bed.'), ('N', 46.9, 48.86, .7, 'AI ne likha, "Luxury stay."'), ('N', 49.14, 50.42, .5, 'Kabir ne kaat diya.'), ('N', 50.72, 53.95, .7, 'Likha, "Kamra chhota hai. Aunty ka dil bada."'), ('N', 54.22, 56.1, 1.0, 'Do din mein, teeno bed bhar gaye.'),
+        ('N', 56.5, 57.82, .5, 'Jiti ne CV dekhi.'), ('N', 58.16, 60.02, .7, 'Woh kaam, sabse upar aaya.'), ('N', 60.36, 61.28, .5, 'Phir mock interview.'), ('N', 61.64, 63.2, .5, 'Pehle mein, Kabir chup.'), ('N', 63.48, 65.2, .5, 'Doosre mein, chup hi nahi hua.'), ('N', 65.52, 66.95, 1.0, 'Teesre mein, theek.'),
+        ('N', 67.2, 70.95, .6, 'Phir academy ne, ek hiring partner ke saath interview schedule karwaya.'), ('N', 71.28, 75.4, 1.0, 'Kabir ne doston ko likha, "Cake le aao. Sau poore hone wale hain."'),
+        ('Interviewer', 0.06, 1.86, 1.7, '"College ke baad, kya kiya?"'), ('Kabir', 13.04, 14.72, .6, '"Ninyaanve baar na suni, sir.'), ('Kabir', 15.46, 17.88, .7, 'Phir seekha, log haan kab bolte hain."'), ('Interviewer', 2.98, 3.32, .7, '"Kab?"'), ('Kabir', 19.24, 20.45, 1.3, '"Jab line sach ho."'),
+        ('N', 75.74, 77.36, .5, 'Shaam ko, sab baithe the.'), ('N', 77.72, 80.0, 1.0, 'Cake pe likha tha, "Happy hundred."'), ('N', 80.84, 81.5, 1.3, 'Email aaya.'),
+        ('Kabir', 24.91, 26.9, .5, '"We are pleased to..."'), ('Dost', 0.21, 3.36, 2.0, '"Arre, gaana galat gaa raha hai!"'),
+        ('N', 81.9, 83.44, .5, 'Doosre round ka bulaawa tha.'), ('N', 83.86, 85.16, .7, 'Naukri abhi baaki thi.'), ('N', 85.62, 87.65, 1.3, 'Par sauvi na, aayi hi nahi.'),
+        ('N', 88.02, 89.3, .6, 'Ab cake ka kya karein?'), ('N', 89.58, 92.7, 1.0, 'Aunty ne chammach uthaya, aur dono zero kha gayi.'), ('Aunty', 0.06, 1.36, 1.6, '"Pehli haan."')]),
 }
 
 # (share kept of a normal pause, speed): these two takes ran to 2:33 and 2:41; the big silences (1.3 s and more) keep 85%
