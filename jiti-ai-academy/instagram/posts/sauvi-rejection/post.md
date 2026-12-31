@@ -1,6 +1,6 @@
-# Sauvi Rejection: waiting for a yes on the film
+# Sauvi Rejection: approved
 
-**Status:** script approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection"), voice approved the same day ("Approve voice as it is"). Film `film.mp4`, 2 min 22 s, made 31 Dec 2026. **Not approved yet, no posting day yet.** First film in the new frame: no job, problems, joins the academy, CV, mock interview, interview set up.
+**Status:** script approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection"), voice approved the same day ("Approve voice as it is"). Film `film.mp4`, 2 min 22 s, made 31 Dec 2026. **Approved by the user the same day ("Approve Sauvi for Sun"): goes out Sunday 3 January 2027, 8 pm India time.** First film in the new frame: no job, problems, joins the academy, CV, mock interview, interview set up.
 
 - DM keyword: **SAU**
 - Reel name for tracking: `sauvi-rejection`
