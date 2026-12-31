@@ -39,6 +39,9 @@ function hook(t) { // three times, straight into the ear
 function works(t) { // the weekend class, on her phone
   scene0({ show: [K, CELL] }); stand(K, [0, 0, -.42], 0, 1); const w = K.near(.0, 1.12, .4); place(CELL, w, [-.65, 0, 0]); GLOW.visible = true; const mock = t > v(29); K.pose({ at: [0, 0, -.42], sit: 1, look: [0, mock ? -.45 : -.7], brow: mock ? .9 : .4, mood: mock ? undefined : 'smile', talk: mock ? .14 : 0, shut: wink(t), head: [.12, 0, 0], l: [.06, 1.06, .4], r: [-.06, 1.06, .4] });
 }
+function shows(t) { // the evening she tells Dadi: she turns the phone to her (the class itself follows on the screen)
+  const k = on(t, 22.85, 23.25), h = mix3([-.1, 1.02, .38], [-.27, 1.33, .4], k); scene0({ show: [D, K, CELL], day: 0 }); old(t, { look: [.5, -.15], brow: .7, shut: false, head: [.03, .26, 0] }); girl(t, { look: [-.5, -.05], brow: .6, mood: 'smile', shut: false, head: [0, -.2, 0], r: h }); const w = K.near(h[0] + .02, h[1] + .1, h[2] + .02); place(CELL, w, [-.12, -.35, 0]); GLOW.visible = true;
+}
 function quits(t) { // her turn to speak. The mouth opens, and the phone goes dark
   scene0({ night: true, show: [K, CELL] }); L.win.material.color.set('#1d2a47'); stand(K, [0, 0, -.42], 0, 1); const off = t > v(44.62), low = on(t, 44.7, 45.2), w = K.near(0, mix(1.2, 1.0, low), .4); place(CELL, w, [mix(-.5, -1.1, low), 0, 0]); GLOW.visible = !off; const try1 = on(t, 43.45, 43.7) * (1 - on(t, 44.15, 44.35)); K.pose({ at: [0, 0, -.42], sit: 1, look: [0, mix(-.45, -.85, low)], brow: .9, mood: off ? 'sad' : undefined, talk: .5 * try1, shut: false, head: [.1 + .1 * low, 0, 0], l: [.07, mix(1.14, .95, low), .4], r: [-.07, mix(1.14, .95, low), .4] });
 }
@@ -137,7 +140,7 @@ function stare(t) { far(t); KC.side(false); MC.pose({ at: [-.3, 0, .5], yaw: .15
 
 /* ---------- phone, planner, order book, machine ---------- */
 function screen(t) {
-  scene0({ night: t > v(37), show: [] }); const step = t < v(28.75) ? 0 : t < v(30.3) ? 1 : t < v(35.5) ? 2 : t < v(37.6) ? 3 : t < v(41.95) ? 4 : 5; SCR.redraw({ step, now: t, title: on(t, 24.2, 24.5), what: on(t, 26.0, 26.4), likes: on(t, 29.3, 29.9), chat: clamp((t - v(32.3)) / 2.5), green: 1, q: .5 * on(t, 37.45, 37.75) + .5 * on(t, 39.1, 39.45), type: clamp((t - v(40.4)) / 1.35), off: 0 }); use(TALL); const o = holds(t); if (step === 4 && t > v(40.4)) { o.l[1] += .012 * wave(t * 21); o.r[1] -= .012 * wave(t * 21); } HANDS(o);
+  scene0({ night: t > v(37), show: [] }); const step = t < v(28.84) ? 0 : t < v(30.3) ? 1 : t < v(35.5) ? 2 : t < v(37.6) ? 3 : t < v(41.95) ? 4 : 5; SCR.redraw({ step, now: t, title: on(t, 23.9, 24.1), what: on(t, 26.0, 26.4), likes: on(t, 29.3, 29.9), chat: clamp((t - v(32.3)) / 2.5), green: 1, q: .5 * on(t, 37.45, 37.75) + .5 * on(t, 39.1, 39.45), type: clamp((t - v(40.4)) / 1.35), off: 0 }); use(TALL); const o = holds(t); if (step === 4 && t > v(40.4)) { o.l[1] += .012 * wave(t * 21); o.r[1] -= .012 * wave(t * 21); } HANDS(o);
 }
 function planner(t) { // Friday, in red
   scene0({ show: [] }); const r = clamp((t - v(19.95)) / .85), n = clamp((t - v(21.4)) / .45), away = on(t, 21.0, 21.3); WEEK.redraw({ ring: r, count: n }); use(PLAN, PEN); place(PLAN, [0, .0, 0], [-.04, 0, .006 * wave(t * 1.1)]); const a = -2.4 + 6.5 * r, x = -.25 + (285 + 262 * Math.cos(a)) / 2000, y = .3875 - (910 + 66 * Math.sin(a)) / 2000; const h = mix3([x, y, .03], [.12, -.6, .1], Math.max(away, 1 - on(t, 19.5, 19.9))); place(PEN, [h[0] + .017, h[1] - .06, h[2] + .03]); PEN.quaternion.setFromUnitVectors(V(0, 1, 0), V(-.25, .92, -.3).normalize()); HANDS({ l: [-.4, -.6, 0], r: [h[0] + .035, h[1] - .125, h[2] + .055], thumb: [-.02, .06, .02] });
@@ -155,8 +158,9 @@ const SHOTS = [
   [v(10.0), O, four, g([10, ...IVS], [13, ...IVS], [15.4, .1, 1.46, 1.55, .04, 1.2, -.5, 49]), 0, OFFICE],
   [v(15.55), O, t => mute(t, 16.4), g([15.5, 0, 1.45, 1.3, 0, 1.18, -.5, 48], [18.6, 0, 1.44, 1.05, 0, 1.2, -.5, 46]), 0, OFFICE],
   [v(18.75), L, planner, WALL, 0, DAY],
-  [v(22.85), L, works, g([22.8, ...KMID], [24.4, 0, 1.4, 1.4, 0, 1.16, -.42, 49]), 0, DAY],
-  [v(24.1), L, screen, held, 0, DAY],
+  [v(22.85), L, shows, g([22.8, 0, 1.4, 2.3, 0, 1.16, -.4, 52], [24.2, 0, 1.4, 2.15, 0, 1.17, -.4, 52]), 0, EVE],
+  [v(24.1), L, screen, held, 0, EVE],
+  [v(28.85), L, screen, held, 0, DAY],
   [v(30.3), L, works, g([30.2, 0, 1.38, 1.4, 0, 1.18, -.42, 48], [32.3, 0, 1.38, 1.15, 0, 1.2, -.42, 47]), 0, DAY],
   [v(32.05), L, screen, held, 0, DAY],
   [v(37.6), L, screen, held, 0, NIGHT2],
@@ -220,4 +224,7 @@ const SUBS = [
   [104.9, 107.4, 'Ghar aake, Kavya ne<br><b>Mummy ke kaan</b> mein'], [107.4, 108.6, '<b>dheere se</b> kaha,'], [108.8, 109.95, '"<b>Achha</b> gaya."'], [110.55, 112.2, '<b>Andar wale</b> kamre se,'], [112.2, 113.2, '<b>awaaz aayi.</b>'], [113.4, 115.1, '"Toh <b>mithai</b> manga lo!"'], [116.85, 118.8, 'Kavya ne Dadi ki<br><b>machine</b> uthayi.'], [119.5, 121.6, 'Woh bhai ka purana<br><b>earphone</b> tha.'],
   [122.8, 125.9, '"Dadi, aapko<br><b>sab sunai deta hai?"</b>'], [126.45, 128.0, 'Dadi ne <b>earphone,</b>'], [128.0, 129.4, 'wapas <b>kaan mein</b> lagaya.'], [130.05, 131.2, '<b>"Kya?"</b>'],
 ].map(([a, b, s]) => [a < .1 ? 0 : v(a), v(b), s]);
-film({ shots: SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(); act(t, k); }, ...x]), subs: SUBS, rooms: [L, TV, X, O, RC, C], end: END, lens: .3 });
+// 31 Dec 2026, user: the academy came too early. Its line, voice 22.85 to 28.85, is now told after "Kavya batati", just before Dadi's "Kya?" (59.35). All times above stay voice times;
+// was(t) = the voice moment that belongs to film second t, now(x) = the way back. sound.py moves the voice and the effects in the same way
+const A = v(22.85), B = v(28.85), Z = v(59.35), was = t => t < A || t >= Z ? t : t < Z - B + A ? t + B - A : t - Z + B, now = x => x < A || x >= Z ? x : x < B ? x + Z - B : x - B + A;
+film({ shots: SHOTS.map(([a, r, act, cam, ...x]) => [now(a), r, (t, k) => { use(); act(was(t + 1e-6), k); }, t => cam(was(t + 1e-6)), ...x]).sort((p, q) => p[0] - q[0]), subs: SUBS.map(([a, b, s]) => [now(a), now(b - .01) + .01, s]).sort((p, q) => p[0] - q[0]), rooms: [L, TV, X, O, RC, C], end: END, lens: .3 });
