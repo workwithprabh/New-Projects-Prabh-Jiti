@@ -186,7 +186,7 @@ const SHOTS = [
   [v(110.85), G, sit, g([110.8, 0, 1.52, 2.0, 0, 1.08, .12, 48], [113.8, 0, 1.52, 1.85, 0, 1.08, .12, 48]), 0, EVE],
   [v(113.7), G, mail, g([113.6, ...TRIO], [116.2, ...TRIO2]), 0, EVE],
   [v(116.0), G, song2, g([115.9, 0, 1.55, 1.7, 0, 1.5, -.4, 48], [118.7, 0, 1.55, 1.55, 0, 1.5, -.4, 48]), 0, EVE],
-  [v(118.6), G, song2, g([118.5, -.12, 1.55, 2.0, -.28, 1.5, -.4, 48], [122.0, -.12, 1.55, 1.85, -.28, 1.5, -.4, 48]), 0, EVE],
+  [v(118.6), G, song2, g([118.5, -.08, 1.55, 2.2, -.2, 1.65, -.4, 48], [122.0, -.08, 1.55, 2.08, -.2, 1.65, -.4, 48]), 0, EVE],
   [v(121.95), G, song2, g([121.9, 0, 1.55, 1.35, 0, 1.5, -.4, 46], [123.8, 0, 1.55, 1.1, 0, 1.52, -.4, 46]), 0, EVE],
   [v(123.7), G, round, PHONE, 0, EVE],
   [v(125.5), G, papaChat, PHONE, 0, EVE],
@@ -198,7 +198,7 @@ const sway = s => `<span style="display:inline-block;transform:rotate(-3deg)">${
 const SUBS = [
   [0, 1.25, '"<b>Sauvi rejection</b> pe,'], [1.25, 2.8, '<b>party</b> dunga."'], [3.4, 5.4, '<b>Ninyaanve</b> ho chuki thi.'], [6.1, 7.2, 'College khatam hue,'], [7.2, 8.5, '<b>chaudah mahine.</b>'], [8.7, 10.45, 'Naukri, <b>ek bhi nahi.</b>'], [10.75, 12.7, 'Har email<br><b>ek jaisa.</b>'], [12.95, 14.0, 'Kabir use'], [14.0, 15.2, '<b>gaane</b> ki tarah gaata tha.'], [15.5, 17.0, sway('"We <b>regret</b>')], [17.0, 19.1, sway('to <b>inform you...</b>"')],
   [19.7, 21.5, 'PG mein <b>chaar dost</b> the.'], [21.7, 22.5, 'Ek ek karke,'], [22.5, 24.0, '<b>teeno ki</b><br>naukri lagi.'], [24.4, 25.7, 'Gaana <b>wahi</b> tha.'], [25.95, 28.2, 'Sunne wala, <b>koi nahi.</b>'], [28.8, 30.0, '"<b>Teen mahine</b> ka kharcha'], [30.0, 31.45, 'aur bhejunga, beta.'], [31.7, 32.6, 'Phir <b>ghar aa ja.</b>'], [32.8, 34.1, '<b>Dukaan</b> pe baith."'],
-  [34.8, 37.6, 'Us raat, Kabir ne<br><b>gaana nahi gaaya.</b>'], [39.0, 41.1, 'Usne <b>ninyaanve</b><br>kaagaz dekhe.'], [41.3, 42.35, '<b>Company</b> alag,'], [42.35, 43.6, '<b>taareekh</b> alag.'], [43.7, 45.7, 'Bas, <b>ek cheez</b> same thi.'], [46.4, 48.3, 'Uski <b>CV.</b>'],
+  [34.8, 37.6, 'Us raat, Kabir ne<br><b>gaana nahi gaaya.</b>'], [39.0, 41.1, 'Usne <b>ninyaanve</b><br>kaagaz dekhe.'], [41.3, 42.35, '<b>Company</b> alag,'], [42.35, 43.6, '<b>taareekh</b> alag.'], [43.7, 45.7, 'Bas, <b>ek cheez</b> same thi.'], [47.55, 48.6, 'Uski <b>CV.</b>'],
   [48.6, 50.3, 'Kabir ne <b>Jiti AI<br>Academy</b> join ki,'], [50.3, 52.4, 'jahan <b>digital marketing</b>'], [52.4, 54.7, '<b>AI ke saath</b><br>sikhayi jaati hai.'], [55.0, 56.2, 'Class mein sawaal aaya,'], [56.2, 57.7, '"Ab tak <b>kya banaya</b> hai?"'], [58.3, 59.6, '"<b>Chai.</b>"'],
   [59.95, 60.9, '<b>Pehla kaam,</b>'], [60.9, 62.9, 'PG ke <b>teen khaali bed.</b>'], [63.1, 64.0, 'AI ne likha,'], [64.0, 65.6, '"<b>Luxury stay.</b>"'], [65.75, 67.4, 'Kabir ne <b>kaat diya.</b>'], [67.55, 69.3, 'Likha, "Kamra<br><b>chhota</b> hai.'], [69.3, 71.2, 'Aunty ka dil <b>bada.</b>"'], [71.45, 73.9, 'Do din mein, <b>teeno bed</b><br>bhar gaye.'],
   [74.35, 76.1, '<b>Jiti</b> ne CV dekhi.'], [76.2, 78.4, 'Woh kaam,<br><b>sabse upar</b> aaya.'], [78.7, 80.1, 'Phir <b>mock interview.</b>'], [80.15, 82.1, 'Pehle mein, Kabir <b>chup.</b>'], [82.2, 84.3, 'Doosre mein,<br><b>chup hi nahi</b> hua.'], [84.4, 86.5, 'Teesre mein, <b>theek.</b>'], [86.85, 89.0, 'Phir academy ne, ek<br><b>hiring partner</b> ke saath'], [89.0, 91.0, '<b>interview schedule</b><br>karwaya.'],
