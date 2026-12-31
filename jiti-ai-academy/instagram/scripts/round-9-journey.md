@@ -1,10 +1,10 @@
 # Round 9: from no job to the interview (31 Dec 2026)
 
-**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); waiting for the user's yes on the voice. "Paanch Sau Ka Note" waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
+**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); **voice approved the same day ("Approve voice as it is", with "Jiti ne CV dekhi").** "Paanch Sau Ka Note" waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
 **The frame:** no job, the problem gets worse, joins the academy (after about 45 seconds), real work, CV, mock interviews, an interview set up with a hiring partner, a payoff.
 **Where it stops:** at a second round, or before the answer. These people are made up, so the film never says the course got them a job. "Got the job" needs a real student and their written yes.
-**Length:** about 2 minutes each. The academy is named at about 41 and 52 seconds.
-**To confirm:** the voice says that Jiti looks at the CV. True for every student? No spoken words are given to Jiti; the real photo is on the class screen.
+**Length:** about 2 minutes each. The academy is named at about 49 seconds in Sauvi Rejection (made film) and about 52 in the other.
+**Confirmed, 31 Dec 2026 (user, "Approve voice as it is"):** the voice says that Jiti looks at the CV. No spoken words are given to Jiti; the real photo is on the class screen.
 
 ## 1. Sauvi Rejection (freshers) · CV, mock interview, interview with a hiring partner
 
