@@ -81,7 +81,7 @@ FILMS = {
         ('N', 104.75, 107.24, .6, 'Us raat Mummy ne khud, "Manager" kaata.'), ('Mummy', 9.93, 10.52, .5, '"Kya likhoon?"'), ('Komal', 13.95, 14.91, .8, '"Jo karti hoon."'), ('N', 108.14, 108.98, .4, 'Mummy ne likha,'), ('N', 109.26, 111.56, .7, '"Trial room mein kaam. Ads bhi banati hai."'), ('N', 112.15, 114.34, 1.1, 'Komal ne wahi line, CV mein daal di.'),
         ('N', 114.91, 115.58, .7, 'Aur rishta?'), ('N', 116.06, 118.2, .5, 'Jaate hue, ladke ne poochha tha.'), ('Ladka', 4.58, 5.48, .9, '"Phir milenge?"'), ('Komal', 15.62, 16.78, 1.8, '"Roz toh milte ho."')]),
     'sauvi': ({'N': 'sauvi-narrator', 'Kabir': 'sauvi-kabir-sung', 'Papa': 'sauvi-papa', 'Dost': 'sauvi-dost', 'Aunty': 'sauvi-aunty', 'Interviewer': 'sauvi-interviewer'}, {}, [
-        ('N', 0.03, 1.9, .4, 'Kabir ne doston se kaha tha.'), ('Kabir', 0.06, 2.64, .9, '"Sauvi rejection pe, party dunga."'), ('N', 3.52, 5.0, 1.2, 'Ninyaanve ho chuki thi.'),
+        ('Kabir', 0.06, 2.64, .9, '"Sauvi rejection pe, party dunga."'), ('N', 3.52, 5.0, 1.2, 'Ninyaanve ho chuki thi.'),
         ('N', 5.48, 7.56, .5, 'College khatam hue, chaudah mahine.'), ('N', 8.06, 9.62, .5, 'Naukri, ek bhi nahi.'), ('N', 10.06, 11.76, .5, 'Har email ek jaisa.'), ('N', 12.06, 14.06, .5, 'Kabir use gaane ki tarah gaata tha.'), ('Kabir', 21.14, 24.3, 1.1, '"We regret to inform you..."'),
         ('N', 14.48, 15.95, .5, 'PG mein chaar dost the.'), ('N', 16.3, 18.3, .7, 'Ek ek karke, teeno ki naukri lagi.'), ('N', 18.72, 19.7, .6, 'Gaana wahi tha.'), ('N', 20.18, 21.92, 1.1, 'Sunne wala, koi nahi.'),
         ('Papa', 0.06, 2.45, .5, '"Teen mahine ka kharcha aur bhejunga, beta.'), ('Papa', 2.92, 3.6, .4, 'Phir ghar aa ja.'), ('Papa', 3.91, 4.72, 1.2, 'Dukaan pe baith."'),
