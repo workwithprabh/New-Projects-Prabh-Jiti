@@ -22,7 +22,7 @@ One a day, 8 pm India time. **1 to 3 January: two a day, 1 pm and 8 pm** (user, 
 | Sunday 27 Dec, **posted** | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
 | Tuesday 29 Dec, **posted** (missed on Monday: the scheduled task was read a day late) | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | CV | Two reels after Do Tiffin |
 | Wednesday 30 Dec, **posted** | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | SHIRT | Interview story, for freshers |
-| Thursday 31 Dec, 8 pm | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
+| Thursday 31 Dec, **posted** | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | DADI | Interview fear and family |
 | Friday 1 Jan, 1 pm | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
 | Friday 1 Jan, 8 pm | Sauvi Rejection | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
 | Saturday 2 Jan, 1 pm | Biodata Mein Manager | BIODATA | For people with a job outside digital |
@@ -123,7 +123,8 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 | 26 Dec 2026, 8 pm | [Gate Number Do](https://www.instagram.com/reel/DhakvQphD4I/) | | 24 | 1,658 | 1,240 | 34 s of 113 s | 0 | 3 | |
 | 27 Dec 2026, 8 pm | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | | 48 | 28,184 | 20,702 | 61 s of 126 s | 17 | 41 | |
 | 29 Dec 2026, 8 pm | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | | 24 | 8,394 | 5,547 | 52 s of 100 s | 0 | 10 | |
-| 30 Dec 2026, 8 pm | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | | | | | | | | |
+| 30 Dec 2026, 8 pm | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | | 24 | 246 | 190 | 32 s of 134 s | 5 | 0 | |
+| 31 Dec 2026, 8 pm | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | | | | | | | | |
 
 Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
 
@@ -132,6 +133,8 @@ Gate Number Do after 24 hours, also: 26 likes, 0 comments, skip rate 23.3%, 2 fo
 Recorded Call after 48 hours, also: 620 likes, 1 comment, skip rate 16.6%, 8 followers on the page. Best of the three on every number.
 
 Achaar after 24 hours, also: 159 likes, 0 comments, skip rate 15.8% (the lowest so far), 10 followers on the page. Recorded Call after 72 hours: 28,793 views, 21,185 reached, 634 likes, 19 shares, 40 saves, 1 comment.
+
+Ek Shirt after 24 hours, also: 7 likes, 0 comments, skip rate 28.6% (the highest so far), 10 followers on the page. The smallest reach by far, but 5 shares from 190 people. Achaar after 48 hours: 8,475 views, 5,612 reached, 160 likes, 10 saves. Recorded Call after 96 hours: 29,050 views, 21,378 reached, 20 shares.
 
 **Whole page, 25 to 30 December (read on 31 December, 9:15 am):** 29,283 people reached, 1,014 engaged, 77 profile visits, 1 tap on the website link, 10 followers. People watch, but almost nobody goes on to the profile. Skip rate and reach go together so far: Achaar 15.9% and Recorded Call 16.7% reached far more people than Do Tiffin 21.5%, Gate 23.9% and Ek Shirt 28% (13 hours: 217 views, 5 shares). Only five reels, so a hint, not a rule.
 
