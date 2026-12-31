@@ -1,6 +1,6 @@
 # Round 9: from no job to the interview (31 Dec 2026)
 
-**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); **voice approved the same day ("Approve voice as it is", with "Jiti ne CV dekhi").** "Paanch Sau Ka Note" was rewritten the same day (version 2, now with a deadline) and waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
+**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); **voice approved the same day ("Approve voice as it is", with "Jiti ne CV dekhi").** "Paanch Sau Ka Note" was rewritten the same day (version 2, now with a deadline) and approved ("Approve holiday plan").
 **The frame:** no job, the problem gets worse, joins the academy (after about 45 seconds), real work, CV, mock interviews, an interview set up with a hiring partner, a payoff.
 **Where it stops:** at a second round, or before the answer. These people are made up, so the film never says the course got them a job. "Got the job" needs a real student and their written yes.
 **Length:** about 2 minutes each. The academy is named at about 49 seconds in Sauvi Rejection (made film) and about 65 in the other.
@@ -44,7 +44,7 @@ Object: the number 100. First picture: 99 rejections on a wall and one empty nai
 
 ## 2. Paanch Sau Ka Note (freshers, families) · CV, mock interview, interview with a hiring partner
 
-**Version 2, 31 Dec 2026** (user: "Fix Paanch Sau"). Waiting for the user's yes. No voice made, no credits spent.
+**Version 2, 31 Dec 2026** (user: "Fix Paanch Sau"). **Approved by the user the same day ("Approve holiday plan").** Voice made the same day: `audio/paanch-sau-voice.mp3`, 2:13. Takes: `audio/paanch-sau-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; the joined voice waits for the user's yes. Voices: Viraj `3AMU7jXQuQa3oRvRqUmb`, Vikas: Abhii `tVeibrRmkweME2rrFZAs`, Tanu: Reyanshi `UrB5rVw5j9MDZWDZJtOJ`, uncle: Sanjay `PboFIQ6kckfADmG3UQYF`, interviewer: Aaditya `DQuoFsZ3oda1diTerwpq`.
 
 Object: a 500 rupee note. First picture: a hand puts one into his purse. Last picture: the same purse, the same angle, with 600 in it.
 

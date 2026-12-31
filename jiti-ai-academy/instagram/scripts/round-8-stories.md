@@ -1,6 +1,6 @@
 # Round 8: two long story films (31 Dec 2026)
 
-**Status:** written after the user's "Write two scripts". Waiting for the user's yes. No voice made, no credits spent.
+**Status:** written after the user's "Write two scripts". **"Raat Do Baje" approved by the user, 31 Dec 2026 ("Approve holiday plan").** Voice made the same day: `audio/raat-do-baje-voice.mp3`, 2:19 (both voices of 31 Dec: 2,462 ElevenLabs credits, 259 left). Takes: `audio/raat-do-baje-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; the joined voice waits for the user's yes. "Pencil Wali" waits for the user's yes, no voice made.
 **Length:** both checked against the pace of our last three voices (2.36 to 2.45 words a second): about 2:20 to 2:25 each.
 **New in this round:** the academy is named by a character, when someone asks, at about 45 and 55 seconds. Neither story has somebody at home who knew all along, or an interview scene: we have used both often.
 
@@ -32,7 +32,7 @@ Object: the small gold light of an internet router. First picture: the light goe
 - **Seeing it again:** the whisper, the "Arre yaar!", the light going out, and "Tumhari kaun karta hai?" all mean something else the second time.
 - **Real marketing in it:** the same ad works or fails by who is awake to see it. His night shift is what he knows.
 - **Who sends it:** anyone to a friend on night shift. **Pinned comment:** "Raat ko do baje, aap kisko call kar sakte ho? Tag karo 👇" **DM keyword:** RAAT. Reel name: `raat-do-baje`.
-- **Who speaks:** narrator, Arif, Mehta ji (whisper and loud), supervisor, grandson. Each with a fitting voice.
+- **Who speaks:** narrator, Arif, Mehta ji (whisper and loud), supervisor, grandson. Voices: Viraj `3AMU7jXQuQa3oRvRqUmb`, Gaurav `7hc3G9nKD8vQUX1a9QC1`, Danish Khan `xZp4zaaBzoWhWxxrcAij`, Aaditya `DQuoFsZ3oda1diTerwpq`, Mishi `Pbk8E6dlpCANrnpOLIns`.
 - **Honest:** made up. No company named. The interview is only set, no result.
 - **For the film:** at scene 6 the board counts one night at a time, so one short call can turn his name green.
 - **Weak:** a call centre and a strict supervisor are also in Recorded Call (our best reel), so it must look different: empty night floor, no loan, no family. **Our rating: 9/10 on paper.**

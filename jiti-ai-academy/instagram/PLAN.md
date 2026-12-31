@@ -13,7 +13,7 @@ The ad account has no payment method and is marked read-only, so ads cannot run 
 
 ## First posts (user, 25 Dec 2026: "Let's start posting from today, and then we can post daily")
 
-One a day, 8 pm India time. Two a day is fine with the user, but would use up all four films in two days.
+One a day, 8 pm India time. **1 to 3 January: two a day, 1 pm and 8 pm** (user, 31 Dec 2026: people are on holiday and on their phones; "Approve holiday plan"). We have no numbers yet that show two a day helps.
 
 | Day | Reel | DM keyword | Why here |
 |---|---|---|---|
@@ -22,14 +22,16 @@ One a day, 8 pm India time. Two a day is fine with the user, but would use up al
 | Sunday 27 Dec, **posted** | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | WEEKEND | Not next to Do Tiffin: both end with a parent who knew |
 | Tuesday 29 Dec, **posted** (missed on Monday: the scheduled task was read a day late) | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | CV | Two reels after Do Tiffin |
 | Wednesday 30 Dec, **posted** | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | SHIRT | Interview story, for freshers |
-| Thursday 31 Dec | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
-| Friday 1 Jan | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
-| Saturday 2 Jan | Biodata Mein Manager | BIODATA | For people with a job outside digital |
-| Sunday 3 Jan | Sauvi Rejection | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
+| Thursday 31 Dec, 8 pm | Dadi Ko Sunai Nahi Deta | DADI | Interview fear and family |
+| Friday 1 Jan, 1 pm | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
+| Friday 1 Jan, 8 pm | Sauvi Rejection | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
+| Saturday 2 Jan, 1 pm | Biodata Mein Manager | BIODATA | For people with a job outside digital |
+| Saturday 2 Jan, 8 pm | Raat Do Baje, **being made** | RAAT | For people on night shift. Goes out only after the user's yes on the film |
+| Sunday 3 Jan, 8 pm | Paanch Sau Ka Note, **being made** | NOTE | New frame, brother and sister. Goes out only after the user's yes on the film |
 
 - To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.
-- After 2 January new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 30 December; the "Dadi" film (`posts/dadi/`) is approved for 31 December. Two more scripts in `scripts/round-7-stories.md` and their voices are approved (30 Dec 2026). Sonu's film (`posts/badhai-ho/`) is approved for 1 January. Komal's film (`posts/biodata/`) is approved for Saturday 2 January. The Sauvi Rejection film (`posts/sauvi-rejection/`) is approved for Sunday 3 January. Nothing is ready for 4 January. Two new scripts, "Raat Do Baje" and "Pencil Wali", are in `scripts/round-8-stories.md` and wait for the user's yes (31 Dec 2026). The user then asked to try another frame (no job, problems, joins the academy, gets help up to the interview): "Sauvi Rejection" and "Paanch Sau Ka Note" in `scripts/round-9-journey.md`, also waiting.
+- After 2 January new films are needed: long stories like the first four (user, 25 Dec 2026; the short Interview Room scripts were turned down). Two are in `scripts/round-6-stories.md`, scripts and voices approved. "Ek Shirt" (`posts/ek-shirt/`) is approved for 30 December; the "Dadi" film (`posts/dadi/`) is approved for 31 December. Two more scripts in `scripts/round-7-stories.md` and their voices are approved (30 Dec 2026). Sonu's film (`posts/badhai-ho/`) is approved for 1 January. Komal's film (`posts/biodata/`) is approved for Saturday 2 January. The Sauvi Rejection film (`posts/sauvi-rejection/`) is approved for Friday 1 January, 8 pm. Nothing is ready for 4 January. "Raat Do Baje" (`scripts/round-8-stories.md`) and "Paanch Sau Ka Note" (`scripts/round-9-journey.md`) are approved (31 Dec 2026) and their voices are made; "Pencil Wali" still waits for the user's yes. The user then asked to try another frame (no job, problems, joins the academy, gets help up to the interview): "Sauvi Rejection" and "Paanch Sau Ka Note" in `scripts/round-9-journey.md`, also waiting.
 - Before the first post: bio (below), link `https://academy.becarrot.com/?src=instagram`, Jiti's photo as the profile picture.
 - With each post: the cover, the caption and the pinned comment from its `post.md`. Share it to the Story from the phone.
 - DMs with a keyword get the reply in `post.md`. Until the scheduled check works, someone answers them by hand, the same day.

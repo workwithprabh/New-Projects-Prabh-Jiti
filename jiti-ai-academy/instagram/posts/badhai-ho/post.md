@@ -1,6 +1,6 @@
 # Badhai Ho Sonu: approved
 
-**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 13 s, made 30 Dec 2026, corrected and rendered again the same day after a hard check (lips closed while the storyteller speaks, home behind the phone, two sides of the office). **Approved by the user the same day ("Approve Sonu and Dadi"): goes out Friday 1 January 2027, 8 pm India time.** **New version, 31 Dec 2026:** a character names the academy later, when asked (Sonu, 1:16); 2 min 14 s. Checked frame by frame against the earlier approved film. **Approved by the user the same day ("Approve all three films").** The earlier film is in git history.
+**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 13 s, made 30 Dec 2026, corrected and rendered again the same day after a hard check (lips closed while the storyteller speaks, home behind the phone, two sides of the office). **Approved by the user the same day ("Approve Sonu and Dadi"): goes out Friday 1 January 2027, 1 pm India time** (moved from 8 pm: user, 31 Dec 2026, "Approve holiday plan"). **New version, 31 Dec 2026:** a character names the academy later, when asked (Sonu, 1:16); 2 min 14 s. Checked frame by frame against the earlier approved film. **Approved by the user the same day ("Approve all three films").** The earlier film is in git history.
 
 - DM keyword: **BANNER**
 - Reel name for tracking: `badhai-ho`

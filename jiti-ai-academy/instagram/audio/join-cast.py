@@ -95,13 +95,50 @@ FILMS = {
         ('Kabir', 24.91, 26.9, .5, '"We are pleased to..."'), ('Dost', 0.21, 3.36, 2.0, '"Arre, gaana galat gaa raha hai!"'),
         ('N', 81.9, 83.44, .5, 'Doosre round ka bulaawa tha.'), ('N', 83.86, 85.16, .7, 'Naukri abhi baaki thi.'), ('N', 85.62, 87.65, 1.3, 'Par sauvi na, aayi hi nahi.'),
         ('N', 88.02, 89.3, .6, 'Ab cake ka kya karein?'), ('N', 89.58, 92.7, 1.0, 'Aunty ne chammach uthaya, aur dono zero kha gayi.'), ('Aunty', 0.06, 1.36, 1.6, '"Pehli haan."')]),
+    'raat-do-baje': ({'N': 'raat-do-baje-narrator', 'Arif': 'raat-do-baje-arif', 'Mehta': 'raat-do-baje-mehta', 'Pota': 'raat-do-baje-pota', 'Supervisor': 'night-interviewer'}, {'Mehta 0.06': .85, 'Mehta 2.81': .85, 'Mehta 4.41': .85, 'Mehta 6.07': .85, 'Mehta 7.75': .85, 'Mehta 8.97': .85, 'Mehta 11.22': .85, 'Mehta 12.82': .85, 'Mehta 14.35': 1.4, 'Mehta 15.66': 1.2, 'Mehta 16.79': 1.2, 'Pota 0.14': .6, 'Pota 4.89': .85}, [
+        ('N', .05, 3.78, .6, 'Roz raat do baje, Arif ke paas ek hi call aata tha.'), ('Mehta', .06, 2.27, .7, '"Beta, internet nahi chal raha."'), ('N', 4.43, 6.96, 1.1, 'Aur line, har baar theek nikalti thi.'),
+        ('N', 7.75, 9.12, .5, 'Arif customer care mein tha.'), ('N', 9.63, 11.13, .8, 'Night shift mein, akela.'), ('N', 11.68, 12.33, .5, 'Pehli raat.'), ('Arif', .16, 2.47, .6, '"Main aapki aur kya madad kar sakta hoon?"'),
+        ('Mehta', 2.81, 3.96, .45, '"Meri ho gayi, beta.'), ('Mehta', 4.41, 5.53, 1.4, 'Tumhari kaun karta hai?"'), ('N', 12.94, 14.56, 1.0, 'Script mein iska jawab nahi tha.'),
+        ('N', 15.18, 16.46, .45, 'Phir roz call aane laga.'), ('N', 16.94, 18.67, .5, 'Kabhi cricket, kabhi mausam.'), ('N', 19.31, 20.73, .5, 'Mehta ji dheere bolte.'), ('N', 21.34, 22.52, .45, 'Peeche se ek awaaz aati.'), ('Pota', .14, 1.4, .7, '"Arre yaar!"'),
+        ('N', 23.18, 24.76, .5, 'Arif ko laga, TV hai.'), ('N', 25.27, 26.94, 1.0, 'Aur Mehta ji, akele hain.'),
+        ('Supervisor', .07, 1.41, .4, '"Ek call, chaar minute.'), ('Supervisor', 1.79, 2.95, .6, 'Tumhari, unnees.'), ('Supervisor', 3.39, 5.61, 1.1, 'Shukravaar tak theek karo, ya seat khaali."'),
+        ('Mehta', 6.07, 7.27, .6, '"Din mein sote ho, beta?"'), ('Arif', 3.0, 4.53, .4, '"Weekend pe nahi, uncle.'), ('Arif', 4.82, 6.72, .4, 'Jiti AI Academy mein seekhta hoon.'), ('Arif', 7.1, 8.98, .6, 'Digital marketing, AI ke saath.'),
+        ('Arif', 9.44, 10.73, .45, 'Din wali naukri chahiye.'), ('Arif', 11.13, 13.24, .9, 'Suraj dekhe, saal ho gaya."'), ('Mehta', 7.75, 8.56, .45, '"Kabhi ghar aana.'), ('Mehta', 8.97, 10.79, 1.0, 'Gali chaar, neela darwaza."'),
+        ('N', 27.6, 30.35, .7, 'Guruvaar ko, supervisor theek peeche khada tha.'), ('Mehta', 11.22, 12.46, .3, '"Beta, internet..."'), ('Arif', 13.61, 15.68, .35, '"Band karke chalu kijiye, sir. Dhanyavaad."'), ('Mehta', 12.82, 14.01, 1.5, '"Beta, ek baat..."'),
+        ('N', 30.85, 33.13, 1.1, 'Board pe, Arif ka naam hara ho gaya.'), ('N', 33.73, 34.32, .6, 'Shukravaar.'), ('N', 34.83, 35.69, 1.5, 'Phone nahi baja.'), ('N', 36.26, 36.82, .6, 'Shanivaar.'), ('N', 37.35, 38.01, 1.2, 'Nahi baja.'),
+        ('N', 38.63, 40.91, 1.2, 'Itwaar ko, Arif gali chaar pahuncha.'), ('Arif', 16.11, 17.65, .5, '"Uncle, main Arif."'), ('Mehta', 14.35, 15.52, .8, '"ARIF BETA!"'), ('N', 41.41, 42.83, 1.0, 'Andar, das log the.'),
+        ('Arif', 18.04, 19.03, .5, '"Aap akele nahi?"'), ('Mehta', 15.66, 16.56, .35, '"Akela?'), ('Mehta', 16.79, 18.95, .9, 'Yahan bathroom ki bhi line lagti hai!"'), ('N', 43.43, 46.42, 1.0, 'Dheere isliye bolte the, ki sab so rahe hote the.'),
+        ('Arif', 19.52, 21.67, 1.4, '"Toh roz raat ko, call kyun?"'), ('Mehta', 19.21, 20.71, .35, '"Pehli raat maine poochha,'), ('Mehta', 21.05, 22.6, .55, 'tumhari madad kaun karta hai.'), ('Mehta', 23.11, 23.96, 1.5, 'Tum chup ho gaye."'), ('Mehta', 24.54, 26.06, 1.3, '"Akele tum the, beta."'),
+        ('Arif', 22.23, 23.6, .6, '"Phir band kyun kiya?"'), ('Mehta', 26.57, 28.81, 1.3, '"Laga, tumhari naukri kha jaunga."'),
+        ('N', 46.95, 48.81, .5, 'Internet sirf pehli raat kharab tha.'), ('N', 49.28, 52.17, .6, 'Baaki raat, switch Mehta ji khud band karte the.'), ('Pota', 1.89, 4.41, 1.0, '"Matlab mera game, aap band karte the?!"'),
+        ('N', 52.77, 54.49, .5, 'Mehta ji ki gadde ki dukaan thi.'), ('N', 55.02, 55.43, .6, 'Khaali.'), ('N', 55.96, 58.59, .6, 'AI ne ad likha, "Bees percent off."'), ('N', 59.1, 60.26, .4, 'Arif ne line badli.'), ('N', 60.63, 61.19, .6, 'Aur time.'),
+        ('N', 61.55, 62.5, .5, 'Raat do baje.'), ('N', 63.01, 64.89, .8, '"Jaag rahe ho? Gadda badlo."'), ('N', 65.52, 67.12, 1.0, 'Subah tak, nau message.'),
+        ('N', 67.65, 68.91, .45, 'Class mein LinkedIn bani.'), ('N', 69.35, 70.72, .5, 'Arif ne yahi kaam likha.'), ('N', 71.19, 72.16, .9, 'Phir interview laga.'), ('N', 72.44, 72.92, 1.3, 'Din mein.'),
+        ('N', 73.51, 75.21, .8, 'Us raat, phone phir baja.'), ('Pota', 4.89, 7.15, .4, '"Bhaiya, Dadu ko neend nahi aa rahi.'), ('Pota', 7.56, 8.3, 1.0, 'Baat kar lo."'), ('N', 75.7, 78.0, 1.8, 'Is baar switch, pote ne band kiya tha.')]),
+    'paanch-sau': ({'N': 'paanch-sau-narrator', 'Vikas': 'paanch-sau-vikas', 'Tanu': 'paanch-sau-tanu', 'Uncle': 'paanch-sau-uncle', 'Interviewer': 'night-interviewer'}, {'Tanu 4.44': 1.2}, [
+        ('N', .05, 1.55, .5, 'Vikas ki naukri nahi thi.'), ('N', 2.15, 6.95, .5, 'Phir bhi, har mahine, uske purse mein paanch sau rupaye, apne aap aa jaate the.'), ('N', 7.49, 9.35, 1.0, 'Hamesha, pehli taareekh ko.'),
+        ('N', 9.99, 12.09, .5, 'Gyaarah mahine se, yahi chal raha tha.'), ('N', 12.71, 14.7, .45, 'Note, uski chhoti behen rakhti thi.'), ('N', 15.14, 15.5, .8, 'Tanu.'),
+        ('Tanu', .56, 2.76, .35, '"Bhaiya! Tumhare purse mein toh paise hain.'), ('Tanu', 3.11, 4.07, .8, 'Kanjoos!"'), ('N', 16.06, 17.21, .45, 'Vikas sab jaanta tha.'), ('N', 17.66, 18.9, 1.0, 'Bas, bolta nahi tha.'),
+        ('N', 19.5, 21.25, .4, 'Ek shaadi mein, uncle ne poochha.'), ('Uncle', .13, 2.0, .9, '"Itne mahine, kya kiya?"'), ('Vikas', .42, 2.16, 1.2, '"Bas... chal raha hai."'),
+        ('N', 21.89, 23.26, .45, 'Phir Tanu ka college lag gaya.'), ('N', 23.7, 24.52, .6, 'Doosre sheher mein.'), ('N', 25.13, 28.57, .9, 'Teen mahine baad, pehli taareekh ko, woh hostel ja rahi thi.'),
+        ('N', 29.14, 32.81, .5, 'Us raat, bag ke paas, Vikas ne Tanu ki chappal dekhi.'), ('N', 33.33, 34.22, 1.6, 'Tape se chipki hui.'), ('N', 34.88, 37.73, 1.1, 'Paanch sau kahan se bachte the, us raat samajh aaya.'),
+        ('N', 38.32, 39.77, .45, 'Almaari mein ek dabba tha.'), ('N', 40.23, 41.04, .5, 'Gyaarah note.'), ('N', 41.61, 43.05, 1.0, 'Ek bhi kharch nahi kiya tha.'), ('N', 43.61, 44.43, .5, 'Teen mahine the.'), ('N', 44.99, 48.06, .8, 'Tanu ke jaane se pehle, us sawaal ka jawab dhoondhna tha.'),
+        ('N', 48.62, 50.65, .4, 'Vikas ne tuition padhakar fees jodi.'), ('N', 51.07, 56.01, .8, 'Aur Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai.'),
+        ('N', 56.6, 58.53, .5, 'Pehla kaam, chashme ki ek dukaan.'), ('N', 58.98, 60.21, .35, 'AI ne ad banaya.'), ('N', 60.54, 61.53, .5, 'Ekdum saaf.'), ('N', 61.97, 63.71, .5, 'Vikas ne use dhundhla kar diya.'), ('N', 64.19, 64.77, .35, 'Neeche likha,'), ('N', 65.11, 66.95, .9, '"Saaf nahi dikha? Andar aaiye."'),
+        ('N', 67.35, 69.23, .5, 'Us hafte, dukaan pe line lagi.'), ('N', 69.71, 71.69, .5, 'Dukaan wale ne ek band lifaafa diya.'), ('N', 72.15, 73.24, .9, 'Vikas ne khola nahi.'),
+        ('N', 73.7, 76.11, .5, 'CV mein, gyaarah mahine khaali the.'), ('N', 76.63, 78.27, .8, 'Ab wahan, ek dukaan thi.'), ('N', 78.84, 79.67, .45, 'Phir mock interview.'), ('N', 80.1, 80.78, .5, 'Sawaal wahi.'), ('Vikas', 2.62, 4.44, .7, '"Bas... chal raha tha."'), ('N', 81.13, 81.54, .6, 'Phir se.'), ('N', 81.88, 82.67, .9, 'Aur phir se.'),
+        ('N', 83.17, 86.85, .7, 'Phir academy ne, ek hiring partner ke saath interview schedule karwaya.'), ('N', 87.31, 88.9, .5, 'Us din pehli taareekh nahi thi.'), ('N', 89.41, 91.41, 1.0, 'Phir bhi, purse mein ek note tha.'),
+        ('Interviewer', 6.12, 7.9, 2.0, '"Itne mahine, kya kiya?"'), ('Interviewer', 8.13, 8.75, .8, '"Yeh kya hai?"'), ('Vikas', 5.18, 6.3, .5, '"Meri salary, sir.'), ('Vikas', 6.65, 7.6, .45, 'Behen deti thi.'), ('Vikas', 7.85, 9.0, 1.6, 'Haar nahi maanne ki."'),
+        ('N', 91.88, 93.51, .6, 'Jawab agle hafte aana tha.'), ('N', 94.11, 95.67, 1.1, 'Tanu ki bus, kal thi.'), ('N', 96.2, 98.22, .5, 'Bus mein, Tanu ne apna purse khola.'), ('N', 98.74, 99.48, .4, 'Paanch sau rupaye.'), ('N', 99.87, 100.58, .8, 'Aur ek parchi.'),
+        ('Vikas', 9.5, 11.05, .45, '"Naye kaam ki pehli kamai.'), ('Vikas', 11.4, 12.3, 1.7, 'Tumhari salary."'), ('N', 101.1, 102.57, .5, 'Vikas ne bhi apna purse khola.'), ('N', 103.04, 103.96, .7, 'Pehli taareekh thi.'), ('N', 104.46, 106.2, .9, 'Is baar, chhe sau rupaye the.'), ('Tanu', 4.44, 5.62, 1.8, '"Increment!"')]),
 }
 
-# (share kept of a normal pause, speed): these two takes ran to 2:33 and 2:41; the big silences (1.3 s and more) keep 85%
-TIGHT = {'badhai-ho': (.68, 1.05), 'biodata': (.62, 1.05)}
+# (share kept of a normal pause, speed): these takes ran to 2:33, 2:41, 2:45 and 2:25; the big silences (1.3 s and more) keep 85%
+TIGHT = {'badhai-ho': (.68, 1.05), 'biodata': (.62, 1.05), 'raat-do-baje': (.6, 1.06), 'paanch-sau': (.8, 1.03)}
 
 # pitch (1 = as recorded). Komal's put-on deep voice was only 5% deeper than her own; Papa was higher than his son; the boy's first line was nearly twice his soft one,
 # so nobody could know the voice again under the helmet
+# by hand, 31 Dec 2026: in paanch-sau-narrator.mp3 the first "thi" (1.29 to 1.62 s) was 20 dB under the rest; raised 13 dB
 PITCH = {'Komal 2.57': .74, 'Papa 0.11': .8, 'Papa 2.34': .8, 'Papa 4.73': .8, 'Ladka 0.11': .8}  # formant=preserved keeps the person's own mouth sound; without it the lines sounded like slowed tape
 CLEAN = {'Komal 2.57', 'Papa 2.34', 'Papa 4.73'}  # the longer window measured clearer on these, rougher on the two short ones
 
