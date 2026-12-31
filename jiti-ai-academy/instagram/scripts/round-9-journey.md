@@ -1,9 +1,9 @@
 # Round 9: from no job to the interview (31 Dec 2026)
 
-**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); **voice approved the same day ("Approve voice as it is", with "Jiti ne CV dekhi").** "Paanch Sau Ka Note" waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
+**Status:** the user asked for this frame, 31 Dec 2026: "frame the scripts like unemployed individual? Then he was facing some problems. Then he enrolled into the Jiti Academy course, and the Jiti assisted her or them to for a job ... I want to try." **"Sauvi Rejection" approved by the user, 31 Dec 2026 ("Approve Sauvi Rejection").** Voice made the same day: `audio/sauvi-voice.mp3` (2:20, 981 credits, one take per speaker, joined with `audio/join-cast.py sauvi`); **voice approved the same day ("Approve voice as it is", with "Jiti ne CV dekhi").** "Paanch Sau Ka Note" was rewritten the same day (version 2, now with a deadline) and waits for a yes on the script. The two scripts in `round-8-stories.md` wait too.
 **The frame:** no job, the problem gets worse, joins the academy (after about 45 seconds), real work, CV, mock interviews, an interview set up with a hiring partner, a payoff.
 **Where it stops:** at a second round, or before the answer. These people are made up, so the film never says the course got them a job. "Got the job" needs a real student and their written yes.
-**Length:** about 2 minutes each. The academy is named at about 49 seconds in Sauvi Rejection (made film) and about 52 in the other.
+**Length:** about 2 minutes each. The academy is named at about 49 seconds in Sauvi Rejection (made film) and about 65 in the other.
 **Confirmed, 31 Dec 2026 (user, "Approve voice as it is"):** the voice says that Jiti looks at the CV. No spoken words are given to Jiti; the real photo is on the class screen.
 
 ## 1. Sauvi Rejection (freshers) · CV, mock interview, interview with a hiring partner
@@ -44,29 +44,36 @@ Object: the number 100. First picture: 99 rejections on a wall and one empty nai
 
 ## 2. Paanch Sau Ka Note (freshers, families) · CV, mock interview, interview with a hiring partner
 
-Object: a 500 rupee note. First picture: a hand puts it into his purse. Last picture: a hand puts one into hers.
+**Version 2, 31 Dec 2026** (user: "Fix Paanch Sau"). Waiting for the user's yes. No voice made, no credits spent.
+
+Object: a 500 rupee note. First picture: a hand puts one into his purse. Last picture: the same purse, the same angle, with 600 in it.
 
 | # | Step | Voice | Picture |
 |---|---|---|---|
-| 1 | Hook. **Question A: who, and why?** | N: Har mahine ki pehli taareekh ko, Vikas ke purse mein paanch sau rupaye, apne aap aa jaate the. | Night. A small hand, a purse, a note |
-| 2 | Who | N: Vikas, gyaarah mahine se berozgaar tha. Do sau jagah apply kiya. Jawab, kahin se nahi. N: Note, uski chhoti behen rakhti thi. Tanu. | 200 sent, 0 replies. Tanu tiptoes away |
-| 3 | A small laugh; he plays along | Tanu: "Bhaiya, tumhare purse mein toh paise hain! Kanjoos!" N: Vikas jaanta tha. Bas, bolta nahi tha. | Her very bad acting. His small smile |
-| 4 | Tighter | Uncle: "Aajkal kya kar rahe ho?" Vikas: "Bas... chal raha hai." N: Uske baad, Vikas ne shaadiyon mein jaana chhod diya. | A wedding plate, an uncle, a smile that breaks |
-| 5 | **Worst moment** | N: Phir ek raat, usne Tanu ki chappal dekhi. Tape se chipki hui. *(silence)* N: Paanch sau kahan se bachte the, us din samajh aaya. | One slipper, brown tape |
-| 6 | He never spent one | N: Almaari mein ek dabba tha. Andar, gyaarah note. Ek bhi kharch nahi kiya tha. N: Pehle, Tanu ki nayi chappal aayi. | The box opens. Eleven notes |
-| 7 | **The academy** | N: Phir usne tuition padhaya, paise jode, aur Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. | Children around a small table. Then the class, Jiti's photo |
-| 8 | Real work, first earning | N: Pehla kaam, Tanu ki chashme ki dukaan ka ad. AI ne likha, "Best quality chashme." Vikas ne likha, "Phone itna door kyun pakda hai?" N: Us hafte, dukaan pe line lagi. | A man holds his phone at arm's length, reads it, looks caught |
-| 9 | The help | N: CV mein, gyaarah mahine khaali the. Ab wahan, ek chashme ki dukaan thi. N: Mock interview mein sawaal aaya, "Itne mahine, kya kiya?" Vikas: "Bas... chal raha tha." N: Phir se. Aur phir se. | An empty space on the CV fills up. The same question, three times |
-| 10 | The interview | N: Phir academy ne, ek hiring partner ke saath interview schedule karwaya. Us subah, purse mein phir ek note tha. | The purse. One more note |
-| 11 | **The turn** | Interviewer: "Itne mahine, kya kiya?" *(silence)* Vikas: "Sir, meri behen ne mujhe hire kar rakha tha. Salary, paanch sau." Interviewer: "Kaam kya tha?" Vikas: "Haar nahi maanna." | He puts the note on the table. The interviewer stops writing |
-| 12 | Honest | N: Jawab agle hafte aana tha. | The same road home, slower |
-| 13 | **She gets it back** | N: Par agle mahine ki pehli taareekh ko, Tanu ne purse khola. Paanch sau rupaye. Aur ek parchi. Vikas: "Tumhari salary." *(silence)* | Same angle as scene 1, the other purse. Tuition money, in small folds |
-| 14 | **Last laugh** | Tanu: "Bhaiya! Increment kab milega?" | Both laugh. The box, empty, open |
+| 1 | Hook. **Question A: from where?** | N: Vikas ke purse mein, har mahine, paanch sau rupaye apne aap aa jaate the. N: Hamesha, pehli taareekh ko. | Night. A hand slips a 500 rupee note into a purse. Label: Vikas, asleep |
+| 2 | Who, and what he hides | N: Vikas, gyaarah mahine se ghar pe tha. Naukri nahi thi. N: Note, uski chhoti behen rakhti thi. Tanu. | Vikas at a silent phone. Tanu, 18, tiptoes away |
+| 3 | A small laugh. **Question B: does he spend it?** | Tanu: "Bhaiya! Tumhare purse mein toh paise hain. Kanjoos!" N: Vikas sab jaanta tha. Bas, bolta nahi tha. | Her very bad acting. His small smile |
+| 4 | Tighter | N: Ek shaadi mein, uncle ne poochha. Uncle: "Itne mahine, kya kiya?" Vikas: "Bas... chal raha hai." | A wedding plate, a smile that breaks |
+| 5 | **The deadline** | N: Phir Tanu ka college lag gaya. Doosre sheher mein. Teen mahine baad, pehli taareekh ko, woh hostel ja rahi thi. | A calendar, a red circle on the 1st. An open bag |
+| 6 | **Worst moment** | N: Us raat, bag ke paas, Vikas ne Tanu ki chappal dekhi. Tape se chipki hui. *(silence)* N: Paanch sau kahan se bachte the, us raat samajh aaya. | One slipper, brown tape |
+| 7 | He never spent one. **What he must find, by when** | N: Almaari mein ek dabba tha. Andar, gyaarah note. Ek bhi kharch nahi kiya tha. N: Teen mahine the. Tanu ke jaane se pehle, us sawaal ka jawab dhoondhna tha. | The box opens. Eleven notes. New slippers beside the bag |
+| 8 | **The academy** | N: Vikas ne tuition padhakar fees jodi. Aur Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. | Children around a small table. Then the class, Jiti's photo |
+| 9 | Real work: AI makes it clean, he makes it clever | N: Pehla kaam, chashme ki ek dukaan. AI ne ad banaya. Ekdum saaf. Vikas ne use dhundhla kar diya. N: Neeche likha, "Saaf nahi dikha? Andar aaiye." N: Us hafte, dukaan pe line lagi. | A sharp ad turns blurry. People squint, step closer, walk in. The shopkeeper gives Vikas a closed envelope; it goes into the box |
+| 10 | The help | N: CV mein, gyaarah mahine khaali the. Ab wahan, ek dukaan thi. N: Phir mock interview. Sawaal wahi, "Itne mahine, kya kiya?" Vikas: "Bas... chal raha tha." N: Phir se. Aur phir se. | The empty space on the CV fills. The same question, three times. Calendar pages fall |
+| 11 | The interview | N: Phir academy ne, ek hiring partner ke saath interview schedule karwaya. N: Us din pehli taareekh nahi thi. Phir bhi, purse mein ek note tha. | Calendar invite. The purse |
+| 12 | **The question comes back** | Interviewer: "Itne mahine, kya kiya?" *(silence)* Vikas: "Sir, meri behen ne mujhe hire kar rakha tha. Salary, paanch sau." Interviewer: "Kaam kya tha?" Vikas: "Haar nahi maanna." | He puts the note on the table. The pen stops |
+| 13 | Honest, and too late | N: Jawab agle hafte aana tha. Tanu ki bus, kal thi. | The red circle. The bag, closed |
+| 14 | **He made it** | N: Bus mein, Tanu ne apna purse khola. Paanch sau rupaye. Aur ek parchi. Vikas: "Naye kaam ki pehli kamai. Tumhari salary." *(silence)* | The torn envelope beside the note. Tanu at the bus window, eyes full |
+| 15 | **Last laugh, first picture again** | N: Vikas ne bhi apna purse khola. Pehli taareekh thi. N: Is baar, chhe sau rupaye the. Tanu: "Increment!" | Same angle as scene 1. One 500, one 100. The bus turns the corner, her hand waving |
 
-- **What is lost, by when:** weaker than in the first script: his sister pays for him, every month. **Wrong guess we want:** that he spends her money.
-- **Seeing it again:** "Salary" at the end turns a gift he was ashamed of into a job he was proud of.
+- **What is lost, by when:** in three months, on the 1st, Tanu leaves home. After that nobody at home believes in him, and he still has no answer to "Itne mahine, kya kiya?" The three months are also the length of the course.
+- **Questions:** who puts the note there (0:00 to 0:10), does he spend it (0:16 to 0:50), will he have an answer before she goes (0:30 to the end), what is in the envelope (1:20 to 2:05). **Wrong guess we want:** the interview result comes in time and saves him. It does not; he makes it with his own small earning.
+- **Seeing it again:** the uncle's question is the interviewer's question, word for word. The first line of the film happens again in the last scene, to both of them.
 - **Who sends it:** a brother to a sister, a sister to a brother. **Pinned comment:** "Mushkil time mein aapka saath kisne diya? Tag karo 👇" **DM keyword:** NOTE. Reel name: `paanch-sau`.
-- **Who speaks:** narrator, Vikas, Tanu, uncle, interviewer.
-- **Weak:** no hard deadline, and both scripts have the "gap" question, so keep them at least a week apart. **Our rating: 9/10 on paper.**
+- **Who speaks:** narrator, Vikas, Tanu (a young woman's voice), uncle, interviewer. Vikas's note is heard in his voice; Tanu's lips stay closed there.
+- **Length:** 2:10 to 2:35, by the speed of our last voices. The academy is named at about 1:05.
+- **What changed:** the deadline (Tanu's hostel); the ending (both open their purses on the same day); the ad (AI makes it sharp, he makes it blurry) no longer repeats the crossed-out line in Sauvi Rejection; "200 applications, no reply" is out, too close to the 99; the fee comes from tuition work, so the note says "naye kaam ki pehli kamai", not "pehli kamai".
+- **Caption must say:** made-up story, no job promised; CV, mock interview and interview scheduling come with the job assistance plan (₹40,000).
+- **Weak:** another interview question with a clever answer, so at least a week after Sauvi Rejection. The academy comes late, and the middle (help, 1:20 to 1:45) is the part most like an ad. **Our rating: 9/10 on paper** (the first version: 8.5, for the missing deadline).
 
 Our ratings are only a guess: the first scripts we rated 7.5 to 8.5 were turned down.
