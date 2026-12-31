@@ -129,3 +129,5 @@ Gate Number Do after 24 hours, also: 26 likes, 0 comments, skip rate 23.3%, 2 fo
 Recorded Call after 48 hours, also: 620 likes, 1 comment, skip rate 16.6%, 8 followers on the page. Best of the three on every number.
 
 Achaar after 24 hours, also: 159 likes, 0 comments, skip rate 15.8% (the lowest so far), 10 followers on the page. Recorded Call after 72 hours: 28,793 views, 21,185 reached, 634 likes, 19 shares, 40 saves, 1 comment.
+
+**Whole page, 25 to 30 December (read on 31 December, 9:15 am):** 29,283 people reached, 1,014 engaged, 77 profile visits, 1 tap on the website link, 10 followers. People watch, but almost nobody goes on to the profile. Skip rate and reach go together so far: Achaar 15.9% and Recorded Call 16.7% reached far more people than Do Tiffin 21.5%, Gate 23.9% and Ek Shirt 28% (13 hours: 217 views, 5 shares). Only five reels, so a hint, not a rule.
