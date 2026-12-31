@@ -2,13 +2,14 @@
 // x = seconds in audio/biodata-voice.mp3 (see biodata-map.json); v(x) = seconds in the film. The shop keeps one angle under one sign.
 // The point of the film: she hides behind clothes, he behind a visor. Token 7 leaves its hook, travels in the pocket she sold, and comes back.
 import LIPS from './lips.js';
+import LATER from './later.js'; // 31 Dec 2026: the academy is named later. Old lines keep their old times; new lines live at 200 and later
 import { THREE, add, clamp, ramp, flat, box, ball, cyl, limb } from '../kit.js';
-import { film, V, cam, me, mine, gaze, mix, mix3, wave, quad, HOME, NIGHT, MORNING, DAY } from '../look.js';
+import { film, retime, V, cam, me, mine, gaze, mix, mix3, wave, quad, HOME, NIGHT, MORNING, DAY } from '../look.js';
 import { phone } from '../do-tiffin/world.js';
 import { sweets } from '../dadi/world.js';
 import { token, cloth, kurta, fold, parcel, komal, mummy, aunty, ladka, rider, helmet, owner, shopper, SHOP, pill, shop, nook, counter, guests, hosts, door, cup, BIO, SCR, PIC, PAIR, INSIDE, SKIN, TEE, GREEN, ORANGE } from './world.js';
-const v = x => x + .3, END = 138.5, EVE = [1.02, 1.04, 1, '#ffc98c', 1.9, 1.5], PAST = [.72, 1.02, 1.08, '#fff0d6', 2, 1.9], LATE = [.92, 1.06, .97, '#b9c4ff', 1.2, 1.05];
-const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
+const RT = retime(LATER), v = x => x + .3, END = 138.5, EVE = [1.02, 1.04, 1, '#ffc98c', 1.9, 1.5], PAST = [.72, 1.02, 1.08, '#fff0d6', 2, 1.9], LATE = [.92, 1.06, .97, '#b9c4ff', 1.2, 1.05];
+const lips = t => { const i = Math.max(0, (RT.now(t) - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.3 < .13;
 const only = (all, ...who) => all.forEach(p => { (p.g || p).visible = who.includes(p); }), place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); };
 const IDLE = { l: [.29, .74, .1], r: [-.29, .74, .1] }, LAP = { l: [.13, .93, .36], r: [-.13, .93, .36] };
@@ -57,7 +58,7 @@ function returns(t) { // one curtain, two people, the same hands looking for the
 function kaash(t) { // the third one says it aloud
   shop0(.9, [7], C[2], K); C[2].pose({ at: [-.12, 0, .1], look: [0, t < v(34.6) ? -.8 : .05], brow: 1, talk: said(t, 34.0, 36.25), shut: false, head: [t < v(34.6) ? .15 : 0, 0, .06 * wave(t * 3)], l: [.24, .86 + .02 * wave(t * 9), .2], r: [-.24, .86 - .02 * wave(t * 9), .2] }); K.pose({ at: [.62, 0, -.6], yaw: -.4, look: [-.6, 0], brow: on(t, 35.4, 35.7), mood: t > v(35.7) ? 'smile' : undefined, shut: wink(t, 2), ...IDLE }); }
 function comes(t) { // an aunty with her ad in the hand
-  shop0(0, [2], K, A1, CELL, P.sat); const k = on(t, 55.0, 56.2), show = on(t, 56.3, 56.8); redraw(SCR, { step: 2, type: 1 }); A1.pose({ at: [mix(-1.1, -.12, k), .015 * Math.abs(wave(t * 7)) * (1 - k), .3], yaw: mix(1.2, 0, on(t, 55.9, 56.3)), step: k < 1 ? .3 * wave(t * 7) : 0, look: [.2 * show, -.1 * show], brow: .7, mood: 'smile', shut: wink(t, 1), l: mix3([.12, 1.1, .4], [.3, 1.42, .46], show), r: IDLE.r }); const w = mix3([.12, 1.2, .55], [.3, 1.6, .6], show); place(CELL, A1.near(...w), [-.1, 0, -.05]); CELL.scale.setScalar(1.25); K.pose({ at: [.75, 0, -.75], yaw: -.4, look: [-.6, 0], brow: .5, mood: 'smile', shut: wink(t), ...IDLE }); top(P.sat); P.sat.visible = t < v(56.3); }
+  shop0(0, [2], K, A1, CELL, P.sat); const k = on(t, 55.0, 56.2), show = on(t, 56.3, 56.8); redraw(SCR, { step: 2, type: 1, head: 'Dukaan ka ad' }); A1.pose({ at: [mix(-1.1, -.12, k), .015 * Math.abs(wave(t * 7)) * (1 - k), .3], yaw: mix(1.2, 0, on(t, 55.9, 56.3)), step: k < 1 ? .3 * wave(t * 7) : 0, look: [.2 * show, -.1 * show], brow: .7, mood: 'smile', shut: wink(t, 1), l: mix3([.12, 1.1, .4], [.3, 1.42, .46], show), r: IDLE.r }); const w = mix3([.12, 1.2, .55], [.3, 1.6, .6], show); place(CELL, A1.near(...w), [-.1, 0, -.05]); CELL.scale.setScalar(1.25); K.pose({ at: [.75, 0, -.75], yaw: -.4, look: [-.6, 0], brow: .5, mood: 'smile', shut: wink(t), ...IDLE }); top(P.sat); P.sat.visible = t < v(56.3); }
 function shock(t) { shop0(0, [2], K, T7); const k = on(t, 59.75, 60.0); K.pose({ at: [0, .03 * k, .1], look: [-.35 * (1 - k), 0], brow: mix(.4, 1.3, k), talk: .8 * k, shut: false, head: [-.06 * k, 0, .02 * wave(t * 24) * k], l: mix3(IDLE.l, [.16, 1.36, .3], k), r: mix3([-.2, 1.2, .42], [-.16, 1.36, .3], k) }); T7.visible = false; }
 function match(t) { // the same red glasses
   shop0(0, [2], A1, KU, FAM, P.pic); A1.pose({ at: [0, 0, -.4], yaw: .0, look: [.2, -.3], brow: .5, mood: 'smile', shut: wink(t, 1), head: [.05, 0, .05 * wave(t * 2)], l: [.16, 1.12, .42], r: [-.16, 1.12, .42] }); place(KU, A1.near(0, 1.2, .46)); KU.scale.setScalar(.85); const k = ramp(t, v(61.35), v(61.7)); place(FAM, [mix(.9, 0, k), 2.13, -.35], [0, 0, .04]); P.pic.visible = false; }
@@ -91,11 +92,16 @@ function sells(t) { // five, three, one
 function last1(t) { only(nAll, AN); rail(1); const k = on(t, 58.25, 58.65), up = on(t, 58.7, 59.1); AN.pose({ at: [mix(.9, .48, k), 0, -.3], yaw: -.55, look: [-.5, .1], brow: .9, mood: 'smile', shut: false, l: IDLE.l, r: IDLE.r }); const y = 1.8 + .06 * up, z = mix(-.75, -.4, up), x = mix(0, .06, up); N.k[0].position.set(x, y, z); N.k[0].rotation.z = .08 * up; const h = on(t, 58.4, 58.7); AN.hand('r', reachTo(AN, 'r', mix3(AN.near(-.29, .8, .1), [x + .16, y - .12, z + .06], h))); AN.hand('l', reachTo(AN, 'l', mix3(AN.near(.29, .8, .1), [x + .2, y - .5, z + .1], h))); }
 
 /* ---------- the counter ---------- */
-const CO = counter(), KC = komal(CO), RC = rider(CO), OW = owner(CO), BOX = [parcel(CO), parcel(CO), parcel(CO)], GL = cyl(CO, .05, .04, .16, '#e8f3f7', [0, 0, 0]), PIPE = limb(CO, [0, 0, 0], [0, .24, 0], .008, '#d2382f'), PH = phone(CO), N14 = ['1', '2', '3', '4'].map(s => pill(CO, s, 1.05)), cAll = [KC, RC, OW, ...BOX, GL, PIPE, PH, ...N14];
+const CO = counter(), KC = komal(CO), RC = rider(CO), OW = owner(CO), BOX = [parcel(CO), parcel(CO), parcel(CO)], GL = cyl(CO, .05, .04, .16, '#e8f3f7', [0, 0, 0]), PIPE = limb(CO, [0, 0, 0], [0, .24, 0], .008, '#d2382f'), PH = phone(CO, SCR), N14 = ['1', '2', '3', '4'].map(s => pill(CO, s, 1.05)), cAll = [KC, RC, OW, ...BOX, GL, PIPE, PH, ...N14];
 const nod = (t, a, b) => .1 * said(t, a, b) + .03 * wave(t * 6) * (t > v(a) && t < v(b) ? 1 : 0), RCAT = { at: [-.42, 0, .3], yaw: .5 };
 function visits(t) { // morning, noon, evening, night
   const i = Math.min(3, Math.floor((t - v(48.4)) / .74)), t0 = v(48.4) + .74 * i, k = ramp(t, t0, t0 + .25); only(cAll, KC, RC, OW, BOX[0], N14[i]); RC.lid.visor(0); RC.pose({ ...RCAT, at: [mix(-1.0, -.42, k), .02 * Math.abs(wave(t * 11)) * (1 - k), .3], step: .3 * wave(t * 11) * (1 - k), look: [0, 0], l: mix3(IDLE.l, [.06, 1.14, .5], k), r: IDLE.r }); KC.pose({ at: [.44, 0, .25], yaw: -.5, look: [-.5, 0], brow: .2 + .25 * i, mood: i < 2 ? 'smile' : undefined, shut: false, l: [.14, 1.1, .4], r: [-.14, 1.1, .4] }); OW.pose({ at: [0, 0, -.85], look: [-.2, 0], brow: .4, mood: 'smile', shut: wink(t, i), head: [.06 * wave(t * 9), 0, 0], l: [.2, 1.1, .3], r: [-.2, 1.1, .3] }); place(BOX[0], KC.near(0, 1.12, .5), [0, -.5, 0]); BOX[0].scale.setScalar(.9); place(N14[i], [0, 2.3, .2]); }
 function ready(t) { const [a, b] = t < v(60) ? [51.3, 52.15] : [104.6, 106.4]; only(cAll, KC, RC, BOX[0]); RC.lid.visor(0); RC.pose({ ...RCAT, look: [0, 0], head: [(t < v(60) ? nod(t, a, b) : .07 * wave(t * 7) * on(t, 104.7, 105) * (1 - on(t, 106, 106.4))), .1, .05], l: [.05, 1.2, .5], r: IDLE.r }); KC.pose({ at: [.46, 0, .2], yaw: -.5, look: [-.5, .1], brow: .5, mood: 'smile', shut: wink(t, 1), l: [.14, 1.1, .4], r: [-.14, 1.1, .4] }); place(BOX[0], KC.near(0, 1.12, .5), [0, -.5, 0]); }
+function another(t) { // one evening he asks something else, and she tells a helmet what she cannot tell at home
+  only(cAll, KC, RC, PH); redraw(SCR, { step: 2, type: 1, head: 'Dukaan ka ad' }); state[SCR.uuid] = 0; RC.lid.visor(0); const pt = on(t, 212.0, 212.5) * (1 - on(t, 214.9, 215.3)), told = t > v(214.8), yes = t > v(219.3); PH.scale.setScalar(1.35);
+  RC.pose({ ...RCAT, look: [0, 0], head: [nod(t, 212.5, 214.5) + (yes ? .09 * wave(t * 7) : 0), .1, .05 + .05 * pt], l: mix3(IDLE.l, [.12, 1.36, .5], pt), r: IDLE.r });
+  KC.pose({ at: [.46, 0, .2], yaw: -.4, look: [-.5, .08], brow: told ? .9 : .6, mood: told && !yes ? undefined : 'smile', talk: said(t, 214.8, 220.5), shut: wink(t, 1), head: [0, -.05, .03 * wave(t * 3)], l: IDLE.l, r: [-.2, 1.46, .46] }); place(PH, KC.near(-.19, 1.62, .47), [-.08, -.05, 0]);
+}
 function drinks(t) { // thirsty, but the visor stays down
   only(cAll, KC, RC, GL, PIPE); RC.lid.visor(0); const k = on(t, 52.5, 53.0), s = t > v(53.1) && t < v(54.4); RC.pose({ at: [-.36, 0, .3], yaw: .3, look: [0, 0], head: [-.05 + .02 * wave(t * 14) * (s ? 1 : 0), .1, 0], l: IDLE.l, r: mix3([-.1, 1.1, .42], [-.03, 1.22, .42], k) }); const w = RC.near(-.03, mix(1.17, 1.29, k), .43); place(GL, w); const a = V(w[0], w[1] - .02, w[2]), b = V(...RC.near(.0, mix(1.45, 1.44, k), .27)); PIPE.visible = true; PIPE.position.copy(a.clone().lerp(b, .5)); PIPE.scale.y = a.distanceTo(b) / .256; PIPE.quaternion.setFromUnitVectors(V(0, 1, 0), b.sub(a).normalize());
   KC.pose({ at: [.44, 0, .15], yaw: -.5, look: [-.55, t > v(53.4) ? -.15 : .1], brow: 1.1, shut: t > v(53.7) && t < v(53.82), head: [0, 0, .16 * on(t, 53.2, 53.6)], ...IDLE }); }
@@ -139,7 +145,7 @@ const writer = t => { // Mummy's hand on her own paper
   if (first) p = [76 + 650 * st.m, 665 + 34 * wave(t * 30)]; else if (st.a === 0) p = st.cut < .5 ? [60 + 1700 * st.cut, 675 - 44 * st.cut] : [900 - 830 * (st.cut * 2 - 1), 693 - 62 * (st.cut * 2 - 1)]; else if (st.b === 0) p = mix3([80 + 790 * st.a, 812 + 14 * wave(t * 34), 0], [80, 906, 0], on(t, 125.72, 125.98)); else p = [80 + 680 * st.b, 906 + 14 * wave(t * 34)];
   const out = first ? 1 - on(t, 13.0, 13.35) : t < v(121.6) ? 1 - on(t, 119.7, 120.3) : on(t, 127.05, 127.3), h = [X(p[0]) + .2 * out, Y(p[1]) - .55 * out, .02]; place(NIB, [h[0] + .037, h[1] - .058, h[2] + .041]); NIB.quaternion.setFromUnitVectors(V(0, 1, 0), V(.45, -.7, .5).normalize()); HM({ l: [-.33, -.42, .05], r: [h[0] + .055, h[1] - .085, .08], thumb: [-.03, .03, .02] }); };
 function screen(t) { // class, the boy's photo, the AI, her ad, her CV
-  only(qAll); const step = t < v(19) ? 3 : t < v(28) ? 0 : t < v(42) ? 1 : t < v(50) ? 2 : 4; SCR.redraw({ step, now: t, what: on(t, 23.0, 23.5), hw: t > v(26.3) ? 1 : 0, mgr: on(t, 17.95, 18.25), in_: on(t, 37.9, 38.4), miss: on(t, 40.05, 40.6), type: clamp((t - v(43.75)) / 1.7), row: clamp((t - v(127.6)) / 1.3) }); state[SCR.uuid] = 0; use(step === 3 ? 1 : 0, TALL); (step === 3 ? HM : HK)(holds(t)); }
+  only(qAll); const step = t > v(200) ? 0 : t < v(19) ? 3 : t < v(28) ? 0 : t < v(42) ? 1 : t < v(50) ? 2 : 4; SCR.redraw({ step, now: t, what: on(t, 218.2, 218.5), plain: t < v(210) ? 1 : 0, hw: t > v(26.3) && t < v(200) ? 1 : 0, mgr: on(t, 17.95, 18.25), in_: on(t, 37.9, 38.4), miss: on(t, 40.05, 40.6), type: clamp((t - v(43.75)) / 1.7), row: clamp((t - v(127.6)) / 1.3) }); state[SCR.uuid] = 0; use(step === 3 ? 1 : 0, TALL); (step === 3 ? HM : HK)(holds(t)); }
 
 /* ---------- the front door ---------- */
 const D = door(), AD = aunty(D, true), BD = ladka(D), KD = komal(D, true), SD = sweets(D), LD = helmet(D), SUNP = pill(D, 'Itwaar', .9), dAll = [AD, BD, KD, SD, LD, SUNP];
@@ -162,7 +168,8 @@ const SHOTS = [
   [v(15.1), Q, tells, g([15, ...SOFA], [17.6, ...SOFA2]), 0, NIGHT],
   [v(17.55), Q, screen, WALLQ, 0, NIGHT],
   [v(18.95), Q, tells, g([18.9, -.04, 1.45, 1.95, -.04, 1.2, -.6, 51], [20.4, -.04, 1.45, 1.8, -.04, 1.2, -.6, 51]), 0, NIGHT],
-  [v(20.4), Q, screen, WALLQ, 0, HOME],
+  [v(200), Q, screen, WALLQ, 0, HOME],
+  [v(26.15), Q, screen, WALLQ, 0, HOME],
   [v(27.2), S, thinks, g([26.1, 0, 1.45, 2.3, 0, 1.62, -.3, 50], [29, 0, 1.45, 2.0, 0, 1.6, -.3, 50]), 0, DAY],
   [v(29.0), S, listens, g([28.9, ...TWO], [30.8, ...TWO2]), 0, DAY],
   [v(30.7), S, returns, g([30.6, ...TWO], [32.4, ...TWO2]), 0, MORNING], [v(32.35), S, returns, g([32.3, ...TWO], [34, ...TWO2]), 0, EVE],
@@ -174,7 +181,12 @@ const SHOTS = [
   [v(46.5), N, sells, g([46.4, 0, 1.4, 2.7, .02, 1.36, -.7, 53], [48.5, 0, 1.4, 2.5, .02, 1.36, -.7, 53]), 0, MORNING],
   ...[0, 1, 2, 3].map(i => [v(48.4 + .74 * i), CO, visits, g([48, ...TWO], [52, ...TWO2]), 0, V4[i]]),
   [v(51.36), CO, ready, g([51.3, .03, 1.45, 2.85, .03, 1.5, -.1, 50], [52.4, .03, 1.45, 2.7, .03, 1.5, -.1, 50]), 0, DAY],
-  [v(52.3), CO, drinks, g([52.2, .03, 1.45, 2.7, .03, 1.5, -.1, 50], [55, .03, 1.45, 2.5, .03, 1.5, -.1, 50]), 0, EVE],
+  [v(210), CO, another, g([210, .03, 1.45, 2.9, .03, 1.5, -.1, 50], [212.4, .03, 1.45, 2.8, .03, 1.5, -.1, 50]), 0, EVE],
+  [v(212.4), CO, another, g([212.4, .03, 1.5, 2.45, .03, 1.52, -.1, 50], [214.8, .03, 1.5, 2.3, .03, 1.52, -.1, 50]), 0, EVE],
+  [v(214.7), CO, another, g([214.7, .42, 1.5, 1.75, .48, 1.47, 0, 47], [215.8, .42, 1.5, 1.6, .48, 1.47, 0, 47]), 0, EVE],
+  [v(215.65), Q, screen, WALLQ, 0, HOME],
+  [v(219.1), CO, another, g([219, .03, 1.45, 2.7, .03, 1.5, -.1, 50], [220.8, .03, 1.45, 2.55, .03, 1.5, -.1, 50]), 0, EVE],
+  [v(52.22), CO, drinks, g([52.2, .03, 1.45, 2.7, .03, 1.5, -.1, 50], [55, .03, 1.45, 2.5, .03, 1.5, -.1, 50]), 0, EVE],
   [v(54.95), S, comes, g([54.9, 0, 1.4, 3.0, 0, 1.62, -.4, 52], [58.2, .02, 1.46, 2.1, .02, 1.6, -.3, 51]), 0, DAY],
   [v(58.15), N, last1, g([58.1, .15, 1.45, 1.95, .2, 1.48, -.7, 52], [59.6, .15, 1.45, 1.75, .2, 1.48, -.7, 52]), 0, DAY],
   [v(59.5), S, shock, g([59.4, ...CLOSE], [60.1, 0, 1.58, 1.35, 0, 1.58, -.3, 48], [61.4, 0, 1.58, 1.2, 0, 1.58, -.3, 48]), 0, DAY],
@@ -219,9 +231,9 @@ const SHOTS = [
 ];
 const SUBS = [
   [0, 1.6, 'Shaadi ke <b>biodata</b> mein,'], [1.6, 3.3, 'Komal <b>manager</b> thi.'], [3.6, 4.45, '<b>Asal mein,</b>'], [4.45, 6.75, 'woh <b>trial room</b> ke bahar<br>khadi rehti thi.'], [7.0, 8.1, 'Din mein <b>teen sau baar,</b>'], [8.1, 9.4, '<b>ek hi</b> sawaal.'], [9.55, 10.8, '"<b>Kitne kapde?</b>"'], [11.0, 12.9, 'Aur haath mein,<br>ek <b>token.</b>'],
-  [13.15, 15.05, 'Jhooth, <b>Mummy ne</b><br>likha tha.'], [15.25, 17.5, '"Agle Itwaar, <b>ladke wale</b><br>aa rahe hain.'], [17.65, 18.9, 'Ladka bhi <b>manager</b> hai.'], [19.05, 20.3, '<b>Kuch mat bolna."</b>'], [20.7, 22.3, 'Komal <b>Jiti AI Academy</b>'], [22.3, 23.2, 'mein <b>seekhti thi,</b>'], [23.2, 24.45, 'jahan <b>digital marketing</b>'], [24.45, 26.1, '<b>AI ke saath</b><br>sikhayi jaati hai.'], [26.35, 27.15, '<b>Homework</b> mila.'], [27.2, 28.9, 'Kisi dukaan ka<br><b>ad banao.</b>'],
+  [13.15, 15.05, 'Jhooth, <b>Mummy ne</b><br>likha tha.'], [15.25, 17.5, '"Agle Itwaar, <b>ladke wale</b><br>aa rahe hain.'], [17.65, 18.9, 'Ladka bhi <b>manager</b> hai.'], [19.05, 20.3, '<b>Kuch mat bolna."</b>'], [200.2, 202.3, 'Komal <b>digital marketing</b><br>seekhti thi.'], [26.35, 27.15, '<b>Homework</b> mila.'], [27.2, 28.9, 'Kisi dukaan ka<br><b>ad banao.</b>'],
   [29.15, 30.65, 'Komal ne kisi se<br><b>nahi poochha.</b>'], [30.8, 32.0, 'Woh <b>roz sunti thi,</b>'], [32.0, 33.95, 'log kapde <b>wapas</b><br>kyun karte hain.'], [34.1, 36.2, '"Kaash, ismein<br><b>pocket</b> hoti."'], [36.7, 38.7, '<b>AI ne</b> us kurte ka<br>ad banaya.'], [38.8, 39.75, 'Photo <b>sundar</b> thi.'], [39.85, 41.6, 'Bas, <b>pocket gayab</b> thi.'], [41.9, 43.25, 'Komal ne <b>asli photo</b> lagayi,'], [43.3, 44.85, 'aur <b>teen shabd</b> likhe.'], [44.95, 46.4, '"<b>Ismein pocket hai."</b>'],
-  [46.7, 48.35, '<b>Kone wala</b> kurta<br>bikne laga.'], [48.55, 49.75, '<b>Delivery wala</b> ladka,'], [49.75, 51.3, 'ab din mein<br><b>chaar baar</b> aata.'], [51.4, 52.25, '"<b>Order ready hai?</b>"'], [52.4, 54.8, '<b>Helmet,</b> woh kabhi<br>nahi utaarta tha.'],
+  [46.7, 48.35, '<b>Kone wala</b> kurta<br>bikne laga.'], [48.55, 49.75, '<b>Delivery wala</b> ladka,'], [49.75, 51.3, 'ab din mein<br><b>chaar baar</b> aata.'], [51.4, 52.2, '"<b>Order ready hai?</b>"'], [210.3, 211.0, '<b>Ek din,</b>'], [211.0, 212.4, 'usne <b>kuch aur</b> poochha.'], [212.45, 214.6, '"Yeh ad<br><b>kisne banaya?"</b>'], [214.8, 215.65, '<b>"Maine.</b>'], [215.7, 216.95, '<b>Jiti AI Academy</b>'], [216.95, 218.1, 'mein <b>seekh rahi hoon.</b>'], [218.15, 219.3, '<b>Digital marketing,</b>'], [219.3, 220.6, '<b>AI ke saath."</b>'], [52.4, 54.8, '<b>Helmet,</b> woh kabhi<br>nahi utaarta tha.'],
   [55.15, 56.2, '<b>Shanivaar</b> ko,'], [56.2, 58.1, 'wahi ad dekh ke,<br><b>ek aunty</b> aayi.'], [58.25, 59.45, '<b>Aakhri</b> kurta uthaya.'], [59.6, 61.1, 'Komal ne <b>chehra</b> dekha.'], [61.45, 62.8, '<b>Ladke ki Mummy.</b>'], [63.15, 65.2, 'Komal ne <b>kapdon ke dher</b><br>ke peeche muh chhupa liya,'], [65.2, 67.25, 'aur <b>moti awaaz</b> mein<br>poochha.'], [67.4, 68.7, '"<b>Kitne kapde?</b>"'], [68.85, 70.1, 'Aunty ne <b>pehchana nahi.</b>'], [70.2, 71.8, '<b>Kurta pehen ke</b> hi<br>chali gayi.'],
   [71.95, 74.3, 'Raat ko, Komal ne<br><b>token gine.</b>'], [74.65, 75.55, '<b>Ek kam</b> tha.'], [76.45, 77.1, '<b>Itwaar.</b>'], [77.2, 78.95, 'Aunty, <b>usi kurte</b> mein aayi.'], [79.1, 80.65, '"Beta, <b>kya karti ho?</b>"'], [80.8, 81.6, 'Mummy boli.'], [81.65, 82.95, '"<b>Manager hai."</b>'], [83.25, 85.3, 'Aunty ne pocket se<br><b>rumaal</b> nikaala.'], [85.6, 86.5, '<b>Kuch gira.</b>'],
   [87.65, 88.95, 'Komal ne token uthaya.'], [89.2, 90.3, '"Yeh <b>mera hai.</b>'], [90.45, 91.7, 'Main manager <b>nahi hoon.</b>'], [91.9, 93.72, '<b>Trial room</b> ke bahar<br>khadi hoti hoon."'], [94.85, 96.25, '"Aur yeh <b>pocket wala</b><br>ad bhi,'], [96.3, 97.6, '<b>mera hai."</b>'], [98.3, 99.45, '<b>Koi kuch nahi</b> bola.'], [99.6, 101.7, 'Phir ladke ne,<br><b>dheere se</b> poochha.'], [101.85, 103.4, '"<b>Order... ready hai?</b>"'],
@@ -230,4 +242,4 @@ const SUBS = [
   [130.2, 131.15, 'Aur <b>rishta?</b>'], [131.25, 133.4, 'Jaate hue, ladke ne<br>poochha tha.'], [133.6, 134.7, '"<b>Phir milenge?</b>"'], [134.95, 136.24, '"<b>Roz toh</b> milte ho."'],
 ].map(([a, b, s]) => [a < .1 ? 0 : v(a), v(b), s]);
 export { SHOTS };
-film({ shots: SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(-1); G.table.visible = true; Q.night(t < v(30) || t > v(118)); act(t, k); }, ...x]), subs: SUBS, rooms: [S, N, CO, G, Q, D], end: END, lens: .3 });
+film({ shots: RT.shots(SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(-1); G.table.visible = true; Q.night(t < v(30) || t > v(118)); act(t, k); }, ...x])), subs: RT.subs(SUBS), rooms: [S, N, CO, G, Q, D], end: RT.length + .69, lens: .3 });

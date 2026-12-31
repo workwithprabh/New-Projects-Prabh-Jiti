@@ -1,6 +1,6 @@
 # Academy named later: the three films rewritten (31 Dec 2026)
 
-**Status:** second version, after the user's "Please do a hard QC". Waiting for the user's yes. Nothing recorded, nothing rendered.
+**Status:** approved by the user on 31 Dec 2026 ("Approve all three"), with the nine new lines. Recorded the same day, one take each, 349 credits (`audio/later-*.mp3`, joined by `audio/later.py`). The new films still need the user's yes before they replace the approved ones in `posts/`.
 
 **What changed:** the narrator no longer explains the academy at 21 to 24 s. A character says it, once, because someone in the story asks. **NEW** = needs a recording; every other line keeps its approved recording.
 

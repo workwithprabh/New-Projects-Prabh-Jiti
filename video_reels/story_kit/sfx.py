@@ -7,6 +7,17 @@ def start(end, voice_file):  # first call of every sound.py: the empty tracks an
     END, N, rng = end, int(SR * end), np.random.default_rng(7); fx, music = np.zeros(N), np.zeros(N)
     return fx, music, rng, np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', voice_file, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')
 
+def retime(pieces, lead=.3):  # the same list as retime() in look.js: old voice second to new film second. A second that was cut out is an error
+    import json; from pathlib import Path
+    P, at = [], 0
+    for a, b in json.loads(Path(pieces).read_text().split('default ')[1].rstrip(';\n')): P.append((a, b, at)); at += b - a
+    P[-1] = (P[-1][0], 1e9, P[-1][2])  # after the last word the film goes on
+    def v(x):
+        p = next((p for p in P if p[0] - 1e-6 <= x < p[1] - 1e-6), None) or next((p for p in P if abs(x - p[1]) < 1e-3), None)
+        assert p or x < 0, f'voice second {x} is not in the film any more'
+        return lead + (p[2] + x - p[0] if p else x)
+    return v
+
 def band(x, lo, hi):
     f = np.fft.rfft(x); q = np.fft.rfftfreq(len(x), 1 / SR)
     return np.fft.irfft(f / (1 + (q / hi) ** 4) * (1 - 1 / (1 + (q / max(lo, 1)) ** 4)), len(x))

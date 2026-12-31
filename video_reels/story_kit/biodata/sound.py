@@ -4,11 +4,11 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from sfx import *
-END = 138.5
+v = retime(Path(__file__).with_name('later.js'))  # old voice second to film second; new lines live at 200 and later, as in film.js
+END = 145.8
 fx, music, rng, voice = start(END, sys.argv[1])
-v = lambda x: x + .3  # same as film.js
 voice = voice.copy()
-for a, b, k in ((19.0, 20.25, 1.55), (79.05, 80.65, 1.3)): voice[int(a * SR):int(b * SR)] *= k  # two lines that were too quiet for a phone
+for a, b, k in ((19.0, 20.25, 1.55), (79.05, 80.65, 1.3)): voice[int((v(a) - .3) * SR):int((v(b) - .3) * SR)] *= k  # two lines that were too quiet for a phone
 
 # places: the shop, home at night, home by day. Nothing at all while the token turns, and after she says it
 shop = sum(gate(v(a), v(b)) for a, b in ((-.3, 12.9), (27.2, 37.7), (41.8, 43.3), (46.5, 76.3), (104.5, 108.9), (110.7, 115.5), (136.3, 138.2))); night = gate(v(13), v(20.3)) + gate(v(118.8), v(130)); day = gate(v(76.4), v(85.4)) + gate(v(87.6), v(97.2)) + gate(v(99.6), v(104.4)) + gate(v(109), v(110.6)) + gate(v(115.6), v(118.6)) + gate(v(130.1), v(136.2))
@@ -26,8 +26,10 @@ paper(v(3.4), .06); thud(v(4.05), .05); [step(v(x), .07) for x in (4.75, 5.15, 5
 for x in (6.9, 7.8, 8.65): cloth(v(x), .05); coin(v(x + .25), .03); key(v(x + .2), .06)
 coin(v(11.3), .05); coin(v(11.75), .04); cloth(v(12.1), .04)
 pen(13.4, 14.7); paper(v(15.2), .04); put(tone(740, .14, 14), v(15.95), .03); put(tone(660, .14, 14), v(17.6), .03); put(tone(880, .12, 16), v(18.0), .03)
-put(tone(784, .3, 9), v(20.5), .03); put(tone(1046, .35, 8), v(20.65), .03); put(tone(880, .3, 9), v(26.35), .035)
+put(tone(784, .3, 9), v(200.1), .03); put(tone(1046, .35, 8), v(200.25), .03); put(tone(880, .3, 9), v(26.35), .035)
 curtain(v(29.1), .04)
+for x in (210.1, 212.05): cloth(v(x), .05)  # the phone goes up, he points
+key(v(215.65), .04); put(tone(880, .3, 9), v(215.7), .03); put(tone(1175, .3, 9), v(218.2), .03)
 for x in (30.7, 32.35): curtain(v(x), .06); [cloth(v(x + .25 + .13 * i), .035, .12) for i in range(3)]; cloth(v(x + .85), .05)
 curtain(v(34.0), .04); cloth(v(36.9), .05)
 [put(tone(1046 * 2 ** (i / 12), .2, 12), v(37.9) + .07 * n, .022) for n, i in enumerate((0, 4, 7, 12, 16))]; put(tone(220, .3, 9, (1, .5)), v(40.1), .06); put(tone(208, .35, 8, (1, .5)), v(40.45), .06)
@@ -59,8 +61,8 @@ pen(120.35, 120.72); pen(120.76, 121.15); pen(124.85, 125.85); pen(126.0, 127.0)
 coin(v(136.95), .11, 1.1); coin(v(137.12), .045, .5); coin(v(137.35), .02, .4)
 
 SAD = (0, 3, 7, 12, 10, 7, 3, 2)
-notes(.05, v(3.2), RISE, .32, .034); notes(v(3.7), v(12.8), SAD, .55, .028); notes(v(13.2), v(20.3), RISE, .55, .026); notes(v(20.5), v(28.8), RISE, .5, .028); notes(v(29.2), v(36.2), RISE, .44, .028); notes(v(36.6), v(41.4), SAD, .5, .028); notes(v(41.9), v(51.2), RISE, .34, .034)
-notes(v(52.3), v(59.3), RISE, .4, .03); notes(v(61.4), v(67.0), RISE, .26, .036); notes(v(68.8), v(71.6), RISE, .3, .034); notes(v(72.0), v(74.4), SAD, .6, .03); notes(v(76.4), v(85.0), RISE, .5, .028)
+notes(.05, v(3.2), RISE, .32, .034); notes(v(3.7), v(12.8), SAD, .55, .028); notes(v(13.2), v(20.3), RISE, .55, .026); notes(v(200.1), v(28.8), RISE, .5, .028); notes(v(29.2), v(36.2), RISE, .44, .028); notes(v(36.6), v(41.4), SAD, .5, .028); notes(v(41.9), v(51.2), RISE, .34, .034)
+notes(v(210.2), v(220.6), RISE, .5, .026); notes(v(52.3), v(59.3), RISE, .4, .03); notes(v(61.4), v(67.0), RISE, .26, .036); notes(v(68.8), v(71.6), RISE, .3, .034); notes(v(72.0), v(74.4), SAD, .6, .03); notes(v(76.4), v(85.0), RISE, .5, .028)
 notes(v(104.5), v(108.8), RISE, .6, .03); notes(v(109.1), v(115.4), RISE, .42, .034); notes(v(115.7), v(129.8), RISE, .55, .032); notes(v(130.2), END - .4, RISE, .4, .04)
 music *= gate(0, END, 1)
 print('voice %.1f dB, token alone on the floor %.1f, silence after she says it %.1f, notes %.1f' % (r(voice, 0, 40), r(fx + music, v(85.5), v(87.3)), r(fx + music, v(97.5), v(98.2)), r(music, v(44), v(50))))

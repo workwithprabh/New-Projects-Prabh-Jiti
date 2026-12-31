@@ -1,13 +1,14 @@
 // "Dadi Ko Sunai Nahi Deta". The camera stands beside Kavya; only the phone, the planner, the order book and the machine are seen through her eyes.
 // x = seconds in audio/dadi-voice.mp3 (see dadi-map.json); v(x) = seconds in the film. The sofa keeps one angle; the last picture is the first one again.
 import LIPS from './lips.js';
+import LATER from './later.js'; // 31 Dec 2026: the academy is named later. Old lines keep their old times; new lines live at 200 and later
 import { THREE, add, clamp, ramp, flat, box, ball, cyl, limb } from '../kit.js';
-import { film, V, P2, me, mine, gaze, mix, mix3, wave, quad, HOME, OFFICE, MORNING, DAY } from '../look.js';
+import { film, retime, V, P2, me, mine, gaze, mix, mix3, wave, quad, HOME, OFFICE, MORNING, DAY } from '../look.js';
 import { boss, mummy, phone } from '../do-tiffin/world.js';
 import { lady } from '../achaar/world.js';
 import { dadi, kavya, bud, sign, RINGS, WEEK, ORDERS, TELLY, SCR, living, sweets, tvwall, outside, corridor, reception, office, SKIN, BLUE } from './world.js';
-const v = x => x + .3, END = 133.4, NIGHT2 = [.88, 1.07, .93, '#ffc078', 1.5, 1.0], EVE = [1, 1.05, .99, '#ffc98c', 1.6, 1.35], GOLDEN = [1.08, 1.04, 1.02, '#ffdca0', 2.0, 1.6];
-const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
+const RT = retime(LATER), v = x => x + .3, END = 133.4, NIGHT2 = [.88, 1.07, .93, '#ffc078', 1.5, 1.0], EVE = [1, 1.05, .99, '#ffc98c', 1.6, 1.35], GOLDEN = [1.08, 1.04, 1.02, '#ffdca0', 2.0, 1.6];
+const lips = t => { const i = Math.max(0, (RT.now(t) - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.3 < .13;
 const only = (all, ...who) => all.forEach(p => { (p.g || p).visible = who.includes(p); }), place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); };
 const stand = (p, at, yaw = 0, sit = 0) => { p.g.position.set(at[0], at[1] - .3 * sit, at[2]); p.g.rotation.set(0, yaw, 0, 'YXZ'); p.g.updateWorldMatrix(true, true); };
@@ -37,10 +38,13 @@ function hook(t) { // three times, straight into the ear
   R1(p, [.045, 1.235, -.04], Math.PI, .24); { const w = ramp(t, .2, 1.9); tagD(1, -.23, mix(1.66, 1.76, w), -.25); tagK(1, mix(.2, .27, w), mix(1.72, 1.84, w), -.25); } COUNT.forEach((c, i) => c(i < n ? 1 : 0, -.22 + i * .22, 2.02, -.22 + i * .012)); const m = on(t, .5, .75) * (1 - on(t, 3.75, 3.95)); tagM(m, .02, 1.5, .05); ARROW.visible = m > .5; ARROW.position.set(.0, 1.47, .03);
 }
 function works(t) { // the weekend class, on her phone
-  scene0({ show: [K, CELL] }); stand(K, [0, 0, -.42], 0, 1); const w = K.near(.0, 1.12, .4); place(CELL, w, [-.65, 0, 0]); GLOW.visible = true; const mock = t > v(29); K.pose({ at: [0, 0, -.42], sit: 1, look: [0, mock ? -.45 : -.7], brow: mock ? .9 : .4, mood: mock ? undefined : 'smile', talk: mock ? .14 : 0, shut: wink(t), head: [.12, 0, 0], l: [.06, 1.06, .4], r: [-.06, 1.06, .4] });
+  scene0({ show: [K, CELL] }); stand(K, [0, 0, -.42], 0, 1); const w = K.near(.0, 1.12, .4); place(CELL, w, [-.65, 0, 0]); GLOW.visible = true; const mock = t > v(29) && t < v(200); K.pose({ at: [0, 0, -.42], sit: 1, look: [0, mock ? -.45 : -.7], brow: mock ? .9 : .4, mood: mock ? undefined : 'smile', talk: mock ? .14 : 0, shut: wink(t), head: [.12, 0, 0], l: [.06, 1.06, .4], r: [-.06, 1.06, .4] });
 }
-function shows(t) { // the evening she tells Dadi: she turns the phone to her (the class itself follows on the screen)
-  const k = on(t, 22.85, 23.25), h = mix3([-.1, 1.02, .38], [-.27, 1.33, .4], k); scene0({ show: [D, K, CELL], day: 0 }); old(t, { look: [.5, -.15], brow: .7, shut: false, head: [.03, .26, 0] }); girl(t, { look: [-.5, -.05], brow: .6, mood: 'smile', shut: false, head: [0, -.2, 0], r: h }); const w = K.near(h[0] + .02, h[1] + .1, h[2] + .02); place(CELL, w, [-.12, -.35, 0]); GLOW.visible = true;
+function shows(t) { // "Dadi, main Jiti AI Academy mein seekhti hoon": the long answer, shy, with the phone held out to her
+  if (t > v(215)) { // close: both hands explain, nothing covers the caption
+    scene0({ show: [D, K] }); old(t, { look: [.5, 0], brow: .7, shut: false, head: [.03, .26, 0] }); girl(t, { look: [-.45, 0], brow: .8, talk: .8 * said(t, 210.15, 217.2), head: [0, -.15, 0], l: [.3 + .05 * wave(t * 8), 1.13 + .06 * wave(t * 6), .36], r: [-.22 - .05 * wave(t * 7), 1.13 + .06 * wave(t * 6 + 2), .38] }); R1((t * 1.6) % 1, [.17, 1.24, -.1], Math.PI, .34); return;
+  }
+  const k = on(t, 210.0, 210.5), h = mix3([-.1, 1.02, .38], [-.27, 1.33, .4], k); scene0({ show: [D, K, CELL], day: 0 }); old(t, { look: [.5, -.15], brow: .7, shut: wink(t, 1), head: [.03, .26, 0] }); girl(t, { look: [-.5, -.05], brow: .7, talk: .8 * said(t, 210.15, 217.2), shut: wink(t), head: [.04 + .03 * wave(t * 3), -.2, 0], r: h, l: [.2, 1.0 + .03 * wave(t * 4), .36] }); const w = K.near(h[0] + .02, h[1] + .1, h[2] + .02); place(CELL, w, [-.12, -.35, 0]); GLOW.visible = true;
 }
 function quits(t) { // her turn to speak. The mouth opens, and the phone goes dark
   scene0({ night: true, show: [K, CELL] }); L.win.material.color.set('#1d2a47'); stand(K, [0, 0, -.42], 0, 1); const off = t > v(44.62), low = on(t, 44.7, 45.2), w = K.near(0, mix(1.2, 1.0, low), .4); place(CELL, w, [mix(-.5, -1.1, low), 0, 0]); GLOW.visible = !off; const try1 = on(t, 43.45, 43.7) * (1 - on(t, 44.15, 44.35)); K.pose({ at: [0, 0, -.42], sit: 1, look: [0, mix(-.45, -.85, low)], brow: .9, mood: off ? 'sad' : undefined, talk: .5 * try1, shut: false, head: [.1 + .1 * low, 0, 0], l: [.07, mix(1.14, .95, low), .4], r: [-.07, mix(1.14, .95, low), .4] });
@@ -140,7 +144,7 @@ function stare(t) { far(t); KC.side(false); MC.pose({ at: [-.3, 0, .5], yaw: .15
 
 /* ---------- phone, planner, order book, machine ---------- */
 function screen(t) {
-  scene0({ night: t > v(37), show: [] }); const step = t < v(28.84) ? 0 : t < v(30.3) ? 1 : t < v(35.5) ? 2 : t < v(37.6) ? 3 : t < v(41.95) ? 4 : 5; SCR.redraw({ step, now: t, title: on(t, 23.9, 24.1), what: on(t, 26.0, 26.4), likes: on(t, 29.3, 29.9), chat: clamp((t - v(32.3)) / 2.5), green: 1, q: .5 * on(t, 37.45, 37.75) + .5 * on(t, 39.1, 39.45), type: clamp((t - v(40.4)) / 1.35), off: 0 }); use(TALL); const o = holds(t); if (step === 4 && t > v(40.4)) { o.l[1] += .012 * wave(t * 21); o.r[1] -= .012 * wave(t * 21); } HANDS(o);
+  scene0({ night: t > v(37) && t < v(200), show: [] }); const step = t > v(210) ? 0 : t > v(200) ? 1 : t < v(28.75) ? 0 : t < v(30.3) ? 1 : t < v(35.5) ? 2 : t < v(37.6) ? 3 : t < v(41.95) ? 4 : 5; SCR.redraw({ step, now: t, title: 1, what: on(t, 213.0, 213.3), likes: on(t, 202.2, 202.9), chat: clamp((t - v(32.3)) / 2.5), green: 1, q: .5 * on(t, 37.45, 37.75) + .5 * on(t, 39.1, 39.45), type: clamp((t - v(40.4)) / 1.35), off: 0 }); use(TALL); const o = holds(t); if (step === 4 && t > v(40.4)) { o.l[1] += .012 * wave(t * 21); o.r[1] -= .012 * wave(t * 21); } HANDS(o);
 }
 function planner(t) { // Friday, in red
   scene0({ show: [] }); const r = clamp((t - v(19.95)) / .85), n = clamp((t - v(21.4)) / .45), away = on(t, 21.0, 21.3); WEEK.redraw({ ring: r, count: n }); use(PLAN, PEN); place(PLAN, [0, .0, 0], [-.04, 0, .006 * wave(t * 1.1)]); const a = -2.4 + 6.5 * r, x = -.25 + (285 + 262 * Math.cos(a)) / 2000, y = .3875 - (910 + 66 * Math.sin(a)) / 2000; const h = mix3([x, y, .03], [.12, -.6, .1], Math.max(away, 1 - on(t, 19.5, 19.9))); place(PEN, [h[0] + .017, h[1] - .06, h[2] + .03]); PEN.quaternion.setFromUnitVectors(V(0, 1, 0), V(-.25, .92, -.3).normalize()); HANDS({ l: [-.4, -.6, 0], r: [h[0] + .035, h[1] - .125, h[2] + .055], thumb: [-.02, .06, .02] });
@@ -158,9 +162,8 @@ const SHOTS = [
   [v(10.0), O, four, g([10, ...IVS], [13, ...IVS], [15.4, .1, 1.46, 1.55, .04, 1.2, -.5, 49]), 0, OFFICE],
   [v(15.55), O, t => mute(t, 16.4), g([15.5, 0, 1.45, 1.3, 0, 1.18, -.5, 48], [18.6, 0, 1.44, 1.05, 0, 1.2, -.5, 46]), 0, OFFICE],
   [v(18.75), L, planner, WALL, 0, DAY],
-  [v(22.85), L, shows, g([22.8, 0, 1.4, 2.3, 0, 1.16, -.4, 52], [24.2, 0, 1.4, 2.15, 0, 1.17, -.4, 52]), 0, EVE],
-  [v(24.1), L, screen, held, 0, EVE],
-  [v(28.85), L, screen, held, 0, DAY],
+  [v(200), L, works, g([200, ...KMID], [201.4, 0, 1.4, 1.4, 0, 1.16, -.42, 49]), 0, DAY],
+  [v(201.3), L, screen, held, 0, DAY],
   [v(30.3), L, works, g([30.2, 0, 1.38, 1.4, 0, 1.18, -.42, 48], [32.3, 0, 1.38, 1.15, 0, 1.2, -.42, 47]), 0, DAY],
   [v(32.05), L, screen, held, 0, DAY],
   [v(37.6), L, screen, held, 0, NIGHT2],
@@ -173,7 +176,9 @@ const SHOTS = [
   [v(54.5), C, roz, g([54.4, 0, 1.62, 2.5, 0, 1.4, .3, 52], [55.5, 0, 1.62, 2.3, 0, 1.4, .3, 52]), 0, DAY],
   [v(55.4), L, roz, g([55.3, 0, 1.45, 2.0, 0, 1.3, -.4, 53], [56.4, 0, 1.45, 1.9, 0, 1.3, -.4, 53]), 0, NIGHT2],
   [v(56.3), L, daily, g([56.2, ...SOFA], [58.2, 0, 1.4, 2.1, -.02, 1.16, -.4, 52]), 0, EVE],
-  [v(58.2), L, daily, g([58.1, .28, 1.38, 1.6, .24, 1.18, -.42, 49], [59.5, .28, 1.38, 1.5, .24, 1.18, -.42, 49]), 0, EVE],
+  [v(210), L, shows, g([210, 0, 1.4, 2.3, 0, 1.16, -.4, 52], [211.6, 0, 1.4, 2.1, 0, 1.17, -.4, 52]), 0, EVE],
+  [v(211.5), L, screen, held, 0, EVE],
+  [v(215.1), L, shows, g([215, .28, 1.38, 1.6, .24, 1.18, -.42, 49], [217.4, .28, 1.38, 1.45, .24, 1.18, -.42, 49]), 0, EVE],
   [v(59.35), L, daily, g([59.3, ...ONED], [60.4, -.33, 1.27, 1.1, -.35, 1.1, -.42, 46]), 0, EVE],
   [v(60.33), L, daily, g([60.3, 0, 1.4, 2.5, 0, 1.13, -.4, 53], [61.6, 0, 1.4, 2.4, 0, 1.13, -.4, 53]), 0, MORNING],
   [v(61.5), L, daily, g([61.4, ...ONED], [63.5, -.33, 1.27, 1.05, -.35, 1.1, -.42, 46]), 0, MORNING],
@@ -216,15 +221,12 @@ function telly2(t) { telly(t - 75.7); }
 function sweet2(t) { sweet(t - 57.35); DIN[2](0); }
 const SUBS = [
   [0, 1.75, '<b>Dadi</b> ko sunai<br>nahi deta tha.'], [2.2, 3.4, 'Isliye <b>Kavya</b> ko'], [3.4, 5.5, 'har baat <b>teen baar</b><br>bolni padti thi.'], [6.3, 9.7, 'Par bahar, Kavya<br><b>ek baar bhi</b> nahi bol paati thi.'], [10.2, 11.4, '<b>Chaar</b> interview hue.'], [11.7, 13.55, 'Chaaron mein <b>ek hi baat</b> suni.'], [13.75, 15.4, '"Thoda <b>zor se</b> boliye."'], [15.95, 18.5, 'Aur phir, uski<br><b>awaaz hi band.</b>'],
-  [19.1, 21.1, 'Paanchva interview<br><b>Shukravaar</b> ko tha.'], [21.4, 22.6, '<b>Chhe din</b> baad.'], [23.15, 24.75, 'Kavya <b>Jiti AI Academy</b>'], [24.75, 25.7, 'mein <b>seekhti thi,</b>'], [25.7, 27.15, 'jahan <b>digital marketing</b>'], [27.15, 28.8, '<b>AI ke saath</b><br>sikhayi jaati hai.'], [29.0, 30.25, 'Kaam <b>achha</b> karti thi.'], [30.55, 32.0, 'Par <b>mock interview</b> mein,'], [32.0, 33.55, 'sabne <b>ek hi baat</b> likhi.'], [33.8, 35.2, '"<b>Awaaz</b> nahi aa rahi."'], [35.65, 37.2, '<b>Mic on</b> tha.'],
+  [19.1, 21.1, 'Paanchva interview<br><b>Shukravaar</b> ko tha.'], [21.4, 22.6, '<b>Chhe din</b> baad.'], [200.2, 202.35, 'Class mein, <b>Kavya ke ad</b>'], [202.35, 203.79, 'sabko <b>pasand</b> aate the.'], [30.55, 32.0, 'Par <b>mock interview</b> mein,'], [32.0, 33.55, 'sabne <b>ek hi baat</b> likhi.'], [33.8, 35.2, '"<b>Awaaz</b> nahi aa rahi."'], [35.65, 37.2, '<b>Mic on</b> tha.'],
   [37.95, 40.3, 'Ghar pe, <b>AI</b> ne usse<br>sawaal pooche.'], [40.6, 42.5, 'Kavya ne saare jawab<br><b>likh diye.</b>'], [42.75, 44.25, '<b>Bolne</b> ki baari aayi,'], [44.25, 45.4, 'toh phone <b>band</b> kar diya.'], [46.4, 47.7, 'Tabhi <b>Dadi</b> ne poochha,'], [47.8, 49.1, '"<b>Kya</b> kar rahi hai?"'], [49.4, 50.95, '"<b>Interview</b> ki taiyaari."'], [51.3, 52.8, '"Kiski <b>shaadi?</b>"'],
-  [53.75, 56.2, 'Us din se, Dadi<br><b>roz</b> poochhti.'], [56.45, 58.1, '"Tu <b>karti kya hai?</b>"'], [58.35, 59.35, 'Kavya <b>batati.</b>'], [59.55, 60.35, '<b>"Kya?"</b>'], [60.5, 61.5, '<b>Phir se</b> batati.'], [61.65, 63.1, '<b>"Zor se!"</b>'], [63.7, 66.2, 'Teesre din tak, jawab<br><b>chhota</b> ho gaya.'], [66.5, 68.75, '"Silai wali aunty ke<br><b>ad banati hoon!</b>'], [68.85, 70.45, 'Pehle <b>do order</b> aate the!'], [70.5, 71.55, '<b>Ab nau!"</b>'], [71.95, 73.9, 'Padosi ne <b>khidki</b><br>band kar li.'],
+  [53.75, 56.2, 'Us din se, Dadi<br><b>roz</b> poochhti.'], [56.45, 58.1, '"Tu <b>karti kya hai?</b>"'], [210.2, 211.5, '"Dadi, main'], [211.5, 212.85, '<b>Jiti AI Academy</b>'], [212.85, 213.9, 'mein <b>seekhti hoon,</b>'], [213.9, 215.65, 'jahan <b>digital marketing</b>'], [215.65, 217.35, '<b>AI ke saath</b><br>sikhayi jaati hai."'], [59.55, 60.35, '<b>"Kya?"</b>'], [60.5, 61.5, '<b>Phir se</b> batati.'], [61.65, 63.1, '<b>"Zor se!"</b>'], [63.7, 66.2, 'Teesre din tak, jawab<br><b>chhota</b> ho gaya.'], [66.5, 68.75, '"Silai wali aunty ke<br><b>ad banati hoon!</b>'], [68.85, 70.45, 'Pehle <b>do order</b> aate the!'], [70.5, 71.55, '<b>Ab nau!"</b>'], [71.95, 73.9, 'Padosi ne <b>khidki</b><br>band kar li.'],
   [74.95, 76.8, 'Interview se<br><b>ek raat pehle,</b>'], [76.8, 78.1, 'Dadi ne <b>phir</b> kaha,'], [78.3, 79.05, '<b>"Kya?"</b>'], [79.2, 80.5, 'Kavya <b>chilla padi.</b>'], [80.65, 82.6, '"Aapko toh kuch<br><b>sunai hi nahi deta!"</b>'], [84.15, 85.75, 'Dadi ne <b>machine</b> nikaali,'], [85.95, 87.2, 'aur <b>side mein</b> rakh di.'],
   [88.35, 89.3, '<b>Shukravaar.</b>'], [89.65, 91.0, '"Apne <b>baare mein</b> bataiye."'], [91.65, 93.0, 'Awaaz <b>phir band.</b>'], [93.5, 94.75, 'Interviewer ne kaha,'], [94.9, 96.3, '"Thoda <b>zor se</b> boliye."'], [97.55, 98.85, 'Kavya ne <b>wahi</b> kaha,'], [98.9, 101.1, 'jo teen din se<br><b>Dadi ko</b> bol rahi thi.'], [101.7, 103.9, 'Bahar, <b>reception wale</b> ne<br>bhi suna.'],
   [104.9, 107.4, 'Ghar aake, Kavya ne<br><b>Mummy ke kaan</b> mein'], [107.4, 108.6, '<b>dheere se</b> kaha,'], [108.8, 109.95, '"<b>Achha</b> gaya."'], [110.55, 112.2, '<b>Andar wale</b> kamre se,'], [112.2, 113.2, '<b>awaaz aayi.</b>'], [113.4, 115.1, '"Toh <b>mithai</b> manga lo!"'], [116.85, 118.8, 'Kavya ne Dadi ki<br><b>machine</b> uthayi.'], [119.5, 121.6, 'Woh bhai ka purana<br><b>earphone</b> tha.'],
   [122.8, 125.9, '"Dadi, aapko<br><b>sab sunai deta hai?"</b>'], [126.45, 128.0, 'Dadi ne <b>earphone,</b>'], [128.0, 129.4, 'wapas <b>kaan mein</b> lagaya.'], [130.05, 131.2, '<b>"Kya?"</b>'],
 ].map(([a, b, s]) => [a < .1 ? 0 : v(a), v(b), s]);
-// 31 Dec 2026, user: the academy came too early. Its line, voice 22.85 to 28.85, is now told after "Kavya batati", just before Dadi's "Kya?" (59.35). All times above stay voice times;
-// was(t) = the voice moment that belongs to film second t, now(x) = the way back. sound.py moves the voice and the effects in the same way
-const A = v(22.85), B = v(28.85), Z = v(59.35), was = t => t < A || t >= Z ? t : t < Z - B + A ? t + B - A : t - Z + B, now = x => x < A || x >= Z ? x : x < B ? x + Z - B : x - B + A;
-film({ shots: SHOTS.map(([a, r, act, cam, ...x]) => [now(a), r, (t, k) => { use(); act(was(t + 1e-6), k); }, t => cam(was(t + 1e-6)), ...x]).sort((p, q) => p[0] - q[0]), subs: SUBS.map(([a, b, s]) => [now(a), now(b - .01) + .01, s]).sort((p, q) => p[0] - q[0]), rooms: [L, TV, X, O, RC, C], end: END, lens: .3 });
+film({ shots: RT.shots(SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { use(); act(t, k); }, ...x])), subs: RT.subs(SUBS), rooms: [L, TV, X, O, RC, C], end: RT.length + .6, lens: .3 });

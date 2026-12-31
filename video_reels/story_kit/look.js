@@ -58,6 +58,15 @@ export function mine({ sleeve, cuff, skin }) { // hands({ l, r }) puts his hands
 export const DAY = [1.05, 1.04, 1, '#fff0d6', 2, 1.75], DULL = [.78, 1.05, .97, '#fff0d6', 1.9, 1.7], HOME = [1, 1.04, 1.02, '#ffd9a6', 1.6, 1.7], NIGHT = [.88, 1.06, .96, '#ffc078', 1.6, 1.1], RAIN = [.76, 1.06, .97, '#cfe0ff', 1.2, 1.45], OFFICE = [.72, 1.04, 1.04, '#e8f0ff', 1.5, 1.7], MORNING = [1.12, 1.03, 1.03, '#ffe2ae', 2.2, 1.7];
 
 // shots: [from, room, what moves, camera [x,y,z, look x,y,z, lens] at the start, at the end, colour, colour at the end]; the first camera can also be a function of time   subs: [from, to, html]
+// A finished film with a part moved or added: pieces = [[from, to], ...] in play order, on the old voice's clock (made by jiti-ai-academy/instagram/audio/later.py).
+// now: old film second to new one, was: the way back. A time that was cut out is an error, so nothing is lost unseen.
+export function retime(pieces, lead = .3) {
+  let at = 0; const P = pieces.map(([a, b]) => { const p = [a, b, at]; at += b - a; return p; }); const total = at; P.at(-1)[1] = Infinity; // after the last word the picture goes on
+  const now = t => { const x = t - lead, p = P.find(p => x >= p[0] - 1e-6 && x < p[1] - 1e-6) || P.find(p => Math.abs(x - p[1]) < 1e-3); if (!p && x >= 0) throw new Error(`voice second ${x.toFixed(2)} is not in the film any more`); return p ? lead + p[2] + x - p[0] : t; };
+  const was = t => { const x = t - lead + 1e-6, p = P.findLast(p => x >= p[2]); return p ? lead + p[0] + x - p[2] : t; };
+  const cam = a => a.call ? t => a(was(t)) : a;
+  return { now, was, length: lead + total, shots: S => S.map(([a, r, act, c, ...x]) => [now(a), r, (t, k) => act(was(t), k), cam(c), ...x]).sort((p, q) => p[0] - q[0]), subs: S => S.map(([a, b, s]) => [now(a), now(b), s]).sort((p, q) => p[0] - q[0]) };
+}
 export function film({ shots, subs, rooms, end, lens = .16 }) {
   const st = stage($('c'), 1080, 1920), tint = new THREE.Color();
   st.renderer.shadowMap.enabled = true; st.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
