@@ -26,8 +26,8 @@ One a day, 8 pm India time. **1 to 3 January: two a day, 1 pm and 8 pm** (user, 
 | Friday 1 Jan, 1 pm | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
 | Friday 1 Jan, 8 pm | Sauvi Rejection | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
 | Saturday 2 Jan, 1 pm | Biodata Mein Manager | BIODATA | For people with a job outside digital |
-| Saturday 2 Jan, 8 pm | Raat Do Baje, **film being checked**, voice approved 1 Jan | RAAT | For people on night shift. Goes out only after the user's yes on the film |
-| Sunday 3 Jan, 8 pm | Paanch Sau Ka Note, **being made**, voice approved 1 Jan | NOTE | New frame, brother and sister. Goes out only after the user's yes on the film |
+| Saturday 2 Jan, 8 pm | Raat Do Baje, **film waits for a yes**, voice approved 1 Jan | RAAT | For people on night shift. Goes out only after the user's yes on the film |
+| Sunday 3 Jan, 8 pm | Paanch Sau Ka Note, **film waits for a yes**, voice approved 1 Jan | NOTE | New frame, brother and sister. Goes out only after the user's yes on the film |
 
 - To post: `python3 post_reel.py <folder>` shows it, `--post` sends it once. It needs the network secret for `graph.facebook.com`.
 - 8 pm is a guess, there is no data yet. Change it after the first results.

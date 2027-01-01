@@ -6,7 +6,7 @@ import { THREE, add, flat, box, ball, clamp, ramp, ease } from '../kit.js';
 import { film, V, P2, me, mine, gaze, group, mix, mix3, wave, quad, MORNING, DAY, HOME, OFFICE } from '../look.js';
 import { phone, laptop } from '../do-tiffin/world.js';
 import { pill } from '../biodata/world.js';
-import { vikas, tanu, uncle, owner, crowd, kids, boss, arm, note, purse, tin, envelope, bag, slipper, plate, SLIP, CAL, MONTHS, LETTER, ASK, COUNT, SCR, office, home, close, wedding, shop, bus, road, INDIGO, PINK, SKIN, TSKIN, TEAL, GOLD } from './world.js';
+import { vikas, tanu, uncle, owner, crowd, kids, boss, arm, note, purse, tin, envelope, opened, bag, slipper, plate, SLIP, CAL, MONTHS, LETTER, ASK, COUNT, SCR, office, home, close, wedding, shop, bus, road, INDIGO, PINK, SKIN, TSKIN, TEAL, GOLD } from './world.js';
 const v = x => x + .3, END = 133.9;
 const NIGHT = [1.04, 1.05, 1.07, '#c3ceff', 1.3, 1.2], LAMP = [1.03, 1.05, 1.03, '#ffd9a6', 1.5, 1.2], DULL = [.86, 1.04, 1, '#e3e6ff', 1.5, 1.5], PARTY = [1.08, 1.05, 1.03, '#ffcf9a', 1.9, 1.5];
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
@@ -55,7 +55,7 @@ function mock(t) { // the same question, three evenings
 function waiting(t) { room(t, true, A, MOB); A.pose({ at: [0, 0, -.5], sit: 1, look: [0, -.6], brow: .9, mood: 'sad', shut: t > v(112.3) && t < v(112.45), head: [.13, 0, 0], l: [.1, 1.16, .36], r: [-.1, 1.14, .36] }); place(MOB, A.near(0, 1.17, .41), [-.5, Math.PI, 0]); }
 
 /* ---------- close: paper, purse, slippers ---------- */
-const C = close(), CP = purse(C), CARM = arm(C, PINK, TSKIN), CC = box(C, [.62, .744, .01], '#fffdf6', [0, 0, 0]), CM = box(C, [.9, 1.062, .01], '#fffdf6', [0, 0, 0]), OLDS = [0, 1].map(i => slipper(C, '#3c5f8f', i === 1)), NEWS = [0, 1].map(() => slipper(C, '#e0708a')), CB = bag(C), CT = tin(C), CN = quad(C, .6, .163, COUNT, [0, 0, 0]), EN = envelope(C), HIS = arm(C, '#e9e9e2', SKIN), HID = arm(C, INDIGO, SKIN), TP = purse(C, TEAL, '#1f625f'), PAPER = box(C, [.34, .258, .002], '#fffdf6', [0, 0, 0]), ONE = note(C), TORN = envelope(C);
+const C = close(), CP = purse(C), CARM = arm(C, PINK, TSKIN), CC = box(C, [.62, .744, .01], '#fffdf6', [0, 0, 0]), CM = box(C, [.9, 1.062, .01], '#fffdf6', [0, 0, 0]), OLDS = [0, 1].map(i => slipper(C, '#3c5f8f', i === 1)), NEWS = [0, 1].map(() => slipper(C, '#e0708a')), CB = bag(C), CT = tin(C), CN = quad(C, .6, .163, COUNT, [0, 0, 0]), EN = envelope(C), HIS = arm(C, '#e9e9e2', SKIN), HID = arm(C, INDIGO, SKIN), TP = purse(C, TEAL, '#1f625f'), PAPER = box(C, [.34, .258, .002], '#fffdf6', [0, 0, 0]), ONE = note(C), TORN = opened(C);
 quad(CC, .62, .744, CAL, [0, 0, .006]); quad(CM, .9, 1.062, MONTHS, [0, 0, .006]); quad(PAPER, .34, .258, SLIP, [0, 0, .002]); CN.renderOrder = 8;
 const cAll = [CP, CARM, CC, CM, ...OLDS, ...NEWS, CB, CT, CN, EN, HIS, HID, TP, PAPER, ONE, TORN];
 const near = (floor, ...show) => { only(cAll, ...show); C.floor.visible = floor; C.table.visible = !floor; }, grip = (m, p, y, s = .9) => place(m, [p[0] + .03, p[1] + y, p[2] + .01], [0, 0, 0], s);
@@ -70,7 +70,7 @@ function keeps(t) { near(false, CT, EN, HID); place(CT, [0, 0, .1]); CT.n.forEac
 function day24(t) { near(false, CC); cal({ m: 'INTERVIEW', n: 24, col: TEAL, sub: '' }); place(CC, [0, .5, -.2], [0, 0, 0], 1 + .02 * wave(t * 3)); }
 function still1(t) { near(false, CP, HIS); place(CP, [0, 0, .1], [-.1, 0, 0]); CP.slip(CP.a, .8 + .15 * on(t, 99.6, 100.3)); place(HIS, [.03, .25 + .6 * on(t, 100.4, 100.8) - .045 * on(t, 99.6, 100.3), .12], [0, 0, 0], .9); }
 function packed(t) { near(true, CB, CC); place(CB, [0, 0, 0], [0, .15, 0], .95); CB.cloth.visible = t < v(113.75); CB.flap.rotation.x = -1.7 * (1 - on(t, 113.4, 113.85)); cal({ m: 'MAHINA 3', n: 1, ring: 1, sub: 'Kal' }); place(CC, [0, .88, -.5]); }
-function hers(t) { near(false, TP, ...(t > v(118.9) ? [PAPER] : [])); place(TP, [0, 0, .1], [-.1, 0, 0]); TP.slip(TP.a, .95 - .15 * on(t, 117.9, 118.3)); if (t > v(118.9)) { const k = ease(clamp((t - v(118.9)) / .7)); slip({ k: 0 }); place(PAPER, [.02, mix(.1, .29, k), .1 + .045], [-.1, 0, -.06 * k], .8); } }
+function hers(t) { near(false, TP, ...(t > v(118.9) ? [PAPER] : [])); place(TP, [0, 0, .1], [-.1, 0, 0]); TP.slip(TP.a, .95 - .15 * on(t, 117.9, 118.3)); if (t > v(118.9)) { const k = ease(clamp((t - v(118.9)) / .7)); slip({ k: 0 }); place(PAPER, [.01, mix(0, .29, k), .1 + .012], [-.1, 0, -.05 * k], .8); } }
 function parchi(t) { near(false, PAPER, ONE, TORN); slip({ k: +clamp((t - v(120.1)) / 2.7).toFixed(2) }); place(PAPER, [0, .3, .1], [-.25, 0, -.02], 1.3); place(ONE, [.1, .05, .3], [-.9, 0, -.12], .7); place(TORN, [-.13, .05, .28], [-.9, 0, .14], .75); }
 
 /* ---------- the wedding ---------- */
