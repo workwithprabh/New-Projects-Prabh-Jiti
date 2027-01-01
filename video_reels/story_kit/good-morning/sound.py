@@ -36,11 +36,11 @@ ding(63.3); [step(v(x), .07) for x in np.arange(64.25, 67.5, .36)]; [clunk(x, .0
 ding(73.7, .05); [step(v(x), .07) for x in (74.1, 74.35, 74.6)]; clink(74.65, .05)
 [put(tone(f, .22, 9, (1, .3)), v(x + .24 * i), .028) for x in (75.5, 76.5) for i, f in enumerate((659, 784, 988))]; buzz(75.6, .03); ding(77.0, .05); [step(v(x), .06) for x in (77.3, 77.55, 77.8)]
 [step(v(79.3 + .17 * i), .04 + .02 * (i % 2)) for i in range(17)]; ding(80.3, .035); put(tone(1046, .25, 12), v(80.6), .03)
-cloth(82.9, .04); [key(x, .02) for x in (87.9, 88.45, 89.0)]; put(tone(300, .3, 8), v(90.05), .04); beat(91.3, .13); beat(91.95, .14)
-[step(v(92.75 + .15 * i), .09) for i in range(8)]; [thud(v(x), .05) for x in (93.55, 93.8)]; cloth(94.0, .05); [key(97.2 + .5 * i, .02) for i in range(4)]
+cloth(82.9, .04); [put(tone(1100 + 60 * i, .1, 26), v(87.55 + .383 * i), .022) for i in range(6)]; put(tone(300, .3, 8), v(90.05), .04); beat(91.3, .13); beat(91.95, .14)
+[step(v(92.75 + .15 * i), .09) for i in range(8)]; [thud(v(x), .05) for x in (93.55, 93.8)]; cloth(94.0, .05); [key(97.33 + .283 * i, .02) for i in range(6)]
 beat(98.7, .1); key(100.05, .06); ping(100.12, .05); [put(tone(1046 + (i * 97) % 500, .1, 22), v(101.05 + .05 * i), .016) for i in range(38)]; cloth(103.95, .03)
 beat(105.0, .09); cloth(108.7, .1, .6); put(hiss(.5, 1800, 6000, 5), v(108.8), .04); bird(109.1, .02)
-[key(110.3 + .08 * i, .025) for i in range(12)]; [key(x, .02) for x in np.arange(111.9, 112.7, .09)]; [put(tone(700 + 60 * i, .07, 26), v(112.75 + .3 * i), .02) for i in range(6)]
+[key(110.35 + .108 * i, .025) for i in range(12)]; [key(x, .02) for x in np.arange(111.8, 112.7, .09)]; [put(tone(700 + 60 * i, .07, 26), v(112.75 + .3 * i), .02) for i in range(6)]
 put(tone(440, .3, 6, (1, .2)), v(115.45), .03); [step(v(x), .07) for x in (118.9, 119.1)]; cloth(118.95, .04); [thud(v(120.1 + .2 * i), .06) for i in range(6)]; [clink(120.3 + .25 * i, .025) for i in range(5)]; put(tone(1046, .3, 9), v(120.55), .03)
 paper(v(122.0), .05); [put(tone(784 + 100 * i, .1, 24), v(122.4 + .09 * i), .02) for i in range(4)]; key(123.8, .03); buzz(126.05, .04); ping(127.65, .035); put(tone(988, .3, 9), v(129.25), .025)
 [bird(x) for x in (131.4, 133.9, 136.95, 141.9)]; cloth(132.5, .05, .6); buzz(133.4); ping(133.4, .03); [key(x, .025) for x in np.arange(134.3, 136.4, .12)]; put(tone(700, .05, 50), v(136.75), .025); put(tone(900, .05, 50), v(136.83), .025)
