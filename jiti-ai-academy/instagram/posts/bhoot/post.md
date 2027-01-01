@@ -1,6 +1,6 @@
-# Bhoot: waiting for the yes on the film
+# Bhoot: approved
 
-**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 23 s, made 1 Jan 2027. **Not approved yet. Nothing is scheduled.** Free day: Monday 4 January 2027.
+**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 23 s, made 1 Jan 2027. **Approved by the user the same day ("Yes we can go ahead if you approve the qc"); the last check passed: goes out** Monday 4 January 2027, 8 pm India time.
 
 - DM keyword: **BHOOT**
 - Reel name for tracking: `bhoot`
