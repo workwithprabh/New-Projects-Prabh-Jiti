@@ -1,6 +1,6 @@
-# Do Saal, Do Hazaar: waiting for a yes on the film
+# Do Saal, Do Hazaar: approved
 
-**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 15 s, made 1 Jan 2027. **Not approved and not scheduled yet.** Possible slot: Tuesday 5 January 2027, 8 pm India time.
+**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 15 s, made 1 Jan 2027. **Approved by the user the same day ("Yes we can", to the question if it should go out on Tuesday 5 January at 8 pm): goes out** Tuesday 5 January 2027, 8 pm India time.
 
 - DM keyword: **ASLI**
 - Reel name for tracking: `do-saal`
