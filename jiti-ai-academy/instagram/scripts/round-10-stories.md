@@ -1,6 +1,6 @@
 # Round 10: five long story films (1 Jan 2027)
 
-**Status:** written after the user's "write 5 scripts now". **All five approved by the user the same day, after two rounds of changes ("Approve all five scripts").** **Voices made 1 Jan 2027 (`audio/<name>-voice.mp3`), waiting for the user's yes:** Bhoot 2:22 (academy 0:40), Do Saal 2:12 (1:04), Good Morning 2:22 (0:39), I Am Not A Robot 2:11 (0:40), Sharma Ji 2:11 (0:42).
+**Status:** written after the user's "write 5 scripts now". **All five approved by the user the same day, after two rounds of changes ("Approve all five scripts").** **Voices made 1 Jan 2027 (`audio/<name>-voice.mp3`), all five approved by the user the same day ("We can go ahead"):** Bhoot 2:22 (academy 0:40), Do Saal 2:12 (1:04), Good Morning 2:22 (0:39), I Am Not A Robot 2:11 (0:40), Sharma Ji 2:11 (0:42).
 **Frame:** no job (or a job that is ending), it gets worse, the academy after about 40 seconds, real work, the help up to the interview, a payoff. The result of an interview is never shown.
 **New in this round:** no interview scene with a clever answer, and nobody at home who knew all along. Both are in many of our films.
 N = narrator. *(silence)* = 1 to 1.5 seconds.
