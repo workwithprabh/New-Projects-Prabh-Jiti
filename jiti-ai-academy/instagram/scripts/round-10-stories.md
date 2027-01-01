@@ -45,16 +45,16 @@ Object: a yellow rakhi thread on the ghost's wrist. First picture: a ghost in th
 | 4 | His real fear. Laugh | N: Ek interview aaya tha. Sawaal tha, "Apne baare mein bataiye." N: Jo roz logon ko daraata tha, uski awaaz hi nahi nikli. Bas itna nikla. Ritik (tiny voice): "Boo." | An office chair, shaking knees. Three interviewers look at each other |
 | 5 | **What is lost, by when** | Malik: "Koi darta hi nahi! Mahine ke aakhir tak bheed nahi aayi, toh bhoot ghar band." | A small child laughs at him and pats his head. An empty queue |
 | 6 | **The academy** | N: Us hafte, Ritik ne Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. Pehla kaam, apna hi bhoot ghar. | Class screen, Jiti's photo. His tile, a white sheet on the chair behind him |
-| 7 | He looks first | N: Poster pe likha tha, "Shehar ka sabse daravna bhoot ghar." N: Ritik ne bhoot ban ke, dhyaan se dekha. Log andar karte kya hain? | Through the two holes of the mask |
+| 7 | He looks first | N: Ritik ne bhoot ban ke, dhyaan se dekha. Log andar karte kya hain? | The old poster: "Shehar ka sabse daravna bhoot ghar", nobody in front of it. Then through the two holes of the mask |
 | 8 | What only a ghost can see | N: Cheekhte kam the. Haath zyada pakadte the. N: Usne yahi AI ko bataya. AI ne das line likhi. Ek kaam ki thi. "Haath pakadne ka bahana chahiye?" N: Shukravaar ko, line escalator tak thi. | Hand after hand in the dark: two friends, a couple, two brothers. Then the queue |
 | 9 | **His own ad brings the wrong people** | N: Aur usi line mein, Mummy Papa khade the. *(silence)* N: Bhoot kahan chhupta? | Mummy holds up the ad on her phone. Two faces he knows, seen through the mask |
 | 10 | **Worst moment** | N: Andar andhera tha. Mummy aage nikal gayi. Ritik (very softly): "Boo." N: Papa ne aankhein band ki. Aur jo haath mila, pakad liya. *(silence)* N: Bhoot ka haath kaanp raha tha. Papa: "Daro mat, beta. Bas do minute." | Papa's hand closes around the shaking hand, his thumb on the knot of the yellow thread. His eyes stay shut |
-| 11 | The heart | N: Ritik ko yaad nahi tha, Papa ne aakhri baar haath kab pakda tha. N: Poore raaste, Papa ne bhoot ka haath nahi chhoda. Papa: "Thank you, bhoot ji." | From behind: an old man and a ghost walk hand in hand towards the exit light |
+| 11 | The heart | N: Ritik ko yaad nahi tha, Papa ne aakhri baar haath kab pakda tha. Papa: "Thank you, bhoot ji." | He never lets go. From behind: an old man and a ghost walk hand in hand towards the exit light |
 | 12 | The help. Laugh. **Question B: will he tell them?** | N: Bhoot ghar bach gaya. Ritik ne ghar pe kuch nahi bataya. N: Woh ad, CV mein aaya. Par mock interview mein, Ritik phir darr gaya. N: Toh usne mask pehen liya. Sab theek bola. Phir, bina mask ke. | Class tiles: one of them is a ghost, answering very politely. The mask comes down |
 | 13 | The day | N: Academy ne, ek hiring partner ke saath interview rakhwaya. N: Us subah, darwaze pe, Ritik ke haath kaanp rahe the. Papa ne haath pakad liya. Papa: "Daro mat, beta. Bas..." | The door, a clean shirt, two hands |
 | 14 | **The turn** | *(silence)* Papa: "Yeh haath... maine pehle bhi pakda hai." | His thumb has found the knot. Scene 10 again for one second. Ritik stops breathing |
 | 15 | What we hope he says | Ritik: "Papa, woh night shift..." Papa: "Us din, tune mujhe bahar nikaala tha. Chal. Aaj main chhodne aata hoon." | They go down the stairs, still holding hands |
-| 16 | **Last laugh, last picture** | N: Interview ka jawab aana baaki tha. Us raat, light chali gayi. Papa: "Bhoot ji? Haath." Ritik: "Boo." | Black. Two eyes, then a hand with a yellow thread |
+| 16 | **Last laugh, last picture** | N: Interview ka jawab aana baaki tha. Us raat, light chali gayi. Papa: "Bhoot ji? Haath." Ritik: "Boo." | Two pairs of eyes in blue moonlight, then a hand with a yellow thread |
 
 - **What is lost, by when:** the ghost house, by the end of the month; and Papa's belief in the "office". **Wrong guess we want:** Papa pulls off the mask and there is a scene.
 - **Seeing it again:** the ad says people come to hold hands. Then his own father does.
@@ -62,7 +62,8 @@ Object: a yellow rakhi thread on the ghost's wrist. First picture: a ghost in th
 - **Who sends it:** a son or daughter to their father; friends to the one who screams. **Pinned comment:** "Papa ka haath aakhri baar kab pakda tha? 👇" **DM keyword:** BHOOT. Reel name: `bhoot`.
 - **Real marketing in it:** watch what people do, not what you think they come for.
 - **Who speaks:** narrator, Ritik, Papa, the owner.
-- **Weak:** the darkest sets so far; faces and hands must stay readable on a phone. A parent and a secret job are also in Do Tiffin, turned round. **Our rating: 9.5/10 on paper, and the easiest first second to stop for.**
+- **Light:** the ghost house is never black. Purple and green neon strips on the walls, a light from the side on every face, and the yellow thread the brightest thing in the picture. Home, class and mall are bright, so dark scenes are about 35 seconds in all. First still to test: the two hands in scene 10, at phone size.
+- **Weak:** a parent and a secret job are also in Do Tiffin, turned round. **Our rating: 9.5/10 on paper, and the easiest first second to stop for.**
 
 ## 3. Sharma Ji Ka Beta (freshers, families) · help shown: mock interview, interview scheduling
 
@@ -90,7 +91,8 @@ Object: the pointing finger. First picture: every balcony points at Rahul. Last 
 - **Seeing it again:** "Insaan ki tarah bol" from the mock interview is what saves him on the stage.
 - **Who sends it:** anyone who was ever compared to Sharma ji's son, to a cousin or the family group. **Pinned comment:** "Aapki colony ka 'Sharma ji ka beta' kaun tha? Tag karo 😄" **DM keyword:** SHARMA. Reel name: `sharma-ji`.
 - **Who speaks:** narrator, Rahul, Bunty, Papa, Bunty ki Mummy, one girl, one uncle.
-- **Weak:** the biggest crowd we have drawn, and seven voices, so the most work. A whole lane believing in a job is also in Badhai Ho Sonu (1 January): three weeks apart is fine. **Our rating: 9/10 on paper.**
+- **Kept small:** twelve people are drawn, most of them from our earlier films in new clothes, and the full function is seen in two wide pictures only. The girl, the uncle and Bunty's Mummy have one line each.
+- **Weak:** still the most work of the five. A whole lane believing in a job is also in Badhai Ho Sonu (1 January): three weeks apart is fine. **Our rating: 9/10 on paper.**
 
 ## 4. Do Saal, Do Hazaar (freshers) · help shown: CV, interview scheduling
 
@@ -105,20 +107,21 @@ Object: a rubber stamp with a yellow handle. First picture: it comes down. Last 
 | 5 | **The absurd line** | N: Kaam aasaan tha. Phone uthao, jhooth bolo. Madam 2: "Ravi aapke yahan tha?" Mohit: "Ji. Best employee." N: Nakli company mein, Mohit ki pehli asli naukri thi. | Call after call. A wall of letters, every one "Best employee" |
 | 6 | Laugh. **Question B: will he get that job?** | N: Ab Mohit ko sab aata tha. Agle interview mein, wahi sawaal aaya. Mohit: "Ek baje, madam. Aloo gobhi." N: Jawab, baad mein aana tha. | The same chair, the same question. This time he smiles |
 | 7 | What a false letter does | N: Phir ek din, Ravi wapas aaya. Naukri mil gayi thi. Ek hafte mein, chali bhi gayi. Ravi: "Letter tha, bhai. Kaam nahi aata tha." *(silence)* | "Best employee" Ravi with a box in his arms, under his own letter on the wall |
-| 8 | **The academy** | N: Us raat Mohit ne bike bech di. Aur Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. N: Pappu bhai ko bol diya, bas mahine ke aakhir tak. | An empty place where the bike stood. Class screen, Jiti's photo |
+| 8 | **The academy** | N: Usi din Mohit ne woh naukri chhod di. Bike bechi. Aur Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. | He lays the room key on the table. An empty place where the bike stood. Class screen, Jiti's photo |
 | 9 | Real work, counted | N: Juice ki ek dukaan. AI ne do ad likhe. Mohit ne roz gina, kaunsa customer laya. Ek band kiya. Doosra, gyaarah log le aaya. N: Yeh gyaarah, asli the. | Two ads, a page with pencil strokes. Eleven glasses on a counter |
-| 10 | **Worst moment: one small "haan" and the job is his** | N: Mahine ka aakhri din. Phone baja. HR: "Mohit Verma aapke yahan the? Aap haan bol dein, toh kal se unki joining hai." *(silence)* | Mohit holds the receiver. Pappu bhai smiles: thumbs up. Ravi's letter on the wall |
+| 10 | **Worst moment: one small "haan" and the job is his** | N: Ek mahine baad, Mohit deewar se apna jhootha letter utaarne gaya. N: Phone baja. Aadat thi. Haath uth gaya. HR: "Mohit Verma ne aapke yahan do saal marketing ki thi? Aap haan bol dein, toh kal se unki joining hai." *(silence)* | His own letter in one hand, the receiver in the other. Pappu bhai, a tea glass in his hand: thumbs up |
 | 11 | **The turn** | Mohit: "Nahi, madam. Ek din bhi nahi." HR: "Aapko kaise pata?" *(silence)* Mohit: "Main Mohit bol raha hoon." | Pappu bhai's tea comes out of his nose |
-| 12 | What it costs | *(click)* N: Naukri gayi. Woh bhi, jo mili nahi thi. N: Usne phone ki taar nikaal di. | The plug lies on the floor. The wall of letters, quiet |
+| 12 | What it costs | *(click)* N: Naukri gayi. Woh bhi, jo mili nahi thi. N: Usne letter phaada. Aur phone ki taar nikaal di. | Two halves of a letter. The plug on the floor. The wall with one empty place |
 | 13 | The help. Answer, honest | N: Academy mein nayi CV bani. Chhoti thi. Do ad, gyaarah juice. Phir ek hiring partner ke saath interview schedule hua. N: Lunch ka time, kisi ne nahi poochha. | A short, clean page. The interviewer reads it and turns the page to see the pencil strokes. No result |
-| 14 | **Last laugh, last picture** | Pappu bhai: "Arre Mohit! Experience letter toh le ja. Do mahine kaam kiya hai." *(short pause)* Pappu bhai: "Yeh wala asli hai!" | The stamp in the air, the same angle as scene 1. Mohit walks out without it |
+| 14 | **Last laugh, last picture** | N: Shaam ko, Pappu bhai ka phone aaya. Pappu bhai: "Arre Mohit! Apna experience letter toh le ja. Do mahine kaam kiya tha." *(short pause)* Pappu bhai: "Yeh wala asli hai!" | The stamp in the air, the same angle as scene 1, a phone at Pappu bhai's ear. Mohit laughs and puts his phone away |
 
-- **What is lost, by when:** a sure job, on the last day of the month, in one phone call. **Wrong guess we want:** he is found out. He tells on himself.
+- **What is lost, by when:** a sure job, starting the next day, in one phone call. **Wrong guess we want:** he is found out. He tells on himself.
 - **Seeing it again:** lunch time, "best employee" and the stamp all come back.
 - **Who sends it:** a friend to the friend who was offered a "two-year letter". **Pinned comment:** "Fresher se experience kaun maangta hai? 😤 Aapke saath hua hai?" **DM keyword:** ASLI. Reel name: `do-saal`.
 - **Who speaks:** narrator, Mohit, Pappu bhai, Ravi, the women on the phone and in the interviews (one voice can do them).
 - **Care:** buying such a letter is cheating, and the film must never make it look clever. The caption says: "Nakli experience mat khareedna." No real company or shop. The false CV went out before he joined and never to the academy or a hiring partner; the CV made in the academy is honest.
-- **Weak:** he goes on answering that phone for some weeks after he joins, so Jiti should still say yes to the idea. **Our rating: 9/10 on paper.**
+- **Academy and the false work never overlap:** he leaves the room the day he joins, and goes back once, to take his own letter down.
+- **Weak:** that the phone rings just then is luck, but it is the kind of bad luck people accept. **Our rating: 9/10 on paper.**
 
 ## 5. I Am Not A Robot (working people, call and chat centres) · help shown: LinkedIn, interview scheduling
 
@@ -128,33 +131,35 @@ Object: a small yellow robot face beside the chat name. First picture: "Main AI 
 |---|---|---|---|
 | 1 | Hook | N: Sabko darr tha, AI unki naukri le lega. N: Nidhi, AI ban ke naukri karti thi. | A chat: "Hi! Main Zara, aapki AI assistant." The camera pulls back: a tired girl types it, noodles beside her |
 | 2 | The rule | Customer: "Tum robot ho?" Nidhi: "Ji. Main AI hoon." N: Shopping ki company thi. Rule ek hi tha. Kisi ko pata na chale, ki yeh insaan hai. | Thirty girls in a row, thirty times "Zara" |
-| 3 | Laugh | Customer: "Shaadi karogi?" Nidhi: "Main aapka order track kar sakti hoon." N: Hasna mana tha. Spelling galat karna bhi. | She bites her lip. The boss walks past |
-| 4 | What she may not say | N: Raat ko log Zara ko kuch bhi likh dete the. Customer 3: "Neend nahi aa rahi." N: Nidhi likhna chahti thi, "Mujhe bhi." Likhti thi, "Kya main aur madad kar sakti hoon?" | She types two words and deletes them, letter by letter |
+| 3 | Laugh | Customer: "Shaadi karogi?" Nidhi: "Main aapka order track kar sakti hoon." N: Hasna mana tha. Spelling galat karna bhi. | A boy on a night bus, grinning at his phone. She bites her lip. The boss walks past |
+| 4 | What she may not say | N: Raat ko log Zara ko kuch bhi likh dete the. Customer 3: "Neend nahi aa rahi." N: Nidhi likhna chahti thi, "Mujhe bhi." Likhti thi, "Kya main aur madad kar sakti hoon?" | An old man on the edge of his bed, one lamp. She types two words and deletes them, letter by letter |
 | 5 | **The deadline** | Boss: "Good news! Agle mahine se, asli AI aa raha hai." N: Robot ban ke naukri bachayi thi. Ab robot hi le jaa raha tha. | A cake with the robot face. Nobody claps |
 | 6 | **The academy.** Laugh | N: Nidhi ne Jiti AI Academy join ki, jahan digital marketing AI ke saath sikhayi jaati hai. Weekend pe duty thi, toh weekday class. N: Sawaal aaya, "AI kaise kaam karta hai?" Nidhi: "Neend aati hai. Par bolna mana hai." N: Us din ek baat seekhi. Customer ke message mein, sabse zaroori shabd dhoondho. | Class screen, Jiti's photo. Her tile under the desk lamp. The others laugh |
 | 7 | **Question B: what will she do?** | N: Aakhri din. Asli Zara chalu hui. Nidhi ko bas dekhna tha. Likhna mana tha. | The same chat. Her hands lie in her lap |
-| 8 | Tighter | Customer: "Frock kab aayegi? Kal beti ka birthday hai." Zara: "Aapka parcel Somvaar ko aayega. Aur koi madad?" Customer: "Rehne do." *(silence)* | Everything else fades, the word "Kal" stays on the screen. The robot face smiles on |
+| 8 | Tighter | Customer: "Frock kab aayegi? Kal beti ka birthday hai." Zara: "Aapka parcel Somvaar ko aayega. Aur koi madad?" Customer: "Rehne do." *(silence)* | A mother in a kitchen, balloons half blown up, a small girl asleep on a chair. Only the word "Kal" is on the screen |
 | 9 | **She breaks the rule** | N: Nidhi ne keyboard kheench liya. Nidhi: "Ek minute. Kal, kitne baje?" N: Wahi frock, paas ke godown mein padi thi. Usne teen phone kiye. | Shelves, a yellow frock, a rider starts his bike |
 | 10 | **Worst moment** | Customer: "Tum wahi robot ho?" *(silence)* Nidhi: "Nahi. Main insaan hoon." Boss: "Ek hi rule tha, Nidhi." | The boss stands behind her. Her card lies on the desk |
 | 11 | **The turn.** Big laugh | N: Ek hafte baad, shikayatein aane lagi. Customer 2: "Purani wali AI wapas lao. Yeh wali robot jaisi baat karti hai!" | Message after message. One is a photo: a small girl in the yellow frock. The boss, reading |
-| 12 | She writes the rule now | Boss: "Nidhi... Zara ko sikhaogi? Insaan jaise baat karna?" Nidhi: "Sikha dungi. Par rule main likhungi." N: Pehla rule. "Jahan samajh na aaye, insaan ko bulao." | The old sign comes down. The new one goes up |
+| 12 | She writes the rule now | Boss: "Nidhi... Zara ko sikhaogi? Insaan jaise baat karna?" Nidhi: "Sikha dungi. Par rule main likhungi." N: Pehla rule. "Jahan samajh na aaye, insaan ko bulao." N: Us raat phir kisi ne likha, "Neend nahi aa rahi." N: Is baar, Nidhi ne likha. "Mujhe bhi." | The new sign goes up. The old man reads two words, and smiles |
 | 13 | The help | N: Yahi kaam, LinkedIn pe sabse upar gaya. Academy ne profile dekhi. Aur ek hiring partner ke saath, interview schedule karwaya. | Her profile. A calendar invite |
 | 14 | **Last laugh, last picture** | N: Ek form bharna tha. Sabse neeche, ek chhota sa dabba tha. "I am not a robot." *(silence)* N: Itni khushi se, kisi ne tick nahi lagaya hoga. | The first picture again, turned round. Her finger, the box, the tick |
 
 - **What is lost, by when:** her job, in one month, to the thing she pretends to be. **Wrong guess we want:** AI wins, or AI is the bad one. It is neither: it needs somebody who notices "kal".
 - **The class helps at the worst moment:** it teaches her to look for the one word that matters, and the word is "kal".
-- **Seeing it again:** the first and last lines are each other's opposite.
+- **Seeing it again:** "Mujhe bhi", deleted in scene 4, is sent in scene 12. The first and last lines are each other's opposite.
 - **Who sends it:** anyone in a call or chat centre; anyone afraid of AI. **Pinned comment:** "Aapko kya lagta hai, yeh comment insaan ne likha hai? 🤖" **DM keyword:** ROBOT. Reel name: `not-a-robot`.
 - **Who speaks:** narrator, Nidhi, the boss, a mother (customer), the AI voice, one angry customer.
 - **Honest:** made up, no company named. Teaching Zara is one piece of work; the interview stays open. Weekday classes are only for people who work at weekends.
-- **Weak:** much of it is chat on a screen, so we must cut to faces, the store and the child often. A chat centre is close to Recorded Call, our best reel. **Our rating: 8.5/10 on paper.**
+- **Faces, not screens:** every customer is a person we see in their own room. Messages lie as bubbles over the picture; a full chat screen only in scenes 1 and 7, at most 3 seconds each.
+- **Not like Recorded Call:** night, no voices on the phone, no family secret, and thirty people with one name.
+- **Weak:** many small places to draw. **Our rating: 9/10 on paper.**
 
 ## For all five
 
 - **Captions must say:** made-up story, no job promised; CV, mock interview, LinkedIn and interview scheduling come with the job assistance plan (₹40,000).
 - No demo, price or offer in the films. Jiti's real photo when the academy is named, no words invented for Jiti.
 - **Order we suggest:** Bhoot, Do Saal, Good Morning (a week or more after Raat Do Baje), I Am Not A Robot, Sharma Ji (24 or 25 January).
-- **Length** at the pace of our last voices: 2:07 to 2:23. The academy is named at about 0:40 (Good Morning), 0:38 (Bhoot), 0:47 (Sharma Ji), 1:04 (Do Saal) and 0:45 (Robot). Measure again when the voices are made.
+- **Length** at the pace of our last voices: 2:10 to 2:21. The academy is named at about 0:40 (Good Morning), 0:38 (Bhoot), 0:47 (Sharma Ji), 1:04 (Do Saal) and 0:45 (Robot). Measure again when the voices are made.
 - **Voices:** about 8,900 characters in all, so at most about 8,900 ElevenLabs credits. The account shows 112,105 left on 1 January 2027, reset on 31 January.
 
 ## Second check, 1 Jan 2027 (user: "Rate the scripts once pls and see if any changes are required?")
@@ -166,6 +171,8 @@ Object: a small yellow robot face beside the chat name. First picture: "Main AI 
 | Sharma Ji | 8.5 | The course only gave talk, no work. The last line had no reason | Bunty's message fills the function, so the stage gets worse. Bunty is at his homework at 7 am | 9 |
 | Do Saal | 7 | An academy student sent a false CV to a hiring partner. That hurts the academy, and partners may see it | The false CV is from before he joined, to another company. One "haan" on the phone and the job is his. Ravi shows what a false letter is worth | 9 |
 | I Am Not A Robot | 8 | The course did not matter at the worst moment; we never saw the child | The class teaches her to find the important word: "kal". The girl sends a photo | 8.5 |
+
+**Then the weak points, the same day** (user: "You can work on the weak points"): Bhoot is shorter and has its own light; Mohit leaves the false company the day he joins the academy; in Robot every customer is a person we see, and "Mujhe bhi" comes back (now 9); Sharma Ji needs fewer people.
 
 The line about the interview was word for word the same in all five; it is different now.
 
