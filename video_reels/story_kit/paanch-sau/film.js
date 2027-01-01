@@ -2,13 +2,13 @@
 // x = seconds in audio/paanch-sau-voice.mp3 (see paanch-sau-map.json); v(x) = seconds in the film.
 // The point of the film: a hand puts a 500 rupee note into his purse. The last picture is the same purse from the same side, with 600 in it.
 import LIPS from './lips.js';
-import { THREE, box, ball, clamp, ramp, ease } from '../kit.js';
+import { THREE, add, flat, box, ball, clamp, ramp, ease } from '../kit.js';
 import { film, V, P2, me, mine, gaze, group, mix, mix3, wave, quad, MORNING, DAY, HOME, OFFICE } from '../look.js';
 import { phone, laptop } from '../do-tiffin/world.js';
 import { pill } from '../biodata/world.js';
 import { vikas, tanu, uncle, owner, crowd, kids, boss, arm, note, purse, tin, envelope, bag, slipper, plate, SLIP, CAL, MONTHS, LETTER, ASK, COUNT, SCR, office, home, close, wedding, shop, bus, road, INDIGO, PINK, SKIN, TSKIN, TEAL, GOLD } from './world.js';
 const v = x => x + .3, END = 133.9;
-const NIGHT = [.96, 1.05, 1.04, '#a9bcff', 1.1, 1.0], LAMP = [1.03, 1.05, 1.03, '#ffd9a6', 1.5, 1.2], DULL = [.86, 1.04, 1, '#e3e6ff', 1.5, 1.5], PARTY = [1.08, 1.05, 1.03, '#ffcf9a', 1.9, 1.5];
+const NIGHT = [1.04, 1.05, 1.07, '#c3ceff', 1.3, 1.2], LAMP = [1.03, 1.05, 1.03, '#ffd9a6', 1.5, 1.2], DULL = [.86, 1.04, 1, '#e3e6ff', 1.5, 1.5], PARTY = [1.08, 1.05, 1.03, '#ffcf9a', 1.9, 1.5];
 const lips = t => { const i = Math.max(0, (t - .3) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.3 < .13, hop = (t, k = 0, h = .03) => h * Math.abs(wave(t * 6 + k));
 const place = (m, pos, rot = [0, 0, 0], s = 1) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); m.scale.setScalar(s); };
@@ -27,8 +27,9 @@ const EYE = [0, 1.45, .9, 0, 1.4, -.5, 44];
 const H = home(), A = vikas(H), T = tanu(H), P = purse(H), ARM = arm(H, PINK, TSKIN), NV = pill(H, 'Vikas', .36), NT = pill(H, 'Tanu', .36), LET = box(H, [.34, .44, .006], '#fffdf6', [0, 0, 0]), NUM = quad(H, .62, .168, COUNT, [0, 0, 0]), MOB = phone(H), BOX = tin(H), KID = kids(H), SAY = quad(H, .74, .311, ASK, [0, 0, 0]), LAPT = laptop(H), BG = bag(H), LN = note(H);
 quad(LET, .33, .424, LETTER, [0, 0, .005]); NUM.renderOrder = SAY.renderOrder = 8; MOB.scale.setScalar(.62);
 const hAll = [A, T, P, ARM, NV, NT, LET, NUM, MOB, BOX, ...KID, SAY, LAPT, BG, LN];
-function room(t, night, ...show) { only(hAll, ...show); H.time(night); H.table.position.x = 0; H.table.visible = true; H.adoor.rotation.y = 0; }
-const asleep = (t, x = 0) => { H.table.position.x = x; A.g.visible = true; A.pose({ at: [x, .012 * wave(t * 2), -.42], sit: 1, lean: .2, shut: true, brow: .7, head: [.16, 0, .1 + .02 * wave(t * 2)], l: [.2, 1.02, .34], r: [-.2, 1.02, .34] }); }; // at the table, over his papers
+function room(t, night, ...show) { only(hAll, ...show); WHITES.forEach(m => m.visible = true); LIDS.forEach(m => m.visible = false); H.time(night); H.table.position.x = 0; H.table.visible = true; H.adoor.rotation.y = 0; }
+const WHITES = A.head.children.filter(m => Math.abs(m.position.z - .135) < .001), LIDS = [-1, 1].map(q => add(A.head, new THREE.TorusGeometry(.05, .008, 8, 20, Math.PI), flat('#15151d'), [q * .08, .035, .165], { rot: [0, q * .3, Math.PI], noInk: true }));
+const asleep = (t, x = 0) => { WHITES.forEach(m => m.visible = false); LIDS.forEach(m => m.visible = true); H.table.position.x = x; A.g.visible = true; A.pose({ at: [x, .012 * wave(t * 2), -.42], sit: 1, lean: .2, shut: true, brow: .7, head: [.16, 0, .1 + .02 * wave(t * 2)], l: [.2, 1.02, .34], r: [-.2, 1.02, .34] }); }; // at the table, over his papers
 function hand(k, gone, p = P) { const y = .075 + .3 * (1 - k) + .055 + .06 + .25 * gone; place(ARM, [p.position.x + .03, p.position.y + y * p.scale.x, p.position.z + .012], [0, 0, 0], .9 * p.scale.x); }
 function hook(t) { room(t, true, P, ARM, NV); asleep(t); place(P, [0, .702, .24], [-.1, 0, 0], 1.25); const k = ease(clamp((t + .15) / 1.75)), g = ease(clamp((t - 2.0) / .7)); P.slip(P.a, k); hand(k, g); const dx = .24 * (1 - clamp(k * 1.6)); P.a.position.x = dx; ARM.position.x += dx * 1.25; place(NV, [-.32, 1.02, -.3]); }
 function silent(t) { room(t, false, A, MOB, NUM); place(NUM, [0, 1.76, -.5], [0, 0, 0], pop(t, 9.6)); count({ s: '11 mahine' }); const s = t > v(10.9); A.pose({ at: [0, 0, -.5], sit: 1, look: [.05, s ? .1 : -.6], brow: .9, mood: 'sad', shut: wink(t, 1), head: [s ? 0 : .12, 0, s ? .1 : 0], l: [.1, 1.16, .36], r: s ? [-.1, 1.5, .24] : [-.1, 1.14, .36] }); place(MOB, A.near(.02, 1.17, .41), [-.5, Math.PI, 0]); }
@@ -46,7 +47,7 @@ function opens(t) { room(t, true, A, BOX); H.table.visible = false; const k = on
 function vows(t) { room(t, true, A, SAY); H.table.visible = false; place(SAY, [.02, 2.08, -.2], [0, 0, .01 * wave(t * 3)], t > v(54.1) ? pop(t, 54.1) : .01); const k = on(t, 54.0, 54.4); A.pose({ at: [0, 0, -.1], look: [.25 * k, .7 * k], brow: mix(.3, -.5, on(t, 54.8, 55.2)), shut: t > v(53.9) && t < v(54.05), head: [-.06 * k, 0, 0], ...IDLE }); }
 function tuition(t) { room(t, false, A, ...KID, LN); A.pose({ at: [0, 0, -.55], sit: 1, look: [.5 * wave(t * 2), -.3], brow: .6, mood: 'smile', shut: wink(t, 1), head: [.06, .2 * wave(t * 2), 0], l: [.2, 1.0, .44], r: [-.14, 1.16 + .03 * wave(t * 9), .46] }); KID.forEach((k, i) => k.pose({ at: [[-.66, -.34, .62][i], .05, [.1, .72, .3][i]], yaw: [1.2, 2.5, -1.7][i], look: [0, .1], brow: .5, head: [0, 0, .08 * wave(t * 4 + i)], l: [.2, 1.1, .4], r: i === 2 && t > v(57.2) ? [-.3, 1.75, .1] : [-.16, 1.1, .42] })); place(LN, [.3, .715, .28], [-P2, 0, .3], .8); }
 function joins(t) { room(t, true, A, MOB); A.pose({ at: [0, 0, -.5], sit: 1, look: [.1, -.35], brow: .6, mood: 'smile', shut: wink(t, 2), head: [.07, 0, .04 * wave(t * 2.4)], l: [.08, 1.18, .36], r: [-.24, 1.02 + .02 * wave(t * 12), .42] }); place(MOB, A.near(.05, 1.2, .41), [-.5, Math.PI, 0]); }
-const ROUND = [[85.7, 0], [90.2, 1], [91.05, 2]];
+const ROUND = [[85.6, 0], [90.2, 1], [91.05, 2]];
 function mock(t) { // the same question, three evenings
   const i = ROUND.findLastIndex(r => t >= v(r[0])), t0 = ROUND[i][0]; room(t, i !== 1, A, LAPT, SAY); LAPT.position.set(.02, .71, .3); LAPT.rotation.y = Math.PI; const s = said(t, 87.95, 89.72), down = i === 0 && t > v(88.0); place(SAY, [0, 1.87, -.45], [0, 0, .012 * wave(t * 4)], t > v(t0 + .1) ? pop(t, t0 + .1) : .01);
   A.pose({ at: [0, 0, -.52], sit: 1, look: down ? [.5, -.4] : [0, -.1], brow: [1.1, .5, .1][i], mood: s > .05 || i === 1 ? undefined : i === 2 ? 'smile' : 'sad', talk: s || (i && t > v(t0 + .25) ? .35 + .3 * wave(t * 17) : 0) * (i === 2 ? 0 : 1), shut: wink(t, 1), head: [down ? .1 : 0, 0, [.08, .02, 0][i]], l: [.24, 1.0, .4], r: i === 2 ? [-.28, 1.2 + .03 * wave(t * 5), .36] : [-.24, 1.0, .4] });
@@ -69,7 +70,7 @@ function keeps(t) { near(false, CT, EN, HID); place(CT, [0, 0, .1]); CT.n.forEac
 function day24(t) { near(false, CC); cal({ m: 'INTERVIEW', n: 24, col: TEAL, sub: '' }); place(CC, [0, .5, -.2], [0, 0, 0], 1 + .02 * wave(t * 3)); }
 function still1(t) { near(false, CP, HIS); place(CP, [0, 0, .1], [-.1, 0, 0]); CP.slip(CP.a, .8 + .15 * on(t, 99.6, 100.3)); place(HIS, [.03, .25 + .6 * on(t, 100.4, 100.8) - .045 * on(t, 99.6, 100.3), .12], [0, 0, 0], .9); }
 function packed(t) { near(true, CB, CC); place(CB, [0, 0, 0], [0, .15, 0], .95); CB.cloth.visible = t < v(113.75); CB.flap.rotation.x = -1.7 * (1 - on(t, 113.4, 113.85)); cal({ m: 'MAHINA 3', n: 1, ring: 1, sub: 'Kal' }); place(CC, [0, .88, -.5]); }
-function hers(t) { near(false, TP, ...(t > v(118.9) ? [PAPER] : [])); place(TP, [0, 0, .1], [-.1, 0, 0]); TP.slip(TP.a, .95 - .15 * on(t, 117.9, 118.3)); if (t > v(118.9)) { const k = ease(clamp((t - v(118.9)) / .7)); slip({ k: 0 }); place(PAPER, [.02, mix(.1, .34, k), .1 + .045], [-.1, 0, -.06 * k], .8); } }
+function hers(t) { near(false, TP, ...(t > v(118.9) ? [PAPER] : [])); place(TP, [0, 0, .1], [-.1, 0, 0]); TP.slip(TP.a, .95 - .15 * on(t, 117.9, 118.3)); if (t > v(118.9)) { const k = ease(clamp((t - v(118.9)) / .7)); slip({ k: 0 }); place(PAPER, [.02, mix(.1, .29, k), .1 + .045], [-.1, 0, -.06 * k], .8); } }
 function parchi(t) { near(false, PAPER, ONE, TORN); slip({ k: +clamp((t - v(120.1)) / 2.7).toFixed(2) }); place(PAPER, [0, .3, .1], [-.25, 0, -.02], 1.3); place(ONE, [.1, .05, .3], [-.9, 0, -.12], .7); place(TORN, [-.13, .05, .28], [-.9, 0, .14], .75); }
 
 /* ---------- the wedding ---------- */
@@ -124,10 +125,10 @@ const SHOTS = [
   [v(31.3), H, farcity, FACE, [0, 1.56, 1.0, 0, 1.43, -.1, 46], HOME],
   [v(32.45), C, hostel, [0, .38, 2.4, 0, .17, -.3, 46], [0, .38, 2.28, 0, .18, -.3, 46], DAY],
   [v(36.45), H, sees, [0, 1.35, 3.0, .05, .88, 0, 50], [.02, 1.35, 2.75, .06, .88, 0, 50], NIGHT],
-  [v(39.0), C, t => tape(t, false), [0, .66, .72, 0, 0, .12, 44], [0, .5, .56, .03, 0, .12, 44], LAMP],
+  [v(39.0), C, t => tape(t, false), [0, .66, .72, 0, 0, .12, 44], [0, .56, .62, .015, 0, .12, 44], LAMP],
   [v(42.35), H, sunk, [0, 1.56, 1.25, 0, 1.36, 0, 46], [0, 1.56, 1.1, 0, 1.37, 0, 46], NIGHT],
   [v(44.25), C, t => tape(t, true), [0, .6, .78, 0, .02, .22, 44], [0, .56, .72, 0, .02, .22, 44], LAMP],
-  [v(46.2), H, opens, [-.1, 1.62, 1.45, -.85, 1.22, -.7, 50], [-.1, 1.6, 1.3, -.8, 1.2, -.6, 50], LAMP],
+  [v(46.2), H, opens, [-.1, 1.62, 1.45, -.85, 1.22, -.7, 50], [-.1, 1.6, 1.4, -.55, 1.2, -.5, 50], LAMP],
   [v(47.95), C, eleven, [0, .74, 1.45, 0, .08, .05, 44], [0, .7, 1.32, 0, .08, .05, 44], LAMP],
   [v(51.35), C, shoes, [0, .72, 1.75, 0, .27, 0, 44], [0, .7, 1.65, 0, .27, 0, 44], LAMP],
   [v(53.7), H, vows, [0, 1.62, 1.95, 0, 1.5, -.2, 48], [0, 1.62, 1.8, 0, 1.5, -.2, 48], NIGHT, LAMP],
@@ -178,7 +179,7 @@ const SUBS = [
   [74.5, 76.5, 'Us hafte, dukaan pe <b>line lagi.</b>'], [76.7, 78.85, 'Dukaan wale ne ek<br><b>band lifaafa</b> diya.'], [79.0, 80.5, 'Vikas ne <b>khola nahi.</b>'], [80.8, 83.4, 'CV mein, <b>gyaarah mahine</b><br>khaali the.'], [83.5, 85.5, 'Ab wahan, <b>ek dukaan</b> thi.'],
   [85.75, 86.8, 'Phir <b>mock interview.</b>'], [86.9, 87.9, '<b>Sawaal wahi.</b>'], [87.95, 90.0, '"Bas... <b>chal raha tha.</b>"'], [90.25, 91.0, '<b>Phir se.</b>'], [91.1, 92.3, '<b>Aur phir se.</b>'], [92.6, 94.5, 'Phir academy ne,<br>ek <b>hiring partner</b> ke saath'], [94.5, 96.5, '<b>interview schedule</b> karwaya.'],
   [96.7, 98.5, 'Us din <b>pehli taareekh</b><br>nahi thi.'], [98.65, 100.95, 'Phir bhi, purse mein<br><b>ek note</b> tha.'], [101.35, 103.15, '"Itne mahine, <b>kya kiya?</b>"'], [104.7, 105.7, '"Yeh <b>kya hai?</b>"'], [105.95, 107.3, '"Meri <b>salary,</b> sir.'], [107.4, 108.6, '<b>Behen</b> deti thi.'], [108.7, 110.1, '<b>Haar nahi</b> maanne ki."'],
-  [111.15, 113.0, 'Jawab <b>agle hafte</b> aana tha.'], [113.2, 115.2, 'Tanu ki bus, <b>kal</b> thi.'], [115.55, 117.75, 'Bus mein, Tanu ne<br><b>apna purse</b> khola.'], [117.9, 118.85, '<b>Paanch sau</b> rupaye.'], [118.93, 120.1, 'Aur <b>ek parchi.</b>'], [120.25, 122.0, '"Naye kaam ki<br><b>pehli kamai.</b>'], [122.1, 123.4, 'Tumhari <b>salary.</b>"'],
+  [111.15, 113.0, 'Jawab <b>agle hafte</b> aana tha.'], [113.2, 115.2, 'Tanu ki bus, <b>kal</b> thi.'], [115.55, 117.75, 'Bus mein, Tanu ne<br><b>apna purse</b> khola.'], [117.9, 118.85, '<b>Paanch sau</b> rupaye.'], [118.93, 120.1, 'Aur <b>ek parchi.</b>'], [120.25, 122.0, '"Naye kaam ki<br><b>pehli kamai.</b>'], [122.1, 123.1, 'Tumhari <b>salary.</b>"'],
   [124.35, 126.0, 'Vikas ne bhi<br><b>apna purse</b> khola.'], [126.17, 127.4, '<b>Pehli taareekh</b> thi.'], [127.6, 129.7, 'Is baar,<br><b>chhe sau rupaye</b> the.'], [130.0, 131.6, '<b>"Increment!"</b>'],
 ].map(([a, b, s]) => [a < .1 ? 0 : v(a), v(b), s]);
 film({ shots: SHOTS.map(([a, r, act, ...x]) => [a, r, (t, k) => { TALL.visible = false; act(t, k); }, ...x]), subs: SUBS, rooms: [H, C, W, S, O, B, Y], end: END, lens: .3 });
