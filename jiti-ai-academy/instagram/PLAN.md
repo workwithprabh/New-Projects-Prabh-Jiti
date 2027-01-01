@@ -23,7 +23,7 @@ One a day, 8 pm India time. **1 to 3 January: two a day, 1 pm and 8 pm** (user, 
 | Tuesday 29 Dec, **posted** (missed on Monday: the scheduled task was read a day late) | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | CV | Two reels after Do Tiffin |
 | Wednesday 30 Dec, **posted** | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | SHIRT | Interview story, for freshers |
 | Thursday 31 Dec, **posted** | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | DADI | Interview fear and family |
-| Friday 1 Jan, 1 pm | Badhai Ho Sonu | BANNER | Mock interview, telling the truth at home |
+| Friday 1 Jan, 1 pm, **posted** | [Badhai Ho Sonu](https://www.instagram.com/reel/DhpRVFVNDST/) | BANNER | Mock interview, telling the truth at home |
 | Friday 1 Jan, 8 pm | Sauvi Rejection | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
 | Saturday 2 Jan, 1 pm | Biodata Mein Manager | BIODATA | For people with a job outside digital |
 | Saturday 2 Jan, 8 pm | Raat Do Baje | RAAT | For people on night shift |
@@ -124,7 +124,8 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 | 27 Dec 2026, 8 pm | [Recorded Call](https://www.instagram.com/reel/DhdJhAbKyui/) | | 48 | 28,184 | 20,702 | 61 s of 126 s | 17 | 41 | |
 | 29 Dec 2026, 8 pm | [Achaar](https://www.instagram.com/reel/DhiS-kCOU-k/) | | 24 | 8,394 | 5,547 | 52 s of 100 s | 0 | 10 | |
 | 30 Dec 2026, 8 pm | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | | 24 | 246 | 190 | 32 s of 134 s | 5 | 0 | |
-| 31 Dec 2026, 8 pm | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | | | | | | | | |
+| 31 Dec 2026, 8 pm | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | | 17 | 1,417 | 1,013 | 48 s of 136 s | 2 | 0 | |
+| 1 Jan 2027, 1 pm | [Badhai Ho Sonu](https://www.instagram.com/reel/DhpRVFVNDST/) | | | | | | | | |
 
 Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
 
@@ -135,6 +136,8 @@ Recorded Call after 48 hours, also: 620 likes, 1 comment, skip rate 16.6%, 8 fol
 Achaar after 24 hours, also: 159 likes, 0 comments, skip rate 15.8% (the lowest so far), 10 followers on the page. Recorded Call after 72 hours: 28,793 views, 21,185 reached, 634 likes, 19 shares, 40 saves, 1 comment.
 
 Ek Shirt after 24 hours, also: 7 likes, 0 comments, skip rate 28.6% (the highest so far), 10 followers on the page. The smallest reach by far, but 5 shares from 190 people. Achaar after 48 hours: 8,475 views, 5,612 reached, 160 likes, 10 saves. Recorded Call after 96 hours: 29,050 views, 21,378 reached, 20 shares.
+
+Dadi after 17 hours, also: 31 likes, 0 comments, skip rate 19.9%, 10 followers on the page. Watched 48 s with the academy at 0:55; the two reels that name it at 20 s got 32 and 34 s. One more reel for the same hint, not proof. Fill in the 24-hour numbers in the evening of 1 January.
 
 **Whole page, 25 to 30 December (read on 31 December, 9:15 am):** 29,283 people reached, 1,014 engaged, 77 profile visits, 1 tap on the website link, 10 followers. People watch, but almost nobody goes on to the profile. Skip rate and reach go together so far: Achaar 15.9% and Recorded Call 16.7% reached far more people than Do Tiffin 21.5%, Gate 23.9% and Ek Shirt 28% (13 hours: 217 views, 5 shares). Only five reels, so a hint, not a rule.
 
