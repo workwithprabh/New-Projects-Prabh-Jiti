@@ -1,6 +1,6 @@
-# Paanch Sau Ka Note: film waits for the user's yes
+# Paanch Sau Ka Note: approved
 
-**Status:** script approved by the user, 31 Dec 2026 ("Approve holiday plan"), voice approved 1 Jan 2027 ("Approve both voices"). Film `film.mp4`, 2 min 14 s, made 1 Jan 2027. **Not approved yet, do not post.** Planned: Sunday 3 January 2027, 8 pm India time.
+**Status:** script approved by the user, 31 Dec 2026 ("Approve holiday plan"), voice approved 1 Jan 2027 ("Approve both voices"). Film `film.mp4`, 2 min 14 s, made 1 Jan 2027. **Approved by the user the same day ("Approve both films"): goes out** Sunday 3 January 2027, 8 pm India time.
 
 - DM keyword: **NOTE**
 - Reel name for tracking: `paanch-sau`
