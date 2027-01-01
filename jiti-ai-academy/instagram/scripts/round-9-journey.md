@@ -44,7 +44,7 @@ Object: the number 100. First picture: 99 rejections on a wall and one empty nai
 
 ## 2. Paanch Sau Ka Note (freshers, families) · CV, mock interview, interview with a hiring partner
 
-**Version 2, 31 Dec 2026** (user: "Fix Paanch Sau"). **Approved by the user the same day ("Approve holiday plan").** Voice made the same day: `audio/paanch-sau-voice.mp3`, 2:13. Takes: `audio/paanch-sau-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; the joined voice waits for the user's yes. Voices: Viraj `3AMU7jXQuQa3oRvRqUmb`, Vikas: Abhii `tVeibrRmkweME2rrFZAs`, Tanu: Reyanshi `UrB5rVw5j9MDZWDZJtOJ`, uncle: Sanjay `PboFIQ6kckfADmG3UQYF`, interviewer: Aaditya `DQuoFsZ3oda1diTerwpq`.
+**Version 2, 31 Dec 2026** (user: "Fix Paanch Sau"). **Approved by the user the same day ("Approve holiday plan").** Voice made the same day: `audio/paanch-sau-voice.mp3`, 2:13. Takes: `audio/paanch-sau-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; joined voice approved by the user, 1 Jan 2027 ("Approve both voices"). Voices: Viraj `3AMU7jXQuQa3oRvRqUmb`, Vikas: Abhii `tVeibrRmkweME2rrFZAs`, Tanu: Reyanshi `UrB5rVw5j9MDZWDZJtOJ`, uncle: Sanjay `PboFIQ6kckfADmG3UQYF`, interviewer: Aaditya `DQuoFsZ3oda1diTerwpq`.
 
 Object: a 500 rupee note. First picture: a hand puts one into his purse. Last picture: the same purse, the same angle, with 600 in it.
 

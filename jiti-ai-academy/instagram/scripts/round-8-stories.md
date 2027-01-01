@@ -1,6 +1,6 @@
 # Round 8: two long story films (31 Dec 2026)
 
-**Status:** written after the user's "Write two scripts". **"Raat Do Baje" approved by the user, 31 Dec 2026 ("Approve holiday plan").** Voice made the same day: `audio/raat-do-baje-voice.mp3`, 2:19 (both voices of 31 Dec: 2,462 ElevenLabs credits, 259 left). Takes: `audio/raat-do-baje-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; the joined voice waits for the user's yes. "Pencil Wali" waits for the user's yes, no voice made.
+**Status:** written after the user's "Write two scripts". **"Raat Do Baje" approved by the user, 31 Dec 2026 ("Approve holiday plan").** Voice made the same day: `audio/raat-do-baje-voice.mp3`, 2:19 (both voices of 31 Dec: 2,462 ElevenLabs credits, 259 left). Takes: `audio/raat-do-baje-*.mp3` and `audio/night-interviewer.mp3`, eleven_v4, one each; joined voice approved by the user, 1 Jan 2027 ("Approve both voices"). "Pencil Wali" waits for the user's yes, no voice made.
 **Length:** both checked against the pace of our last three voices (2.36 to 2.45 words a second): about 2:20 to 2:25 each.
 **New in this round:** the academy is named by a character, when someone asks, at about 45 and 55 seconds. Neither story has somebody at home who knew all along, or an interview scene: we have used both often.
 
@@ -27,7 +27,6 @@ Object: the small gold light of an internet router. First picture: the light goe
 | 15 | **Last laugh, last picture** | N: Us raat, phone phir baja. Pota (whisper): "Bhaiya, Dadu ko neend nahi aa rahi. Baat kar lo." N: Is baar switch, pote ne band kiya tha. | The first frame again. The gold light goes out, and now we see the boy's finger |
 
 - **What is lost, by when:** his job, by Friday; then a friend. **Wrong guess we want:** the old man is lonely, and then, that something has happened to him. We never say it.
-- **Why the calls stop:** Mehta ji heard the hurry in Arif's voice and did not want to cost him his job.
 - **Why the calls stop:** Mehta ji heard the hurry in Arif's voice and did not want to cost him his job.
 - **Seeing it again:** the whisper, the "Arre yaar!", the light going out, and "Tumhari kaun karta hai?" all mean something else the second time.
 - **Real marketing in it:** the same ad works or fails by who is awake to see it. His night shift is what he knows.
