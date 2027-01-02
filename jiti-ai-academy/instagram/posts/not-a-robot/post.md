@@ -1,6 +1,6 @@
-# I Am Not A Robot: waiting for a yes on the film
+# I Am Not A Robot: Wednesday 6 January, 8 pm
 
-**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 12 s, made 1 Jan 2027. **Not approved and not scheduled yet.** Planned for Wednesday 6 or Thursday 7 January 2027, 8 pm.
+**Status:** script approved by the user, 1 Jan 2027 ("Approve all five scripts"), voice approved the same day ("We can go ahead"). Film `film.mp4`, 2 min 12 s, made 1 Jan 2027. **Approved by the user on 2 Jan 2027 ("Yes we can if they pass the qc"; the check passed the same day): goes out** Wednesday 6 January 2027, 8 pm India time.
 
 - DM keyword: **ROBOT**
 - Reel name for tracking: `not-a-robot`
