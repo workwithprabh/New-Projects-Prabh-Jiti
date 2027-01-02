@@ -26,7 +26,7 @@ One a day, 8 pm India time. **1 to 3 January: two a day, 1 pm and 8 pm** (user, 
 | Friday 1 Jan, 1 pm, **posted** | [Badhai Ho Sonu](https://www.instagram.com/reel/DhpRVFVNDST/) | BANNER | Mock interview, telling the truth at home |
 | Friday 1 Jan, 8 pm, **posted** | [Sauvi Rejection](https://www.instagram.com/reel/DhqBZoTxhUr/) | SAU | First film in the new frame: no job, joins the academy, help up to the interview |
 | Saturday 2 Jan, 1 pm, **posted** | [Biodata Mein Manager](https://www.instagram.com/reel/Dhr2HvgJoyE/) | BIODATA | For people with a job outside digital |
-| Saturday 2 Jan, 8 pm | Raat Do Baje | RAAT | For people on night shift |
+| Saturday 2 Jan, 8 pm, **posted** | [Raat Do Baje](https://www.instagram.com/reel/DhsmbeiB_LO/) | RAAT | For people on night shift |
 | Sunday 3 Jan, 8 pm | Paanch Sau Ka Note | NOTE | New frame, brother and sister |
 | Monday 4 Jan, 8 pm | Bhoot | BHOOT | Father and son, a ghost in a mall |
 | Tuesday 5 Jan, 8 pm | Do Saal | ASLI | Freshers, a fake experience letter |
@@ -130,8 +130,9 @@ Fill in after 24 and 72 hours. Compare after 10 reels.
 | 30 Dec 2026, 8 pm | [Ek Shirt, Do Dost](https://www.instagram.com/reel/Dhk324ihVbu/) | | 24 | 246 | 190 | 32 s of 134 s | 5 | 0 | |
 | 31 Dec 2026, 8 pm | [Dadi Ko Sunai Nahi Deta](https://www.instagram.com/reel/DhnclUpQBBx/) | | 24 | 1,431 | 1,029 | 48 s of 136 s | 2 | 0 | |
 | 1 Jan 2027, 1 pm | [Badhai Ho Sonu](https://www.instagram.com/reel/DhpRVFVNDST/) | | 24 | 23,890 | 15,338 | 62 s of 134 s | 11 | 24 | |
-| 1 Jan 2027, 8 pm | [Sauvi Rejection](https://www.instagram.com/reel/DhqBZoTxhUr/) | | 17 | 1,776 | 1,271 | 49 s of 142 s | 1 | 2 | |
-| 2 Jan 2027, 1 pm | [Biodata Mein Manager](https://www.instagram.com/reel/Dhr2HvgJoyE/) | | | | | | | | |
+| 1 Jan 2027, 8 pm | [Sauvi Rejection](https://www.instagram.com/reel/DhqBZoTxhUr/) | | 24 | 1,821 | 1,292 | 49 s of 142 s | 1 | 2 | |
+| 2 Jan 2027, 1 pm | [Biodata Mein Manager](https://www.instagram.com/reel/Dhr2HvgJoyE/) | | 7 | 4,544 | 3,028 | 58 s of 146 s | 0 | 5 | |
+| 2 Jan 2027, 8 pm | [Raat Do Baje](https://www.instagram.com/reel/DhsmbeiB_LO/) | | | | | | | | |
 
 Do Tiffin after 24 hours, also: 34 likes, 0 comments, skip rate 21.8% (Instagram's figure), 1 follower on the page. Demo bookings are not visible from here.
 

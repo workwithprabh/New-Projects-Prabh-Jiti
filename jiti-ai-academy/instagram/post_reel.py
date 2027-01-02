@@ -26,6 +26,17 @@ def caption(text):
     return re.search(r'^## Caption\n+(.*?)\s*^## ', text, re.S | re.M).group(1).strip()
 
 
+def public(url, tries=6, wait=60):
+    """Size of the public copy. GitHub sometimes answers 429 (2 Jan 2027): wait and ask again."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            return int(urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=60).headers['Content-Length'])
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not left:
+                sys.exit(f'{url}: HTTP {e.code}, nothing posted')
+            time.sleep(wait)
+
+
 hook = lambda c: ' '.join((c or '').strip().split('\n')[0].split()).lower()  # the first line tells two posts apart
 
 
@@ -37,8 +48,7 @@ def main():
     assert not git('status', '--porcelain', '--', str(folder)), 'commit and push this folder first'
     base = RAW + git('rev-parse', 'HEAD') + '/jiti-ai-academy/instagram/posts/' + sys.argv[1]
     for f in ('film.mp4', 'cover.jpg'):
-        r = urllib.request.urlopen(urllib.request.Request(f'{base}/{f}', method='HEAD'), timeout=60)
-        assert int(r.headers['Content-Length']) == (folder / f).stat().st_size, f'{f}: the public copy is different'
+        assert public(f'{base}/{f}') == (folder / f).stat().st_size, f'{f}: the public copy is different'
     print(text, '\n\nfilm and cover are public and match:', base)
     if '--post' not in sys.argv:
         return

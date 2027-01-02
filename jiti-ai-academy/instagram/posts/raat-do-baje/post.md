@@ -1,6 +1,6 @@
-# Raat Do Baje: approved
+# Raat Do Baje: posted
 
-**Status:** script approved by the user, 31 Dec 2026 ("Approve holiday plan"), voice approved 1 Jan 2027 ("Approve both voices"). Film `film.mp4`, 2 min 19 s, made 1 Jan 2027. **Approved by the user the same day ("Approve both films"): goes out** Saturday 2 January 2027, 8 pm India time.
+**Status:** script approved by the user, 31 Dec 2026 ("Approve holiday plan"), voice approved 1 Jan 2027 ("Approve both voices"). Film `film.mp4`, 2 min 19 s, made 1 Jan 2027. **Approved by the user the same day ("Approve both films"): posted Saturday 2 January 2027, 8:04 pm India time**: https://www.instagram.com/reel/DhsmbeiB_LO/
 
 - DM keyword: **RAAT**
 - Reel name for tracking: `raat-do-baje`
