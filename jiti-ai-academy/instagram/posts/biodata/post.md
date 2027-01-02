@@ -1,6 +1,6 @@
-# Biodata Mein Manager: approved
+# Biodata Mein Manager: posted
 
-**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 18 s, made 30 Dec 2026, corrected the same day after a second check. **Approved by the user the same day ("Approve Komal for Sat"): goes out Saturday 2 January 2027, 1 pm India time** (moved from 8 pm: user, 31 Dec 2026, "Approve holiday plan"). **New version, 31 Dec 2026:** a character names the academy later, when asked (Komal, 0:54); 2 min 26 s. Checked frame by frame against the earlier approved film. **Approved by the user the same day ("Approve all three films").** The earlier film is in git history.
+**Status:** script and voices approved by the user, 30 Dec 2026. Film `film.mp4`, 2 min 18 s, made 30 Dec 2026, corrected the same day after a second check. **Approved by the user the same day ("Approve Komal for Sat"): goes out Saturday 2 January 2027, 1 pm India time** (moved from 8 pm: user, 31 Dec 2026, "Approve holiday plan"). **New version, 31 Dec 2026:** a character names the academy later, when asked (Komal, 0:54); 2 min 26 s. Checked frame by frame against the earlier approved film. **Approved by the user the same day ("Approve all three films").** The earlier film is in git history. **Posted Saturday 2 January 2027, 1:02 pm India time:** https://www.instagram.com/reel/Dhr2HvgJoyE/
 
 - DM keyword: **BIODATA**
 - Reel name for tracking: `biodata`
